@@ -1,0 +1,18 @@
+{
+  "verification": {
+    "method": "devicectl device info apps after installation",
+    "outcome": "success",
+    "private_device_identifiers_removed": true
+  },
+  "result": {
+    "apps": [
+      {
+        "bundleIdentifier": "ua.rawira.tacet.ios",
+        "name": "Tacet",
+        "version": "1.0",
+        "bundleVersion": "72",
+        "builtByDeveloper": true
+      }
+    ]
+  }
+}

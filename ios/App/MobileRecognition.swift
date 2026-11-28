@@ -6,6 +6,32 @@ enum MobileGateway {
     private static var gateway: ProviderSpec? { ProviderCatalog.spec(EngineID.hostedGateway) }
     static var isProvisioned: Bool { gateway.flatMap(ProviderCatalog.key(for:)) != nil }
 
+    /// A saved key may have been revoked or belong to the old pilot. Check before opening the tour.
+    /// Збережений ключ могли відкликати, або він лишився від пілота. Перевіряємо до початку навчання.
+    static func checkAccess(key: String? = gateway.flatMap(ProviderCatalog.key(for:)),
+                            send: (URLRequest) async throws -> (Data, URLResponse) = {
+                                try await SharedSession.cloud.data(for: $0)
+                            }) async -> Bool {
+        guard let key else { return false }
+        do {
+            _ = try await validateAccessKey(key, send: send)
+            return true
+        } catch AccessError.invalidKey {
+            return false
+        } catch {
+            // A network outage does not sign the user out or disable on-device dictation.
+            // Збій мережі не скасовує вхід і не вимикає диктування на пристрої.
+            return true
+        }
+    }
+
+    static func requiresSignIn(_ error: Error) -> Bool {
+        if case MobileDictationError.gatewayNotProvisioned = error { return true }
+        if case AccessError.invalidKey = error { return true }
+        if case RecognitionError.http(let status, _) = error { return status == 401 }
+        return false
+    }
+
     static var textConfiguration: CleanupConfiguration {
         CleanupConfiguration(provider: EngineID.hostedGateway, baseURL: "",
                              model: ProviderCatalog.defaultChatModel(for: EngineID.hostedGateway),

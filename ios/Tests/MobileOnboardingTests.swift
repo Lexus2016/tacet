@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import Tacet
 
 @MainActor
@@ -97,5 +98,86 @@ final class MobileOnboardingTests: XCTestCase {
         MobileConsent.withdraw()
         XCTAssertFalse(MobileConsent.isGiven)
         XCTAssertEqual(MobileDictationError.consentRequired.errorDescription != nil, true)
+    }
+
+    func testReturningToSignInPreservesTheUnfinishedPracticeStep() {
+        let defaults = UserDefaults(suiteName: "tour-reauth-\(UUID().uuidString)")!
+        let t = MobileOnboarding(defaults: defaults)
+        t.preview(.dictate, sample: nil)
+        t.screenChanged(visible: true)
+        t.screenChanged(visible: false)
+        let resumed = MobileOnboarding(defaults: defaults)
+        XCTAssertEqual(resumed.step, .dictate)
+        XCTAssertFalse(resumed.isComplete)
+        XCTAssertFalse(resumed.canContinue)
+    }
+
+    func testTrainingTranslationIsOffExceptForItsOwnExerciseAndPreservesTheUsersSetting() {
+        let defaults = UserDefaults(suiteName: "tour-translation-\(UUID().uuidString)")!
+        defaults.set(true, forKey: MobilePreferences.translateToLayout)
+        let t = MobileOnboarding(defaults: defaults)
+        t.preview(.dictate, sample: nil)
+        t.screenChanged(visible: true)
+        XCTAssertFalse(MobileOnboarding.translationEnabled(preference: true, defaults: defaults))
+        t.preview(.languages, sample: nil)
+        XCTAssertFalse(MobileOnboarding.translationEnabled(preference: true, defaults: defaults))
+        t.preview(.translate, sample: nil)
+        XCTAssertFalse(MobileOnboarding.translationEnabled(preference: true, defaults: defaults))
+        t.translatesToLayout = true
+        XCTAssertTrue(MobileOnboarding.translationEnabled(preference: false, defaults: defaults))
+        t.preview(.edit, sample: nil)
+        XCTAssertFalse(MobileOnboarding.translationEnabled(preference: true, defaults: defaults))
+        t.screenChanged(visible: false)
+        XCTAssertTrue(MobileOnboarding.translationEnabled(preference: true, defaults: defaults))
+        XCTAssertFalse(MobileOnboarding.translationEnabled(preference: false, defaults: defaults))
+        XCTAssertTrue(defaults.bool(forKey: MobilePreferences.translateToLayout))
+    }
+
+    func testTranslationExerciseResumesWithItsSwitchOff() {
+        let defaults = UserDefaults(suiteName: "tour-translation-resume-\(UUID().uuidString)")!
+        let t = MobileOnboarding(defaults: defaults)
+        t.preview(.translate, sample: nil)
+        t.screenChanged(visible: true)
+        t.translatesToLayout = true
+        let resumed = MobileOnboarding(defaults: defaults)
+        resumed.screenChanged(visible: true)
+        XCTAssertEqual(resumed.step, .translate)
+        XCTAssertFalse(MobileOnboarding.translationEnabled(preference: true, defaults: defaults))
+    }
+
+    func testRussianOnlyTypingExerciseUsesAnAvailableLayout() {
+        let t = tour(step: .typing)
+        t.configureTyping(layouts: [.russian])
+        XCTAssertEqual(t.typingLayout, .russian)
+        XCTAssertEqual(t.typoSample, "Приввет")
+        t.practiceChanged("Привет")
+        XCTAssertTrue(t.canContinue)
+    }
+
+    func testPracticeFieldEnablesSuggestionsAndActuallyDismissesItsKeyboard() async throws {
+        let previous = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows).first(where: \.isKeyWindow)
+        let scene = try XCTUnwrap(previous?.windowScene)
+        let window = UIWindow(windowScene: scene)
+        let controller = UIHostingController(rootView: PracticeTextView(
+            text: .constant("Приввіт"), selectAll: 0, focus: false, allowsSuggestions: true
+        ))
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; previous?.makeKey() }
+        controller.view.layoutIfNeeded()
+        func textView(in view: UIView) -> UITextView? {
+            if let text = view as? UITextView { return text }
+            return view.subviews.lazy.compactMap { textView(in: $0) }.first
+        }
+        let field = try XCTUnwrap(textView(in: controller.view))
+        XCTAssertEqual(field.autocorrectionType, .yes)
+        XCTAssertEqual(field.spellCheckingType, .yes)
+        field.becomeFirstResponder()
+        XCTAssertTrue(field.isFirstResponder)
+        controller.rootView = PracticeTextView(text: .constant("Приввіт"), selectAll: 0, focus: false,
+                                               dismissal: 1, allowsSuggestions: true)
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertFalse(field.isFirstResponder)
     }
 }

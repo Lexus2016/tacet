@@ -1,0 +1,522 @@
+[
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "Приввіт"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "клавіатруа"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "налаштуваня"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "підключеня"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "диктуваня"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "розпізнаваня"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "пятниця"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "перепрошуую"
+  },
+  {
+    "language": "uk",
+    "label": "original-typo",
+    "before": "зустрінемос"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "helllo"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "keybaord"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "setings"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "connectoin"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "recieve"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "definately"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "tommorow"
+  },
+  {
+    "language": "en",
+    "label": "original-typo",
+    "before": "freind"
+  },
+  {
+    "language": "uk",
+    "label": "original-completion",
+    "before": "прив"
+  },
+  {
+    "language": "uk",
+    "label": "original-completion",
+    "before": "клав"
+  },
+  {
+    "language": "uk",
+    "label": "original-completion",
+    "before": "налаш"
+  },
+  {
+    "language": "uk",
+    "label": "original-completion",
+    "before": "дикт"
+  },
+  {
+    "language": "uk",
+    "label": "original-completion",
+    "before": "п'ят"
+  },
+  {
+    "language": "en",
+    "label": "original-completion",
+    "before": "keyb"
+  },
+  {
+    "language": "en",
+    "label": "original-completion",
+    "before": "sett"
+  },
+  {
+    "language": "en",
+    "label": "original-completion",
+    "before": "conn"
+  },
+  {
+    "language": "en",
+    "label": "original-completion",
+    "before": "tomor"
+  },
+  {
+    "language": "en",
+    "label": "original-completion",
+    "before": "recei"
+  },
+  {
+    "language": "uk",
+    "label": "original-correct",
+    "before": "привіт"
+  },
+  {
+    "language": "uk",
+    "label": "original-correct",
+    "before": "перепрошую"
+  },
+  {
+    "language": "uk",
+    "label": "original-correct",
+    "before": "клавіатура"
+  },
+  {
+    "language": "uk",
+    "label": "original-correct",
+    "before": "налаштування"
+  },
+  {
+    "language": "uk",
+    "label": "original-correct",
+    "before": "п'ятниця"
+  },
+  {
+    "language": "uk",
+    "label": "original-correct",
+    "before": "п’ятниця"
+  },
+  {
+    "language": "uk",
+    "label": "original-correct",
+    "before": "пʼятниця"
+  },
+  {
+    "language": "en",
+    "label": "original-correct",
+    "before": "hello"
+  },
+  {
+    "language": "en",
+    "label": "original-correct",
+    "before": "keyboard"
+  },
+  {
+    "language": "en",
+    "label": "original-correct",
+    "before": "settings"
+  },
+  {
+    "language": "en",
+    "label": "original-correct",
+    "before": "connection"
+  },
+  {
+    "language": "en",
+    "label": "original-correct",
+    "before": "don't"
+  },
+  {
+    "language": "en",
+    "label": "original-correct",
+    "before": "don’t"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please "
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please c"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please co"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please con"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please conn"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please conne"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please connec"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please connect"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please connecti"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please connectio"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please connection"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь "
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь н"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь на"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь нал"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь нала"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налаш"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налашт"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налашту"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налаштув"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налаштува"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налаштуван"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налаштуванн"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь налаштування"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please "
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please l"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please le"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please lea"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please lear"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please learn"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please learne"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please learned"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please learneda"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please learnedaa"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please learnedaaa"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please learnedaaaa"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь "
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь в"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь ви"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вив"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивч"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивче"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивчен"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивчене"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивченеа"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивченеаа"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивченеааа"
+  },
+  {
+    "language": "uk",
+    "label": "typing-sequence",
+    "before": "будь вивченеаааа"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please "
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please b"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please bm"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please bmk"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please bmka"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please bmkab"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please bmkabc"
+  },
+  {
+    "language": "en",
+    "label": "typing-sequence",
+    "before": "please bmkabcd"
+  },
+  {
+    "language": "en",
+    "label": "prediction",
+    "before": "please "
+  },
+  {
+    "language": "en",
+    "label": "prediction",
+    "before": "please "
+  },
+  {
+    "language": "en",
+    "label": "prediction",
+    "before": "please "
+  },
+  {
+    "language": "en",
+    "label": "prediction",
+    "before": "please "
+  },
+  {
+    "language": "uk",
+    "label": "prediction",
+    "before": "будь "
+  },
+  {
+    "language": "uk",
+    "label": "prediction",
+    "before": "будь "
+  },
+  {
+    "language": "uk",
+    "label": "prediction",
+    "before": "будь "
+  },
+  {
+    "language": "uk",
+    "label": "prediction",
+    "before": "будь "
+  }
+]

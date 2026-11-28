@@ -84,12 +84,10 @@ struct MobileOnboardingView: View {
     @ObservedObject var tour: MobileOnboarding
     @ObservedObject var session: MobileDictationSession
     @Environment(\.scenePhase) private var scenePhase
-    @AppStorage(MobilePreferences.translateToLayout) private var translatesToLayout = false
     @State private var practice = ""
     @State private var selectAll = 0
-    @State private var savedTranslation: Bool?
+    @State private var keyboardDismissal = 0
     @State private var canSkip = false
-    @FocusState private var focused: Bool
 
     private static let sample = "hello, this is a quick note i wrote yesterday it is a bit long and could be shorter"
 
@@ -101,24 +99,19 @@ struct MobileOnboardingView: View {
                     Text(title(tour.step)).font(.system(size: 28, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                     Text(detail(tour.step)).font(.system(size: 16.5)).foregroundStyle(.secondary)
                     scrollContent
+                    pinnedContent
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 22)
                 .padding(.top, 12)
                 .padding(.bottom, 16)
             }
-            .scrollDismissesKeyboard(.interactively)
-            // The phrase to say and the practice field stay above the footer, so the keyboard never hides them.
-            // Фраза, яку треба сказати, і тренувальне поле лишаються над підвалом, тож клавіатура їх не закриває.
-            pinnedContent
-                .padding(.horizontal, 22)
-                .padding(.bottom, 10)
+            .scrollDismissesKeyboard(.immediately)
             footer
         }
         .background(Color(.systemBackground))
         .onAppear {
             tour.screenChanged(visible: true)
-            tour.configureTyping(layouts: (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults)
             tour.refreshKeyboard()
             enter(tour.step)
         }
@@ -128,7 +121,6 @@ struct MobileOnboardingView: View {
             canSkip = (try? await AccountPlansClient.request())?.review == true
         }
         .onDisappear {
-            leave(tour.step)
             tour.screenChanged(visible: false)
         }
         .onChange(of: scenePhase) { _, phase in
@@ -136,9 +128,17 @@ struct MobileOnboardingView: View {
         }
         .onChange(of: session.deadline) { _, deadline in if deadline != nil { tour.note(.session) } }
         .onChange(of: session.delivery) { _, delivery in if let delivery { tour.delivered(delivery) } }
-        .onChange(of: practice) { _, text in tour.practiceChanged(text) }
-        .onChange(of: tour.step) { old, new in
-            leave(old)
+        .onChange(of: practice) { _, text in
+            tour.practiceChanged(text)
+            // Wait for the host field to receive the result before dismissing its keyboard.
+            // Чекаємо вставлення результату в поле й лише тоді ховаємо клавіатуру.
+            if tour.canContinue, !text.isEmpty { keyboardDismissal += 1 }
+        }
+        .onChange(of: tour.typingLayout) { _, _ in
+            if tour.step == .typing { practice = tour.typoSample }
+        }
+        .onChange(of: tour.step) { _, new in
+            keyboardDismissal += 1
             enter(new)
         }
     }
@@ -147,9 +147,17 @@ struct MobileOnboardingView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("STEP \(tour.step.rawValue + 1) OF \(MobileOnboarding.Step.allCases.count)")
-                .font(.system(size: 13, weight: .bold)).tracking(1.2)
-                .foregroundStyle(TourStyle.accentStart)
+            HStack {
+                Text("STEP \(tour.step.rawValue + 1) OF \(MobileOnboarding.Step.allCases.count)")
+                    .font(.system(size: 13, weight: .bold)).tracking(1.2)
+                    .foregroundStyle(TourStyle.accentStart)
+                Spacer()
+                Button { keyboardDismissal += 1 } label: {
+                    Label("Hide keyboard", systemImage: "keyboard.chevron.compact.down")
+                        .font(.system(size: 14, weight: .medium))
+                }
+                .accessibilityIdentifier("tour-hide-keyboard")
+            }
             GeometryReader { proxy in
                 let total = CGFloat(MobileOnboarding.Step.allCases.count)
                 let done = CGFloat(tour.step.rawValue) + (tour.canContinue ? 1 : 0.4)
@@ -205,8 +213,8 @@ struct MobileOnboardingView: View {
         case .keyboard:
             card {
                 numbered(1, "Open Settings, then General, Keyboard, Keyboards.")
-                numbered(2, "Tap Add New Keyboard and choose Tacet.")
-                numbered(3, "Tap Tacet and turn on Allow Full Access. Voice features need it; typing does not.")
+                numbered(2, "Tap Add New Keyboard and add the Tacet languages you need.")
+                numbered(3, "Open each Tacet language and turn on Allow Full Access. Voice features need it; typing does not.")
             }
             Button {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -227,14 +235,21 @@ struct MobileOnboardingView: View {
             if let message = session.message { Text(message).foregroundStyle(.red).font(.system(size: 15.5)) }
         case .translate:
             card {
-                Toggle("Translate to the keyboard language", isOn: $translatesToLayout).font(.system(size: 17, weight: .medium))
+                Toggle("Translate to the keyboard language", isOn: $tour.translatesToLayout).font(.system(size: 17, weight: .medium))
                 Text("Switch the Tacet keyboard to another language with the globe key, then dictate a sentence in your own language. The text comes out in the keyboard’s language.")
                     .font(.system(size: 15.5)).foregroundStyle(.secondary)
             }
         case .typing:
             card {
-                Text("Typing is built in too. The word below has a typo: tap it and pick the suggestion Tacet offers above the keyboard.")
-                    .font(.system(size: 16.5))
+                if tour.typingLayout.usesPinyin {
+                    Text("Type nihao in the practice field, then choose 你好 above the keyboard.")
+                        .font(.system(size: 16.5))
+                } else {
+                    Text("Typing is built in too. The word below has a typo: tap it and pick the suggestion Tacet offers above the keyboard.")
+                        .font(.system(size: 16.5))
+                }
+                Text("Switch the Tacet keyboard to \(tour.typingLayout.name).")
+                    .font(.system(size: 15.5, weight: .medium))
             }
         case .dictate, .correct, .languages, .edit, .translateSelection:
             EmptyView()
@@ -287,7 +302,9 @@ struct MobileOnboardingView: View {
     private var field: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Practice field").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(.secondary)
-            PracticeTextView(text: $practice, selectAll: selectAll, focus: false)
+            PracticeTextView(text: $practice, selectAll: selectAll, focus: false,
+                             dismissal: keyboardDismissal, allowsSuggestions: tour.step == .typing)
+                .accessibilityIdentifier("tour-practice-field")
                 .frame(minHeight: 76, maxHeight: 110)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(TourStyle.accentStart.opacity(0.6), lineWidth: 1.5))
@@ -373,20 +390,8 @@ struct MobileOnboardingView: View {
     private func enter(_ step: MobileOnboarding.Step) {
         switch step {
         case .edit, .translateSelection: practice = Self.sample
-        case .translate:
-            practice = ""
-            savedTranslation = translatesToLayout
         case .typing: practice = tour.typoSample
         default: practice = ""
-        }
-    }
-
-    /// The setting the user had before the translate step returns when the step ends.
-    /// Налаштування, яке було до кроку з перекладом, повертається після нього.
-    private func leave(_ step: MobileOnboarding.Step) {
-        if step == .translate, let saved = savedTranslation {
-            translatesToLayout = saved
-            savedTranslation = nil
         }
     }
 
@@ -440,6 +445,8 @@ struct PracticeTextView: UIViewRepresentable {
     @Binding var text: String
     var selectAll: Int
     var focus: Bool
+    var dismissal = 0
+    var allowsSuggestions = false
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -449,12 +456,22 @@ struct PracticeTextView: UIViewRepresentable {
         view.backgroundColor = .secondarySystemBackground
         view.textContainerInset = UIEdgeInsets(top: 14, left: 12, bottom: 14, right: 12)
         view.delegate = context.coordinator
-        view.autocorrectionType = .no
+        view.autocorrectionType = allowsSuggestions ? .yes : .no
+        view.spellCheckingType = allowsSuggestions ? .yes : .no
         return view
     }
 
     func updateUIView(_ view: UITextView, context: Context) {
+        context.coordinator.parent = self
+        view.autocorrectionType = allowsSuggestions ? .yes : .no
+        view.spellCheckingType = allowsSuggestions ? .yes : .no
         if view.text != text { view.text = text }
+        if context.coordinator.dismissal != dismissal {
+            context.coordinator.dismissal = dismissal
+            // Finish the SwiftUI update before keyboard notifications change its available height.
+            // Спершу завершуємо оновлення SwiftUI, а тоді змінюємо доступну висоту повідомленнями клавіатури.
+            DispatchQueue.main.async { [weak view] in view?.resignFirstResponder() }
+        }
         if context.coordinator.selectAllCount != selectAll {
             context.coordinator.selectAllCount = selectAll
             view.becomeFirstResponder()
@@ -469,8 +486,13 @@ struct PracticeTextView: UIViewRepresentable {
     final class Coordinator: NSObject, UITextViewDelegate {
         var parent: PracticeTextView
         var selectAllCount: Int
+        var dismissal: Int
         var focused = false
-        init(_ parent: PracticeTextView) { self.parent = parent; selectAllCount = parent.selectAll }
+        init(_ parent: PracticeTextView) {
+            self.parent = parent
+            selectAllCount = parent.selectAll
+            dismissal = parent.dismissal
+        }
         func textViewDidChange(_ view: UITextView) { parent.text = view.text }
     }
 }

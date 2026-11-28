@@ -48,8 +48,25 @@
 6. Нова можливість у наступній версії додає власний крок, який побачать і чинні користувачі. Онбординг можна пройти повторно з налаштувань.
 7. Перевірити на людях, які не бачили застосунку: час проходження, кроки, на яких застрягають, і чи можуть вони після онбордингу без підказок виконати кожну дію.
 
-## Відкриті питання
+## Відновлення входу на iPhone / iPhone sign-in recovery
 
+- Перед навчанням перевіряємо збережений ключ запитом читання `GET /v1/models`. Наявність ключа сама по собі не означає чинний вхід: старий ключ пілота або відкликаний доступ можуть отримати відповідь `401`.
+- Без ключа або після `401` спершу відкривається вхід за поштою. Перевірка, вхід, згода й навчання використовують одне повноекранне представлення; форма входу не може опинитися під навчанням.
+- Втрата доступу під час диктування завершує сесію й повертає до входу. Крок навчання зберігається; повторний вхід повертає до незавершеної вправи. Обов’язкові вправи не пропускаються.
+- Збій мережі або недоступний сервер не скасовують наявний вхід: це зберігає можливість диктувати на пристрої. Ключі й акаунт автоматично не видаляються.
+
+Validate an existing credential with read-only `GET /v1/models` before the tour. Missing or rejected (`401`) credentials open sign-in first. One full-screen presentation hosts checking, sign-in, consent and the mandatory tour, so sign-in cannot appear behind the tour. A typed authentication failure during dictation ends the session and returns to sign-in without resetting the unfinished step. Transient network/server failures preserve existing access for on-device dictation; credentials and accounts are not automatically deleted.
+
+## Налаштування та клавіатура вправ / Exercise settings and keyboard
+
+- Перемикач перекладу навчання зберігається окремо від налаштувань користувача. Переклад доступний лише у вправі про переклад після явного ввімкнення; інші вправи визначають мову мовлення автоматично.
+- Пояснення, результати та тренувальне поле прокручуються разом. Постійна кнопка «Сховати клавіатуру» лишається в заголовку, кнопки переходу — під вмістом. Прокручування відразу ховає клавіатуру.
+- Завершена вправа ховає клавіатуру після фактичного вставлення результату в поле, щоб не перервати вставлення диктанту. Завершення редагування виконується після оновлення екрана, щоб система повернула повну висоту.
+- Фінальна вправа дозволяє виправлення та правопис у справжньому текстовому полі й указує мову потрібної розкладки. Перевірено натискання підказки «Привіт» для «Приввіт» у встановленій клавіатурі: слово замінюється, клавіатура ховається, завершення стає доступним.
+
+Training owns a separate translation switch and never mutates the user's preference. Only the translation exercise may translate after its switch is enabled; speech language is detected automatically in other exercises. Instructions, results and the practice field share a scroll view; a fixed hide-keyboard action and navigation remain reachable. Scrolling dismisses immediately. A completed exercise dismisses only after the host receives the inserted text, asynchronously after the UI update so keyboard height is restored. The typing field enables correction/spell checking and names the required layout; the actual installed keyboard's Ukrainian correction was tapped through to an enabled Finish button in the simulator.
+
+## Відкриті питання
 
 - Тринадцять обов’язкових кроків подовжують шлях до першого використання. Межу тривалості визначити після перевірки з п. 7.
 - README для Mac досі описує провайдерів і порядок рушіїв, яких у застосунку вже немає; оновити разом з онбордингом.

@@ -1,0 +1,296 @@
+import Foundation
+
+/// A frozen Unicode trie. Only visited pages and returned words enter memory.
+/// Незмінне дерево символів: у пам'ять потрапляють відвідані сторінки й вибрані слова.
+struct KeyboardLexiconIndex: Sendable {
+    struct Candidate: Equatable, Sendable {
+        let word: String
+        let frequency: Int
+        var distance = 0
+    }
+
+    enum PackError: Error { case invalidHeader }
+    private let data: Data
+    let wordCount: Int
+    private let nodeCount: Int
+    private let nodesOffset: Int
+    private let termsOffset: Int
+    private let stringsOffset: Int
+    private static let missing = UInt32.max
+
+    init(url: URL) throws {
+        try self.init(data: Data(contentsOf: url, options: .mappedIfSafe))
+    }
+
+    init(data: Data) throws {
+        guard data.count >= 32, data.prefix(8) == Data("TWLEX001".utf8) else { throw PackError.invalidHeader }
+        let fields: [Int] = data.withUnsafeBytes { bytes in
+            stride(from: 8, to: 32, by: 4).map { Int(UInt32(littleEndian: bytes.loadUnaligned(fromByteOffset: $0, as: UInt32.self))) }
+        }
+        let (nodes, terms, nodeStart, termStart, stringStart, length) = (fields[0], fields[1], fields[2], fields[3], fields[4], fields[5])
+        guard nodes > 0, terms > 0, nodeStart == 32, length == data.count,
+              UInt64(nodeStart) + UInt64(nodes) * 20 == UInt64(termStart),
+              UInt64(termStart) + UInt64(terms) * 12 == UInt64(stringStart), stringStart < length else {
+            throw PackError.invalidHeader
+        }
+        self.data = data
+        nodeCount = nodes
+        wordCount = terms
+        nodesOffset = nodeStart
+        termsOffset = termStart
+        stringsOffset = stringStart
+    }
+
+    static func bundledURL(for layout: KeyboardLayout) -> URL? {
+        layout.resourceURL("lexicon-\(layout.rawValue)", withExtension: "twlx")
+    }
+
+    /// Build the same compact index for the small personal/system vocabulary, off the main actor.
+    /// Те саме компактне дерево для невеликого особистого/системного словника, поза головним потоком.
+    static func personal(_ words: [String: Int]) -> Self? {
+        guard !words.isEmpty, words.count <= 4_096 else { return nil }
+        struct Node {
+            let scalar: UInt32
+            var children: [UInt32: Int] = [:]
+            var terminal = UInt32.max
+            var best = UInt32.max
+        }
+        let terms = words.sorted { $0.key < $1.key }
+        var nodes = [Node(scalar: 0)]
+        for (term, entry) in terms.enumerated() {
+            guard (1...48).contains(entry.key.unicodeScalars.count) else { continue }
+            var current = 0
+            for scalar in entry.key.unicodeScalars {
+                if let next = nodes[current].children[scalar.value] { current = next }
+                else {
+                    let next = nodes.count
+                    nodes[current].children[scalar.value] = next
+                    nodes.append(Node(scalar: scalar.value))
+                    current = next
+                }
+            }
+            nodes[current].terminal = UInt32(term)
+        }
+        func score(_ term: UInt32) -> Int { term < UInt32(terms.count) ? terms[Int(term)].value : -1 }
+        for index in nodes.indices.reversed() {
+            var best = nodes[index].terminal
+            for child in nodes[index].children.values where score(nodes[child].best) > score(best) { best = nodes[child].best }
+            nodes[index].best = best
+        }
+        var siblings = Array(repeating: UInt32.max, count: nodes.count)
+        var first = siblings
+        for index in nodes.indices {
+            let children = nodes[index].children.values.sorted {
+                let a = score(nodes[$0].best), b = score(nodes[$1].best)
+                return a == b ? $0 < $1 : a > b
+            }
+            if let child = children.first { first[index] = UInt32(child) }
+            for pair in zip(children, children.dropFirst()) { siblings[pair.0] = UInt32(pair.1) }
+        }
+        var strings = Data(), termData = Data(), nodeData = Data()
+        func append(_ value: UInt32, to data: inout Data) {
+            var little = value.littleEndian
+            withUnsafeBytes(of: &little) { data.append(contentsOf: $0) }
+        }
+        for entry in terms {
+            let bytes = Data(entry.key.utf8)
+            append(UInt32(strings.count), to: &termData)
+            append(UInt32(bytes.count), to: &termData)
+            append(UInt32(clamping: max(0, entry.value)), to: &termData)
+            strings.append(bytes)
+        }
+        for index in nodes.indices {
+            for value in [nodes[index].scalar, first[index], siblings[index], nodes[index].terminal, nodes[index].best] {
+                append(value, to: &nodeData)
+            }
+        }
+        var data = Data("TWLEX001".utf8)
+        for value in [nodes.count, terms.count, 32, 32 + nodeData.count,
+                      32 + nodeData.count + termData.count, 32 + nodeData.count + termData.count + strings.count] {
+            append(UInt32(value), to: &data)
+        }
+        data.append(nodeData); data.append(termData); data.append(strings)
+        return try? Self(data: data)
+    }
+
+    func contains(_ text: String) -> Bool {
+        data.withUnsafeBytes { bytes in
+            let view = view(bytes)
+            guard let node = view.find(KeyboardWord.completionKey(text)) else { return false }
+            return view.field(node, 12) < UInt32(wordCount)
+        }
+    }
+
+    func completions(for prefix: String, limit: Int = 8) -> [Candidate] {
+        guard limit > 0 else { return [] }
+        return data.withUnsafeBytes { bytes in
+            let view = view(bytes)
+            guard let start = view.find(KeyboardWord.completionKey(prefix)) else { return [] }
+            // Heap priorities are subtree frequency upper bounds, so only promising branches open.
+            // Пріоритет — найбільша частота в піддереві; відкриваємо лише перспективні гілки.
+            var heap = Heap()
+            heap.push(.init(node: start, terminal: false, score: view.bestScore(start)))
+            var queued: Set<UInt32> = [start]
+            var result: [Candidate] = []
+            var visited = 0
+            let normalized = KeyboardWord.completionKey(prefix)
+            while let item = heap.pop(), result.count < min(limit, 32), visited < 8_192 {
+                visited += 1
+                if item.terminal {
+                    if let candidate = view.term(view.field(item.node, 12)), candidate.word != normalized {
+                        result.append(candidate)
+                    }
+                    continue
+                }
+                let terminal = view.field(item.node, 12)
+                if let candidate = view.term(terminal) {
+                    heap.push(.init(node: item.node, terminal: true, score: candidate.frequency))
+                }
+                view.children(item.node) { child in
+                    guard queued.count < 8_192, queued.insert(child).inserted else { return }
+                    heap.push(.init(node: child, terminal: false, score: view.bestScore(child)))
+                }
+            }
+            return result
+        }
+    }
+
+    func corrections(for text: String, limit: Int = 8, maximumNodes: Int = 24_000) -> [Candidate] {
+        let input = KeyboardWord.completionKey(text).unicodeScalars.map(\.value)
+        guard (3...48).contains(input.count), limit > 0, maximumNodes > 0 else { return [] }
+        let tolerance = input.count >= 5 ? 2 : 1
+        return data.withUnsafeBytes { bytes in
+            let view = view(bytes)
+            var found: [Candidate] = []
+            var visited = 0
+            var seen: Set<UInt32> = [0]
+            func search(_ node: UInt32, previous: [Int], earlier: [Int]?, preceding: UInt32?, depth: Int) {
+                guard visited < maximumNodes, depth <= input.count + tolerance, seen.insert(node).inserted else { return }
+                visited += 1
+                let scalar = view.field(node, 0)
+                var row = [previous[0] + 1]
+                row.reserveCapacity(input.count + 1)
+                for column in 1...input.count {
+                    var cost = min(row[column - 1] + 1, previous[column] + 1,
+                                   previous[column - 1] + (scalar == input[column - 1] ? 0 : 1))
+                    if column > 1, let earlier, let preceding,
+                       scalar == input[column - 2], preceding == input[column - 1] {
+                        cost = min(cost, earlier[column - 2] + 1)
+                    }
+                    row.append(cost)
+                }
+                if row[input.count] > 0, row[input.count] <= tolerance,
+                   var candidate = view.term(view.field(node, 12)) {
+                    candidate.distance = row[input.count]
+                    found.append(candidate)
+                }
+                guard row.min()! <= tolerance else { return }
+                view.children(node) { child in
+                    search(child, previous: row, earlier: previous, preceding: scalar, depth: depth + 1)
+                }
+            }
+            let row = Array(0...input.count)
+            view.children(0) { search($0, previous: row, earlier: nil, preceding: nil, depth: 1) }
+            return Array(found.sorted {
+                if $0.distance != $1.distance { return $0.distance < $1.distance }
+                if $0.frequency != $1.frequency { return $0.frequency > $1.frequency }
+                return $0.word < $1.word
+            }.prefix(min(limit, 32)))
+        }
+    }
+
+    private func view(_ bytes: UnsafeRawBufferPointer) -> View {
+        View(bytes: bytes, nodeCount: nodeCount, termCount: wordCount,
+             nodes: nodesOffset, terms: termsOffset, strings: stringsOffset)
+    }
+
+    private struct View {
+        let bytes: UnsafeRawBufferPointer
+        let nodeCount: Int
+        let termCount: Int
+        let nodes: Int
+        let terms: Int
+        let strings: Int
+
+        func uint(_ offset: Int) -> UInt32 {
+            UInt32(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: UInt32.self))
+        }
+
+        func field(_ node: UInt32, _ offset: Int) -> UInt32 {
+            guard node < UInt32(nodeCount) else { return KeyboardLexiconIndex.missing }
+            return uint(nodes + Int(node) * 20 + offset)
+        }
+
+        func term(_ index: UInt32) -> Candidate? {
+            guard index < UInt32(termCount) else { return nil }
+            let start = terms + Int(index) * 12
+            let offset = Int(uint(start)), length = Int(uint(start + 4))
+            guard length > 0, UInt64(strings) + UInt64(offset) + UInt64(length) <= UInt64(bytes.count),
+                  let word = String(bytes: bytes[(strings + offset)..<(strings + offset + length)], encoding: .utf8) else { return nil }
+            return Candidate(word: word, frequency: Int(uint(start + 8)))
+        }
+
+        func bestScore(_ node: UInt32) -> Int {
+            let best = field(node, 16)
+            guard best < UInt32(termCount) else { return 0 }
+            return Int(uint(terms + Int(best) * 12 + 8))
+        }
+
+        func children(_ node: UInt32, _ action: (UInt32) -> Void) {
+            var child = field(node, 4)
+            var seen = 0
+            // Invalid references and cycles in damaged packs cannot read outside the mapped data.
+            // Пошкоджені посилання й цикли не дають вийти за межі даних.
+            while child < UInt32(nodeCount), seen < min(nodeCount, 1_024) {
+                action(child)
+                child = field(child, 8)
+                seen += 1
+            }
+        }
+
+        func find(_ prefix: String) -> UInt32? {
+            var node: UInt32 = 0
+            for scalar in prefix.unicodeScalars {
+                var match: UInt32?
+                children(node) { if field($0, 0) == scalar.value { match = $0 } }
+                guard let match else { return nil }
+                node = match
+            }
+            return node
+        }
+    }
+
+    private struct Heap {
+        struct Item {
+            let node: UInt32
+            let terminal: Bool
+            let score: Int
+        }
+        var items: [Item] = []
+        mutating func push(_ item: Item) {
+            items.append(item)
+            var index = items.count - 1
+            while index > 0 {
+                let parent = (index - 1) / 2
+                guard items[index].score > items[parent].score else { break }
+                items.swapAt(index, parent)
+                index = parent
+            }
+        }
+        mutating func pop() -> Item? {
+            guard !items.isEmpty else { return nil }
+            if items.count == 1 { return items.removeLast() }
+            let first = items[0]
+            items[0] = items.removeLast()
+            var index = 0
+            while index * 2 + 1 < items.count {
+                var child = index * 2 + 1
+                if child + 1 < items.count, items[child + 1].score > items[child].score { child += 1 }
+                guard items[child].score > items[index].score else { break }
+                items.swapAt(child, index)
+                index = child
+            }
+            return first
+        }
+    }
+}

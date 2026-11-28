@@ -1,0 +1,773 @@
+{
+  "builder": {
+    "limit": 75000,
+    "seed_sha256": "bc365f29190cb272400b1e108b45a7a636cc184bcc7a98f0c1b8cdcd762e6e0c",
+    "version": 1,
+    "wordfreq": "3.1.1"
+  },
+  "format": "TWLEX001",
+  "languages": {
+    "cs": {
+      "apostrophe_words": 0,
+      "bytes": 4445436,
+      "context": {
+        "data_id": "ces_news_2020_100K",
+        "file": "context-cs.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Czech",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "0eef4db726e66ed01294db73081f9b7db3db820fcaf5c18ec9ffa3faa54924a7",
+        "size": "100K",
+        "source_sha256": "a76f63adea8e559b283889e8cfd0711b1f1167786537d8bac8bee818640754fe",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/ces_news_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-cs.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 144766,
+      "rejected": 5778,
+      "sha256": "2bdc9c8e06ee4b4b8d766bfc12856a6e686210558c538d91d14afc5fc8ff8ac1",
+      "source_files": [
+        "cs/index.aff",
+        "cs/index.dic",
+        "cs/license",
+        "cs/readme.md"
+      ],
+      "terms": 75042
+    },
+    "de": {
+      "apostrophe_words": 0,
+      "bytes": 6425529,
+      "context": {
+        "data_id": "deu_news_2021_100K",
+        "file": "context-de.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "German",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "0086bb1ce93fc721b63e0e2c029990c00c4d3d726b159ff515ca6566edb29917",
+        "size": "100K",
+        "source_sha256": "8650d799ff2a4441cf38f3532a0b43123e9e5518e1c55c7cb35a3fcbf7e3eddb",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/deu_news_2021_100K.tar.gz",
+        "year": "2021"
+      },
+      "file": "lexicon-de.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 237474,
+      "rejected": 31816,
+      "sha256": "eeb04d99964404ce69cabf728431b74e9960220ba15d951dcacf38f74f67ab94",
+      "source_files": [
+        "de/index.aff",
+        "de/index.dic",
+        "de/license",
+        "de/readme.md"
+      ],
+      "terms": 75050
+    },
+    "en": {
+      "apostrophe_words": 6554,
+      "bytes": 5078657,
+      "context": {
+        "data_id": "eng_news_2020_100K",
+        "file": "context-en.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "English",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "5871d2c409c18fba00393e1d549d5b518f80eef765338e7fd3fe6fe8b5793f3d",
+        "size": "100K",
+        "source_sha256": "6cad210ef3d61d28b76f79f4eef53050aa52dff8dfb855a9de9dcb46658428fc",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/eng_news_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-en.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 178785,
+      "rejected": 101994,
+      "sha256": "d70d3812d93d2bba91e05271ccec664b0895ef2d28e56cb50a5c28b039022d45",
+      "source_files": [
+        "en/index.aff",
+        "en/index.dic",
+        "en/license",
+        "en/readme.md"
+      ],
+      "terms": 75012
+    },
+    "es": {
+      "apostrophe_words": 0,
+      "bytes": 4733457,
+      "context": {
+        "data_id": "spa_news_2020_100K",
+        "file": "context-es.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Spanish",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "f3b9e6a083fb136e2a480c6d7f040e59876a5bb4d3cdc0248f2fbc2e3b633c23",
+        "size": "100K",
+        "source_sha256": "96323c33f61720dce3f15d41c7e3d375d19de2acd1eebf106cb28dc476360217",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/spa_news_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-es.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 158719,
+      "rejected": 39983,
+      "sha256": "4cb0e2511c6b2cccf84f73aa80b0d3c0b64dd0cdc32967e6912556e767c90715",
+      "source_files": [
+        "es/index.aff",
+        "es/index.dic",
+        "es/license",
+        "es/readme.md"
+      ],
+      "terms": 75001
+    },
+    "fr": {
+      "apostrophe_words": 111,
+      "bytes": 4886190,
+      "context": {
+        "data_id": "fra_newscrawl_2020_100K",
+        "file": "context-fr.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "French",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "31fd7f408f38bd77c9406a8d0ad0b36bd0822166ecf3fe393213b4bd7b1c42df",
+        "size": "100K",
+        "source_sha256": "33a7a82714d1d6af19228786926dd005079a054ff7a971df9ab50eaa3934895f",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/fra_newscrawl_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-fr.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 166225,
+      "rejected": 37490,
+      "sha256": "d3f313b84aa8df03705af976acf8e9f349dad2cd6316ec02460f01e3f6ceca8d",
+      "source_files": [
+        "fr/index.aff",
+        "fr/index.dic",
+        "fr/license",
+        "fr/readme.md"
+      ],
+      "terms": 75104
+    },
+    "hi": {
+      "apostrophe_words": 0,
+      "bytes": 1549667,
+      "context": {
+        "data_id": "hin_news_2020_100K",
+        "file": "context-hi.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Hindi",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "0eeb7bd80fa9f21cf1cb25e04eafb9e2639e7715ead16eb8c270ff58b6e834bf",
+        "size": "100K",
+        "source_sha256": "eba35f83f8d97e5f0dcd7393febaef49b31cc395d00ce9e8fe86063b62e2479b",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/hin_news_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-hi.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 46782,
+      "rejected": 4952,
+      "sha256": "05528923f8b3515b67b94d96260a1f43034f5eb8ea99396e4865545b9d2c700b",
+      "source_files": [
+        "hi/index.aff",
+        "hi/index.dic",
+        "hi/license",
+        "hi/copyright",
+        "hi/readme.txt"
+      ],
+      "terms": 21274
+    },
+    "it": {
+      "apostrophe_words": 3067,
+      "bytes": 5150957,
+      "context": {
+        "data_id": "ita_newscrawl_2020_100K",
+        "file": "context-it.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Italian",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "2911b1eb93943f066eb0e17ea4dda2d9a3c86144fb7b7ad47e85936cdbfae570",
+        "size": "100K",
+        "source_sha256": "6a335c396c970015ec995020cffd853115ecac9b162f0693fddf8ac39754ee91",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-it.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 179255,
+      "rejected": 26208,
+      "sha256": "76e7e5e86ce3408b3ef8b5226090fe5f1ea5a5080c0c9b3516a47f9d4d616991",
+      "source_files": [
+        "it/index.aff",
+        "it/index.dic",
+        "it/license",
+        "it/readme.md"
+      ],
+      "terms": 75000
+    },
+    "pl": {
+      "apostrophe_words": 0,
+      "bytes": 4494359,
+      "context": {
+        "data_id": "pol_newscrawl_2021_100K",
+        "file": "context-pl.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Polish",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "767b9eb25439b9406eead63a39b3a008b846ccbc623b1f8f8fe693b648089a67",
+        "size": "100K",
+        "source_sha256": "15cf7b5b867e2f417afb23d2b26780e79c2eed6b49f565e8ab726c9ecacf1e5b",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/pol_newscrawl_2021_100K.tar.gz",
+        "year": "2021"
+      },
+      "file": "lexicon-pl.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 146943,
+      "rejected": 6707,
+      "sha256": "5cf1766a41c2248d5c01c434f4e2b899a23748b21bc10b261e976e62491bfdd2",
+      "source_files": [
+        "pl/index.aff",
+        "pl/index.dic",
+        "pl/license",
+        "pl/readme.md"
+      ],
+      "terms": 75009
+    },
+    "pt": {
+      "apostrophe_words": 0,
+      "bytes": 4767058,
+      "context": {
+        "data_id": "por_newscrawl_2020_100K",
+        "file": "context-pt.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Portuguese",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "81d79c18c2f889bdbbe42e922196e0eb614f8fe541df6629ebb4f1085944bcae",
+        "size": "100K",
+        "source_sha256": "53ddd49c57d2c413189e251da519069f6e92e020af40789a80269bbe6b635b30",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/por_newscrawl_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-pt.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 160024,
+      "rejected": 76275,
+      "sha256": "5d9f6967ce150ad94dda7ad68b4ded26d997d2000c6423d4c343fcd181ad14d8",
+      "source_files": [
+        "pt/index.aff",
+        "pt/index.dic",
+        "pt/license",
+        "pt/readme.md"
+      ],
+      "terms": 75102
+    },
+    "ru": {
+      "apostrophe_words": 0,
+      "bytes": 5091704,
+      "context": {
+        "data_id": "rus_news_2021_100K",
+        "file": "context-ru.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Russian",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "235967469081838bf6a1a548a84b95cfd9a1fe5651ec1f97281773e6ed92f927",
+        "size": "100K",
+        "source_sha256": "775c7fe13db22912ff8205249aaded741032ce0e6f77ef92c46ec61483dd8521",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_100K.tar.gz",
+        "year": "2021"
+      },
+      "file": "lexicon-ru.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 146407,
+      "rejected": 9094,
+      "sha256": "fc3cb726b168f4a3d1ee60b6f8b877cae8c31797715d9a6d3e23a3bcc41558d9",
+      "source_files": [
+        "ru/index.aff",
+        "ru/index.dic",
+        "ru/license",
+        "ru/readme.md"
+      ],
+      "terms": 75047
+    },
+    "uk": {
+      "apostrophe_words": 843,
+      "bytes": 5266348,
+      "context": {
+        "data_id": "ukr_news_2020_100K",
+        "file": "context-uk.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Ukrainian",
+        "license": "CC-BY-4.0",
+        "pairs": 20000,
+        "processed_sentences": 100000,
+        "sha256": "1fda37eb649eb14979e3ae79888998af8f7847bb3dbda3f1d3709ee9439991cf",
+        "size": "100K",
+        "source_sha256": "ebecfb0d41cac75bd20c2e78aa4e923146325f813aef0b6a26b9d4d5cf985277",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/ukr_news_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-uk.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 158738,
+      "rejected": 5567,
+      "sha256": "0313855a0360affe75083d0f2848f0fc56b2a7e3c8dd88cabae86ae786ea217f",
+      "source_files": [
+        "uk/index.aff",
+        "uk/index.dic",
+        "uk/license",
+        "uk/readme.md"
+      ],
+      "terms": 75082
+    }
+  },
+  "pinyin": {
+    "baseline_sha256": "f318b65b9837e5a57954944776c938aae98e4a7645a26a41d56c031c1de7d9d2",
+    "bytes": 1514021,
+    "keys": 67352,
+    "legacy_pairs_in_upstream": 18560,
+    "license": "GPL-3.0-only",
+    "record_limit": 80000,
+    "records": 80000,
+    "sha256": "36de389999df353b5619a7505c0f538aea79e04f1564a5c55d37bc0c5ab37cba",
+    "source_files": [
+      "rime/base.dict.yaml",
+      "rime/ext.dict.yaml"
+    ]
+  },
+  "sources": {
+    "files": {
+      "corpora/cs.tar.gz": {
+        "bytes": 21473175,
+        "sha256": "a76f63adea8e559b283889e8cfd0711b1f1167786537d8bac8bee818640754fe",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/ces_news_2020_100K.tar.gz"
+      },
+      "corpora/de.tar.gz": {
+        "bytes": 34569269,
+        "sha256": "8650d799ff2a4441cf38f3532a0b43123e9e5518e1c55c7cb35a3fcbf7e3eddb",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/deu_news_2021_100K.tar.gz"
+      },
+      "corpora/en.tar.gz": {
+        "bytes": 28200570,
+        "sha256": "6cad210ef3d61d28b76f79f4eef53050aa52dff8dfb855a9de9dcb46658428fc",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/eng_news_2020_100K.tar.gz"
+      },
+      "corpora/es.tar.gz": {
+        "bytes": 29770974,
+        "sha256": "96323c33f61720dce3f15d41c7e3d375d19de2acd1eebf106cb28dc476360217",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/spa_news_2020_100K.tar.gz"
+      },
+      "corpora/fr.tar.gz": {
+        "bytes": 25920574,
+        "sha256": "33a7a82714d1d6af19228786926dd005079a054ff7a971df9ab50eaa3934895f",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/fra_newscrawl_2020_100K.tar.gz"
+      },
+      "corpora/hi.tar.gz": {
+        "bytes": 22534230,
+        "sha256": "eba35f83f8d97e5f0dcd7393febaef49b31cc395d00ce9e8fe86063b62e2479b",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/hin_news_2020_100K.tar.gz"
+      },
+      "corpora/it.tar.gz": {
+        "bytes": 26880798,
+        "sha256": "6a335c396c970015ec995020cffd853115ecac9b162f0693fddf8ac39754ee91",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_100K.tar.gz"
+      },
+      "corpora/pl.tar.gz": {
+        "bytes": 21068244,
+        "sha256": "15cf7b5b867e2f417afb23d2b26780e79c2eed6b49f565e8ab726c9ecacf1e5b",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/pol_newscrawl_2021_100K.tar.gz"
+      },
+      "corpora/pt.tar.gz": {
+        "bytes": 26895418,
+        "sha256": "53ddd49c57d2c413189e251da519069f6e92e020af40789a80269bbe6b635b30",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/por_newscrawl_2020_100K.tar.gz"
+      },
+      "corpora/ru.tar.gz": {
+        "bytes": 23252891,
+        "sha256": "775c7fe13db22912ff8205249aaded741032ce0e6f77ef92c46ec61483dd8521",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_100K.tar.gz"
+      },
+      "corpora/uk.tar.gz": {
+        "bytes": 20641463,
+        "sha256": "ebecfb0d41cac75bd20c2e78aa4e923146325f813aef0b6a26b9d4d5cf985277",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/ukr_news_2020_100K.tar.gz"
+      },
+      "cs/index.aff": {
+        "bytes": 112714,
+        "sha256": "175e02acb4786042a9c87e3cb6d3746e3a5b3079752118c2d4f0bb2c756ce72b",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/cs/index.aff"
+      },
+      "cs/index.dic": {
+        "bytes": 3648134,
+        "sha256": "bbc0a495671c29337279182799e171c173a21ae8968c89dd0fb7c713b40c7832",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/cs/index.dic"
+      },
+      "cs/license": {
+        "bytes": 48038,
+        "sha256": "1bd9054040365c2c749565d791dc8fb1659a2566996c57b1f85031f6489c4b84",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/cs/license"
+      },
+      "cs/readme.md": {
+        "bytes": 2986,
+        "sha256": "a5fed892d5be45ef8b089e09520ab0b0df9399a5313166601074940cb16d220f",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/cs/readme.md"
+      },
+      "de/index.aff": {
+        "bytes": 19199,
+        "sha256": "57fdd1b16aac2131003c91e0cf2a488becb970382a402a9ce089307301cb3ef0",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/de/index.aff"
+      },
+      "de/index.dic": {
+        "bytes": 1118194,
+        "sha256": "b5c781a0cf6f285fb6b9b8ab02fbea104b987104a1efdda8a835837e89e3ec77",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/de/index.dic"
+      },
+      "de/license": {
+        "bytes": 760,
+        "sha256": "03abf202c6e207d41f054083cafccbb174a30f6b330ea8dba3aeef0a279cb83e",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/de/license"
+      },
+      "de/readme.md": {
+        "bytes": 2993,
+        "sha256": "c3f3293a6e883b0afdfa7eafd785d392ebf2a4418de6da9384bdb438cb3183a4",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/de/readme.md"
+      },
+      "en/index.aff": {
+        "bytes": 3086,
+        "sha256": "8ae1f19d4840d957728ad90555d5a8dff6cc5c046279c95ff0c00fc0a0136c7b",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/en/index.aff"
+      },
+      "en/index.dic": {
+        "bytes": 551762,
+        "sha256": "f0b1a234bd178bdd01875b2a392a9647f888b8fe879f79c52aae62c2759b3647",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/en/index.dic"
+      },
+      "en/license": {
+        "bytes": 15731,
+        "sha256": "2a7e8d8ae9e8facc84818546ae2a8d83aec5e9c80a675ff789acd1c338b53b3d",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/en/license"
+      },
+      "en/readme.md": {
+        "bytes": 2998,
+        "sha256": "064712519703612d893383416e7b658943bfd71187824afa71d5bc1bb86273e9",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/en/readme.md"
+      },
+      "es/index.aff": {
+        "bytes": 167135,
+        "sha256": "892039d59db11d747061b81c3a92a52d48ba0e055b5835af1943cbd3c2fba85b",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/es/index.aff"
+      },
+      "es/index.dic": {
+        "bytes": 706202,
+        "sha256": "907f786a8ceb3456722b20ad91dd4dbe99c5c16e45015ea63155e36f26b06d2c",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/es/index.dic"
+      },
+      "es/license": {
+        "bytes": 2596,
+        "sha256": "a21581497f07b5e550e438d26890ea2b1704492357de67740613bd589b1c652a",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/es/license"
+      },
+      "es/readme.md": {
+        "bytes": 3004,
+        "sha256": "8bd5ec4c2f23f708d9586c9d7e37b480f87ea8cb623cae8f6b39f5e3b333132f",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/es/readme.md"
+      },
+      "fr/index.aff": {
+        "bytes": 199870,
+        "sha256": "05a735d34c912e4e381ff08ee7c747923ccf5cf9dca81d8467982fa1ca51c2b7",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/fr/index.aff"
+      },
+      "fr/index.dic": {
+        "bytes": 1229133,
+        "sha256": "984e933237bc1224a48f42828233be9b03228260ef67aa8e2bdddcd03a26230d",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/fr/index.dic"
+      },
+      "fr/license": {
+        "bytes": 2758,
+        "sha256": "0c785aebc7aae8aa00b8163e9b3219a8785a9900b71e85475204e48a5651ced4",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/fr/license"
+      },
+      "fr/readme.md": {
+        "bytes": 2972,
+        "sha256": "83f1e4cc461504d925d6c80c68f1849e818a100fa612b229a2f31d0a911776fc",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/fr/readme.md"
+      },
+      "hi/copyright": {
+        "bytes": 834,
+        "sha256": "67e86e61e452247c2c491b63629799dec1d6dd4cf4aae47548f5141cf3707098",
+        "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hi_IN/Copyright"
+      },
+      "hi/index.aff": {
+        "bytes": 12671,
+        "sha256": "3ab96772dc3d1cdbec4141798efb8b7a091b92c9acbeb5dfd3c4998a5c508302",
+        "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hi_IN/hi_IN.aff"
+      },
+      "hi/index.dic": {
+        "bytes": 5004835,
+        "sha256": "1e01f962a02638ef73e3f8de3c44bfd854f7059d31c9fa96cff0b73a2840f9d9",
+        "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hi_IN/hi_IN.dic"
+      },
+      "hi/license": {
+        "bytes": 18009,
+        "sha256": "204d8eff92f95aac4df6c8122bc1505f468f3a901e5a4cc08940e0ede1938994",
+        "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hi_IN/COPYING"
+      },
+      "hi/readme.txt": {
+        "bytes": 2754,
+        "sha256": "2b373a1e07efe18e89c04c7f69bd540681a5926edcb478a4331d0df387861487",
+        "url": "https://raw.githubusercontent.com/LibreOffice/dictionaries/79195b017e6d70151337856c59e7d13d311d6630/hi_IN/README_hi_IN.txt"
+      },
+      "it/index.aff": {
+        "bytes": 70020,
+        "sha256": "5770cd3e16d494c045b4a9a4a9fcd7962577e642d0384a7129c020a12cdd2c79",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/it/index.aff"
+      },
+      "it/index.dic": {
+        "bytes": 1295754,
+        "sha256": "b1348fbdb6f441ea9dd7e33b2cfcb96ead39ccd5e48bf894972774cd5aa86abb",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/it/index.dic"
+      },
+      "it/license": {
+        "bytes": 38596,
+        "sha256": "e48a7f7b3ec37ebb2c0d625528a7a677818de039bbae43e8f2c1dce6fd2a13e6",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/it/license"
+      },
+      "it/readme.md": {
+        "bytes": 2953,
+        "sha256": "1f3d58f932226d57d0fd5c0977b85a69e501634fe22aafd27efde3ae65ef3032",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/it/readme.md"
+      },
+      "leipzig-links.parquet": {
+        "bytes": 153755,
+        "sha256": "c25b7f049a660b54ed4bfcf36936282562d697bf6dac19742ddeb1bc5abe61d4",
+        "url": "https://huggingface.co/datasets/imvladikon/leipzig_corpora_collection/resolve/c3fd577f04b944d82013a3beb9925364b7c741e5/data/links.parquet"
+      },
+      "licenses/CC-BY-4.0.txt": {
+        "bytes": 18657,
+        "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt"
+      },
+      "licenses/CC-BY-SA-4.0.txt": {
+        "bytes": 20138,
+        "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt"
+      },
+      "pl/index.aff": {
+        "bytes": 268824,
+        "sha256": "de7b54a8fa37562d58b481cf3d87a63e3dcc2d74021f6403eb0e4f5df9ecc225",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pl/index.aff"
+      },
+      "pl/index.dic": {
+        "bytes": 4683579,
+        "sha256": "74b6155391025419967c26913541b55b36d58e80b1028037d4a0b8ddcb18d0b7",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pl/index.dic"
+      },
+      "pl/license": {
+        "bytes": 2138,
+        "sha256": "8bb92c291eb431ffe32f7c42a719a0b54acf2851690fe12ca292e248a12a37e6",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pl/license"
+      },
+      "pl/readme.md": {
+        "bytes": 3060,
+        "sha256": "14141b602599c217e06e3c5c0f820833f14e7bf75d76739f68dcda9748e39191",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pl/readme.md"
+      },
+      "pt/index.aff": {
+        "bytes": 95089,
+        "sha256": "975a209fcc892cb382fa5f34a28c391a39668661ce373ae071287809c5fcae24",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt-PT/index.aff"
+      },
+      "pt/index.dic": {
+        "bytes": 1475328,
+        "sha256": "fcac21564163586df74ba88cde362bb75560548b35bcaa780558c8f97f43de04",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt-PT/index.dic"
+      },
+      "pt/license": {
+        "bytes": 1148,
+        "sha256": "a5d807381c41a7186b235f17cdf472f53d83831cb05a2bae3c44581cc818570c",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt-PT/license"
+      },
+      "pt/readme.md": {
+        "bytes": 3057,
+        "sha256": "3ffd9a841982f61f0b8d7259449767a563c3fe0042bd8e6e72a705b7242bbd86",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/pt-PT/readme.md"
+      },
+      "rime/LICENSE": {
+        "bytes": 35149,
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "url": "https://raw.githubusercontent.com/iDvel/rime-ice/927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6/LICENSE"
+      },
+      "rime/README.md": {
+        "bytes": 20494,
+        "sha256": "818e752e0e4bc38eadd17fd11e4139d31379aa0193476f3885b9f40e3a95f37e",
+        "url": "https://raw.githubusercontent.com/iDvel/rime-ice/927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6/README.md"
+      },
+      "rime/base.dict.yaml": {
+        "bytes": 16609062,
+        "sha256": "c1f07daa4680a437a04169211e4a80b19923fd61cff322753d3ee98a7e1bffc8",
+        "url": "https://raw.githubusercontent.com/iDvel/rime-ice/927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6/cn_dicts/base.dict.yaml"
+      },
+      "rime/ext.dict.yaml": {
+        "bytes": 11923503,
+        "sha256": "f713d82f5a3c38bf955fef631353c6bd08c3e1ae6674d7db0c4f286480d760a1",
+        "url": "https://raw.githubusercontent.com/iDvel/rime-ice/927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6/cn_dicts/ext.dict.yaml"
+      },
+      "ru/index.aff": {
+        "bytes": 71236,
+        "sha256": "38ce7d4af78e211e9bafe4bf7e3d6a2c420591136cb738ec6648f8fdf6524cd7",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/index.aff"
+      },
+      "ru/index.dic": {
+        "bytes": 3473191,
+        "sha256": "f6047416a0204adbecf3a451b874ec8a97ee37e2cbc714466ef04d8dbcc0d6fc",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/index.dic"
+      },
+      "ru/license": {
+        "bytes": 1886,
+        "sha256": "262af2f6ad70a61e5ee1332ff44fa8ee50edca819cf33207d8ad6ba6a0c9be52",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/license"
+      },
+      "ru/readme.md": {
+        "bytes": 3017,
+        "sha256": "a2a6688eac35a4fa0f38bb03a94c211ba1c54a9bdaf01c5b47fe60058af4fa91",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/readme.md"
+      },
+      "uk/index.aff": {
+        "bytes": 203292,
+        "sha256": "4243327a3aa19c6db5a4fb2e0c4e3eba6ad26e7ccb8a3f4e634c28d9a2d18956",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/uk/index.aff"
+      },
+      "uk/index.dic": {
+        "bytes": 8493094,
+        "sha256": "48cbe32567a2c3c98f83d437bcd84ad3c11310e9df4d6c15d888b1e67654be31",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/uk/index.dic"
+      },
+      "uk/license": {
+        "bytes": 35142,
+        "sha256": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/uk/license"
+      },
+      "uk/readme.md": {
+        "bytes": 2992,
+        "sha256": "862769782544f44f01f9f956c2ff2b7228db39df957958424411685061186e5a",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/uk/readme.md"
+      },
+      "wordfreq/LICENSE.txt": {
+        "bytes": 675,
+        "sha256": "8990c551671a51765c4dfe9428f3e1d58dc327f49aca346a32d28cc0fcc7aa88",
+        "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/LICENSE.txt"
+      },
+      "wordfreq/NOTICE.md": {
+        "bytes": 2891,
+        "sha256": "d9b104dafe63886af55e7cea7484824e32e12d4e1f57f319923dd643b36d6b15",
+        "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/NOTICE.md"
+      },
+      "wordfreq/README.md": {
+        "bytes": 27642,
+        "sha256": "0f1db058e1df2e6bda2db5d0ea851a7111d2390ec16a9939d971ef53ea24f684",
+        "url": "https://raw.githubusercontent.com/rspeer/wordfreq/912caf64b657478d1dff1138efdc078947d54bb1/README.md"
+      }
+    },
+    "revisions": {
+      "LibreOffice/dictionaries": "79195b017e6d70151337856c59e7d13d311d6630",
+      "iDvel/rime-ice": "927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6",
+      "rspeer/wordfreq": "912caf64b657478d1dff1138efdc078947d54bb1",
+      "wooorm/dictionaries": "8cfea406b505e4d7df52d5a19bce525df98c54ab"
+    },
+    "wordfreq_data": {
+      "_chinese_mapping.msgpack.gz": "26712429f9c2c76ad412e38d5cf5e510a7c78b681e9e81eb04043f36e0d0073e",
+      "large_ar.msgpack.gz": "aa12410764f1946f21d986a920c289c22accb069d9b287d71b61657005516eec",
+      "large_bn.msgpack.gz": "d10ed5ca1e61a6bf210324424ee25c53ff71175398833067d810ccc6c826d581",
+      "large_ca.msgpack.gz": "386451032613893f6a72ab8b6de52faef4aea1a61b8e089f6a1fb97092ed5b5b",
+      "large_cs.msgpack.gz": "3971d2ea15c0d0218fb31cdf4f109dfa4027d8f4ea52bd7b574a2b7678f1e60f",
+      "large_de.msgpack.gz": "8ef04d3f4a28fb48d800d25fa80a96d90a5f80c8496c9a453f99f887c6ad3c12",
+      "large_en.msgpack.gz": "dffae8066b78dce0a6667cf5f58e567054f902674667090a7ac8a8a44628b05c",
+      "large_es.msgpack.gz": "14f326b4f68d517f9b8b99c1e26ef56a508d2dc8d0ee7a9e6e8732ddab1aa65e",
+      "large_fi.msgpack.gz": "98fb498142d5cb4ff47df65d6c4784dff4fa2fc6d191a0b26cf6341101922151",
+      "large_fr.msgpack.gz": "6f16cd80b9b66c5698ed002becea83ae30d0584c3205f1cf01714ad562c00c8b",
+      "large_he.msgpack.gz": "4b35ef0a8e6226e4f062d3220c9b2982f4c70a5c90f60864e16e7ed98bbfb3d9",
+      "large_it.msgpack.gz": "0b5500e425a50e0f1fefb256d9125e74f586ac6b2f2a6e41bc96634bd5613cc7",
+      "large_ja.msgpack.gz": "e6ab743b939c1802fc03791f1d58dee2861e822ceecdcdee3f0e05b863ef26d8",
+      "large_mk.msgpack.gz": "edec2769d3f093adc82da15c16177f29c29955dc2c2bcf6dc5393c2b6cb7a2c8",
+      "large_nb.msgpack.gz": "8ac61baa0d7619b2d7529dcab18b6ad32e5f8915a1bf8619fe25779a2ad8386f",
+      "large_nl.msgpack.gz": "cfdae01b2ccd5bc94be046645b6ba8682e65d6709beedf6ab98d7bdc5414d671",
+      "large_pl.msgpack.gz": "fac63e49c49ea2e39dd8a48152d7e54cec0920abbc59993088063ed5d9b528c2",
+      "large_pt.msgpack.gz": "7d764586bca6262f554d5fa77ad8e6841ef42534776e70558065140853660ce2",
+      "large_ru.msgpack.gz": "0440613cc765c14a20fb9483225f2fec4d85e66672809076bcec9b29119f9b43",
+      "large_sv.msgpack.gz": "16971de5b9c6731b0dc3647743f93357bd7ead336f783aa3f747db6855e36a90",
+      "large_uk.msgpack.gz": "0a7d525ef5b9d2c84cd3ccd1064b02eb6a07232e5d1e465df40cc00168fdaac2",
+      "large_zh.msgpack.gz": "e079d7aaff1cfb92874850cb3ffbc7b611af939d9d671c1cbda932d968467cdd",
+      "small_ar.msgpack.gz": "a132f33543885d96dab7255ae8a4e6eab0b89cb3f79b2c7240787181ee4785cc",
+      "small_bg.msgpack.gz": "b19e0a302b7c50439af94ed72b4e3d049b5233db9956add43f16922349fca359",
+      "small_bn.msgpack.gz": "5dd9f6f83be5389dcda4b037e96d6d7f659793c8a344d4a7531e903131534a31",
+      "small_ca.msgpack.gz": "13fa468e915d70f3b2991244f71fa5c160ab1d097d3f084546b8a7f15e8a5f03",
+      "small_cs.msgpack.gz": "213812b32ab2b2cdb626e5e1ced308d0d89e2990ae1eb5cf183c5e1f16d52940",
+      "small_da.msgpack.gz": "80db682ff7bb30e7c8fd3e5dac2b9fe8c12faa206c45438f1a799a048ab10d8b",
+      "small_de.msgpack.gz": "2115b5bb4adb671a3352555a480b9c2f5b03493e9f7e4047997361d62310017a",
+      "small_el.msgpack.gz": "9ec327293a1657eac51518d6506e387dda453b548e506f47ef6e720592c1d9c9",
+      "small_en.msgpack.gz": "f94a80cba6a3857b260d0666b5432bb7ea9b85315574dee9c306e87f61298247",
+      "small_es.msgpack.gz": "ff5853040f65bcc9cb3ed3721d1d09d4405389c1741ebbf529612220829ff5af",
+      "small_fa.msgpack.gz": "bfb503f6b0d6bdddce720ee8154faf1c79d8b0417e6c865643da3b17b7638057",
+      "small_fi.msgpack.gz": "7c33d07743908b9ae43347d96f60e4d1d30fa3529f59fdefcbf16441040183d7",
+      "small_fil.msgpack.gz": "e18224d2efa12c3ca6e8eaee76ec4eae0cf4c437988545e8e8dae36a1a7a940d",
+      "small_fr.msgpack.gz": "8fbbf619ff2e6ff5b3d99d41e69c105daf5795771ce8ef36529f210d571abe6e",
+      "small_he.msgpack.gz": "b68a4d94dbda037255c3992d4c3ae7250ac6a67aedcf90246afc020681a462e5",
+      "small_hi.msgpack.gz": "92ccbf70297d28e97af55a2a517b95c3d8b599e4cc943fb6d4612a3d44a86992",
+      "small_hu.msgpack.gz": "84130f74f9ea8f097bfb25d3778d03d26449dba255df7e60f42bbef463fdc582",
+      "small_id.msgpack.gz": "6fd891027cd6395b5c038c0e6402fa7e107ffd8973f862053246b897beb1bcd3",
+      "small_is.msgpack.gz": "2c4d79aa407c827278c145d394e4843c6ce3b7c7d56847fba548b9170def87a4",
+      "small_it.msgpack.gz": "07a4355d735d9cc864ce9fe679d94a13dee4cefa2495b6b013ecdb214b231c66",
+      "small_ja.msgpack.gz": "cb86d1b139615d650573ee66ada5f6cb61ff0825557943de9db46f5f3f0e71f9",
+      "small_ko.msgpack.gz": "01014287a9e779d232f965d054a9cb5eb10b0bc46ee464fbd42935a5df7c8319",
+      "small_lt.msgpack.gz": "36ea5906d64376a4ad1eef03b4d03f5f86b374a50018a1ac7b45dc49dd8f2044",
+      "small_lv.msgpack.gz": "fa1996db4bb977099205d4fb57aa9181f320573cab9ac477c89b90cf4a67c639",
+      "small_mk.msgpack.gz": "9960970cc6ea2323ba42c2c352542c39cfd892bee3d6f89b5ab0949fdc4ccd18",
+      "small_ms.msgpack.gz": "dca0d42e666ae1998b74685963570d35407fb3d7c4a4796b21b3cd33954ffc1a",
+      "small_nb.msgpack.gz": "f979e2d16f41758572ce8c3992047f015cbef65c012702a86e7c416ab8d83659",
+      "small_nl.msgpack.gz": "ae0d64f10e9d11898b2b9481c0b20698ec40c79b8025edfdd70856bd593ad4b0",
+      "small_pl.msgpack.gz": "95691a55cc2afe0719c11f187fe55a8956bef0654ec476e945af3c495b4aa285",
+      "small_pt.msgpack.gz": "fe4e551f6da739583d66cd5ef4fca28a1ccfa2ae5a53a5cbf48aa73dd7c91e0c",
+      "small_ro.msgpack.gz": "c17fe82952ed209bb45b95c56cb5c7f077ca921a84578c3807d48ddc1dd842e2",
+      "small_ru.msgpack.gz": "ddb45281a609f8c5c4bf3ece7b045c540f76fe36bb438a108e2a45c6f593a078",
+      "small_sh.msgpack.gz": "aea3996335662bd8101383ba69d49123f7b5bc82d7f907f69f477d040bf74d89",
+      "small_sk.msgpack.gz": "ed772a1d7efd8125d025b2ee21736cfcf186847e059ada62ea3fd7ecf4437a71",
+      "small_sl.msgpack.gz": "68fa0bfb6c083e90cef397435832fd744f7e7a6b90e60319ab969fb266124ae1",
+      "small_sv.msgpack.gz": "a7c52a3d3576db1b7d4280be47aafccabdc70f9a56c5a40bc94b9139e271adf6",
+      "small_ta.msgpack.gz": "68ed68a8bd703e1aafe8c0adc3827dada57eb3226837dabf26716187fb796547",
+      "small_tr.msgpack.gz": "10980704ee3ac5b52f226579251905412a04ead57092a12182dd0b8be6a765df",
+      "small_uk.msgpack.gz": "c8cc895dd13da4a905d268d96382f2675f49fed770e89804c4f8f114a2564dec",
+      "small_ur.msgpack.gz": "2587f23e5974e940e4dbeff64e9d3c918b5bd81b5089020cb6803f3c09626ac6",
+      "small_vi.msgpack.gz": "bde76e2846f38fc8f4ad5112493d524c0c7f5e5545072b4de773d0a83159f15f",
+      "small_zh.msgpack.gz": "441ce2e01370185606f0e3c5da47f64887981758b0f65ae511c0a5927b1ab359"
+    }
+  }
+}

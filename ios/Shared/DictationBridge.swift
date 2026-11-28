@@ -76,6 +76,57 @@ enum DictationBridge {
         try write(KeyboardLayout.ordered(layouts), account: "keyboard-layouts")
     }
 
+    static func keyboardDictionarySettings() throws -> KeyboardDictionarySettings {
+        let value: KeyboardDictionarySettings? = try read("keyboard-dictionary-settings")
+        return try (value ?? KeyboardDictionarySettings()).validated()
+    }
+
+    static func setKeyboardDictionarySettings(_ settings: KeyboardDictionarySettings) throws {
+        try write(settings.validated(), account: "keyboard-dictionary-settings")
+    }
+
+    static func keyboardLearning(_ layout: KeyboardLayout, generation: UUID) throws -> KeyboardLearnedVocabulary {
+        let value: KeyboardLearnedVocabulary? = try read("keyboard-learning-\(layout.rawValue)-\(generation.uuidString)")
+        guard let value, value.generation == generation else { return .init(generation: generation) }
+        return value.validated()
+    }
+
+    static func setKeyboardLearning(_ value: KeyboardLearnedVocabulary, layout: KeyboardLayout) throws {
+        // Settings and learning have separate writers; a reset generation invalidates delayed writes.
+        // Налаштування й навчання мають окремих авторів; нове покоління скидання відкидає запізнілий запис.
+        let settings = try keyboardDictionarySettings()
+        guard settings.learningEnabled, settings.generation == value.generation else { return }
+        let account = "keyboard-learning-\(layout.rawValue)-\(value.generation.uuidString)"
+        try write(value.validated(), account: account)
+        let latest = try keyboardDictionarySettings()
+        if latest.generation != value.generation || !latest.learningEnabled {
+            // A concurrent reset can remove this generation without touching a newer writer.
+            // Одночасне скидання прибирає це покоління, не зачіпаючи записів нового.
+            SecItemDelete(try query(account) as CFDictionary)
+        }
+    }
+
+    static func clearKeyboardLearning() throws -> KeyboardDictionarySettings {
+        var settings = try keyboardDictionarySettings()
+        settings.generation = UUID()
+        try setKeyboardDictionarySettings(settings)
+        var listing = try query("")
+        listing.removeValue(forKey: kSecAttrAccount as String)
+        listing[kSecReturnAttributes as String] = true
+        listing[kSecMatchLimit as String] = kSecMatchLimitAll
+        var found: CFTypeRef?
+        let readStatus = SecItemCopyMatching(listing as CFDictionary, &found)
+        if readStatus == errSecItemNotFound { return settings }
+        guard readStatus == errSecSuccess, let items = found as? [[String: Any]] else { throw BridgeError.keychain(readStatus) }
+        for item in items {
+            guard let account = item[kSecAttrAccount as String] as? String,
+                  account.hasPrefix("keyboard-learning-") else { continue }
+            let status = SecItemDelete(try query(account) as CFDictionary)
+            guard status == errSecSuccess || status == errSecItemNotFound else { throw BridgeError.keychain(status) }
+        }
+        return settings
+    }
+
     static func wakeURL() throws -> URL {
         let wake = Wake(token: UUID(), expires: Date().addingTimeInterval(wakeTimeout))
         try write(wake, account: "wake")

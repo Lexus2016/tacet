@@ -21,7 +21,8 @@ private struct SessionView: View {
     @StateObject private var session = MobileDictationSession.shared
     @State private var openedFromKeyboard = false
     @State private var settingsPath: [MobileSettingsPage] = []
-    @State private var hasAccess = MobileGateway.isProvisioned
+    @State private var hasAccess = false
+    @State private var checkingAccess = true
     @State private var showingAccess = false
     @State private var askingSoloDownload = false
     @ObservedObject private var tour = MobileOnboarding.shared
@@ -106,10 +107,20 @@ private struct SessionView: View {
         // Sign-in, consent and the tour come before anything else; plain typing needs none of them.
         // Вхід, згода й знайомство йдуть перед усім іншим; для звичайного набору вони не потрібні.
         .fullScreenCover(isPresented: .init(
-            get: { hasAccess && !consentDeferred && (!consentGiven || !tour.isComplete) },
+            get: { checkingAccess || !hasAccess || showingAccess
+                || (!consentDeferred && (!consentGiven || !tour.isComplete)) },
             set: { _ in }
         )) {
-            if !consentGiven {
+            if checkingAccess {
+                ProgressView("Checking access…")
+            } else if !hasAccess || showingAccess {
+                MobileAccessSheet(allowsClose: hasAccess, requiresSignIn: !hasAccess,
+                                  onClose: { showingAccess = false }) { connected in
+                    hasAccess = connected && MobileGateway.isProvisioned
+                    if session.deadline != nil { session.end() }
+                    if hasAccess, openedFromKeyboard { Task { await session.enableConfigured() } }
+                }
+            } else if !consentGiven {
                 MobileConsentView(onAgree: {
                     MobileConsent.give()
                     consentGiven = true
@@ -119,14 +130,15 @@ private struct SessionView: View {
             }
         }
         .task {
-            if !hasAccess { showingAccess = true }
+            let accepted = await MobileGateway.checkAccess()
+            guard !Task.isCancelled else { return }
+            hasAccess = accepted
+            checkingAccess = false
         }
-        .sheet(isPresented: $showingAccess) {
-            MobileAccessSheet { connected in
-                hasAccess = MobileGateway.isProvisioned
-                if session.deadline != nil { session.end() }
-                if connected, openedFromKeyboard { Task { await session.enableConfigured() } }
-            }
+        .onChange(of: session.needsSignIn) { _, required in
+            // The same cover returns to sign-in; the saved tour step is left intact.
+            // Те саме вікно повертає до входу; збережений крок навчання лишається на місці.
+            if required { hasAccess = false }
         }
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { event in
             if session.deadline != nil,
@@ -143,7 +155,9 @@ private struct SessionView: View {
         // Tacet Solo downloads by itself on Wi-Fi; over mobile data the user is asked once.
         // Tacet Solo завантажується сам через Wi-Fi; через мобільну мережу питаємо користувача один раз.
         .task(id: hasAccess) {
-            let layouts = (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults
+            let layouts = KeyboardLayout.guidanceLayouts(
+                system: UserDefaults.standard.object(forKey: "AppleKeyboards"),
+                fallback: (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults)
             SoloDownload.shared.languages = Set(layouts.map(\.rawValue))
             askingSoloDownload = await SoloDownload.shared.startIfAppropriate(connected: hasAccess, canAsk: true)
         }
@@ -158,7 +172,7 @@ private struct SessionView: View {
             openedFromKeyboard = true
             settingsPath.removeAll()
             if hasAccess { Task { await session.enableConfigured() } }
-            else { showingAccess = true }
+            else if !checkingAccess { showingAccess = true }
         }
     }
 

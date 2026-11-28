@@ -37,21 +37,42 @@ final class MobileOnboarding: ObservableObject {
     /// Raised when a later version adds a step, so current users see it too.
     /// Збільшується, коли наступна версія додає крок, щоб його побачили й чинні користувачі.
     static let version = 1
-    static let keyboardBundle = "ua.rawira.tacet.ios.keyboard"
+    static let keyboardBundle = KeyboardLayout.extensionPrefix
     /// The misspelled word of the typing step and its fix, chosen from the layouts the user has.
     /// Слово з помилкою для кроку про набір і його виправлення, залежно від розкладок користувача.
     static let typo = "Приввіт"
     static let correction = "Привіт"
     @Published private(set) var typoPair: (typo: String, correction: String) = (typo, correction)
+    @Published private(set) var typingLayout = KeyboardLayout.ukrainian
     var typoSample: String { typoPair.typo }
 
     func configureTyping(layouts: [KeyboardLayout]) {
-        if layouts.contains(.ukrainian) { typoPair = (Self.typo, Self.correction) }
-        else if layouts.contains(.english) { typoPair = ("Helo", "Hello") }
+        let selected = [KeyboardLayout.ukrainian, .english, .russian].first(where: layouts.contains)
+            ?? layouts.first ?? .english
+        typingLayout = selected
+        switch selected {
+        case .ukrainian: typoPair = (Self.typo, Self.correction)
+        case .english: typoPair = ("Helo", "Hello")
+        case .russian: typoPair = ("Приввет", "Привет")
+        case .german: typoPair = ("Halol", "Hallo")
+        case .spanish: typoPair = ("Holaa", "Hola")
+        case .french: typoPair = ("Bonjor", "Bonjour")
+        case .italian: typoPair = ("Ciaoo", "Ciao")
+        case .polish: typoPair = ("Cześc", "Cześć")
+        case .portuguese: typoPair = ("Obigado", "Obrigado")
+        case .czech: typoPair = ("Ahojj", "Ahoj")
+        case .hindi: typoPair = ("भारतत", "भारत")
+        case .chinesePinyin: typoPair = ("", "你好")
+        }
     }
     private static let doneKey = "onboarding.ios.version"
     private static let stepKey = "onboarding.ios.step"
     private static let openKey = "onboarding.ios.open"
+    private static let translationKey = "onboarding.ios.translation"
+
+    @Published var translatesToLayout = false {
+        didSet { defaults.set(translatesToLayout, forKey: Self.translationKey) }
+    }
 
     @Published private(set) var isComplete: Bool
     @Published private(set) var step: Step
@@ -78,17 +99,29 @@ final class MobileOnboarding: ObservableObject {
     }
 
     func screenChanged(visible: Bool) {
+        translatesToLayout = false
         defaults.set(visible && !isComplete, forKey: Self.openKey)
     }
 
-    /// The Tacet keyboard is listed among the enabled keyboards. The list is a public setting of the system.
-    /// Клавіатура Tacet є серед увімкнених. Список — відкрите системне налаштування.
+    /// Training owns its translation switch; the user's preference is never changed.
+    /// У навчання окремий перемикач перекладу; налаштування користувача не змінюється.
+    nonisolated static func translationEnabled(preference: Bool, defaults: UserDefaults = .standard) -> Bool {
+        let running = defaults.integer(forKey: doneKey) < version && defaults.bool(forKey: openKey)
+        guard running else { return preference }
+        return defaults.integer(forKey: stepKey) == Step.translate.rawValue && defaults.bool(forKey: translationKey)
+    }
+
+    /// Observe the system list for setup guidance; it does not control which keyboard iOS enables.
+    /// Спостерігаємо список для навчання; увімкненням клавіатур керує лише iOS.
     nonisolated static func keyboardEnabled(in list: Any?) -> Bool {
-        (list as? [String])?.contains { $0.hasPrefix(keyboardBundle) } ?? false
+        !KeyboardLayout.systemEnabled(in: list).isEmpty
     }
 
     func refreshKeyboard() {
-        if Self.keyboardEnabled(in: UserDefaults.standard.object(forKey: "AppleKeyboards")) { note(.keyboard) }
+        let system = UserDefaults.standard.object(forKey: "AppleKeyboards")
+        let fallback = (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults
+        configureTyping(layouts: KeyboardLayout.guidanceLayouts(system: system, fallback: fallback))
+        if Self.keyboardEnabled(in: system) { note(.keyboard) }
     }
 
     func note(_ step: Step) {
@@ -170,6 +203,7 @@ final class MobileOnboarding: ObservableObject {
     }
 
     private func move(to next: Step) {
+        translatesToLayout = false
         step = next
         last = nil
         languages = []

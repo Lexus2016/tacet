@@ -1,0 +1,1229 @@
+{
+  "status": "ok",
+  "data": {
+    "elements": [
+      {
+        "ref": "@e1",
+        "type": "NavigationBar",
+        "name": "Перевірка мов",
+        "identifier": "Перевірка мов",
+        "rect": {
+          "x": 0,
+          "y": 62,
+          "width": 402,
+          "height": 106
+        },
+        "children": [
+          {
+            "ref": "@e2",
+            "type": "StaticText",
+            "label": "Перевірка мов",
+            "name": "Перевірка мов",
+            "rect": {
+              "x": 16,
+              "y": 119,
+              "width": 244,
+              "height": 40
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e3",
+        "type": "TextView",
+        "name": "fixture-draft",
+        "value": "Привіт ",
+        "identifier": "fixture-draft",
+        "rect": {
+          "x": 16,
+          "y": 184,
+          "width": 370,
+          "height": 150
+        },
+        "focused": true
+      },
+      {
+        "ref": "@e4",
+        "type": "StaticText",
+        "label": "Привіт ",
+        "name": "fixture-result",
+        "identifier": "fixture-result",
+        "rect": {
+          "x": 172,
+          "y": 350,
+          "width": 57,
+          "height": 20
+        }
+      },
+      {
+        "ref": "@e5",
+        "type": "Button",
+        "label": "Мови клавіатури",
+        "name": "Мови клавіатури",
+        "rect": {
+          "x": 134,
+          "y": 386,
+          "width": 133,
+          "height": 20
+        }
+      },
+      {
+        "ref": "@e6",
+        "type": "Button",
+        "label": "Приховати клавіатуру",
+        "name": "Приховати клавіатуру",
+        "rect": {
+          "x": 113,
+          "y": 422,
+          "width": 175,
+          "height": 20
+        }
+      },
+      {
+        "ref": "@e7",
+        "type": "Toolbar",
+        "label": "Панель інструментів",
+        "name": "Toolbar",
+        "identifier": "Toolbar",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 402,
+          "height": 874
+        }
+      },
+      {
+        "ref": "@e8",
+        "type": "Other",
+        "name": "inputView",
+        "identifier": "inputView",
+        "rect": {
+          "x": 0,
+          "y": 527,
+          "width": 402,
+          "height": 347
+        }
+      },
+      {
+        "ref": "@e9",
+        "type": "Button",
+        "label": "Диктувати",
+        "name": "tacet-dictation",
+        "identifier": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 544,
+          "width": 44,
+          "height": 47
+        }
+      },
+      {
+        "ref": "@e10",
+        "type": "Button",
+        "label": "в",
+        "name": "tacet-suggestion-0",
+        "identifier": "tacet-suggestion-0",
+        "rect": {
+          "x": 50,
+          "y": 544,
+          "width": 115,
+          "height": 47
+        },
+        "children": [
+          {
+            "ref": "@e11",
+            "type": "StaticText",
+            "label": "в",
+            "name": "в",
+            "rect": {
+              "x": 102,
+              "y": 550,
+              "width": 11,
+              "height": 26
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e12",
+        "type": "Button",
+        "label": "на",
+        "name": "tacet-suggestion-1",
+        "identifier": "tacet-suggestion-1",
+        "rect": {
+          "x": 165,
+          "y": 544,
+          "width": 114,
+          "height": 47
+        },
+        "children": [
+          {
+            "ref": "@e13",
+            "type": "StaticText",
+            "label": "на",
+            "name": "на",
+            "rect": {
+              "x": 211,
+              "y": 550,
+              "width": 23,
+              "height": 26
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e14",
+        "type": "Button",
+        "label": "не",
+        "name": "tacet-suggestion-2",
+        "identifier": "tacet-suggestion-2",
+        "rect": {
+          "x": 280,
+          "y": 544,
+          "width": 115,
+          "height": 47
+        },
+        "children": [
+          {
+            "ref": "@e15",
+            "type": "StaticText",
+            "label": "не",
+            "name": "не",
+            "rect": {
+              "x": 326,
+              "y": 550,
+              "width": 24,
+              "height": 26
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e16",
+        "type": "Button",
+        "label": "й",
+        "name": "й",
+        "rect": {
+          "x": 6,
+          "y": 588,
+          "width": 26,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e17",
+            "type": "StaticText",
+            "label": "й",
+            "name": "й",
+            "rect": {
+              "x": 13,
+              "y": 601,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e18",
+        "type": "Button",
+        "label": "ц",
+        "name": "ц",
+        "rect": {
+          "x": 39,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e19",
+            "type": "StaticText",
+            "label": "ц",
+            "name": "ц",
+            "rect": {
+              "x": 46,
+              "y": 601,
+              "width": 14,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e20",
+        "type": "Button",
+        "label": "у",
+        "name": "у",
+        "rect": {
+          "x": 72,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e21",
+            "type": "StaticText",
+            "label": "у",
+            "name": "у",
+            "rect": {
+              "x": 79,
+              "y": 601,
+              "width": 12,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e22",
+        "type": "Button",
+        "label": "к",
+        "name": "к",
+        "rect": {
+          "x": 105,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e23",
+            "type": "StaticText",
+            "label": "к",
+            "name": "к",
+            "rect": {
+              "x": 112,
+              "y": 601,
+              "width": 12,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e24",
+        "type": "Button",
+        "label": "е",
+        "name": "е",
+        "rect": {
+          "x": 138,
+          "y": 588,
+          "width": 26,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e25",
+            "type": "StaticText",
+            "label": "е",
+            "name": "е",
+            "rect": {
+              "x": 145,
+              "y": 601,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e26",
+        "type": "Button",
+        "label": "н",
+        "name": "н",
+        "rect": {
+          "x": 171,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e27",
+            "type": "StaticText",
+            "label": "н",
+            "name": "н",
+            "rect": {
+              "x": 178,
+              "y": 601,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e28",
+        "type": "Button",
+        "label": "г",
+        "name": "г",
+        "rect": {
+          "x": 204,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e29",
+            "type": "StaticText",
+            "label": "г",
+            "name": "г",
+            "rect": {
+              "x": 212,
+              "y": 601,
+              "width": 10,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e30",
+        "type": "Button",
+        "label": "ш",
+        "name": "ш",
+        "rect": {
+          "x": 237,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e31",
+            "type": "StaticText",
+            "label": "ш",
+            "name": "ш",
+            "rect": {
+              "x": 241,
+              "y": 601,
+              "width": 17,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e32",
+        "type": "Button",
+        "label": "щ",
+        "name": "щ",
+        "rect": {
+          "x": 270,
+          "y": 588,
+          "width": 26,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e33",
+            "type": "StaticText",
+            "label": "щ",
+            "name": "щ",
+            "rect": {
+              "x": 274,
+              "y": 601,
+              "width": 19,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e34",
+        "type": "Button",
+        "label": "з",
+        "name": "з",
+        "rect": {
+          "x": 302,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e35",
+            "type": "StaticText",
+            "label": "з",
+            "name": "з",
+            "rect": {
+              "x": 310,
+              "y": 601,
+              "width": 12,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e36",
+        "type": "Button",
+        "label": "х",
+        "name": "х",
+        "rect": {
+          "x": 335,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e37",
+            "type": "StaticText",
+            "label": "х",
+            "name": "х",
+            "rect": {
+              "x": 343,
+              "y": 601,
+              "width": 12,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e38",
+        "type": "Button",
+        "label": "ї",
+        "name": "ї",
+        "rect": {
+          "x": 368,
+          "y": 588,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e39",
+            "type": "StaticText",
+            "label": "ї",
+            "name": "ї",
+            "rect": {
+              "x": 379,
+              "y": 601,
+              "width": 6,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e40",
+        "type": "Button",
+        "label": "ф",
+        "name": "ф",
+        "rect": {
+          "x": 6,
+          "y": 642,
+          "width": 29,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e41",
+            "type": "StaticText",
+            "label": "ф",
+            "name": "ф",
+            "rect": {
+              "x": 13,
+              "y": 655,
+              "width": 16,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e42",
+        "type": "Button",
+        "label": "і",
+        "name": "і",
+        "rect": {
+          "x": 42,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e43",
+            "type": "StaticText",
+            "label": "і",
+            "name": "і",
+            "rect": {
+              "x": 54,
+              "y": 655,
+              "width": 6,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e44",
+        "type": "Button",
+        "label": "в",
+        "name": "в",
+        "rect": {
+          "x": 78,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e45",
+            "type": "StaticText",
+            "label": "в",
+            "name": "в",
+            "rect": {
+              "x": 87,
+              "y": 655,
+              "width": 12,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e46",
+        "type": "Button",
+        "label": "а",
+        "name": "а",
+        "rect": {
+          "x": 114,
+          "y": 642,
+          "width": 29,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e47",
+            "type": "StaticText",
+            "label": "а",
+            "name": "а",
+            "rect": {
+              "x": 122,
+              "y": 655,
+              "width": 12,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e48",
+        "type": "Button",
+        "label": "п",
+        "name": "п",
+        "rect": {
+          "x": 150,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e49",
+            "type": "StaticText",
+            "label": "п",
+            "name": "п",
+            "rect": {
+              "x": 158,
+              "y": 655,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e50",
+        "type": "Button",
+        "label": "р",
+        "name": "р",
+        "rect": {
+          "x": 186,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e51",
+            "type": "StaticText",
+            "label": "р",
+            "name": "р",
+            "rect": {
+              "x": 194,
+              "y": 655,
+              "width": 14,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e52",
+        "type": "Button",
+        "label": "о",
+        "name": "о",
+        "rect": {
+          "x": 222,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e53",
+            "type": "StaticText",
+            "label": "о",
+            "name": "о",
+            "rect": {
+              "x": 230,
+              "y": 655,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e54",
+        "type": "Button",
+        "label": "л",
+        "name": "л",
+        "rect": {
+          "x": 258,
+          "y": 642,
+          "width": 29,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e55",
+            "type": "StaticText",
+            "label": "л",
+            "name": "л",
+            "rect": {
+              "x": 266,
+              "y": 655,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e56",
+        "type": "Button",
+        "label": "д",
+        "name": "д",
+        "rect": {
+          "x": 293,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e57",
+            "type": "StaticText",
+            "label": "д",
+            "name": "д",
+            "rect": {
+              "x": 301,
+              "y": 655,
+              "width": 14,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e58",
+        "type": "Button",
+        "label": "ж",
+        "name": "ж",
+        "rect": {
+          "x": 329,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e59",
+            "type": "StaticText",
+            "label": "ж",
+            "name": "ж",
+            "rect": {
+              "x": 335,
+              "y": 655,
+              "width": 18,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e60",
+        "type": "Button",
+        "label": "є",
+        "name": "є",
+        "rect": {
+          "x": 365,
+          "y": 642,
+          "width": 30,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e61",
+            "type": "StaticText",
+            "label": "є",
+            "name": "є",
+            "rect": {
+              "x": 374,
+              "y": 655,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e62",
+        "type": "Button",
+        "label": "Велика літера",
+        "name": "Велика літера",
+        "rect": {
+          "x": 6,
+          "y": 696,
+          "width": 26,
+          "height": 54
+        }
+      },
+      {
+        "ref": "@e63",
+        "type": "Button",
+        "label": "я",
+        "name": "я",
+        "rect": {
+          "x": 39,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e64",
+            "type": "StaticText",
+            "label": "я",
+            "name": "я",
+            "rect": {
+              "x": 47,
+              "y": 709,
+              "width": 12,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e65",
+        "type": "Button",
+        "label": "ч",
+        "name": "ч",
+        "rect": {
+          "x": 72,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e66",
+            "type": "StaticText",
+            "label": "ч",
+            "name": "ч",
+            "rect": {
+              "x": 79,
+              "y": 709,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e67",
+        "type": "Button",
+        "label": "с",
+        "name": "с",
+        "rect": {
+          "x": 105,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e68",
+            "type": "StaticText",
+            "label": "с",
+            "name": "с",
+            "rect": {
+              "x": 112,
+              "y": 709,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e69",
+        "type": "Button",
+        "label": "м",
+        "name": "м",
+        "rect": {
+          "x": 138,
+          "y": 696,
+          "width": 26,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e70",
+            "type": "StaticText",
+            "label": "м",
+            "name": "м",
+            "rect": {
+              "x": 143,
+              "y": 709,
+              "width": 17,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e71",
+        "type": "Button",
+        "label": "и",
+        "name": "и",
+        "rect": {
+          "x": 171,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e72",
+            "type": "StaticText",
+            "label": "и",
+            "name": "и",
+            "rect": {
+              "x": 178,
+              "y": 709,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e73",
+        "type": "Button",
+        "label": "т",
+        "name": "т",
+        "rect": {
+          "x": 204,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e74",
+            "type": "StaticText",
+            "label": "т",
+            "name": "т",
+            "rect": {
+              "x": 212,
+              "y": 709,
+              "width": 11,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e75",
+        "type": "Button",
+        "label": "ь",
+        "name": "ь",
+        "rect": {
+          "x": 237,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e76",
+            "type": "StaticText",
+            "label": "ь",
+            "name": "ь",
+            "rect": {
+              "x": 245,
+              "y": 709,
+              "width": 11,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e77",
+        "type": "Button",
+        "label": "б",
+        "name": "б",
+        "rect": {
+          "x": 270,
+          "y": 696,
+          "width": 26,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e78",
+            "type": "StaticText",
+            "label": "б",
+            "name": "б",
+            "rect": {
+              "x": 277,
+              "y": 709,
+              "width": 13,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e79",
+        "type": "Button",
+        "label": "ю",
+        "name": "ю",
+        "rect": {
+          "x": 302,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e80",
+            "type": "StaticText",
+            "label": "ю",
+            "name": "ю",
+            "rect": {
+              "x": 307,
+              "y": 709,
+              "width": 18,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e81",
+        "type": "Button",
+        "label": "ґ",
+        "name": "ґ",
+        "rect": {
+          "x": 335,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        },
+        "children": [
+          {
+            "ref": "@e82",
+            "type": "StaticText",
+            "label": "ґ",
+            "name": "ґ",
+            "rect": {
+              "x": 344,
+              "y": 709,
+              "width": 10,
+              "height": 28
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e83",
+        "type": "Button",
+        "label": "Видалити",
+        "name": "Видалити",
+        "rect": {
+          "x": 368,
+          "y": 696,
+          "width": 27,
+          "height": 54
+        }
+      },
+      {
+        "ref": "@e84",
+        "type": "Button",
+        "label": "123",
+        "name": "123",
+        "rect": {
+          "x": 6,
+          "y": 750,
+          "width": 42,
+          "height": 53
+        },
+        "children": [
+          {
+            "ref": "@e85",
+            "type": "StaticText",
+            "label": "123",
+            "name": "123",
+            "rect": {
+              "x": 14,
+              "y": 767,
+              "width": 26,
+              "height": 19
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e86",
+        "type": "Button",
+        "label": "Пробіл",
+        "name": "Пробіл",
+        "value": "Українська",
+        "rect": {
+          "x": 54,
+          "y": 750,
+          "width": 244,
+          "height": 53
+        },
+        "children": [
+          {
+            "ref": "@e87",
+            "type": "StaticText",
+            "label": "пробіл",
+            "name": "пробіл",
+            "rect": {
+              "x": 151,
+              "y": 767,
+              "width": 50,
+              "height": 19
+            }
+          }
+        ]
+      },
+      {
+        "ref": "@e88",
+        "type": "Button",
+        "label": "Новий рядок",
+        "name": "Новий рядок",
+        "rect": {
+          "x": 305,
+          "y": 750,
+          "width": 90,
+          "height": 53
+        }
+      },
+      {
+        "ref": "@e89",
+        "type": "Button",
+        "label": "Наступна клавіатура",
+        "name": "Наступна клавіатура",
+        "value": "English",
+        "rect": {
+          "x": 8,
+          "y": 805,
+          "width": 68,
+          "height": 68
+        }
+      },
+      {
+        "ref": "@e90",
+        "type": "Button",
+        "label": "Диктувати",
+        "name": "dictation",
+        "identifier": "dictation",
+        "rect": {
+          "x": 325,
+          "y": 805,
+          "width": 68,
+          "height": 68
+        }
+      },
+      {
+        "ref": "@e91",
+        "type": "Button",
+        "label": "Диктувати",
+        "name": "dictation",
+        "identifier": "dictation",
+        "rect": {
+          "x": 325,
+          "y": 805,
+          "width": 68,
+          "height": 68
+        }
+      },
+      {
+        "ref": "@e92",
+        "type": "StaticText",
+        "label": "00:03",
+        "name": "00:03",
+        "rect": {
+          "x": 50,
+          "y": 22,
+          "width": 48,
+          "height": 20
+        }
+      },
+      {
+        "ref": "@e93",
+        "type": "Other",
+        "name": "3 із 3 поділки Wi‑Fi",
+        "value": "SSID, 3 із 3 поділки Wi‑Fi",
+        "identifier": "3 із 3 поділки Wi‑Fi",
+        "rect": {
+          "x": 314,
+          "y": 26,
+          "width": 17,
+          "height": 12
+        },
+        "children": [
+          {
+            "ref": "@e94",
+            "type": "Image",
+            "label": "Wi‑Fi",
+            "name": "wifi",
+            "identifier": "wifi",
+            "rect": {
+              "x": 312,
+              "y": 24,
+              "width": 22,
+              "height": 16
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

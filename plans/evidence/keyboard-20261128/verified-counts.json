@@ -1,0 +1,14 @@
+{
+  "installed_build": "72",
+  "alphabetic_languages": 11,
+  "alphabetic_words": 771723,
+  "ukrainian_words": 75082,
+  "pinyin_records": 80000,
+  "ios_tests": 61,
+  "passed": 58,
+  "skipped": 3,
+  "failed": 0,
+  "final_lexicon_tests": 8,
+  "benchmark_queries": 2080,
+  "p95_ms": 1.341542
+}

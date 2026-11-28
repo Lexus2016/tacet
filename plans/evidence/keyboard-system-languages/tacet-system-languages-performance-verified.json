@@ -1,0 +1,40 @@
+{
+  "build_observed": 73,
+  "actor_queries": 2080,
+  "actor_warm_p95_ms": 1.303125,
+  "actor_warm_max_ms": 1.592584,
+  "settings_add_ui": [
+    "uk",
+    "zh"
+  ],
+  "saved_list_after_ui_add_count": 7,
+  "native_menu_rows_verified": [
+    "en",
+    "uk",
+    "zh"
+  ],
+  "actual_uk_correction": {
+    "before": "Приввіт",
+    "after": "Привіт "
+  },
+  "native_tap_transitions": [
+    [
+      "English",
+      "Українська"
+    ],
+    [
+      "Українська",
+      "English"
+    ]
+  ],
+  "process_state": "both already running",
+  "clean_os_switch_latency_measured": false,
+  "simulator_restore_owner": "root after build74 QA",
+  "simulator_restored_by_agent": false,
+  "handover_list": [
+    "ua.rawira.tacet.ios.keyboard",
+    "ua.rawira.tacet.ios.keyboard.uk"
+  ],
+  "qa_host_retained_for_root": true,
+  "recordings_stopped": true
+}

@@ -9,6 +9,39 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         .english, .ukrainian, .german, .spanish, .french, .italian, .portuguese, .russian, .czech
     ]
 
+    static let extensionPrefix = "ua.rawira.tacet.ios.keyboard"
+
+    // Retain the already-enabled English entry; all other languages get their own system identity.
+    // Зберігаємо вже доданий англійський запис; решта мов отримують окремий системний ідентифікатор.
+    var extensionIdentifier: String { Self.extensionPrefix + (self == .english ? "" : "." + rawValue) }
+    var extensionName: String { self == .english ? "TacetKeyboard" : "TacetKeyboard" + rawValue.uppercased() }
+
+    static func extensionLayout(in info: [String: Any]?) -> Self {
+        let attributes = info?["NSExtension"] as? [String: Any]
+        let values = attributes?["NSExtensionAttributes"] as? [String: Any]
+        let language = (values?["PrimaryLanguage"] as? String)?.lowercased().split(separator: "-").first.map(String.init)
+        return language.flatMap(Self.init(rawValue:)) ?? .english
+    }
+
+    static func systemEnabled(in value: Any?) -> [Self] {
+        let identifiers = Set((value as? [String] ?? []).map { $0.split(separator: "@").first.map(String.init) ?? $0 })
+        return allCases.filter { identifiers.contains($0.extensionIdentifier) }
+    }
+
+    // This observation is guidance only: iOS remains the owner of its enabled keyboard list.
+    // Це лише допоміжне спостереження: списком увімкнених клавіатур керує iOS.
+    static func guidanceLayouts(system: Any?, fallback: [Self]) -> [Self] {
+        let installed = systemEnabled(in: system)
+        return installed.isEmpty ? ordered(fallback) : installed
+    }
+
+    func resourceURL(_ name: String, withExtension ext: String, bundle: Bundle = .main) -> URL? {
+        if let direct = bundle.url(forResource: name, withExtension: ext) { return direct }
+        guard let plugins = bundle.builtInPlugInsURL,
+              let keyboard = Bundle(url: plugins.appendingPathComponent(extensionName + ".appex")) else { return nil }
+        return keyboard.url(forResource: name, withExtension: ext)
+    }
+
     var id: String { rawValue }
 
     var speechLocale: String {

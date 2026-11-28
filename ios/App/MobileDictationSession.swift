@@ -9,6 +9,7 @@ final class MobileDictationSession: ObservableObject {
     @Published private(set) var deadline: Date?
     @Published private(set) var working = false
     @Published private(set) var message: String?
+    @Published private(set) var needsSignIn = false
     /// The latest finished dictation, for the first-run tour. / Останнє завершене диктування, для знайомства.
     @Published private(set) var delivery: DictationDelivery?
 
@@ -34,6 +35,7 @@ final class MobileDictationSession: ObservableObject {
         guard !working else { return false }
         working = true
         message = nil
+        needsSignIn = false
         defer { working = false }
         do {
             guard MobileGateway.isProvisioned else { throw MobileDictationError.gatewayNotProvisioned }
@@ -57,6 +59,7 @@ final class MobileDictationSession: ObservableObject {
             return true
         } catch {
             end(message: error.localizedDescription)
+            needsSignIn = MobileGateway.requiresSignIn(error)
             return false
         }
     }
@@ -169,9 +172,11 @@ final class MobileDictationSession: ObservableObject {
         let locale = layout?.speechLocale ?? UserDefaults.standard.string(forKey: MobilePreferences.locale)
             ?? MobilePreferences.defaultLocale
         let language = LanguagePolicy.normalize(locale)
-        let translatesToLayout = UserDefaults.standard.bool(forKey: MobilePreferences.translateToLayout)
+        let translatesToLayout = MobileOnboarding.translationEnabled(
+            preference: UserDefaults.standard.bool(forKey: MobilePreferences.translateToLayout)
+        )
         let target = translatesToLayout ? layout?.rawValue ?? language : nil
-        let languageHint = target != nil || selection != nil ? nil : language
+        let languageHint = MobileOnboarding.isRunning || target != nil || selection != nil ? nil : language
         recognition = Task {
             // The on-device model can only replace recognition; a later cloud step that fails
             // must not suggest downloading it.
@@ -187,7 +192,7 @@ final class MobileDictationSession: ObservableObject {
                 // With translation on, the layout names the target, so the spoken language is unknown.
                 // Коли ввімкнено переклад, розкладка задає цільову мову, тож мова мовлення невідома.
                 let transcript = try await MobileRecognition.transcribe(clip, languageHint: languageHint,
-                                                                        spokenLanguage: target == nil ? language : nil)
+                                                                        spokenLanguage: MobileOnboarding.isRunning ? nil : (target == nil ? language : nil))
                 recognised = true
                 UserDefaults.standard.set(transcript.local != nil, forKey: MobilePreferences.lastDictationOnDevice)
                 try Task.checkCancellation()
@@ -224,6 +229,12 @@ final class MobileDictationSession: ObservableObject {
                          delivery: .init(text: result.text, raw: transcript.text, language: transcript.language,
                                          translated: target != nil && source != target && !result.translationFailed))
             } catch {
+                guard !Task.isCancelled, currentRequest == request else { return }
+                if MobileGateway.requiresSignIn(error) {
+                    end(message: error.localizedDescription)
+                    needsSignIn = true
+                    return
+                }
                 scheduleModelUnload()
                 complete(request: request, phase: .error,
                          text: recognised ? error.localizedDescription

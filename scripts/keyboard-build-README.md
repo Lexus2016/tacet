@@ -1,0 +1,57 @@
+# Мовні пакети клавіатури / Keyboard language packs
+
+## Підготовка на macOS / macOS setup
+
+Потрібен Hunspell лише на машині розробника. Python та Hunspell не вбудовуються в клавіатуру iPhone.
+
+Hunspell is a build-time spelling validator. Neither Python nor Hunspell is embedded in the iPhone keyboard.
+
+```sh
+brew install hunspell
+uv venv .build/keyboard-python --python 3.14
+uv pip install --python .build/keyboard-python/bin/python -r scripts/keyboard-requirements.txt
+.build/keyboard-python/bin/python scripts/keyboard-build.py --pinyin
+.build/keyboard-python/bin/python scripts/keyboard-build.py --check
+.build/keyboard-python/bin/python scripts/keyboard-build-tests.py
+```
+
+Початкове завантаження потребує мережі. Усі адреси та контрольні суми зафіксовані в `keyboard-sources.lock.json`; джерела кешуються в `.build/keyboard-sources`. Повторний запуск використовує перевірений кеш. `--record-sources` дозволяє записати нове джерело лише після ручної перевірки його походження та ліцензії.
+
+The first build needs network access. `keyboard-sources.lock.json` pins URLs and SHA-256 checksums; verified inputs are cached under `.build/keyboard-sources`. Only use `--record-sources` after reviewing a new source and its license. Rebuilds do not silently follow upstream branches.
+
+## Що формується / Outputs
+
+- `lexicon-xx.twlx`: частотні слова з wordfreq 3.1.1, перевірені словником Hunspell, і власні доповнення. Weighted wordfreq 3.1.1 candidates validated by Hunspell, plus authored additions.
+- `context-xx.json`: частоти сусідніх слів із підтверджених завантажуваних корпусів Leipzig та окремі ручні підказки. Next-word counts from approved Leipzig downloads and explicit authored seeds.
+- `overrides.json`: слова, пари виправлень та ручні контексти з `keyboard-seeds.json`. Words, replacements and seed contexts maintained in `keyboard-seeds.json`.
+- `manifest.json`: кількості, обсяг, контрольні суми, спосіб обробки й джерела кожного пакета. Counts, sizes, checksums, processing and provenance.
+- `LICENSES/`: повні ліцензії та повідомлення джерел. Complete source licenses and attribution notices.
+- `pinyin-zh.txt`: до 80 000 перевірених за форматом записів Rime Ice, до 16 варіантів на ключ. Up to 80,000 structurally validated Rime Ice entries and 16 candidates per key.
+
+Старі списки 3 000 слів лишаються резервом. Сирі некомерційні дані ВЕСУМ не імпортуються: українська перевірка використовує окремо ліцензований Hunspell-пакет. Пакети містять частотні словоформи, а не повний морфологічний рушій.
+
+The legacy 3,000-word lists remain a fallback. Noncommercial raw VESUM data is not imported; Ukrainian validation uses its separately licensed Hunspell distribution. These are frequency-ranked word forms rather than a full morphological engine.
+
+## Ручні доповнення / Authored additions
+
+`keyboard-seeds.json` має ключ мови та поля `words`, `replacements` (помилка → заміна), `contexts` (попереднє слово → наступні слова за пріоритетом). Ручні доповнення позначаються окремо й не видаються за статистику корпусу. Не додавайте сюди особисті повідомлення чи персональні словники користувачів.
+
+Each language contains `words`, `replacements` (mistake → replacement), and `contexts` (previous word → prioritized following words). Authored seeds are recorded separately from corpus statistics. Never add private messages or users' personal vocabularies here.
+
+Слова нормалізуються до NFC, нижнього регістру та єдиного апострофа. Зберігаються літери, комбінувальні знаки й внутрішні апострофи/дефіси; адреси, числа та URL не стають словниковими словами.
+
+Keys use NFC, lowercase and a canonical apostrophe. Letters, combining marks and internal apostrophes/hyphens remain; URLs, addresses and digit strings are excluded.
+
+## Відтворюваність і перевірки / Reproducibility and validation
+
+`TWLEX001` — незмінний формат: 32-байтовий заголовок, 20-байтові вузли дерева, 12-байтові записи слів, UTF-8. Усі числа little-endian. Формувач перевіряє кожне посилання, відсутність циклів, досяжність усіх вузлів, точне відтворення слова та максимальну частоту кожного піддерева. Вихід записується атомарно.
+
+The frozen `TWLEX001` format uses a 32-byte header, 20-byte trie nodes, 12-byte word records and UTF-8 strings, all integers little-endian. Validation covers references, cycles, reachability, exact terminal words and subtree frequency bounds. Outputs are replaced atomically.
+
+Корпуси обираються з зафіксованих метаданих у `keyboard-corpora.json`. Архів читається без розпакування на диск; перевіряються URL, ліцензія, SHA-256, розмір і єдиний файл речень. `--without-corpora` явно формує лише ручні контексти й так позначає результат.
+
+`keyboard-corpora.json` records selections from pinned corpus metadata. Archives are streamed without extracting files to disk; URL, license, hash, size and the single sentence file are checked. `--without-corpora` explicitly produces seed-only context and labels it accordingly.
+
+Індекс метаданих Parquet використовувався лише для відкриття точних URL; його читання через pyarrow не є залежністю звичайної збірки. `--languages uk en ru` перебудовує обрані мови; `--pinyin-only` — лише піньїнь. Початкова база піньїню зафіксована у `keyboard-pinyin-baseline.txt`, щоб пріоритет покриття не залежав від попереднього виходу формувача.
+
+Parquet was used only to discover exact URLs; pyarrow is not a normal build dependency. `--languages uk en ru` rebuilds selected languages; `--pinyin-only` rebuilds only Pinyin. `keyboard-pinyin-baseline.txt` freezes prior common-entry coverage so rebuilds do not depend on the last generated output.

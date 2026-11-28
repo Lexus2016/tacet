@@ -1,0 +1,3 @@
+# Preserve upstream license bytes, including their original whitespace.
+# Зберігаємо ліцензії джерел побайтово, включно з оригінальними пробілами.
+ios/Keyboard/Lexicons/LICENSES/** -whitespace

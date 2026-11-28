@@ -1,0 +1,11 @@
+{
+  "installed_build": "74",
+  "language_keyboards": 12,
+  "tests": 65,
+  "passed": 62,
+  "skipped": 3,
+  "failed": 0,
+  "space_label_seconds": 1.0,
+  "system_globe_verified": "EN to UK to EN",
+  "simulator_original_keyboards_restored": true
+}

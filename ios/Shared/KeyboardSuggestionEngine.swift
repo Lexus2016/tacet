@@ -1,0 +1,253 @@
+import Foundation
+
+actor KeyboardCompletionLexicon {
+    struct Match: Sendable {
+        let known: Bool
+        let completions: [String]
+        let corrections: [String]
+        var predictions: [String] = []
+        var preferred: [String] = []
+        var indexed = false
+    }
+    struct Supplement: Sendable { let input: String; let output: String }
+    private struct ContextWord: Codable { let word: String; let count: Int }
+    private struct Overrides: Decodable {
+        var replacements: [String: String]
+        var contexts: [String: [String]]
+        enum CodingKeys: String, CodingKey { case replacements, contexts }
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            replacements = try container.decodeIfPresent([String: String].self, forKey: .replacements) ?? [:]
+            contexts = try container.decodeIfPresent([String: [String]].self, forKey: .contexts) ?? [:]
+        }
+    }
+    private struct Vocabulary {
+        let index: KeyboardLexiconIndex?
+        let fallback: [String]
+        let known: Set<String>
+        let context: [String: [ContextWord]]
+        let replacements: [String: String]
+    }
+
+    private var activeLayout: KeyboardLayout?
+    private var active: Vocabulary?
+    private var settings = KeyboardDictionarySettings()
+    private var learned: KeyboardLearnedVocabulary?
+    private var personalLayout: KeyboardLayout?
+    private var supplementary: [Supplement] = []
+    private var systemReplacements: [String: [String]] = [:]
+    private var systemKeys: [String] = []
+    private var systemWords: Set<String> = []
+    private var localIndex: KeyboardLexiconIndex?
+    private var localDisplay: [String: String] = [:]
+    private var learnedIndex: KeyboardLexiconIndex?
+    private var learnedDisplay: [String: String] = [:]
+    private var manualEntries: [(key: String, output: String)] = []
+    private var localLayout: KeyboardLayout?
+
+    func prepare(_ layout: KeyboardLayout) async {
+        _ = vocabulary(for: layout)
+        settings = (try? DictationBridge.keyboardDictionarySettings()) ?? settings
+        learned = await KeyboardLearningStore.shared.load(layout, settings: settings, refresh: true)
+        personalLayout = layout
+        rebuildLocalIndex(layout)
+    }
+
+    func setSupplementary(_ entries: [Supplement]) {
+        supplementary = Array(entries.filter {
+            !$0.input.isEmpty && $0.input.count <= 48 && !$0.output.isEmpty && $0.output.count <= 160
+        }.prefix(2_000))
+        systemReplacements = Dictionary(grouping: supplementary, by: { KeyboardWord.completionKey($0.input) })
+            .mapValues { $0.map(\.output) }
+        systemKeys = systemReplacements.keys.sorted()
+        systemWords = Set(supplementary.map { KeyboardWord.completionKey($0.output) })
+        localLayout = nil
+    }
+
+    func release() {
+        active = nil
+        activeLayout = nil
+        learned = nil
+        personalLayout = nil
+        localIndex = nil
+        localDisplay.removeAll()
+        learnedIndex = nil
+        learnedDisplay.removeAll()
+        localLayout = nil
+    }
+
+    func match(for word: KeyboardWord, layout: KeyboardLayout) async -> Match {
+        guard !Task.isCancelled else { return Match(known: false, completions: [], corrections: []) }
+        let vocabulary = vocabulary(for: layout)
+        if personalLayout != layout {
+            settings = (try? DictationBridge.keyboardDictionarySettings()) ?? settings
+            learned = await KeyboardLearningStore.shared.load(layout, settings: settings)
+            personalLayout = layout
+        }
+        guard !Task.isCancelled else { return Match(known: false, completions: [], corrections: []) }
+        if localLayout != layout { rebuildLocalIndex(layout) }
+        let personal = settings.learningEnabled && learned?.generation == settings.generation ? learned : nil
+        let prefix = word.completionPrefix
+        let manual = manualEntries
+        let context = word.previous.map { previous in
+            Dictionary((vocabulary.context[previous] ?? []).map { ($0.word, $0.count) }, uniquingKeysWith: max)
+        } ?? [:]
+        let selectedContext = word.previous.flatMap { personal?.contexts[$0] } ?? [:]
+        var rankCache: [String: Int] = [:]
+        func rank(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
+            if let cached = rankCache[candidate.word] { return cached + candidate.frequency }
+            let key = KeyboardWord.completionKey(candidate.word)
+            let count = personal?.words[key]?.count ?? 0
+            let boost = min(1_600, count * 180) + min(2_400, (selectedContext[key] ?? 0) * 350)
+                + min(900, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 140))
+            rankCache[candidate.word] = boost
+            return candidate.frequency + boost
+        }
+        if prefix.isEmpty {
+            var candidates = (vocabulary.context[word.previous ?? ""] ?? []).map {
+                KeyboardLexiconIndex.Candidate(word: $0.word, frequency: min(60, max(0, $0.count)) * 100)
+            }
+            candidates += selectedContext.keys.map { .init(word: personal?.words[$0]?.display ?? $0, frequency: 4_000) }
+            if candidates.isEmpty { candidates = vocabulary.index?.completions(for: "", limit: 8) ?? [] }
+            let predictions = candidates.sorted { rank($0) > rank($1) }.map(\.word)
+            return Match(known: false, completions: [], corrections: [], predictions: word.options(predictions), indexed: vocabulary.index != nil)
+        }
+        let protected = manual.contains { $0.key == prefix && KeyboardWord.completionKey($0.output) == prefix }
+            || systemWords.contains(prefix)
+            || (personal?.words[prefix]?.count ?? 0) >= 2
+        let known = protected || learnedIndex?.contains(prefix) == true || localIndex?.contains(prefix) == true
+            || (vocabulary.index?.contains(prefix) ?? vocabulary.known.contains(prefix))
+        var candidates = vocabulary.index?.completions(for: prefix, limit: 16) ?? []
+        if vocabulary.index == nil {
+            candidates = vocabulary.fallback.enumerated().filter { $0.element.hasPrefix(prefix) }
+                .prefix(16).map { .init(word: $0.element, frequency: 6_000 - $0.offset) }
+        }
+        candidates += (learnedIndex?.completions(for: prefix, limit: 16) ?? []).map {
+            .init(word: learnedDisplay[$0.word] ?? $0.word, frequency: 5_000)
+        }
+        // Keep the at-most-four context matches even when their global rank misses the index limit.
+        // Зберігаємо до чотирьох контекстних слів, навіть якщо загальний рейтинг не включив їх до межі пошуку.
+        for key in selectedContext.keys where key.hasPrefix(prefix) {
+            if let entry = personal?.words[key], entry.count >= 2 {
+                candidates.append(.init(word: entry.display, frequency: 5_000))
+            }
+        }
+        let completions = word.completions(candidates.sorted { rank($0) > rank($1) }.map(\.word))
+        var explicit = manual.filter { $0.key == prefix }.map(\.output)
+        if let replacement = vocabulary.replacements[prefix] { explicit.append(word.matchingCase(replacement)) }
+        explicit += (systemReplacements[prefix] ?? []).filter { $0 != word.text }
+        let manualCompletions = manual.filter { $0.key.hasPrefix(prefix) && $0.key != prefix }.map(\.output)
+        let systemCompletions = systemKeys.lazy.filter { $0.hasPrefix(prefix) && $0 != prefix }.prefix(6)
+            .flatMap { self.systemReplacements[$0] ?? [] }
+        let localCompletions = localIndex?.completions(for: prefix, limit: 8).map {
+            localDisplay[$0.word] ?? $0.word
+        } ?? []
+        let corrected: [String]
+        if known { corrected = [] }
+        else if let index = vocabulary.index {
+            let local = (localIndex?.corrections(for: prefix, limit: 8) ?? [])
+                + (learnedIndex?.corrections(for: prefix, limit: 8) ?? [])
+            corrected = (local + index.corrections(for: prefix, limit: 12)).sorted {
+                if $0.distance != $1.distance { return $0.distance < $1.distance }
+                return rank($0) > rank($1)
+            }.map { word.matchingCase(localDisplay[$0.word] ?? learnedDisplay[$0.word] ?? $0.word) }
+        } else {
+            let local = ((localIndex?.corrections(for: prefix, limit: 8) ?? [])
+                + (learnedIndex?.corrections(for: prefix, limit: 8) ?? [])).map {
+                word.matchingCase(localDisplay[$0.word] ?? learnedDisplay[$0.word] ?? $0.word)
+            }
+            corrected = word.options(local + word.nearby(in: vocabulary.fallback.map(Array.init)))
+        }
+        return Match(known: known, completions: word.options(manualCompletions + localCompletions + systemCompletions + completions),
+                     corrections: word.options(explicit + corrected), preferred: word.options(explicit), indexed: vocabulary.index != nil)
+    }
+
+    func recordChoice(_ choice: String, after previous: String?, layout: KeyboardLayout) async {
+        guard settings.learningEnabled else { return }
+        let value = await KeyboardLearningStore.shared.record(choice, after: previous, layout: layout, settings: settings)
+        if personalLayout == layout { learned = value; rebuildLearnedIndex() }
+    }
+
+    private func rebuildLocalIndex(_ layout: KeyboardLayout) {
+        manualEntries = settings.entries.filter { $0.layout == layout }.map { ($0.key, $0.output) }
+        var words: [String: Int] = [:]
+        var display: [String: String] = [:]
+        func add(_ text: String, score: Int) {
+            guard (1...40).contains(text.count),
+                  KeyboardWord(before: text, after: "", selection: nil)?.text == text else { return }
+            let key = KeyboardWord.completionKey(text)
+            if score > words[key, default: -1] { words[key] = score; display[key] = text }
+        }
+        for entry in supplementary { add(entry.output, score: 5_500) }
+        for entry in settings.entries where entry.layout == layout { add(entry.output, score: 7_000) }
+        localIndex = KeyboardLexiconIndex.personal(words)
+        localDisplay = display
+        localLayout = layout
+        rebuildLearnedIndex()
+    }
+
+    private func rebuildLearnedIndex() {
+        guard settings.learningEnabled, let learned, learned.generation == settings.generation else {
+            learnedIndex = nil
+            learnedDisplay.removeAll()
+            return
+        }
+        // Selection changes only this small overlay, never the stable supplementary/manual index.
+        // Вибір підказки оновлює лише малий шар навчання, без перебудови системних і ручних слів.
+        let accepted = learned.words.filter { $0.value.count >= 2 }
+        learnedIndex = KeyboardLexiconIndex.personal(accepted.mapValues { 5_000 + min(1_600, $0.count * 180) })
+        learnedDisplay = accepted.mapValues(\.display)
+    }
+
+    private func vocabulary(for layout: KeyboardLayout) -> Vocabulary {
+        if activeLayout == layout, let active { return active }
+        let index = KeyboardLexiconIndex.bundledURL(for: layout).flatMap { try? KeyboardLexiconIndex(url: $0) }
+        let fallback: [String]
+        if index == nil {
+            let text = layout.resourceURL("completion-\(layout.rawValue)", withExtension: "txt")
+                .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+            fallback = text.split(whereSeparator: \.isNewline).map { KeyboardWord.completionKey(String($0)) }
+        } else { fallback = [] }
+        let context = layout.resourceURL("context-\(layout.rawValue)", withExtension: "json")
+            .flatMap { try? Data(contentsOf: $0) }
+            .flatMap { try? JSONDecoder().decode([String: [ContextWord]].self, from: $0) } ?? [:]
+        let overrides = layout.resourceURL("overrides", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
+            .flatMap { try? JSONDecoder().decode([String: Overrides].self, from: $0) }?[layout.rawValue]
+        var combined = context
+        for (previous, next) in overrides?.contexts ?? [:] {
+            combined[KeyboardWord.completionKey(previous)] = next.map { ContextWord(word: $0, count: 20) }
+        }
+        let value = Vocabulary(index: index, fallback: fallback, known: Set(fallback), context: combined,
+                               replacements: overrides?.replacements ?? [:])
+        active = value
+        activeLayout = layout
+        return value
+    }
+
+
+}
+
+/// Separate extension-only learning writer; the app owns settings and reset generations.
+/// Навчання записує лише клавіатура; застосунок керує налаштуваннями й поколіннями скидання.
+actor KeyboardLearningStore {
+    static let shared = KeyboardLearningStore()
+    private var cache: [KeyboardLayout: KeyboardLearnedVocabulary] = [:]
+
+    func load(_ layout: KeyboardLayout, settings: KeyboardDictionarySettings, refresh: Bool = false) -> KeyboardLearnedVocabulary {
+        if !refresh, let value = cache[layout], value.generation == settings.generation { return value }
+        let value = (try? DictationBridge.keyboardLearning(layout, generation: settings.generation))
+            ?? KeyboardLearnedVocabulary(generation: settings.generation)
+        cache[layout] = value
+        return value
+    }
+
+    func record(_ text: String, after previous: String?, layout: KeyboardLayout,
+                settings: KeyboardDictionarySettings) -> KeyboardLearnedVocabulary {
+        var value = load(layout, settings: settings)
+        guard settings.learningEnabled else { return value }
+        value.record(text, after: previous)
+        cache[layout] = value
+        try? DictationBridge.setKeyboardLearning(value, layout: layout)
+        return value
+    }
+}

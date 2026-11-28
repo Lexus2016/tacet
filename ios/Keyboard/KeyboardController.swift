@@ -267,7 +267,10 @@ final class KeyboardController: UIInputViewController {
     private let pinyinBar = KeyboardPinyinBar()
     private let keys = UIStackView()
     private let globe = UIButton(configuration: .filled())
-    private var layoutPicker: UIStackView?
+    private weak var spaceKey: UIButton?
+    private weak var spaceLanguageLabel: UILabel?
+    private var spaceLanguageTask: Task<Void, Never>?
+    private var spaceLanguageUntil: ContinuousClock.Instant?
     private var keyboardHeight: NSLayoutConstraint?
     private var rowsHeightConstraint: NSLayoutConstraint?
     private var stripHeight = PortraitMetrics.top
@@ -278,9 +281,10 @@ final class KeyboardController: UIInputViewController {
     private var shiftButton: UIButton?
     private var letterButtons: [(UIButton, KeyboardLayout.Key)] = []
     private var feedback: UIImpactFeedbackGenerator?
-    private let checker = UITextChecker()
+    private lazy var checker = UITextChecker()
     private let lexicon = KeyboardCompletionLexicon()
     private let pinyinLexicon = KeyboardPinyinLexicon()
+    private var supplementaryRequested = false
     private lazy var dictionaries = UITextChecker.availableLanguages
     private var suggestionDividers: [UIView] = []
     private var suggestions: Suggestions?
@@ -288,8 +292,6 @@ final class KeyboardController: UIInputViewController {
     private var correctionRefresh: Task<Void, Never>?
     private var suggestionGeneration = 0
     private var checkerCache: [String: CheckerResult] = [:]
-    private var checkerWarmup: Task<Void, Never>?
-    private var warmedLayouts: Set<KeyboardLayout> = []
     private var pressedSuggestion: (index: Int, options: Suggestions)?
     private var pinyin = KeyboardPinyinComposition()
     private var pinyinField: Field?
@@ -313,8 +315,7 @@ final class KeyboardController: UIInputViewController {
     private var pollTask: Task<Void, Never>?
     private var errorMessage: String?
     private var errorUntil = Date.distantPast
-    private var enabledLayouts = KeyboardLayout.defaults
-    private var layout = KeyboardLayout(rawValue: UserDefaults.standard.string(forKey: "tacet.keyboardLayout") ?? "en") ?? .english
+    private let layout = KeyboardLayout.extensionLayout(in: Bundle.main.infoDictionary)
     private var page = KeyPage.letters
     private var uppercase = false
     private var capitalization = KeyboardCapitalization.none
@@ -339,17 +340,19 @@ final class KeyboardController: UIInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         visible = true
-        refreshLayouts()
+        spaceLanguageUntil = nil
+        primaryLanguage = layout.speechLocale
+        supplementaryRequested = false
         prepareVocabulary()
         manualShift = false
         refreshAutomaticCase()
         buildKeys()
-        // Rigid is the shortest, crispest impact; a high intensity keeps it firm.
-        // Rigid — найкоротший і найчіткіший імпульс; висока інтенсивність робить його відчутним.
+        // A light tick confirms a touch without making each key feel like a rigid impact.
+        // Легкий імпульс підтверджує дотик без відчуття жорсткого удару на кожній клавіші.
         if #available(iOS 17.5, *) {
-            feedback = UIImpactFeedbackGenerator(style: .rigid, view: view)
+            feedback = UIImpactFeedbackGenerator(style: .light, view: view)
         } else {
-            feedback = UIImpactFeedbackGenerator(style: .rigid)
+            feedback = UIImpactFeedbackGenerator(style: .light)
         }
         feedback?.prepare()
         pollTask?.cancel()
@@ -364,6 +367,8 @@ final class KeyboardController: UIInputViewController {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        spaceLanguageUntil = .now + .seconds(1)
+        updateSpaceLanguage()
         // System edge gestures hold back touches near the screen edges; keys there must react at once.
         // Системні жести країв екрана притримують дотики біля країв; клавіші там мають реагувати одразу.
         view.window?.gestureRecognizers?.forEach { $0.delaysTouchesBegan = false }
@@ -371,9 +376,10 @@ final class KeyboardController: UIInputViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         visible = false
-        checkerWarmup?.cancel()
+        spaceLanguageUntil = nil
+        spaceLanguageTask?.cancel()
+        spaceLanguageLabel?.removeFromSuperview()
         clearPinyin()
-        closeLayoutPicker()
         feedback = nil
         pollTask?.cancel()
         pollTask = nil
@@ -389,6 +395,15 @@ final class KeyboardController: UIInputViewController {
         pressedSuggestion = nil
         displaySuggestions(nil)
         super.viewWillDisappear(animated)
+    }
+
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        checkerCache.removeAll()
+        Task { [lexicon, pinyinLexicon] in
+            await lexicon.release()
+            await pinyinLexicon.release()
+        }
     }
 
     override func viewWillLayoutSubviews() {
@@ -672,17 +687,28 @@ final class KeyboardController: UIInputViewController {
 
     private var canShowSuggestions: Bool {
         visible && page == .letters && !layout.usesPinyin && pending == nil && trackpad == nil
-            && deleteRepeat == nil && layoutPicker == nil
+            && deleteRepeat == nil
     }
 
     private func prepareVocabulary() {
         let activeLayout = layout
         if activeLayout.usesPinyin {
+            Task { [lexicon] in await lexicon.release() }
             Task(priority: .utility) { [pinyinLexicon] in await pinyinLexicon.prepare() }
         } else {
+            Task { [pinyinLexicon] in await pinyinLexicon.release() }
             Task(priority: .utility) { [lexicon] in await lexicon.prepare(activeLayout) }
         }
-        warmChecker()
+        if !supplementaryRequested {
+            supplementaryRequested = true
+            requestSupplementaryLexicon { [weak self] system in
+                let entries = system.entries.prefix(2_000).map {
+                    KeyboardCompletionLexicon.Supplement(input: $0.userInput, output: $0.documentText)
+                }
+                guard let self else { return }
+                Task { [lexicon] in await lexicon.setSupplementary(entries) }
+            }
+        }
     }
 
     private func suggestionContext(in proxy: UITextDocumentProxy) -> SuggestionContext? {
@@ -709,13 +735,14 @@ final class KeyboardController: UIInputViewController {
               suggestionContext(in: textDocumentProxy) == context else { return }
         // Like the system keyboard, always offer the word at the caret, then refine the alternatives in place.
         // Як системна клавіатура, завжди показуємо слово біля курсора й уточнюємо варіанти на місці.
-        let key = "\(context.layout.rawValue)|\(context.word.canComplete)|\(context.word.text)"
+        let key = "\(context.layout.rawValue)|\(context.word.canComplete)|\(context.word.text)|\(context.word.previous ?? "")"
         let cached = checkerCache[key]
         displaySuggestions(suggestions(for: context, match: match, checker: cached))
-        guard cached == nil, context.word.text.count >= 2, match.completions.count + match.corrections.count < 2 else { return }
+        guard !match.indexed, !match.known, cached == nil, context.word.text.count >= 2,
+              match.completions.count + match.corrections.count < 2 else { return }
 
-        // UIKit's spelling checker is main-actor-only: call it only once typing pauses, and cache the answer.
-        // Словник UIKit працює лише в головному потоці: звертаємося після паузи в наборі й кешуємо відповідь.
+        // UIKit is a fallback only when the bundled index is unavailable; its calls block the main actor.
+        // UIKit — запасний варіант лише без власного індексу, бо його виклики блокують головний потік.
         correctionRefresh?.cancel()
         correctionRefresh = Task { [weak self] in
             do {
@@ -733,12 +760,15 @@ final class KeyboardController: UIInputViewController {
 
     private func suggestions(for context: SuggestionContext, match: KeyboardCompletionLexicon.Match,
                              checker: CheckerResult?) -> Suggestions {
+        if context.word.text.isEmpty {
+            return Suggestions(context: context, choices: Array(match.predictions.prefix(3)))
+        }
         let system = checker?.words ?? []
         // Continuations of what is typed come first; our own typo fixes outrank the system's only
         // when the system also considers the word misspelled.
         // Спершу продовження набраного; власні виправлення одруківок випереджають системні лише
         // тоді, коли система теж вважає слово помилковим.
-        let ordered = match.completions
+        let ordered = match.preferred + match.completions
             + (checker?.misspelled == true ? match.corrections + system : system + match.corrections)
         return Suggestions(context: context, choices: [context.word.text] + context.word.options(ordered).prefix(2))
     }
@@ -764,31 +794,6 @@ final class KeyboardController: UIInputViewController {
                              words: word.canComplete ? completions + corrections : corrections + completions)
     }
 
-    /// The first checker call per language loads its dictionary on the main thread (37–152 ms measured
-    /// on an iPhone 15 Pro). Pay that while the keyboard is idle instead of in the first typing pause.
-    /// Перший виклик словника для мови завантажує його в головному потоці (37–152 мс на iPhone 15 Pro).
-    /// Робимо це, поки клавіатура простоює, а не під час першої паузи в наборі.
-    private func warmChecker() {
-        let target = layout
-        guard !target.usesPinyin, !warmedLayouts.contains(target) else { return }
-        checkerWarmup?.cancel()
-        checkerWarmup = Task { [weak self] in
-            do {
-                try await Task.sleep(for: .milliseconds(350))
-                while let self, !touchedKeys.isEmpty || .now - lastEdit < .milliseconds(400) {
-                    try await Task.sleep(for: .milliseconds(120))
-                }
-            } catch { return }
-            guard let self, visible, layout == target, let sample = target.keys.first?.first?.text,
-                  let language = KeyboardWord.dictionary(for: target, in: dictionaries) else { return }
-            let text = sample + sample
-            let range = NSRange(location: 0, length: text.utf16.count)
-            _ = checker.rangeOfMisspelledWord(in: text, range: range, startingAt: 0, wrap: false, language: language)
-            _ = checker.completions(forPartialWordRange: range, in: text, language: language)
-            warmedLayouts.insert(target)
-        }
-    }
-
     private func displaySuggestions(_ options: Suggestions?) {
         guard suggestions != options else { return }
         suggestions = options
@@ -799,7 +804,8 @@ final class KeyboardController: UIInputViewController {
         for (index, view) in suggestionBar.arrangedSubviews.enumerated() {
             guard let button = view as? UIButton else { continue }
             let title = choices.indices.contains(index) ? choices[index] : nil
-            let label = index == 0 ? title.map { open + $0 + close } : title
+            let literal = options?.context.word.text.isEmpty == false
+            let label = index == 0 && literal ? title.map { open + $0 + close } : title
             if button.title(for: .normal) != label {
                 button.setTitle(label, for: .normal)
             }
@@ -816,12 +822,12 @@ final class KeyboardController: UIInputViewController {
         let hidden = !canShowSuggestions || !statusLabel.isHidden || suggestions == nil
         if suggestionBar.isHidden != hidden { suggestionBar.isHidden = hidden }
         let pinyinHidden = !visible || !layout.usesPinyin || page != .letters || pinyin.text.isEmpty
-            || !statusLabel.isHidden || pending != nil || trackpad != nil || layoutPicker != nil
+            || !statusLabel.isHidden || pending != nil || trackpad != nil
         if pinyinBar.isHidden != pinyinHidden { pinyinBar.isHidden = pinyinHidden }
         if micDivider.isHidden != hidden { micDivider.isHidden = hidden }
-        if dictationButton.isHidden != (layoutPicker != nil) { dictationButton.isHidden = layoutPicker != nil }
+        dictationButton.isHidden = false
         let recording = pending?.state == .recording
-        let waveHidden = !visible || layoutPicker != nil || !statusLabel.isHidden
+        let waveHidden = !visible || !statusLabel.isHidden
             || !(recording || pending?.state == .finishing)
         if dictationWave.isHidden != waveHidden { dictationWave.isHidden = waveHidden }
         dictationWave.isActive = recording && !waveHidden
@@ -848,8 +854,9 @@ final class KeyboardController: UIInputViewController {
             return
         }
         let word = suggestions.context.word
-        if index == 0 {
+        if index == 0, !word.text.isEmpty {
             if word.addsSpace { edit { $0.insertText(" ") } }
+            learnChoice(word.text, context: suggestions.context)
             displaySuggestions(nil)
             return
         }
@@ -857,13 +864,16 @@ final class KeyboardController: UIInputViewController {
         if word.canComplete, choice.hasPrefix(word.text) {
             let suffix = String(word.replacement(choice).dropFirst(word.text.count))
             edit { $0.insertText(suffix) }
+            learnChoice(choice, context: suggestions.context)
             displaySuggestions(nil)
             return
         }
         let replacement = word.replacement(choice)
+        var inserted = false
         edit { proxy in
             if word.selected {
                 proxy.insertText(replacement)
+                inserted = true
                 return
             }
             if !word.trailing.isEmpty {
@@ -874,8 +884,16 @@ final class KeyboardController: UIInputViewController {
             }
             for _ in word.text { proxy.deleteBackward() }
             proxy.insertText(replacement)
+            inserted = true
         }
+        if inserted { learnChoice(choice, context: suggestions.context) }
         displaySuggestions(nil)
+    }
+
+    private func learnChoice(_ choice: String, context: SuggestionContext) {
+        Task { [lexicon] in
+            await lexicon.recordChoice(choice, after: context.word.previous, layout: context.layout)
+        }
     }
 
     private func buildKeys() {
@@ -993,23 +1011,7 @@ final class KeyboardController: UIInputViewController {
             buildKeys()
         }
         bottom.addArrangedSubview(numbers)
-        let language = key(layout.code, accessibility: String(localized: "Keyboard language"), isModifier: true) { [weak self] in
-            guard let self, let current = enabledLayouts.firstIndex(of: layout) else { return }
-            setLanguage(enabledLayouts[(current + 1) % enabledLayouts.count])
-        }
-        language.accessibilityValue = layout.name
-        language.isEnabled = enabledLayouts.count > 1
-        language.accessibilityHint = String(localized: "Hold to see all enabled keyboard languages.")
-        language.accessibilityCustomActions = [
-            UIAccessibilityCustomAction(name: String(localized: "Keyboard languages")) { [weak self] _ in
-                self?.showLayoutPicker() ?? false
-            },
-        ]
-        let layoutHold = UILongPressGestureRecognizer(target: self, action: #selector(holdLanguage(_:)))
-        layoutHold.minimumPressDuration = 0.38
-        language.addGestureRecognizer(layoutHold)
-        bottom.addArrangedSubview(language)
-        let space = key(layout.space, accessibility: String(localized: "Space"), isModifier: true) { [weak self] in
+        let space = key("", accessibility: String(localized: "Space"), isModifier: true) { [weak self] in
             guard let self else { return }
             insertBoundary(" ")
             // Like the system keyboard, a space typed on the numbers or symbols page returns to letters.
@@ -1024,6 +1026,9 @@ final class KeyboardController: UIInputViewController {
         let trackpadHold = UILongPressGestureRecognizer(target: self, action: #selector(holdSpace(_:)))
         trackpadHold.minimumPressDuration = 0.38
         space.addGestureRecognizer(trackpadHold)
+        spaceKey = space
+        updateSpaceLanguage()
+        space.accessibilityValue = layout.name
         space.accessibilityHint = String(localized: "Hold and drag to move the cursor.")
         space.configuration?.baseBackgroundColor = Palette.key
         space.setContentHuggingPriority(.defaultLow, for: .horizontal)
@@ -1035,7 +1040,6 @@ final class KeyboardController: UIInputViewController {
         bottom.addArrangedSubview(returnKey)
         NSLayoutConstraint.activate([
             numbers.widthAnchor.constraint(equalToConstant: 42),
-            language.widthAnchor.constraint(equalToConstant: 42),
             returnKey.widthAnchor.constraint(equalToConstant: 90)
         ])
         keys.addArrangedSubview(bottom)
@@ -1044,110 +1048,37 @@ final class KeyboardController: UIInputViewController {
         scheduleSuggestions()
     }
 
-    private func refreshLayouts() {
-        if let saved = try? DictationBridge.keyboardLayouts() {
-            enabledLayouts = KeyboardLayout.ordered(saved)
-        }
-        if !enabledLayouts.contains(layout) { layout = enabledLayouts[0] }
-    }
-
-    @objc private func holdLanguage(_ gesture: UILongPressGestureRecognizer) {
-        if gesture.state == .began { _ = showLayoutPicker() }
-    }
-
-    private func showLayoutPicker() -> Bool {
-        guard layoutPicker == nil, trackpad == nil, pending == nil else { return false }
-        commitPinyin()
-        touchedKeys.removeAll()
-        heldLetters.removeAll()
-        committedEarly.removeAll()
-        clearPreview()
-        cancelSuggestionRefresh()
-        displaySuggestions(nil)
-
-        let title = UILabel()
-        title.text = String(localized: "Keyboard languages")
-        title.textColor = .label
-        title.font = .systemFont(ofSize: 15, weight: .semibold)
-        title.textAlignment = .center
-        title.accessibilityTraits.insert(.header)
-        let close = UIButton(type: .system)
-        close.setImage(UIImage(systemName: "xmark"), for: .normal)
-        close.tintColor = .secondaryLabel
-        close.accessibilityLabel = String(localized: "Close")
-        close.addAction(UIAction { [weak self] _ in self?.closeLayoutPicker() }, for: .primaryActionTriggered)
-        let header = UIStackView(arrangedSubviews: [title, close])
-        close.widthAnchor.constraint(equalToConstant: 36).isActive = true
-        header.heightAnchor.constraint(equalToConstant: 32).isActive = true
-
-        let grid = UIStackView()
-        grid.axis = .vertical
-        grid.spacing = 6
-        grid.distribution = .fillEqually
-        let columns = min(3, enabledLayouts.count)
-        for start in stride(from: 0, to: enabledLayouts.count, by: columns) {
-            let row = UIStackView()
-            row.spacing = 6
-            row.distribution = .fillEqually
-            for choice in enabledLayouts.dropFirst(start).prefix(columns) {
-                var config = UIButton.Configuration.filled()
-                config.title = choice.name
-                config.baseBackgroundColor = choice == layout ? Palette.accent : Palette.key
-                config.baseForegroundColor = choice == layout ? .white : .label
-                config.contentInsets = .init(top: 4, leading: 5, bottom: 4, trailing: 5)
-                let button = UIButton(configuration: config)
-                button.titleLabel?.adjustsFontSizeToFitWidth = true
-                if choice == layout { button.accessibilityTraits.insert(.selected) }
-                button.addAction(UIAction { [weak self] _ in
-                    self?.keyFeedback()
-                    self?.closeLayoutPicker()
-                    self?.setLanguage(choice)
-                }, for: .primaryActionTriggered)
-                row.addArrangedSubview(button)
-            }
-            while row.arrangedSubviews.count < columns { row.addArrangedSubview(UIView()) }
-            grid.addArrangedSubview(row)
-        }
-        let picker = UIStackView(arrangedSubviews: [header, grid])
-        picker.axis = .vertical
-        picker.spacing = 6
-        picker.accessibilityViewIsModal = true
-        picker.translatesAutoresizingMaskIntoConstraints = false
-        layoutPicker = picker
-        keys.isHidden = true
-        statusLabel.isHidden = true
-        view.addSubview(picker)
+    /// Briefly identify the selected system language; the space key itself stays blank.
+    /// Коротко показуємо вибрану системну мову; сама клавіша пробілу залишається без напису.
+    private func updateSpaceLanguage() {
+        spaceLanguageTask?.cancel()
+        spaceLanguageLabel?.removeFromSuperview()
+        guard visible, let spaceKey, let until = spaceLanguageUntil, until > .now else { return }
+        let label = UILabel()
+        label.text = layout.name
+        label.textColor = .label
+        label.font = .systemFont(ofSize: 16)
+        label.textAlignment = .center
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = 0.7
+        label.isUserInteractionEnabled = false
+        label.isAccessibilityElement = false
+        label.translatesAutoresizingMaskIntoConstraints = false
+        spaceKey.addSubview(label)
         NSLayoutConstraint.activate([
-            picker.topAnchor.constraint(equalTo: view.topAnchor, constant: 6),
-            picker.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 8),
-            picker.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -8),
-            picker.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -8),
+            label.centerYAnchor.constraint(equalTo: spaceKey.centerYAnchor),
+            label.leadingAnchor.constraint(equalTo: spaceKey.leadingAnchor, constant: 6),
+            label.trailingAnchor.constraint(equalTo: spaceKey.trailingAnchor, constant: -6)
         ])
-        keyFeedback()
-        UIAccessibility.post(notification: .screenChanged, argument: title)
-        return true
-    }
-
-    private func closeLayoutPicker() {
-        guard let layoutPicker else { return }
-        layoutPicker.removeFromSuperview()
-        self.layoutPicker = nil
-        keys.isHidden = false
-        renderState()
-        scheduleSuggestions()
-    }
-
-    private func setLanguage(_ selected: KeyboardLayout) {
-        commitPinyin()
-        clearPreview()
-        displaySuggestions(nil)
-        layout = selected
-        prepareVocabulary()
-        UserDefaults.standard.set(selected.rawValue, forKey: "tacet.keyboardLayout")
-        page = .letters
-        manualShift = false
-        refreshAutomaticCase()
-        buildKeys()
+        spaceLanguageLabel = label
+        spaceLanguageTask = Task { [weak self, weak label] in
+            do { try await Task.sleep(until: until, clock: .continuous) } catch { return }
+            guard let self, let label, visible, spaceLanguageLabel === label else { return }
+            UIView.animate(withDuration: 0.25, delay: 0,
+                           options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseOut]) {
+                label.alpha = 0
+            } completion: { _ in label.removeFromSuperview() }
+        }
     }
 
     private func appendPinyin(_ input: String) -> Bool {
@@ -1215,6 +1146,7 @@ final class KeyboardController: UIInputViewController {
         clearPinyin()
         guard field == Field(textDocumentProxy) else { return false }
         edit { $0.insertText(output) }
+        if let choice { Task { [pinyinLexicon] in await pinyinLexicon.recordChoice(choice) } }
         return true
     }
 
@@ -1333,11 +1265,14 @@ final class KeyboardController: UIInputViewController {
     }
 
     @objc private func keyFeedback() {
-        impact(intensity: 0.7)
+        impact(intensity: 0.45)
     }
 
     private func impact(intensity: CGFloat) {
         feedback?.impactOccurred(intensity: intensity)
+        // An impact ends the prepared state; warm the engine for the next typing touch.
+        // Після імпульсу підготовка скидається; готуємо механізм до наступного дотику під час набору.
+        feedback?.prepare()
     }
 
     @objc private func keyTouched(_ button: UIButton) {
@@ -1377,7 +1312,7 @@ final class KeyboardController: UIInputViewController {
                 deleteRepeat = Task { [weak self] in
                     while !Task.isCancelled {
                         guard let self, deletePinyinLetter() else { self?.endDeleteRepeat(); return }
-                        impact(intensity: 0.45)
+                        impact(intensity: 0.25)
                         do { try await Task.sleep(for: KeyboardDeletion.interval(for: .character)) } catch { return }
                     }
                 }
@@ -1409,7 +1344,7 @@ final class KeyboardController: UIInputViewController {
                     }
                     // A lighter tick for repeats, so a long hold does not buzz.
                     // Легший імпульс для повторів, щоб довге утримання не «гуділо».
-                    if count > 0 { impact(intensity: 0.45) }
+                    if count > 0 { impact(intensity: 0.25) }
                     do { try await Task.sleep(for: KeyboardDeletion.interval(for: unit)) } catch { return }
                 }
             }
@@ -1771,7 +1706,7 @@ final class KeyboardController: UIInputViewController {
             ? String(localized: "Trackpad · Drag to move the cursor")
             : (errorUntil > Date() ? errorMessage : nil)
         if statusLabel.text != message { statusLabel.text = message }
-        let hideStatus = message == nil || layoutPicker != nil
+        let hideStatus = message == nil
         if statusLabel.isHidden != hideStatus { statusLabel.isHidden = hideStatus }
         updateSuggestionVisibility()
     }

@@ -1,0 +1,2110 @@
+[
+  {
+    "before" : "helllo",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "hello",
+      "hell",
+      "he'll"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "keybaord",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "keyboard",
+      "keyboards",
+      "keyword"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+      "keyboard"
+    ]
+  },
+  {
+    "before" : "setings",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "settings",
+      "stings",
+      "seeing"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "connectoin",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "connection",
+      "connections",
+      "connecting"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "recieve",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "receive",
+      "relieve",
+      "believe"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+      "receive"
+    ]
+  },
+  {
+    "before" : "definately",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "definitely",
+      "defiantly",
+      "delicately"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "tommorow",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "tomorrow"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "freind",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "friend",
+      "find",
+      "friends"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "keyb",
+    "completions" : [
+      "keyboard",
+      "keyboards",
+      "keyboardist"
+    ],
+    "corrections" : [
+      "key",
+      "keys"
+    ],
+    "known" : false,
+    "label" : "original-completion",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "sett",
+    "completions" : [
+      "Settingford",
+      "setting",
+      "settlement"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-completion",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "conn",
+    "completions" : [
+      "Connectionford",
+      "connection",
+      "connected"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-completion",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "tomor",
+    "completions" : [
+      "tomorrow",
+      "tomorrow's",
+      "tomorrows"
+    ],
+    "corrections" : [
+      "tumor",
+      "timor",
+      "too"
+    ],
+    "known" : false,
+    "label" : "original-completion",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "recei",
+    "completions" : [
+      "Receiveford",
+      "received",
+      "receive"
+    ],
+    "corrections" : [
+      "race",
+      "recent",
+      "receive"
+    ],
+    "known" : false,
+    "label" : "original-completion",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "hello",
+    "completions" : [
+      "Helloford",
+      "hellos"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "keyboard",
+    "completions" : [
+      "keyboards",
+      "keyboardist",
+      "keyboarding"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "settings",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "connection",
+    "completions" : [
+      "Connectionford",
+      "connections",
+      "connection's"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "don't",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "don’t",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+      "Learnedaaad",
+      "Learnedaaac",
+      "Learnedaaab"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please c",
+    "completions" : [
+      "Customaabz",
+      "Customaagz",
+      "Customaagy"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please co",
+    "completions" : [
+      "Coastford",
+      "Coveredford",
+      "Coachford"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please con",
+    "completions" : [
+      "Concernedford",
+      "Conversationford",
+      "Conceptford"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please conn",
+    "completions" : [
+      "Connectionford",
+      "connection",
+      "connected"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please conne",
+    "completions" : [
+      "Connectionford",
+      "connection",
+      "connected"
+    ],
+    "corrections" : [
+      "cone",
+      "connie",
+      "conn"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please connec",
+    "completions" : [
+      "Connectionford",
+      "connection",
+      "connected"
+    ],
+    "corrections" : [
+      "connect",
+      "conner",
+      "conned"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please connect",
+    "completions" : [
+      "Connectionford",
+      "connection",
+      "connected"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please connecti",
+    "completions" : [
+      "Connectionford",
+      "connection",
+      "connections"
+    ],
+    "corrections" : [
+      "connect",
+      "connects",
+      "connection"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please connectio",
+    "completions" : [
+      "Connectionford",
+      "connection",
+      "connections"
+    ],
+    "corrections" : [
+      "connection",
+      "connected",
+      "connect"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please connection",
+    "completions" : [
+      "Connectionford",
+      "connections",
+      "connection's"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+      "Learnedaaad",
+      "Learnedaaac",
+      "Learnedaaab"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please l",
+    "completions" : [
+      "Lawsford",
+      "Luckyford",
+      "Luckford"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please le",
+    "completions" : [
+      "Levelsford",
+      "Leavingford",
+      "Leavesford"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please lea",
+    "completions" : [
+      "Leavingford",
+      "Leadershipford",
+      "Leadersford"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please lear",
+    "completions" : [
+      "Learnedford",
+      "Learningford",
+      "learnedaaad"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please learn",
+    "completions" : [
+      "Learnedford",
+      "Learningford",
+      "learnedaaad"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please learne",
+    "completions" : [
+      "Learnedford",
+      "learnedaaad",
+      "learnedaaac"
+    ],
+    "corrections" : [
+      "learn",
+      "learned",
+      "learns"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please learned",
+    "completions" : [
+      "Learnedford",
+      "learnedaaad",
+      "learnedaaac"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please learneda",
+    "completions" : [
+      "learnedaaad",
+      "learnedaaac",
+      "learnedaaab"
+    ],
+    "corrections" : [
+      "learned",
+      "earned",
+      "learners"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please learnedaa",
+    "completions" : [
+      "learnedaaad",
+      "learnedaaac",
+      "learnedaaab"
+    ],
+    "corrections" : [
+      "Learnedaaah",
+      "Learnedaaai",
+      "Learnedaaaj"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please learnedaaa",
+    "completions" : [
+      "learnedaaad",
+      "learnedaaac",
+      "learnedaaab"
+    ],
+    "corrections" : [
+      "Learnedaaah",
+      "Learnedaaai",
+      "Learnedaaaj"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please learnedaaaa",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+      "Learnedaaad",
+      "Learnedaaac",
+      "Learnedaaab"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please b",
+    "completions" : [
+      "Customaaab",
+      "Customaaac",
+      "Customaaad"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please bm",
+    "completions" : [
+      "Customaaab",
+      "Customaaac",
+      "Customaaad"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please bmk",
+    "completions" : [
+      "Customaaab",
+      "Customaaac",
+      "Customaaad"
+    ],
+    "corrections" : [
+      "mk",
+      "bk"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please bmka",
+    "completions" : [
+      "Customaaab",
+      "Customaaac",
+      "Customaaad"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please bmkab",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "blab",
+      "mkay"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please bmkabc",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please bmkabcd",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "en",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "en",
+    "predictions" : [
+      "Learnedaaad",
+      "Learnedaaac",
+      "Learnedaaab"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "en",
+    "predictions" : [
+      "Learnedaaad",
+      "Learnedaaac",
+      "Learnedaaab"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "en",
+    "predictions" : [
+      "Learnedaaad",
+      "Learnedaaac",
+      "Learnedaaab"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "please ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "en",
+    "predictions" : [
+      "Learnedaaad",
+      "Learnedaaac",
+      "Learnedaaab"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "Приввіт",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "Привіт",
+      "Привід",
+      "Приват"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+      "Привіт"
+    ]
+  },
+  {
+    "before" : "клавіатруа",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "клавіатура",
+      "клавіатури",
+      "клавіатурі"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+      "клавіатура"
+    ]
+  },
+  {
+    "before" : "налаштуваня",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "налаштування",
+      "налаштувань",
+      "налаштуваннях"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "підключеня",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "підключення",
+      "підключені",
+      "підключено"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "диктуваня",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "диктування",
+      "диктувати"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "розпізнаваня",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "розпізнавання",
+      "розпізнавати"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "пятниця",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "п'ятниця",
+      "п'ятницю",
+      "п'ятниці"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "перепрошуую",
+    "completions" : [
+
+    ],
+    "corrections" : [
+      "перепрошую"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "зустрінемос",
+    "completions" : [
+      "зустрінемось",
+      "зустрінемося"
+    ],
+    "corrections" : [
+      "зустрінемось",
+      "зустрінемо",
+      "зустрінемося"
+    ],
+    "known" : false,
+    "label" : "original-typo",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "прив",
+    "completions" : [
+      "Приводуенко",
+      "привіт",
+      "приводу"
+    ],
+    "corrections" : [
+      "при",
+      "прав",
+      "приз"
+    ],
+    "known" : false,
+    "label" : "original-completion",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "клав",
+    "completions" : [
+      "клавіатура",
+      "клавіатури",
+      "клавіатурою"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-completion",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "налаш",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувати"
+    ],
+    "corrections" : [
+      "наш",
+      "наша",
+      "мала"
+    ],
+    "known" : false,
+    "label" : "original-completion",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "дикт",
+    "completions" : [
+      "диктувати",
+      "диктування",
+      "диктатури"
+    ],
+    "corrections" : [
+      "дикі",
+      "дика",
+      "дико"
+    ],
+    "known" : false,
+    "label" : "original-completion",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "п'ят",
+    "completions" : [
+      "п'ять",
+      "п'яти",
+      "п'ятницю"
+    ],
+    "corrections" : [
+      "п'ять",
+      "п'яти",
+      "п'ята"
+    ],
+    "known" : false,
+    "label" : "original-completion",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "привіт",
+    "completions" : [
+      "привітання",
+      "привітати",
+      "привітав"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "перепрошую",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "клавіатура",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "налаштування",
+    "completions" : [
+      "налаштуваннях",
+      "налаштуваннями"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "п'ятниця",
+    "completions" : [
+      "п'ятницях"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "п’ятниця",
+    "completions" : [
+      "п’ятницях"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "пʼятниця",
+    "completions" : [
+      "пʼятницях"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "original-correct",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+      "Вивченеаааг",
+      "Вивченеааав",
+      "Вивченеаааб"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь н",
+    "completions" : [
+      "Ніякихенко",
+      "Наявністьенко",
+      "Ніякенко"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь на",
+    "completions" : [
+      "Навпакиенко",
+      "Наявністьенко",
+      "Наявностіенко"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь нал",
+    "completions" : [
+      "Належатьенко",
+      "належить",
+      "належать"
+    ],
+    "corrections" : [
+      "на",
+      "нас",
+      "нам"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь нала",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувати"
+    ],
+    "corrections" : [
+      "наша",
+      "мала",
+      "дала"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налаш",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувати"
+    ],
+    "corrections" : [
+      "наш",
+      "наша",
+      "мала"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налашт",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувати"
+    ],
+    "corrections" : [
+      "талант",
+      "салат",
+      "наташа"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налашту",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувати"
+    ],
+    "corrections" : [
+      "палату",
+      "салату",
+      "таланту"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налаштув",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувати"
+    ],
+    "corrections" : [
+      "налаштував"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налаштува",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувати"
+    ],
+    "corrections" : [
+      "налаштував",
+      "налаштувати",
+      "налаштувань"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налаштуван",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштувань"
+    ],
+    "corrections" : [
+      "налаштував",
+      "налаштувань",
+      "налаштування"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налаштуванн",
+    "completions" : [
+      "налаштування",
+      "налаштуваннях",
+      "налаштуваннями"
+    ],
+    "corrections" : [
+      "налаштування",
+      "налаштувань",
+      "налаштуваннях"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь налаштування",
+    "completions" : [
+      "налаштуваннях",
+      "налаштуваннями"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+      "Вивченеаааг",
+      "Вивченеааав",
+      "Вивченеаааб"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь в",
+    "completions" : [
+      "Вашуенко",
+      "Вітаюенко",
+      "Віталійенко"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь ви",
+    "completions" : [
+      "Виборахенко",
+      "Виявляєтьсяенко",
+      "Вибачтеенко"
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вив",
+    "completions" : [
+      "Вивченняенко",
+      "вивченеаааг",
+      "вивченеааав"
+    ],
+    "corrections" : [
+      "ви",
+      "вид",
+      "жив"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивч",
+    "completions" : [
+      "Вивченняенко",
+      "вивченеаааг",
+      "вивченеааав"
+    ],
+    "corrections" : [
+      "вивчи",
+      "вивчу"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивче",
+    "completions" : [
+      "Вивченняенко",
+      "вивченеаааг",
+      "вивченеааав"
+    ],
+    "corrections" : [
+      "вовче",
+      "вивчи",
+      "вивчу"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивчен",
+    "completions" : [
+      "Вивченняенко",
+      "вивченеаааг",
+      "вивченеааав"
+    ],
+    "corrections" : [
+      "вивчені",
+      "вивчено",
+      "вивчена"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивчене",
+    "completions" : [
+      "вивченеаааг",
+      "вивченеааав",
+      "вивченеаааб"
+    ],
+    "corrections" : [
+      "вивчені",
+      "вивчено",
+      "вивчена"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивченеа",
+    "completions" : [
+      "вивченеаааг",
+      "вивченеааав",
+      "вивченеаааб"
+    ],
+    "corrections" : [
+      "вивчена",
+      "вивчення",
+      "вивченні"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивченеаа",
+    "completions" : [
+      "вивченеаааг",
+      "вивченеааав",
+      "вивченеаааб"
+    ],
+    "corrections" : [
+      "Вивченеаааж",
+      "Вивченеаааз",
+      "Вивченеаааи"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивченеааа",
+    "completions" : [
+      "вивченеаааг",
+      "вивченеааав",
+      "вивченеаааб"
+    ],
+    "corrections" : [
+      "Вивченеаааж",
+      "Вивченеаааз",
+      "Вивченеаааи"
+    ],
+    "known" : false,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь вивченеаааа",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : true,
+    "label" : "typing-sequence",
+    "language" : "uk",
+    "predictions" : [
+
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "uk",
+    "predictions" : [
+      "Вивченеаааг",
+      "Вивченеааав",
+      "Вивченеаааб"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "uk",
+    "predictions" : [
+      "Вивченеаааг",
+      "Вивченеааав",
+      "Вивченеаааб"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "uk",
+    "predictions" : [
+      "Вивченеаааг",
+      "Вивченеааав",
+      "Вивченеаааб"
+    ],
+    "preferred" : [
+
+    ]
+  },
+  {
+    "before" : "будь ",
+    "completions" : [
+
+    ],
+    "corrections" : [
+
+    ],
+    "known" : false,
+    "label" : "prediction",
+    "language" : "uk",
+    "predictions" : [
+      "Вивченеаааг",
+      "Вивченеааав",
+      "Вивченеаааб"
+    ],
+    "preferred" : [
+
+    ]
+  }
+]

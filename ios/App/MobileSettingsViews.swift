@@ -1,11 +1,13 @@
 import SwiftUI
 
 struct MobileAccessSheet: View {
-    @Environment(\.dismiss) private var dismiss
     @State private var key = ""
     @State private var checking = false
     @State private var accountBusy = false
     @State private var error: String?
+    var allowsClose = true
+    var requiresSignIn = false
+    let onClose: () -> Void
     let onCredentialChanged: (Bool) -> Void
 
     var body: some View {
@@ -13,7 +15,8 @@ struct MobileAccessSheet: View {
             Form {
                 Section {
                     EmailAccountConnection(offersLegacyAccess: ProviderCatalog.usesPilotGateway || hasLegacyAccess,
-                                           busy: $accountBusy, onCredentialChanged: didChangeAccount) {
+                                           busy: $accountBusy, forceSignIn: requiresSignIn,
+                                           onCredentialChanged: didChangeAccount) {
                         legacyAccess
                     }
                     .disabled(checking)
@@ -21,12 +24,14 @@ struct MobileAccessSheet: View {
             }
             .navigationTitle("Tacet account")
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }.disabled(checking || accountBusy)
+                if allowsClose {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close", action: onClose).disabled(checking || accountBusy)
+                    }
                 }
             }
         }
-        .interactiveDismissDisabled(checking || accountBusy)
+        .interactiveDismissDisabled(!allowsClose || checking || accountBusy)
     }
 
     private var hasLegacyAccess: Bool {
@@ -52,7 +57,7 @@ struct MobileAccessSheet: View {
 
     private func didChangeAccount(_ signedIn: Bool) {
         onCredentialChanged(signedIn)
-        if signedIn { dismiss() }
+        if signedIn { onClose() }
     }
 
     private func connect() {
@@ -73,13 +78,14 @@ struct MobileAccessSheet: View {
 }
 
 enum MobileSettingsPage: Hashable {
-    case keyboard, keyboardLanguages, plan
+    case keyboard, keyboardLanguages, dictionary, plan
 
     @ViewBuilder
     var destination: some View {
         switch self {
         case .keyboard: MobileKeyboardSettings()
         case .keyboardLanguages: KeyboardLanguagesView()
+        case .dictionary: KeyboardDictionaryView()
         case .plan:
             Form { Section { AccountPlanView() } }
                 .navigationTitle("Plan and usage")
@@ -94,12 +100,13 @@ private struct MobileKeyboardSettings: View {
         Form {
             Section {
                 NavigationLink("Keyboard languages", value: MobileSettingsPage.keyboardLanguages)
+                NavigationLink("Your words and shortcuts", value: MobileSettingsPage.dictionary)
                 Toggle("Translate to the keyboard language", isOn: $translatesToLayout)
             } footer: {
                 Text("The layout sets the language for direct dictation. With translation enabled, it sets the language of the result.")
             }
             Section("Keyboard access") {
-                Text("In iPhone Settings, go to General → Keyboard → Keyboards. Add Tacet and turn on Allow Full Access for dictation. Then use the globe key to switch to Tacet.")
+                Text("In iPhone Settings, go to General → Keyboard → Keyboards → Add New Keyboard. Add the Tacet languages you need. Enable Allow Full Access on each one for dictation. Hold the globe key to choose a language.")
                 Link("Open Tacet Settings", destination: URL(string: UIApplication.openSettingsURLString)!)
             }
             Section("Quick start") {
@@ -118,38 +125,5 @@ private struct MobileKeyboardSettings: View {
             }
         }
         .navigationTitle("Keyboard")
-    }
-}
-
-private struct KeyboardLanguagesView: View {
-    @State private var selection = KeyboardLayout.ordered((try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults)
-    @State private var error: String?
-
-    var body: some View {
-        Form {
-            Section {
-                ForEach(KeyboardLayout.allCases) { layout in
-                    Toggle(layout.name, isOn: Binding(get: { selection.contains(layout) },
-                                                     set: { enabled in update(layout, enabled: enabled) }))
-                        .disabled(selection == [layout])
-                }
-            } footer: {
-                Text("Choose the layouts you want on the Tacet keyboard. Keep at least one selected.")
-            }
-            if let error { Text(error).foregroundStyle(.red) }
-        }
-        .navigationTitle("Keyboard languages")
-    }
-
-    private func update(_ layout: KeyboardLayout, enabled: Bool) {
-        let proposed = enabled ? selection + [layout] : selection.filter { $0 != layout }
-        guard !proposed.isEmpty else { return }
-        do {
-            try DictationBridge.setKeyboardLayouts(proposed)
-            selection = KeyboardLayout.ordered(proposed)
-            error = nil
-        } catch {
-            self.error = error.localizedDescription
-        }
     }
 }

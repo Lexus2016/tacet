@@ -1,0 +1,92 @@
+{
+  "original_fixture_count": 58,
+  "paired_timed_queries_per_engine": 1740,
+  "baseline_latency": {
+    "count": 1740,
+    "max_ms": 4.5115,
+    "p50_ms": 1.988292,
+    "p95_ms": 4.03675,
+    "p99_ms": 4.322708
+  },
+  "index_latency": {
+    "count": 1740,
+    "max_ms": 0.816875,
+    "p50_ms": 0.430708,
+    "p95_ms": 0.700083,
+    "p99_ms": 0.751459
+  },
+  "p95_speedup": 5.766102019331993,
+  "baseline_peak_rss": 12156928,
+  "index_active_peak_rss": 14499840,
+  "index_all_three_peak_rss": 23281664,
+  "pack_word_counts": {
+    "en": 75012,
+    "ru": 75047,
+    "uk": 75082
+  },
+  "quality": {
+    "typo": {
+      "baseline": {
+        "count": 25,
+        "expected_in_first_two": 12,
+        "expected_in_results": 12,
+        "known": 0,
+        "no_correction_for_correct_word": 0
+      },
+      "index": {
+        "count": 25,
+        "expected_in_first_two": 23,
+        "expected_in_results": 24,
+        "known": 0,
+        "no_correction_for_correct_word": 0
+      }
+    },
+    "completion": {
+      "baseline": {
+        "count": 15,
+        "expected_in_first_two": 6,
+        "expected_in_results": 6,
+        "known": 0,
+        "no_correction_for_correct_word": 0
+      },
+      "index": {
+        "count": 15,
+        "expected_in_first_two": 12,
+        "expected_in_results": 13,
+        "known": 4,
+        "no_correction_for_correct_word": 0
+      }
+    },
+    "correct": {
+      "baseline": {
+        "count": 18,
+        "expected_in_first_two": 0,
+        "expected_in_results": 0,
+        "known": 5,
+        "no_correction_for_correct_word": 14
+      },
+      "index": {
+        "count": 18,
+        "expected_in_first_two": 0,
+        "expected_in_results": 0,
+        "known": 18,
+        "no_correction_for_correct_word": 18
+      }
+    }
+  },
+  "generated_fixture": {
+    "count": 900,
+    "budget_differences": 0,
+    "latency": {
+      "count": 900,
+      "max_ms": 1.100458,
+      "p50_ms": 0.645,
+      "p95_ms": 0.880833,
+      "p99_ms": 0.973667
+    },
+    "top_two_hits": 891,
+    "known_mutations": 9
+  },
+  "budget_differences_original": 0,
+  "limits": "Optimized native macOS own lexicon only. Main fixture hand-curated; synthetic fixture common words and mostly adjacent transpositions. No Apple comparison, no iPhone latency claim."
+}

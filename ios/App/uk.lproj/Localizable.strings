@@ -58,6 +58,8 @@
 "%@ models" = "Моделі %@";
 "Try again" = "Спробувати ще раз";
 "Close" = "Закрити";
+"Hide keyboard" = "Сховати клавіатуру";
+"Switch the Tacet keyboard to %@." = "Виберіть мову клавіатури Tacet: %@.";
 "Return to your text field" = "Поверніться до поля вводу";
 "Swipe right along the bottom edge of the screen, or use the system back arrow." = "Проведіть праворуч уздовж нижнього краю екрана або натисніть системну стрілку назад.";
 "If recording hasn’t started, tap the microphone on the Tacet keyboard." = "Якщо запис не почався, натисніть мікрофон на клавіатурі Tacet.";
@@ -297,3 +299,42 @@
 "Agree to cloud processing" = "Погодитись на хмарну обробку";
 "Agree to cloud processing in the Tacet app to use voice." = "Щоб користуватися голосом, погодьтесь на хмарну обробку в застосунку Tacet.";
 "Skip the tour" = "Пропустити знайомство";
+
+"Your words and shortcuts" = "Ваші слова та скорочення";
+"Your dictionary" = "Ваш словник";
+"Learn from selected suggestions" = "Запам’ятовувати вибрані слова";
+"Clear learned words" = "Очистити вивчені слова";
+"Clear learned words?" = "Очистити вивчені слова?";
+"Tacet remembers words you choose in suggestions and which words follow them. Learning stays on this iPhone and never saves complete messages." = "Tacet запам’ятовує слова, які ви обираєте в підказках, та їхні поєднання. Навчання залишається на цьому iPhone й не зберігає повних повідомлень.";
+"Add a word or shortcut" = "Додати слово або скорочення";
+"Add a name, a specialised word, or a shortcut with its replacement. Choose the same word as the replacement to keep Tacet from suggesting corrections for it. Entries appear as suggestions; they never replace text automatically." = "Додайте ім’я, спеціальний термін або скорочення із заміною. Щоб Tacet не пропонував виправляти слово, залиште його ж у полі заміни. Записи з’являються в підказках і не замінюють текст автоматично.";
+"This removes learned words and word combinations. The words and shortcuts you added yourself stay." = "Вивчені слова та їхні поєднання буде видалено. Слова й скорочення, які ви додали самостійно, залишаться.";
+"Word or shortcut" = "Слово або скорочення";
+"Replacement" = "Заміна";
+"Enter one word or shortcut and a replacement of up to 160 characters." = "Введіть одне слово або скорочення та заміну завдовжки до 160 символів.";
+"Your dictionary can contain up to 256 entries." = "До свого словника можна додати до 256 записів.";
+
+"Language" = "Мова";
+"Save" = "Зберегти";
+
+"In iPhone Settings, go to General → Keyboard → Keyboards → Add New Keyboard. Add the Tacet languages you need. Enable Allow Full Access on each one for dictation. Hold the globe key to choose a language." = "У налаштуваннях iPhone відкрийте Загальні → Клавіатура → Клавіатури → Додати клавіатуру. Додайте потрібні мови Tacet. Для диктування дозвольте повний доступ до кожної. Утримуйте глобус, щоб вибрати мову.";
+
+"Add and remove Tacet languages in iPhone Settings. Each language is a separate keyboard in the system globe menu." = "Додавайте й видаляйте мови Tacet у налаштуваннях iPhone. Кожна мова — окрема клавіатура в системному меню глобуса.";
+
+"Open iPhone Settings" = "Відкрити налаштування iPhone";
+
+"Set up your languages" = "Налаштуйте свої мови";
+
+"Go to General → Keyboard → Keyboards → Add New Keyboard, then select the Tacet languages you need." = "Відкрийте Загальні → Клавіатура → Клавіатури → Додати клавіатуру та виберіть потрібні мови Tacet.";
+
+"Hold the globe key to choose a keyboard. Tap it to switch to the next one." = "Утримуйте глобус, щоб вибрати клавіатуру. Натисніть його, щоб перейти до наступної.";
+
+"For dictation, turn on Allow Full Access for each Tacet keyboard you add." = "Для диктування увімкніть «Дозволити повний доступ» для кожної доданої клавіатури Tacet.";
+
+"Available languages" = "Доступні мови";
+
+"Tap Add New Keyboard and add the Tacet languages you need." = "Натисніть «Додати клавіатуру» та додайте потрібні мови Tacet.";
+
+"Open each Tacet language and turn on Allow Full Access. Voice features need it; typing does not." = "Відкрийте кожну мову Tacet та увімкніть «Дозволити повний доступ». Це потрібно для голосових функцій, але не для набору.";
+
+"Type nihao in the practice field, then choose 你好 above the keyboard." = "Наберіть nihao у навчальному полі та виберіть 你好 над клавіатурою.";

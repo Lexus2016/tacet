@@ -324,13 +324,14 @@ struct EmailAccountConnection<Legacy: View>: View {
     private let client: EmailAccountClient
 
     init(offersLegacyAccess: Bool, busy: Binding<Bool>, client: EmailAccountClient = EmailAccountClient(),
+         forceSignIn: Bool = false,
          onCredentialChanged: @escaping (Bool) -> Void, @ViewBuilder legacyAccess: @escaping () -> Legacy) {
         self.offersLegacyAccess = offersLegacyAccess
         _busy = busy
         self.client = client
         self.onCredentialChanged = onCredentialChanged
         self.legacyAccess = legacyAccess
-        _signedIn = State(initialValue: client.storedToken != nil)
+        _signedIn = State(initialValue: !forceSignIn && client.storedToken != nil)
     }
 
     var body: some View {

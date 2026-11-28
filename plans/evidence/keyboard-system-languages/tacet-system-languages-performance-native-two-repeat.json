@@ -1,0 +1,143 @@
+{
+  "device": "qa-simulator",
+  "initial_language": "English",
+  "initial_dump_timing": {
+    "start_ns": 310633026630416,
+    "end_ns": 310634802485000,
+    "duration_ms": 1775.854584,
+    "stderr": ""
+  },
+  "video_events": [
+    {
+      "ns": 310635188665500,
+      "line": "Note: No display specified. Defaulting to display: 47885677-019E-4C80-A60E-77F674949479 (screenID: 1, name: LCD)"
+    },
+    {
+      "ns": 310635234823708,
+      "line": "Recording started"
+    }
+  ],
+  "events": [
+    {
+      "index": 0,
+      "before": "English",
+      "after": "Українська",
+      "tap_xy": [
+        42,
+        839
+      ],
+      "tap": {
+        "start_ns": 310635558502833,
+        "end_ns": 310636167745000,
+        "duration_ms": 609.242167,
+        "stderr": ""
+      },
+      "ready_ui_observation": {
+        "start_ns": 310636923749416,
+        "end_ns": 310637315823791,
+        "duration_ms": 392.074375,
+        "stderr": ""
+      },
+      "all_ui_observations": [
+        {
+          "start_ns": 310636167777250,
+          "end_ns": 310636920395458,
+          "duration_ms": 752.618208,
+          "stderr": ""
+        },
+        {
+          "start_ns": 310636923749416,
+          "end_ns": 310637315823791,
+          "duration_ms": 392.074375,
+          "stderr": ""
+        }
+      ],
+      "tap_start_to_observed_upper_bound_ms": 1757.320958,
+      "processes_before": {
+        "timing": {
+          "start_ns": 310635235763333,
+          "end_ns": 310635558117291,
+          "duration_ms": 322.353958,
+          "stderr": ""
+        },
+        "lines": [
+          "91171\t0\tUIKitApplication:ua.rawira.tacet.qa.systemlanguages[17f9][rb-legacy]",
+          "90293\t0\tua.rawira.tacet.ios.keyboard.uk",
+          "89280\t0\tua.rawira.tacet.ios.keyboard"
+        ]
+      },
+      "processes_after": {
+        "timing": {
+          "start_ns": 310637316271875,
+          "end_ns": 310637788953041,
+          "duration_ms": 472.681166,
+          "stderr": ""
+        },
+        "lines": [
+          "91171\t0\tUIKitApplication:ua.rawira.tacet.qa.systemlanguages[17f9][rb-legacy]",
+          "90293\t0\tua.rawira.tacet.ios.keyboard.uk",
+          "89280\t0\tua.rawira.tacet.ios.keyboard"
+        ]
+      },
+      "changed": true
+    },
+    {
+      "index": 1,
+      "before": "Українська",
+      "after": "English",
+      "tap_xy": [
+        42,
+        839
+      ],
+      "tap": {
+        "start_ns": 310638193274625,
+        "end_ns": 310638708183333,
+        "duration_ms": 514.908708,
+        "stderr": ""
+      },
+      "ready_ui_observation": {
+        "start_ns": 310638708207333,
+        "end_ns": 310639145784333,
+        "duration_ms": 437.577,
+        "stderr": ""
+      },
+      "all_ui_observations": [
+        {
+          "start_ns": 310638708207333,
+          "end_ns": 310639145784333,
+          "duration_ms": 437.577,
+          "stderr": ""
+        }
+      ],
+      "tap_start_to_observed_upper_bound_ms": 952.509708,
+      "processes_before": {
+        "timing": {
+          "start_ns": 310637798205291,
+          "end_ns": 310638192515833,
+          "duration_ms": 394.310542,
+          "stderr": ""
+        },
+        "lines": [
+          "91171\t0\tUIKitApplication:ua.rawira.tacet.qa.systemlanguages[17f9][rb-legacy]",
+          "90293\t0\tua.rawira.tacet.ios.keyboard.uk",
+          "89280\t0\tua.rawira.tacet.ios.keyboard"
+        ]
+      },
+      "processes_after": {
+        "timing": {
+          "start_ns": 310639145982541,
+          "end_ns": 310639511465583,
+          "duration_ms": 365.483042,
+          "stderr": ""
+        },
+        "lines": [
+          "91171\t0\tUIKitApplication:ua.rawira.tacet.qa.systemlanguages[17f9][rb-legacy]",
+          "90293\t0\tua.rawira.tacet.ios.keyboard.uk",
+          "89280\t0\tua.rawira.tacet.ios.keyboard"
+        ]
+      },
+      "changed": true
+    }
+  ],
+  "limits": "Simulator UI proof and automation-inclusive upper bounds only; no clean switch latency, touch-to-text, iPhone, or Apple comparison. Video first-frame start notification has scheduling/encoding delay. Process presence distinguishes absent vs existing process only; no OS page-cache control."
+}

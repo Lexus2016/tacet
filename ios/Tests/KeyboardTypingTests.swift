@@ -33,7 +33,10 @@ final class KeyboardTypingTests: XCTestCase {
     }
 
     func testSuggestionsIgnoreBlankContextAndPartialSelections() {
-        XCTAssertNil(KeyboardWord(before: "some ", after: nil, selection: nil))
+        XCTAssertNil(KeyboardWord(before: "", after: nil, selection: nil))
+        XCTAssertNil(KeyboardWord(before: "   ", after: nil, selection: nil))
+        XCTAssertEqual(KeyboardWord(before: "some ", after: nil, selection: nil)?.previous, "some")
+        XCTAssertEqual(KeyboardWord(before: "some ", after: nil, selection: nil)?.text, "")
         XCTAssertNil(KeyboardWord(before: "old", after: "", selection: "text"))
         XCTAssertNil(KeyboardWord(before: "", after: "", selection: "two words"))
         XCTAssertNil(KeyboardWord(before: String(repeating: "a", count: 49), after: "", selection: nil))

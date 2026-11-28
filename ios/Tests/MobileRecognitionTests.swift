@@ -105,6 +105,48 @@ final class MobileRecognitionTests: XCTestCase {
         }
     }
 
+    func testStartupRequiresSignInWhenTheCredentialIsMissingOrRejected() async {
+        let missing = await MobileGateway.checkAccess(key: nil) { _ in
+            XCTFail("A missing credential must not make a network request.")
+            throw URLError(.badURL)
+        }
+        XCTAssertFalse(missing)
+        let rejected = await MobileGateway.checkAccess(key: "old-pilot-key-000000000000001") { request in
+            XCTAssertEqual(request.url?.path, "/v1/models")
+            return (Data(), HTTPURLResponse(url: request.url!, statusCode: 401, httpVersion: nil, headerFields: nil)!)
+        }
+        XCTAssertFalse(rejected)
+    }
+
+    func testStartupAcceptsAValidatedCredential() async {
+        let accepted = await MobileGateway.checkAccess(key: "account-key-00000000000000001") { request in
+            return (Data(#"{"object":"list","data":[]}"#.utf8),
+                    HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        XCTAssertTrue(accepted)
+    }
+
+    func testTemporaryOutagesDoNotSignOutAnExistingUser() async {
+        let offline = await MobileGateway.checkAccess(key: "account-key-00000000000000001") { _ in
+            throw URLError(.notConnectedToInternet)
+        }
+        XCTAssertTrue(offline)
+        let unavailable = await MobileGateway.checkAccess(key: "account-key-00000000000000001") { request in
+            return (Data(), HTTPURLResponse(url: request.url!, statusCode: 503, httpVersion: nil, headerFields: nil)!)
+        }
+        XCTAssertTrue(unavailable)
+    }
+
+    func testOnlyAuthenticationFailuresReturnTheTourToSignIn() {
+        XCTAssertTrue(MobileGateway.requiresSignIn(MobileDictationError.gatewayNotProvisioned))
+        XCTAssertTrue(MobileGateway.requiresSignIn(MobileGateway.AccessError.invalidKey))
+        XCTAssertTrue(MobileGateway.requiresSignIn(RecognitionError.http(status: 401, message: "")))
+        XCTAssertFalse(MobileGateway.requiresSignIn(RecognitionError.http(status: 503, message: "")))
+        XCTAssertFalse(MobileGateway.requiresSignIn(MobileDictationError.microphoneDenied))
+        XCTAssertFalse(MobileGateway.requiresSignIn(URLError(.notConnectedToInternet)))
+        XCTAssertFalse(MobileGateway.requiresSignIn(CancellationError()))
+    }
+
     func testTranscriptIsTrimmedAndRetainsTheSpokenLanguage() async throws {
         let result = try await MobileRecognition.validatedTranscription {
             .init(text: "  Good morning. ", language: "en")

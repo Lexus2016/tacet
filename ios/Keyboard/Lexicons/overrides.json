@@ -1,0 +1,440 @@
+{
+  "cs": {
+    "contexts": {
+      "dobré": [
+        "ráno"
+      ],
+      "dobrý": [
+        "den",
+        "večer"
+      ],
+      "hezký": [
+        "den"
+      ],
+      "jak": [
+        "se"
+      ],
+      "moc": [
+        "děkuji"
+      ],
+      "na": [
+        "shledanou"
+      ],
+      "se": [
+        "máte"
+      ]
+    },
+    "replacements": {
+      "ahooj": "ahoj"
+    },
+    "words": [
+      "klávesnice",
+      "nastavení",
+      "diktování"
+    ]
+  },
+  "de": {
+    "contexts": {
+      "bis": [
+        "bald",
+        "morgen"
+      ],
+      "freundlichen": [
+        "grüßen"
+      ],
+      "guten": [
+        "morgen",
+        "tag",
+        "abend"
+      ],
+      "mit": [
+        "freundlichen"
+      ],
+      "vielen": [
+        "dank"
+      ],
+      "wie": [
+        "geht"
+      ]
+    },
+    "replacements": {
+      "halllo": "hallo"
+    },
+    "words": [
+      "tastatur",
+      "einstellungen",
+      "spracherkennung"
+    ]
+  },
+  "en": {
+    "contexts": {
+      "are": [
+        "you"
+      ],
+      "best": [
+        "regards"
+      ],
+      "good": [
+        "morning",
+        "evening",
+        "night"
+      ],
+      "happy": [
+        "birthday"
+      ],
+      "how": [
+        "are"
+      ],
+      "looking": [
+        "forward"
+      ],
+      "please": [
+        "send"
+      ],
+      "see": [
+        "you"
+      ],
+      "talk": [
+        "soon"
+      ],
+      "thank": [
+        "you"
+      ]
+    },
+    "replacements": {
+      "helo": "hello",
+      "keybaord": "keyboard",
+      "recieve": "receive",
+      "teh": "the"
+    },
+    "words": [
+      "tacet",
+      "keyboard",
+      "dictation",
+      "onboarding",
+      "iphone",
+      "github",
+      "autocomplete",
+      "don't",
+      "can't",
+      "we're"
+    ]
+  },
+  "es": {
+    "contexts": {
+      "buenas": [
+        "tardes",
+        "noches"
+      ],
+      "buenos": [
+        "días"
+      ],
+      "hasta": [
+        "luego",
+        "mañana"
+      ],
+      "muchas": [
+        "gracias"
+      ],
+      "por": [
+        "favor"
+      ],
+      "qué": [
+        "tal"
+      ]
+    },
+    "replacements": {
+      "holaa": "hola"
+    },
+    "words": [
+      "teclado",
+      "configuración",
+      "dictado"
+    ]
+  },
+  "fr": {
+    "contexts": {
+      "bonne": [
+        "journée",
+        "soirée",
+        "nuit"
+      ],
+      "comment": [
+        "allez"
+      ],
+      "merci": [
+        "beaucoup",
+        "pour"
+      ],
+      "s'il": [
+        "vous"
+      ],
+      "vous": [
+        "plaît"
+      ],
+      "à": [
+        "bientôt",
+        "demain"
+      ]
+    },
+    "replacements": {
+      "bonjjour": "bonjour"
+    },
+    "words": [
+      "clavier",
+      "paramètres",
+      "dictée"
+    ]
+  },
+  "hi": {
+    "contexts": {
+      "आप": [
+        "कैसे",
+        "क्या"
+      ],
+      "कैसे": [
+        "हैं"
+      ],
+      "फिर": [
+        "मिलेंगे"
+      ],
+      "बहुत": [
+        "धन्यवाद"
+      ],
+      "शुभ": [
+        "प्रभात",
+        "रात्रि"
+      ]
+    },
+    "replacements": {},
+    "words": [
+      "नमस्ते",
+      "धन्यवाद",
+      "कीबोर्ड"
+    ]
+  },
+  "it": {
+    "contexts": {
+      "a": [
+        "presto",
+        "domani"
+      ],
+      "buona": [
+        "giornata",
+        "sera",
+        "notte"
+      ],
+      "come": [
+        "stai"
+      ],
+      "grazie": [
+        "mille",
+        "per"
+      ],
+      "per": [
+        "favore"
+      ]
+    },
+    "replacements": {
+      "ciaao": "ciao"
+    },
+    "words": [
+      "tastiera",
+      "impostazioni",
+      "dettatura"
+    ]
+  },
+  "pl": {
+    "contexts": {
+      "bardzo": [
+        "dziękuję"
+      ],
+      "do": [
+        "zobaczenia",
+        "widzenia"
+      ],
+      "dobry": [
+        "wieczór"
+      ],
+      "dzień": [
+        "dobry"
+      ],
+      "jak": [
+        "się"
+      ],
+      "miłego": [
+        "dnia"
+      ],
+      "się": [
+        "masz"
+      ]
+    },
+    "replacements": {
+      "cześść": "cześć"
+    },
+    "words": [
+      "klawiatura",
+      "ustawienia",
+      "dyktowanie"
+    ]
+  },
+  "pt": {
+    "contexts": {
+      "até": [
+        "logo",
+        "amanhã"
+      ],
+      "boa": [
+        "tarde",
+        "noite"
+      ],
+      "bom": [
+        "dia"
+      ],
+      "como": [
+        "está"
+      ],
+      "muito": [
+        "obrigado",
+        "obrigada"
+      ],
+      "por": [
+        "favor"
+      ]
+    },
+    "replacements": {
+      "ollá": "olá"
+    },
+    "words": [
+      "teclado",
+      "configurações",
+      "ditado"
+    ]
+  },
+  "ru": {
+    "contexts": {
+      "до": [
+        "встречи",
+        "свидания"
+      ],
+      "доброе": [
+        "утро"
+      ],
+      "добрый": [
+        "день",
+        "вечер"
+      ],
+      "как": [
+        "дела"
+      ],
+      "с": [
+        "уважением"
+      ],
+      "спасибо": [
+        "вам",
+        "за"
+      ],
+      "хорошего": [
+        "дня",
+        "вечера"
+      ],
+      "я": [
+        "могу",
+        "буду",
+        "хочу"
+      ]
+    },
+    "replacements": {
+      "пожалуста": "пожалуйста",
+      "приввет": "привет",
+      "спосибо": "спасибо"
+    },
+    "words": [
+      "клавиатура",
+      "клавиатуры",
+      "настройки",
+      "распознавание",
+      "диктовка",
+      "подключение",
+      "приложение"
+    ]
+  },
+  "uk": {
+    "contexts": {
+      "будь": [
+        "ласка"
+      ],
+      "гарного": [
+        "дня",
+        "вечора"
+      ],
+      "до": [
+        "зустрічі",
+        "побачення"
+      ],
+      "добрий": [
+        "день",
+        "вечір"
+      ],
+      "доброго": [
+        "ранку",
+        "вечора",
+        "дня"
+      ],
+      "дякую": [
+        "вам",
+        "за"
+      ],
+      "з": [
+        "повагою"
+      ],
+      "на": [
+        "жаль",
+        "зв'язку"
+      ],
+      "я": [
+        "можу",
+        "буду",
+        "хочу"
+      ],
+      "як": [
+        "справи"
+      ]
+    },
+    "replacements": {
+      "будьласка": "будь ласка",
+      "дякю": "дякую",
+      "клавіатруа": "клавіатура",
+      "приввіт": "привіт"
+    },
+    "words": [
+      "клавіатура",
+      "клавіатури",
+      "клавіатурою",
+      "налаштування",
+      "налаштуваннях",
+      "підключення",
+      "підключитися",
+      "диктування",
+      "диктувати",
+      "розпізнавання",
+      "застосунок",
+      "застосунку",
+      "застосунки",
+      "п'ятниця",
+      "п'ятницю",
+      "п'ять",
+      "пам'ять",
+      "пам'яті",
+      "зв'язок",
+      "зв'язку",
+      "об'єкт",
+      "комп'ютер",
+      "комп'ютера",
+      "привіт",
+      "дякую",
+      "будь",
+      "ласка"
+    ]
+  }
+}

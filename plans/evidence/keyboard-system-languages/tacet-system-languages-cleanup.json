@@ -1,0 +1,17 @@
+{
+  "keyboard_list_restored": true,
+  "expected": [
+    "uk_UA@sw=Ukrainian;hw=Automatic",
+    "en_GB@sw=QWERTY;hw=Automatic",
+    "en_US@sw=QWERTY;hw=Automatic",
+    "emoji@sw=Emoji",
+    "ua.rawira.tacet.ios.keyboard"
+  ],
+  "actual": [
+    "uk_UA@sw=Ukrainian;hw=Automatic",
+    "en_GB@sw=QWERTY;hw=Automatic",
+    "en_US@sw=QWERTY;hw=Automatic",
+    "emoji@sw=Emoji",
+    "ua.rawira.tacet.ios.keyboard"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sample_fps": 30,
+  "language": "English",
+  "full_text_first_frame": 5.066666666666666,
+  "fade_first_frame": 6.066666666666666,
+  "blank_first_frame": 6.3,
+  "hold_seconds_observed": 1.0,
+  "fade_seconds_observed": 0.233,
+  "configured_hold_seconds": 1,
+  "configured_fade_seconds": 0.25,
+  "limit": "Pixel frames at30fps; white/black thresholds and encoding introduce about1frame uncertainty. Not OS launch or touch latency."
+}

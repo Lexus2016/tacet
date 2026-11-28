@@ -1,0 +1,173 @@
+import XCTest
+@testable import Tacet
+
+final class KeyboardLexiconTests: XCTestCase {
+    private func index(_ layout: KeyboardLayout) throws -> KeyboardLexiconIndex {
+        try KeyboardLexiconIndex(url: XCTUnwrap(KeyboardLexiconIndex.bundledURL(for: layout)))
+    }
+
+    func testAllAlphabeticPacksLoadWithSubstantiallyBroaderCoverage() throws {
+        for language in KeyboardLayout.allCases where !language.usesPinyin {
+            let pack = try index(language)
+            XCTAssertGreaterThan(pack.wordCount, 15_000, language.rawValue)
+        }
+        let ukrainian = try index(.ukrainian)
+        for word in ["клавіатура", "налаштування", "диктування", "розпізнавання", "підключення", "п'ятниця", "п’ятниця"] {
+            XCTAssertTrue(ukrainian.contains(word), word)
+        }
+        XCTAssertFalse(ukrainian.contains("клавиатура"))
+    }
+
+    func testIndexedCorrectionHandlesTranspositionApostrophesAndCase() throws {
+        let english = try index(.english)
+        XCTAssertEqual(english.corrections(for: "teh").first?.word, "the")
+        XCTAssertTrue(english.corrections(for: "accomodation").prefix(2).contains { $0.word == "accommodation" })
+        let ukrainian = try index(.ukrainian)
+        XCTAssertTrue(ukrainian.corrections(for: "приввіт").prefix(2).contains { $0.word == "привіт" })
+        let typed = try XCTUnwrap(KeyboardWord(before: "ПРИВВІТ", after: "", selection: nil))
+        XCTAssertEqual(typed.matchingCase("привіт"), "ПРИВІТ")
+        let upper = try XCTUnwrap(KeyboardWord(before: "ACCOM", after: "", selection: nil))
+        XCTAssertEqual(upper.completions(["accommodation"]), ["ACCOMMODATION"])
+        XCTAssertFalse(ukrainian.completions(for: "п’ят").isEmpty)
+        XCTAssertTrue(english.corrections(for: "a").isEmpty)
+        XCTAssertTrue(english.corrections(for: String(repeating: "a", count: 49)).isEmpty)
+    }
+
+    func testCorruptAndTruncatedPacksFailWithoutReadingOutsideData() throws {
+        XCTAssertThrowsError(try KeyboardLexiconIndex(data: Data()))
+        let url = try XCTUnwrap(KeyboardLexiconIndex.bundledURL(for: .english))
+        let original = try Data(contentsOf: url)
+        XCTAssertThrowsError(try KeyboardLexiconIndex(data: original.prefix(31)))
+        var damaged = original
+        damaged.replaceSubrange(8..<12, with: [255, 255, 255, 255])
+        XCTAssertThrowsError(try KeyboardLexiconIndex(data: damaged))
+        damaged = original
+        damaged[0] = 0
+        XCTAssertThrowsError(try KeyboardLexiconIndex(data: damaged))
+        damaged = original
+        damaged.replaceSubrange(36..<44, with: Array(repeating: UInt8(0), count: 8))
+        let cyclic = try KeyboardLexiconIndex(data: damaged)
+        XCTAssertTrue(cyclic.completions(for: "", limit: 1).isEmpty)
+        XCTAssertTrue(cyclic.corrections(for: "hello").isEmpty)
+    }
+
+    func testContextStartsAfterWordBoundariesAndStopsAtSentenceBoundaries() throws {
+        let next = try XCTUnwrap(KeyboardWord(before: "Доброго ", after: "", selection: nil))
+        XCTAssertEqual(next.text, "")
+        XCTAssertEqual(next.previous, "доброго")
+        XCTAssertEqual(next.replacement("ранку"), "ранку ")
+        XCTAssertNil(KeyboardWord(before: "Доброго. ", after: "", selection: nil))
+        XCTAssertNil(KeyboardWord(before: "Доброго\n", after: "", selection: nil))
+        let middle = try XCTUnwrap(KeyboardWord(before: "дякую ва", after: "м!", selection: nil))
+        XCTAssertEqual(middle.previous, "дякую")
+        XCTAssertEqual(middle.text, "вам")
+        XCTAssertEqual(middle.replacement("вам"), "вам")
+    }
+
+    func testCustomDictionaryKeepsLanguagesSeparateAndRejectsInvalidEntries() throws {
+        var settings = KeyboardDictionarySettings()
+        try settings.add(.init(layout: .ukrainian, input: "тс", output: "Тестове скорочення"))
+        try settings.add(.init(layout: .english, input: "тс", output: "Another output"))
+        XCTAssertEqual(settings.entries.count, 2)
+        try settings.add(.init(layout: .ukrainian, input: "ТС", output: "Оновлена заміна"))
+        XCTAssertEqual(settings.entries.count, 2)
+        XCTAssertEqual(settings.entries.first?.output, "Оновлена заміна")
+        let editedID = settings.entries[0].id
+        try settings.add(.init(id: editedID, layout: .ukrainian, input: "нове", output: "Нова заміна"))
+        XCTAssertEqual(settings.entries.count, 2)
+        XCTAssertEqual(Set(settings.entries.map(\.id)).count, 2)
+        XCTAssertFalse(settings.entries.contains { $0.layout == .ukrainian && $0.key == "тс" })
+        XCTAssertThrowsError(try KeyboardDictionaryEntry(layout: .english, input: "two words", output: "one"))
+        XCTAssertThrowsError(try KeyboardDictionaryEntry(layout: .english, input: "", output: "one"))
+        XCTAssertThrowsError(try KeyboardDictionaryEntry(layout: .english, input: "one", output: "line\nbreak"))
+        XCTAssertThrowsError(try KeyboardDictionaryEntry(layout: .english, input: "one", output: String(repeating: "a", count: 161)))
+        XCTAssertEqual(try JSONDecoder().decode(KeyboardDictionarySettings.self,
+                                               from: JSONEncoder().encode(settings)).validated(), settings)
+        XCTAssertEqual(KeyboardDictionarySettings().generation, KeyboardDictionarySettings().generation)
+    }
+
+    func testLearningIsBoundedAndDoesNotRecordCompleteMessages() throws {
+        var learned = KeyboardLearnedVocabulary(generation: UUID())
+        learned.record("Привіт", after: "добрий")
+        learned.record("Привіт", after: "добрий")
+        XCTAssertEqual(learned.words["привіт"]?.count, 2)
+        XCTAssertEqual(learned.contexts["добрий"]?["привіт"], 2)
+        learned.record("a whole private message", after: nil)
+        learned.record("name@example.com", after: nil)
+        XCTAssertEqual(learned.words.count, 1)
+        for index in 0..<400 {
+            let suffix = String(UnicodeScalar(0x4e00 + index)!)
+            learned.record("word" + suffix, after: "before" + suffix)
+        }
+        XCTAssertLessThanOrEqual(learned.words.count, KeyboardLearnedVocabulary.maximumWords)
+        XCTAssertLessThanOrEqual(learned.contexts.count, KeyboardLearnedVocabulary.maximumContexts)
+        let decoded = try JSONDecoder().decode(KeyboardLearnedVocabulary.self, from: JSONEncoder().encode(learned))
+        XCTAssertLessThanOrEqual(decoded.validated().words.count, 256)
+    }
+
+    func testSuggestionEngineProtectsKnownWordsAndOffersContext() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        let known = try XCTUnwrap(KeyboardWord(before: "налаштування", after: "", selection: nil))
+        let result = await engine.match(for: known, layout: .ukrainian)
+        XCTAssertTrue(result.indexed)
+        XCTAssertTrue(result.known)
+        XCTAssertTrue(result.corrections.isEmpty)
+        let next = try XCTUnwrap(KeyboardWord(before: "доброго ", after: "", selection: nil))
+        let context = await engine.match(for: next, layout: .ukrainian)
+        XCTAssertTrue(context.predictions.contains("ранку"))
+        await engine.setSupplementary([.init(input: "myshortcut", output: "My personal phrase")])
+        let shortcut = try XCTUnwrap(KeyboardWord(before: "myshortcut", after: "", selection: nil))
+        let expanded = await engine.match(for: shortcut, layout: .english)
+        XCTAssertTrue(expanded.preferred.contains("My personal phrase"))
+        await engine.setSupplementary([.init(input: "Frobnicator", output: "Frobnicator")])
+        let misspelled = try XCTUnwrap(KeyboardWord(before: "Frobnictor", after: "", selection: nil))
+        let corrected = await engine.match(for: misspelled, layout: .english)
+        XCTAssertTrue(corrected.corrections.contains("Frobnicator"))
+        await engine.release()
+    }
+
+    func testSharedDictionaryPersistsExpandsAndClearsOnlyLearning() async throws {
+        #if !targetEnvironment(simulator)
+        throw XCTSkip("Dictionary mutation fixtures run only in the isolated simulator.")
+        #else
+        let original = try DictationBridge.keyboardDictionarySettings()
+        let saved = try DictationBridge.keyboardLearning(.english, generation: original.generation)
+        defer {
+            try? DictationBridge.setKeyboardDictionarySettings(original)
+            try? DictationBridge.setKeyboardLearning(saved, layout: .english)
+        }
+        var settings = original
+        settings.learningEnabled = true
+        settings.generation = UUID()
+        try settings.add(.init(layout: .english, input: "tacetqax", output: "Tacet QA phrase"))
+        try DictationBridge.setKeyboardDictionarySettings(settings)
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.english)
+        let word = try XCTUnwrap(KeyboardWord(before: "tacetqax", after: "", selection: nil))
+        let result = await engine.match(for: word, layout: .english)
+        XCTAssertEqual(result.preferred.first, "Tacet QA phrase")
+        await engine.recordChoice("Tacetword", after: "my", layout: .english)
+        await engine.recordChoice("Tacetword", after: "my", layout: .english)
+        let learned = try DictationBridge.keyboardLearning(.english, generation: settings.generation)
+        XCTAssertEqual(learned.words["tacetword"]?.count, 2)
+        var crowded = learned
+        for number in 0..<26 {
+            let key = "learned" + String(UnicodeScalar(97 + number)!)
+            crowded.words[key] = .init(display: key, count: number < 4 ? 3 : 9)
+            if number < 4 { crowded.contexts["please", default: [:]][key] = 10 }
+        }
+        try DictationBridge.setKeyboardLearning(crowded, layout: .english)
+        await engine.prepare(.english)
+        let contextual = try XCTUnwrap(KeyboardWord(before: "please learned", after: "", selection: nil))
+        let ranked = await engine.match(for: contextual, layout: .english)
+        XCTAssertTrue(ranked.completions.prefix(3).allSatisfy { ["learneda", "learnedb", "learnedc", "learnedd"].contains($0) })
+        XCTAssertFalse(ranked.completions.isEmpty)
+        let reset = try DictationBridge.clearKeyboardLearning()
+        XCTAssertNotEqual(reset.generation, settings.generation)
+        XCTAssertTrue(reset.entries.contains { $0.input == "tacetqax" })
+        XCTAssertTrue(try DictationBridge.keyboardLearning(.english, generation: reset.generation).words.isEmpty)
+        await engine.release()
+        #endif
+    }
+}

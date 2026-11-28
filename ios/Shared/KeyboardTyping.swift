@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 
 enum KeyboardCapitalization {
     case none, sentences, words, allCharacters
@@ -70,6 +71,7 @@ struct KeyboardWord: Equatable, Sendable {
     let addsSpace: Bool
     let selected: Bool
     let trailing: String
+    let previous: String?
 
     init?(before: String?, after: String?, selection: String?) {
         if let selection, !selection.isEmpty {
@@ -81,6 +83,7 @@ struct KeyboardWord: Equatable, Sendable {
             selected = true
             trailing = ""
             addsSpace = false
+            previous = Self.precedingWord(in: before ?? "")
             return
         }
         let reversed = (before ?? "").reversed().prefix(49).prefix(while: Self.isWordCharacter)
@@ -89,7 +92,14 @@ struct KeyboardWord: Equatable, Sendable {
         let left = String(reversed.reversed().drop(while: { !$0.isLetter }))
         let trailing = String(right.reversed().drop(while: { !$0.isLetter }).reversed())
         let word = left + trailing
-        guard word.first?.isLetter == true, word.last?.isLetter == true else { return nil }
+        let preceding = String((before ?? "").dropLast(reversed.count))
+        previous = Self.precedingWord(in: preceding)
+        if word.isEmpty {
+            guard before?.last?.isWhitespace == true, previous != nil,
+                  after?.first.map(Self.isWordCharacter) != true else { return nil }
+        } else {
+            guard word.first?.isLetter == true, word.last?.isLetter == true else { return nil }
+        }
         text = word
         self.trailing = trailing
         selected = false
@@ -109,7 +119,21 @@ struct KeyboardWord: Equatable, Sendable {
     }
 
     static func completionKey(_ text: String) -> String {
-        text.lowercased().replacingOccurrences(of: "’", with: "'").replacingOccurrences(of: "ʼ", with: "'")
+        text.lowercased().precomposedStringWithCanonicalMapping
+            .replacingOccurrences(of: "’", with: "'").replacingOccurrences(of: "ʼ", with: "'")
+    }
+
+    static func precedingWord(in text: String) -> String? {
+        let end = text.suffix(160).reversed().drop(while: { $0 == " " || $0 == "\t" })
+        guard let last = end.first, last.isLetter || last == "'" || last == "’" || last == "ʼ" else { return nil }
+        let word = String(end.prefix(48).prefix(while: Self.isWordCharacter).reversed())
+        return word.isEmpty ? nil : completionKey(word)
+    }
+
+    func matchingCase(_ candidate: String) -> String {
+        if text.count > 1, text.allSatisfy({ !$0.isLowercase }) { return candidate.uppercased() }
+        if text.first?.isUppercase == true { return candidate.prefix(1).uppercased() + candidate.dropFirst() }
+        return candidate
     }
 
     // Like the system keyboard, complete the word around the caret wherever the caret sits.
@@ -121,7 +145,7 @@ struct KeyboardWord: Equatable, Sendable {
             let normalized = Self.completionKey(candidate)
             guard normalized.hasPrefix(prefix), normalized.count > length,
                   normalized.allSatisfy(Self.isWordCharacter) else { return nil }
-            return text + candidate.dropFirst(length)
+            return matchingCase(text + candidate.dropFirst(length))
         }
         return options(Array(matches.prefix(6)))
     }
