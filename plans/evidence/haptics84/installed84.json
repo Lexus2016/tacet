@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleIdentifier": "ua.rawira.tacet.ios",
+    "version": "1.0",
+    "bundleVersion": "84"
+  },
+  "installation": "succeeded",
+  "readback": "independent devicectl app list",
+  "scope": "version and installation only; tactile feel pending user comparison"
+}

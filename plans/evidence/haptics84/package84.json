@@ -1,0 +1,92 @@
+{
+  "build": "84",
+  "extensions": [
+    {
+      "id": "ua.rawira.tacet.ios.keyboard",
+      "language": "en-US",
+      "name": "English",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-cs",
+      "language": "cs-CZ",
+      "name": "Čeština",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-de",
+      "language": "de-DE",
+      "name": "Deutsch",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-es",
+      "language": "es-ES",
+      "name": "Español",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-fr",
+      "language": "fr-FR",
+      "name": "Français",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-hi",
+      "language": "hi-IN",
+      "name": "हिन्दी",
+      "ascii": false
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-it",
+      "language": "it-IT",
+      "name": "Italiano",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-pl",
+      "language": "pl-PL",
+      "name": "Polski",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-pt",
+      "language": "pt-PT",
+      "name": "Português",
+      "ascii": true
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-ru",
+      "language": "ru-RU",
+      "name": "Русский",
+      "ascii": false
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-uk",
+      "language": "uk-UA",
+      "name": "Українська",
+      "ascii": false
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-zh",
+      "language": "zh-CN",
+      "name": "简体中文 · 拼音",
+      "ascii": true
+    }
+  ],
+  "pack_copies": {
+    "lexicon-en.twlx": 1,
+    "lexicon-hi.twlx": 1,
+    "lexicon-fr.twlx": 1,
+    "lexicon-pt.twlx": 1,
+    "lexicon-ru.twlx": 1,
+    "lexicon-pl.twlx": 1,
+    "lexicon-cs.twlx": 1,
+    "lexicon-it.twlx": 1,
+    "lexicon-es.twlx": 1,
+    "lexicon-de.twlx": 1,
+    "lexicon-uk.twlx": 1
+  },
+  "pinyin_copies": 1,
+  "codesign": "passed"
+}

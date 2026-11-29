@@ -349,12 +349,12 @@ final class KeyboardController: UIInputViewController {
         manualShift = false
         refreshAutomaticCase()
         buildKeys()
-        // A light tick confirms a touch without making each key feel like a rigid impact.
-        // Легкий імпульс підтверджує дотик без відчуття жорсткого удару на кожній клавіші.
+        // A rigid pulse gives a crisp click; UIKit controls its envelope, not our own timer.
+        // Чіткий імпульс дає різкий клац; його форму визначає UIKit, без власного таймера.
         if #available(iOS 17.5, *) {
-            feedback = UIImpactFeedbackGenerator(style: .light, view: view)
+            feedback = UIImpactFeedbackGenerator(style: .rigid, view: view)
         } else {
-            feedback = UIImpactFeedbackGenerator(style: .light)
+            feedback = UIImpactFeedbackGenerator(style: .rigid)
         }
         feedback?.prepare()
         pollTask?.cancel()
