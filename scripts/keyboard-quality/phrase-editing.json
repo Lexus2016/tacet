@@ -1,0 +1,725 @@
+{
+  "description": "Frozen caret-position contrasts derived before ranking edits; not representative language accuracy. / Зафіксовані контрасти позиції курсора до змін; не загальна точність мови.",
+  "cases": [
+    {
+      "id": "ru-phrase-1-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-1-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Пойду про",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-1-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-2-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Я пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-2-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Я пойду про",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-2-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Я пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-3-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Завтра пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-3-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Завтра пойду про",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-3-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Завтра пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-4-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Пойду на прогу",
+      "accepted": [
+        "прогулку"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-4-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Пойду на про",
+      "accepted": [
+        "прогулку"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-4-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Пойду на прогу",
+      "accepted": [
+        "прогулку"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-5-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Я пойду на прогу",
+      "accepted": [
+        "прогулку"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-5-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Я пойду на про",
+      "accepted": [
+        "прогулку"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-5-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Я пойду на прогу",
+      "accepted": [
+        "прогулку"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-6-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Вернулся с прогу",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-6-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Вернулся с про",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-6-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Вернулся с прогу",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-7-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "После долгой прогу",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-7-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "После долгой про",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-7-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "После долгой прогу",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-8-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Хочу прогу",
+      "accepted": [
+        "прогуляться"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-8-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Хочу про",
+      "accepted": [
+        "прогуляться"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-8-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Хочу прогу",
+      "accepted": [
+        "прогуляться"
+      ],
+      "after": "."
+    },
+    {
+      "id": "ru-phrase-9-following",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Люблю прогу",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "ru-phrase-9-inside",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Люблю про",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "ru-phrase-9-punctuation",
+      "language": "ru",
+      "kind": "phrase-editing",
+      "before": "Люблю прогу",
+      "accepted": [
+        "прогулки"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-10-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Піду прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-10-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Піду про",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-10-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Піду прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-11-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Я піду прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-11-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Я піду про",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-11-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Я піду прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-12-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Завтра піду прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-12-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Завтра піду про",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-12-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Завтра піду прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-13-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Піду на прогу",
+      "accepted": [
+        "прогулянку"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-13-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Піду на про",
+      "accepted": [
+        "прогулянку"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-13-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Піду на прогу",
+      "accepted": [
+        "прогулянку"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-14-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Я піду на прогу",
+      "accepted": [
+        "прогулянку"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-14-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Я піду на про",
+      "accepted": [
+        "прогулянку"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-14-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Я піду на прогу",
+      "accepted": [
+        "прогулянку"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-15-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Повернувся з прогу",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-15-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Повернувся з про",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-15-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Повернувся з прогу",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-16-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Після довгої прогу",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-16-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Після довгої про",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-16-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Після довгої прогу",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-17-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Хочу прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-17-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Хочу про",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-17-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Хочу прогу",
+      "accepted": [
+        "прогулятися"
+      ],
+      "after": "."
+    },
+    {
+      "id": "uk-phrase-18-following",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Люблю прогу",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "uk-phrase-18-inside",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Люблю про",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": "гу завтра"
+    },
+    {
+      "id": "uk-phrase-18-punctuation",
+      "language": "uk",
+      "kind": "phrase-editing",
+      "before": "Люблю прогу",
+      "accepted": [
+        "прогулянки"
+      ],
+      "after": "."
+    },
+    {
+      "id": "en-phrase-19-following",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "He is wal",
+      "accepted": [
+        "walking"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "en-phrase-19-inside",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "He is w",
+      "accepted": [
+        "walking"
+      ],
+      "after": "al завтра"
+    },
+    {
+      "id": "en-phrase-19-punctuation",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "He is wal",
+      "accepted": [
+        "walking"
+      ],
+      "after": "."
+    },
+    {
+      "id": "en-phrase-20-following",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "They are wal",
+      "accepted": [
+        "walking"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "en-phrase-20-inside",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "They are w",
+      "accepted": [
+        "walking"
+      ],
+      "after": "al завтра"
+    },
+    {
+      "id": "en-phrase-20-punctuation",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "They are wal",
+      "accepted": [
+        "walking"
+      ],
+      "after": "."
+    },
+    {
+      "id": "en-phrase-21-following",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "He is wor",
+      "accepted": [
+        "working"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "en-phrase-21-inside",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "He is w",
+      "accepted": [
+        "working"
+      ],
+      "after": "or завтра"
+    },
+    {
+      "id": "en-phrase-21-punctuation",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "He is wor",
+      "accepted": [
+        "working"
+      ],
+      "after": "."
+    },
+    {
+      "id": "en-phrase-22-following",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "They are wor",
+      "accepted": [
+        "working"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "en-phrase-22-inside",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "They are w",
+      "accepted": [
+        "working"
+      ],
+      "after": "or завтра"
+    },
+    {
+      "id": "en-phrase-22-punctuation",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "They are wor",
+      "accepted": [
+        "working"
+      ],
+      "after": "."
+    },
+    {
+      "id": "en-phrase-23-following",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "a long wal",
+      "accepted": [
+        "walk"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "en-phrase-23-inside",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "a long w",
+      "accepted": [
+        "walk"
+      ],
+      "after": "al завтра"
+    },
+    {
+      "id": "en-phrase-23-punctuation",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "a long wal",
+      "accepted": [
+        "walk"
+      ],
+      "after": "."
+    },
+    {
+      "id": "en-phrase-24-following",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "after a long wal",
+      "accepted": [
+        "walk"
+      ],
+      "after": " завтра"
+    },
+    {
+      "id": "en-phrase-24-inside",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "after a long w",
+      "accepted": [
+        "walk"
+      ],
+      "after": "al завтра"
+    },
+    {
+      "id": "en-phrase-24-punctuation",
+      "language": "en",
+      "kind": "phrase-editing",
+      "before": "after a long wal",
+      "accepted": [
+        "walk"
+      ],
+      "after": "."
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "verified_at": "2026-11-29T13:25:14.602803+01:00",
+  "baseline_git_revision": "53988e826005ca1166e81c6b26388eb0ad57e774",
+  "current_version_label": 79,
+  "method_en": "Paired sequential optimized actual actor runs after compiler/test load settled. Sources frozen before compilation, identical max synthetic personal fixture, exact baseline resources from git. Original standard2080query timed loop retained; optional extra900query loop includes KeyboardWord construction, await actor match and Match.choices with cursor inside word. Same extended test harness compiled for both versions.",
+  "method_uk": "Послідовні парні вимірювання фактичного рушія після завершення складань і перевірок. Код зафіксовано до запуску;максимальні тестові особисті дані однакові,ресурси78взято точно з git. Стандартні2080запитів збережено;окремі900запитів включають розбір слова,пошук і видимі підказки з курсором усередині слова.",
+  "source_sha256": {
+    "baseline78": {
+      "KeyboardTyping.swift": "58311e86cbad1646fd284b112c8d60ec759f9db64cf9356e35c6a11ef6286783",
+      "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+      "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+      "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+      "KeyboardSuggestionEngine.swift": "2e1644aca8f7d2116c26552dfc31ce10bd8859626f38f9f4f707b8534064fc7c"
+    },
+    "current79": {
+      "KeyboardTyping.swift": "58311e86cbad1646fd284b112c8d60ec759f9db64cf9356e35c6a11ef6286783",
+      "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+      "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+      "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+      "KeyboardSuggestionEngine.swift": "2baee2aaf44a979ddc10fab41d0919ab83d93cbe5586492b518e0c96f569ebff"
+    }
+  },
+  "resource_sha256": {
+    "baseline78": {
+      "lexicon-en.twlx": {
+        "sha256": "d70d3812d93d2bba91e05271ccec664b0895ef2d28e56cb50a5c28b039022d45",
+        "size": 5078657
+      },
+      "context-en.json": {
+        "sha256": "5871d2c409c18fba00393e1d549d5b518f80eef765338e7fd3fe6fe8b5793f3d",
+        "size": 593539
+      },
+      "lexicon-uk.twlx": {
+        "sha256": "0313855a0360affe75083d0f2848f0fc56b2a7e3c8dd88cabae86ae786ea217f",
+        "size": 5266348
+      },
+      "context-uk.json": {
+        "sha256": "1fda37eb649eb14979e3ae79888998af8f7847bb3dbda3f1d3709ee9439991cf",
+        "size": 794750
+      },
+      "lexicon-ru.twlx": {
+        "sha256": "fc3cb726b168f4a3d1ee60b6f8b877cae8c31797715d9a6d3e23a3bcc41558d9",
+        "size": 5091704
+      },
+      "context-ru.json": {
+        "sha256": "235967469081838bf6a1a548a84b95cfd9a1fe5651ec1f97281773e6ed92f927",
+        "size": 811552
+      },
+      "overrides.json": {
+        "sha256": "01e3a72768b32db0e70146ff5df6fbcd8e9a7b6122af7c9bc64ec6c17a969643",
+        "size": 8393
+      }
+    },
+    "current79": {
+      "lexicon-en.twlx": {
+        "sha256": "d70d3812d93d2bba91e05271ccec664b0895ef2d28e56cb50a5c28b039022d45",
+        "size": 5078657
+      },
+      "context-en.json": {
+        "sha256": "5871d2c409c18fba00393e1d549d5b518f80eef765338e7fd3fe6fe8b5793f3d",
+        "size": 593539
+      },
+      "lexicon-uk.twlx": {
+        "sha256": "0313855a0360affe75083d0f2848f0fc56b2a7e3c8dd88cabae86ae786ea217f",
+        "size": 5266348
+      },
+      "context-uk.json": {
+        "sha256": "1fda37eb649eb14979e3ae79888998af8f7847bb3dbda3f1d3709ee9439991cf",
+        "size": 794750
+      },
+      "lexicon-ru.twlx": {
+        "sha256": "fc3cb726b168f4a3d1ee60b6f8b877cae8c31797715d9a6d3e23a3bcc41558d9",
+        "size": 5091704
+      },
+      "context-ru.json": {
+        "sha256": "235967469081838bf6a1a548a84b95cfd9a1fe5651ec1f97281773e6ed92f927",
+        "size": 811552
+      },
+      "overrides.json": {
+        "sha256": "01e3a72768b32db0e70146ff5df6fbcd8e9a7b6122af7c9bc64ec6c17a969643",
+        "size": 8393
+      }
+    }
+  },
+  "fixtures_identical": true,
+  "resources_identical": true,
+  "current_sources_unchanged_after_run": {
+    "KeyboardTyping.swift": true,
+    "KeyboardLayout.swift": true,
+    "KeyboardLexiconIndex.swift": true,
+    "KeyboardPersonalDictionary.swift": true,
+    "KeyboardSuggestionEngine.swift": true
+  },
+  "current_resources_unchanged_after_run": {
+    "lexicon-en.twlx": true,
+    "context-en.json": true,
+    "lexicon-uk.twlx": true,
+    "context-uk.json": true,
+    "lexicon-ru.twlx": true,
+    "context-ru.json": true,
+    "overrides.json": true
+  },
+  "runs": {
+    "baseline78": {
+      "standard": {
+        "timings_ms": {
+          "count": 2080,
+          "max_ms": 1.281958,
+          "p50_ms": 0.227208,
+          "p95_ms": 1.145958,
+          "p99_ms": 1.213875
+        },
+        "record_choice_cpu_ms": 3.638916,
+        "first_match_after_choice_ms": 0.174958,
+        "fixture": {
+          "contexts_per_language": 128,
+          "learned_per_language": 256,
+          "manual_en": 256,
+          "supplementary": 2000
+        },
+        "warm_storage_calls": {
+          "readSettings": 0,
+          "readLearning": 0,
+          "writeLearning": 0
+        },
+        "en_pack_present": true,
+        "uk_pack_present": true,
+        "summary_path": "/tmp/tacet-final-audit-perf79-baseline78/standard-summary.json"
+      },
+      "caret": {
+        "timings_ms": {
+          "count": 900,
+          "max_ms": 1.448208,
+          "p50_ms": 0.846792,
+          "p95_ms": 0.930792,
+          "p99_ms": 1.0195
+        },
+        "per_case_ms": {
+          "Вернулся с про|гу!": {
+            "count": 300,
+            "max_ms": 1.448208,
+            "p50_ms": 0.83225,
+            "p95_ms": 0.911333,
+            "p99_ms": 1.019834
+          },
+          "Пойду на про|гу!": {
+            "count": 300,
+            "max_ms": 1.120917,
+            "p50_ms": 0.860375,
+            "p95_ms": 0.942417,
+            "p99_ms": 1.013583
+          },
+          "Пойду про|гу!": {
+            "count": 300,
+            "max_ms": 1.098834,
+            "p50_ms": 0.846792,
+            "p95_ms": 0.9295,
+            "p99_ms": 1.00925
+          }
+        },
+        "observations": [
+          {
+            "after": "гу!",
+            "before": "Пойду про",
+            "can_complete": false,
+            "choices": [
+              "прогу",
+              "прошу",
+              "прощу"
+            ],
+            "completions": [
+              "прогуляюсь",
+              "прогуляться",
+              "прогулки"
+            ],
+            "corrections": [
+              "прошу",
+              "прощу",
+              "прозу"
+            ],
+            "label": "Пойду про|гу!",
+            "trailing": "гу",
+            "word": "прогу"
+          },
+          {
+            "after": "гу!",
+            "before": "Пойду на про",
+            "can_complete": false,
+            "choices": [
+              "прогу",
+              "прошу",
+              "прощу"
+            ],
+            "completions": [
+              "прогулку",
+              "прогулки",
+              "прогулка"
+            ],
+            "corrections": [
+              "прошу",
+              "прощу",
+              "прозу"
+            ],
+            "label": "Пойду на про|гу!",
+            "trailing": "гу",
+            "word": "прогу"
+          },
+          {
+            "after": "гу!",
+            "before": "Вернулся с про",
+            "can_complete": false,
+            "choices": [
+              "прогу",
+              "прошу",
+              "прощу"
+            ],
+            "completions": [
+              "прогулки",
+              "прогулку",
+              "прогулка"
+            ],
+            "corrections": [
+              "прошу",
+              "прощу",
+              "прозу"
+            ],
+            "label": "Вернулся с про|гу!",
+            "trailing": "гу",
+            "word": "прогу"
+          }
+        ],
+        "warm_storage_calls": {
+          "readSettings": 0,
+          "readLearning": 0,
+          "writeLearning": 0
+        },
+        "ru_pack_present": true,
+        "summary_path": "/tmp/tacet-final-audit-perf79-baseline78/caret-summary.json"
+      }
+    },
+    "current79": {
+      "standard": {
+        "timings_ms": {
+          "count": 2080,
+          "max_ms": 1.198292,
+          "p50_ms": 0.209375,
+          "p95_ms": 1.107458,
+          "p99_ms": 1.172458
+        },
+        "record_choice_cpu_ms": 3.71825,
+        "first_match_after_choice_ms": 0.188625,
+        "fixture": {
+          "contexts_per_language": 128,
+          "learned_per_language": 256,
+          "manual_en": 256,
+          "supplementary": 2000
+        },
+        "warm_storage_calls": {
+          "readSettings": 0,
+          "readLearning": 0,
+          "writeLearning": 0
+        },
+        "en_pack_present": true,
+        "uk_pack_present": true,
+        "summary_path": "/tmp/tacet-final-audit-perf79-current79/standard-summary.json"
+      },
+      "caret": {
+        "timings_ms": {
+          "count": 900,
+          "max_ms": 1.009916,
+          "p50_ms": 0.838458,
+          "p95_ms": 0.889917,
+          "p99_ms": 0.931917
+        },
+        "per_case_ms": {
+          "Вернулся с про|гу!": {
+            "count": 300,
+            "max_ms": 0.964708,
+            "p50_ms": 0.825875,
+            "p95_ms": 0.876208,
+            "p99_ms": 0.926333
+          },
+          "Пойду на про|гу!": {
+            "count": 300,
+            "max_ms": 1.009916,
+            "p50_ms": 0.857208,
+            "p95_ms": 0.89675,
+            "p99_ms": 0.939875
+          },
+          "Пойду про|гу!": {
+            "count": 300,
+            "max_ms": 0.9355,
+            "p50_ms": 0.83575,
+            "p95_ms": 0.8775,
+            "p99_ms": 0.924584
+          }
+        },
+        "observations": [
+          {
+            "after": "гу!",
+            "before": "Пойду про",
+            "can_complete": false,
+            "choices": [
+              "прогу",
+              "прогуляюсь",
+              "прошу"
+            ],
+            "completions": [
+              "прогуляюсь",
+              "прогуляться",
+              "прогулки"
+            ],
+            "corrections": [
+              "прошу",
+              "прощу",
+              "прозу"
+            ],
+            "label": "Пойду про|гу!",
+            "trailing": "гу",
+            "word": "прогу"
+          },
+          {
+            "after": "гу!",
+            "before": "Пойду на про",
+            "can_complete": false,
+            "choices": [
+              "прогу",
+              "прогулку",
+              "прошу"
+            ],
+            "completions": [
+              "прогулку",
+              "прогулки",
+              "прогулка"
+            ],
+            "corrections": [
+              "прошу",
+              "прощу",
+              "прозу"
+            ],
+            "label": "Пойду на про|гу!",
+            "trailing": "гу",
+            "word": "прогу"
+          },
+          {
+            "after": "гу!",
+            "before": "Вернулся с про",
+            "can_complete": false,
+            "choices": [
+              "прогу",
+              "прогулки",
+              "прошу"
+            ],
+            "completions": [
+              "прогулки",
+              "прогулку",
+              "прогулка"
+            ],
+            "corrections": [
+              "прошу",
+              "прощу",
+              "прозу"
+            ],
+            "label": "Вернулся с про|гу!",
+            "trailing": "гу",
+            "word": "прогу"
+          }
+        ],
+        "warm_storage_calls": {
+          "readSettings": 0,
+          "readLearning": 0,
+          "writeLearning": 0
+        },
+        "ru_pack_present": true,
+        "summary_path": "/tmp/tacet-final-audit-perf79-current79/caret-summary.json"
+      }
+    }
+  },
+  "comparison": {
+    "standard": {
+      "p50_ms": {
+        "baseline78": 0.227208,
+        "current79": 0.209375,
+        "change_percent": -7.848755325516699
+      },
+      "p95_ms": {
+        "baseline78": 1.145958,
+        "current79": 1.107458,
+        "change_percent": -3.359634471769468
+      },
+      "max_ms": {
+        "baseline78": 1.281958,
+        "current79": 1.198292,
+        "change_percent": -6.526422862527481
+      }
+    },
+    "caret": {
+      "p50_ms": {
+        "baseline78": 0.846792,
+        "current79": 0.838458,
+        "change_percent": -0.9841850182807477
+      },
+      "p95_ms": {
+        "baseline78": 0.930792,
+        "current79": 0.889917,
+        "change_percent": -4.391421499110438
+      },
+      "max_ms": {
+        "baseline78": 1.448208,
+        "current79": 1.009916,
+        "change_percent": -30.264437152674194
+      }
+    }
+  },
+  "all_warm_reads_and_writes_zero": true,
+  "p95_target_ms": 3,
+  "p95_target_pass_all_runs": true,
+  "source_manifest_path": "/tmp/tacet-final-audit-perf79-manifest.json",
+  "harness_diff_path": "/tmp/tacet-final-audit-perf79-harness.diff",
+  "interpretation_en": "No material slowdown observed. Both actual-actor and caret-inclusive p95 stay below3ms. One run per version is insufficient for statistical speedup claims.",
+  "interpretation_uk": "Суттєвого уповільнення не виявлено.95-йпроцентиль рушія та повного курсорного шляху нижче3мс. Один прогін кожної версії не доводить статистично значущого прискорення.",
+  "limits_en": [
+    "Native optimized macOS CPU only, not physical iPhone latency.",
+    "Fake DictationBridge includes JSON encode/decode/validation but excludes actual Keychain IPC/I/O,UIKit spell checking,UI frames and touch-to-text.",
+    "Standard interval excludes word construction and final choices; separate caret interval includes both.",
+    "Caret fixture is3short Russian strings repeated300times each,not broad language/long-buffer coverage.",
+    "Original learned fixture provides EN/UK only;RU learned store starts empty in both,while shared2000supplementary and256manual EN settings remain."
+  ],
+  "limits_uk": [
+    "Виміряно обчислення на Mac,не затримку справжнього iPhone.",
+    "Тестовий DictationBridge включає оброблення JSON і перевірки,але виключає справжній Keychain,системну перевірку правопису й інтерфейс.",
+    "Стандартний інтервал виключає розбір слова та остаточний список;окремий курсорний інтервал включає обидва.",
+    "Курсорний набір містить3короткі російські фрази по300повторень,без покриття всіх мов і довгих текстів.",
+    "Вивчені слова початкового набору є лишеEN/UK;RUпочинає без вивчених слів у обох версіях,а спільні2000доповненьі256ручнихENзаписів збережено."
+  ]
+}

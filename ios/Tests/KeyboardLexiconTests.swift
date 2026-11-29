@@ -2,6 +2,40 @@ import XCTest
 @testable import Tacet
 
 final class KeyboardLexiconTests: XCTestCase {
+    func testPhraseCompletionRemainsVisibleWhenEditingWithFollowingText() async throws {
+        let engine = KeyboardCompletionLexicon()
+        for (layout, preceding, prefix, expected) in [
+            (KeyboardLayout.russian, "Пойду ", "прогу", "прогуляюсь"),
+            (.russian, "Пойду на ", "прогу", "прогулку"),
+            (.ukrainian, "Піду ", "прогу", "прогулятися"),
+            (.english, "He is ", "wal", "walking")
+        ] {
+            await engine.prepare(layout)
+            for position in 0...prefix.count {
+                let word = try XCTUnwrap(KeyboardWord(before: preceding + prefix.prefix(position),
+                                                     after: prefix.dropFirst(position) + " tomorrow", selection: nil))
+                let match = await engine.match(for: word, layout: layout)
+                let choices = match.choices(for: word, checkerWords: ["irrelevant"], checkerMisspelled: true)
+                XCTAssertEqual(choices.dropFirst().first, expected)
+                XCTAssertEqual(choices.last, match.corrections.first)
+                XCTAssertEqual(word.replacement(expected), expected)
+            }
+            let selected = try XCTUnwrap(KeyboardWord(before: preceding, after: " tomorrow", selection: prefix))
+            let match = await engine.match(for: selected, layout: layout)
+            XCTAssertEqual(match.choices(for: selected).dropFirst().first, expected)
+        }
+    }
+
+    func testPhraseSlotPreservesShortcutPriorityAndOrdinaryCorrections() throws {
+        let word = try XCTUnwrap(KeyboardWord(before: "Пойду прогу", after: " завтра", selection: nil))
+        let match = KeyboardCompletionLexicon.Match(known: false, completions: ["прогуляюсь", "прогулки"],
+            corrections: ["прошу", "прощу"], preferred: ["My phrase"], contextualCompletion: "прогуляюсь")
+        XCTAssertEqual(match.choices(for: word), ["прогу", "My phrase", "прогуляюсь"])
+        let ordinary = KeyboardCompletionLexicon.Match(known: false, completions: ["прогулки"],
+            corrections: ["прошу", "прощу"])
+        XCTAssertEqual(ordinary.choices(for: word), ["прогу", "прошу", "прощу"])
+    }
+
     func testPhraseFormsDistinguishVerbsFromNounsAndLongerContexts() async throws {
         let engine = KeyboardCompletionLexicon()
         for (layout, before, expected) in [

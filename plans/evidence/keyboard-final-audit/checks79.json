@@ -1,0 +1,14 @@
+{
+  "build": "79",
+  "signed_ios_tests": {
+    "total": 75,
+    "passed": 72,
+    "skipped": 3,
+    "failed": 0,
+    "succeeded": true
+  },
+  "builder_tests": 11,
+  "verified_languages": 11,
+  "verified_pinyin_records": 80000,
+  "engine_sha256": "2baee2aaf44a979ddc10fab41d0919ab83d93cbe5586492b518e0c96f569ebff"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "case": "inside",
+    "draft": "Пойду прогу завтра",
+    "cursor": 8,
+    "selection": 0,
+    "choices": [
+      "«прогу»",
+      "прогуляюсь",
+      "прошу"
+    ],
+    "after": "Пойду прогуляюсь завтра",
+    "following_text_preserved": true,
+    "pass": true
+  },
+  {
+    "case": "following",
+    "draft": "Пойду прогу завтра",
+    "cursor": 11,
+    "selection": 0,
+    "choices": [
+      "«прогу»",
+      "прогуляюсь",
+      "прошу"
+    ],
+    "after": "Пойду прогуляюсь завтра",
+    "following_text_preserved": true,
+    "pass": true
+  },
+  {
+    "case": "selected",
+    "draft": "Пойду прогу завтра",
+    "cursor": 6,
+    "selection": 5,
+    "choices": [
+      "«прогу»",
+      "прогуляюсь",
+      "прошу"
+    ],
+    "after": "Пойду прогуляюсь завтра",
+    "following_text_preserved": true,
+    "pass": true
+  },
+  {
+    "case": "preposition",
+    "draft": "Пойду на прогу завтра",
+    "cursor": 11,
+    "selection": 0,
+    "choices": [
+      "«прогу»",
+      "прогулку",
+      "прошу"
+    ],
+    "after": "Пойду на прогулку завтра",
+    "following_text_preserved": true,
+    "pass": true
+  },
+  {
+    "case": "returning",
+    "draft": "Вернулся с прогу сегодня",
+    "cursor": 13,
+    "selection": 0,
+    "choices": [
+      "«прогу»",
+      "прогулки",
+      "прошу"
+    ],
+    "after": "Вернулся с прогулки сегодня",
+    "following_text_preserved": true,
+    "pass": true
+  }
+]

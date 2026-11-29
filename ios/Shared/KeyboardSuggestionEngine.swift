@@ -7,6 +7,7 @@ actor KeyboardCompletionLexicon {
         let corrections: [String]
         var predictions: [String] = []
         var preferred: [String] = []
+        var contextualCompletion: String?
         var indexed = false
 
         func choices(for word: KeyboardWord, checkerWords: [String] = [], checkerMisspelled: Bool = false) -> [String] {
@@ -15,7 +16,10 @@ actor KeyboardCompletionLexicon {
             // При поверненні до слова виправлення мають перевагу, щоб доповнення не займали обидва місця.
             let revising = !word.canComplete || !word.addsSpace
             let fixes = revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections
-            let alternatives = preferred + (revising ? fixes + completions : completions + fixes)
+            // Reserve one revisiting slot for an explicit phrase match, and keep the other for a fix.
+            // При редагуванні лишаємо одне місце явному фразовому збігу, а друге — виправленню.
+            let contextual = contextualCompletion.map { [$0] } ?? []
+            let alternatives = preferred + (revising ? contextual + fixes + completions : completions + fixes)
             return [word.text] + word.options(alternatives).prefix(2)
         }
     }
@@ -216,7 +220,9 @@ actor KeyboardCompletionLexicon {
             corrected = word.options(local + word.nearby(in: vocabulary.fallback.map(Array.init)))
         }
         return Match(known: known, completions: word.options(manualCompletions + systemCompletions + completions),
-                     corrections: word.options(explicit + corrected), preferred: word.options(explicit), indexed: vocabulary.index != nil)
+                     corrections: word.options(explicit + corrected), preferred: word.options(explicit),
+                     contextualCompletion: completions.first { phraseWeights[KeyboardWord.completionKey($0)] != nil },
+                     indexed: vocabulary.index != nil)
     }
 
     func recordChoice(_ choice: String, after previous: String?, layout: KeyboardLayout) async {

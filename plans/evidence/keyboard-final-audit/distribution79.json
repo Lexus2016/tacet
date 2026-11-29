@@ -1,0 +1,12 @@
+{
+  "build": "79",
+  "version": "1.0",
+  "distribution_signature": true,
+  "app_store_profile": true,
+  "debugging_disabled": true,
+  "device_family": [
+    1
+  ],
+  "ipa_sha256": "d29600d2844941f4c852350738a9c6784691141d4a51620758d5b4f243fd1e29",
+  "archive_export_succeeded": true
+}

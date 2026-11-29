@@ -1,0 +1,14 @@
+{
+  "build": "79",
+  "archive_created": true,
+  "device_family": [
+    1
+  ],
+  "archive_path": "/tmp/tacet-final79.xcarchive",
+  "testflight_uploaded": false,
+  "testflight_group_available": false,
+  "distribution_exported": true,
+  "xcode_warning_did_not_prevent_export": true,
+  "status_en": "Distribution export verified; upload and group availability pending. Browser read access prohibited by environment URL policy.",
+  "status_uk": "Експорт пакета підтверджений; завантаження й доступність групі очікують перевірки. Доступ браузером заборонений правилом середовища."
+}

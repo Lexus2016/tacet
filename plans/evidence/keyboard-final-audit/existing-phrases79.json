@@ -1,0 +1,749 @@
+{
+  "cases_sha256": "839d33f7be3951f7878848f505a079543bd39599ca17bb7767a738a38baf8d3f",
+  "source_sha256": {
+    "KeyboardTyping.swift": "58311e86cbad1646fd284b112c8d60ec759f9db64cf9356e35c6a11ef6286783",
+    "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+    "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+    "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+    "KeyboardSuggestionEngine.swift": "2baee2aaf44a979ddc10fab41d0919ab83d93cbe5586492b518e0c96f569ebff"
+  },
+  "summary": {
+    "all": {
+      "cases": 27,
+      "first": 18,
+      "visible": 20
+    },
+    "corpus-completion": {
+      "cases": 27,
+      "first": 18,
+      "visible": 20
+    },
+    "language-en": {
+      "cases": 15,
+      "first": 12,
+      "visible": 14
+    },
+    "language-uk": {
+      "cases": 12,
+      "first": 6,
+      "visible": 6
+    }
+  },
+  "observations": [
+    {
+      "choices": [
+        "h",
+        "help",
+        "have"
+      ],
+      "completions": [
+        "help",
+        "have",
+        "he"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "help"
+        ],
+        "before": "need h",
+        "id": "en-context-0",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "l",
+        "like",
+        "life"
+      ],
+      "completions": [
+        "like",
+        "life",
+        "last"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "like"
+        ],
+        "before": "would l",
+        "id": "en-context-1",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "b",
+        "been",
+        "be"
+      ],
+      "completions": [
+        "been",
+        "be",
+        "by"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "been"
+        ],
+        "before": "have b",
+        "id": "en-context-2",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "t",
+        "to",
+        "through"
+      ],
+      "completions": [
+        "to",
+        "through",
+        "the"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "to"
+        ],
+        "before": "going t",
+        "id": "en-context-3",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "s",
+        "sure",
+        "so"
+      ],
+      "completions": [
+        "sure",
+        "so",
+        "she"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "sure"
+        ],
+        "before": "make s",
+        "id": "en-context-4",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "c",
+        "care",
+        "can"
+      ],
+      "completions": [
+        "care",
+        "can",
+        "could"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "care"
+        ],
+        "before": "take c",
+        "id": "en-context-5",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "w",
+        "week",
+        "with"
+      ],
+      "completions": [
+        "week",
+        "with",
+        "was"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "week"
+        ],
+        "before": "next w",
+        "id": "en-context-6",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "n",
+        "night",
+        "not"
+      ],
+      "completions": [
+        "night",
+        "not",
+        "no"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "night"
+        ],
+        "before": "last n",
+        "id": "en-context-7",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "n",
+        "now",
+        "not"
+      ],
+      "completions": [
+        "now",
+        "not",
+        "no"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "now"
+        ],
+        "before": "right n",
+        "id": "en-context-8",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "h",
+        "home",
+        "have"
+      ],
+      "completions": [
+        "home",
+        "have",
+        "he"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "home"
+        ],
+        "before": "at h",
+        "id": "en-context-9",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "l",
+        "little",
+        "lot"
+      ],
+      "completions": [
+        "little",
+        "lot",
+        "like"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "lot"
+        ],
+        "before": "a l",
+        "id": "en-context-10",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "c",
+        "can",
+        "could"
+      ],
+      "completions": [
+        "can",
+        "could",
+        "can't"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "course"
+        ],
+        "before": "of c",
+        "id": "en-context-11",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "m",
+        "me",
+        "my"
+      ],
+      "completions": [
+        "me",
+        "my",
+        "more"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "me"
+        ],
+        "before": "let m",
+        "id": "en-context-12",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "u",
+        "us",
+        "up"
+      ],
+      "completions": [
+        "us",
+        "up",
+        "use"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "us"
+        ],
+        "before": "let u",
+        "id": "en-context-13",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "t",
+        "the",
+        "to"
+      ],
+      "completions": [
+        "the",
+        "to",
+        "them"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "to"
+        ],
+        "before": "want t",
+        "id": "en-context-14",
+        "kind": "corpus-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "в",
+        "вересня",
+        "від"
+      ],
+      "completions": [
+        "вересня",
+        "від",
+        "він"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "ввечері"
+        ],
+        "before": "сьогодні в",
+        "id": "uk-context-0",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "в",
+        "від",
+        "він"
+      ],
+      "completions": [
+        "від",
+        "він",
+        "все"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "вранці"
+        ],
+        "before": "завтра в",
+        "id": "uk-context-1",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "д",
+        "до",
+        "для"
+      ],
+      "completions": [
+        "до",
+        "для",
+        "дуже"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "думку"
+        ],
+        "before": "на д",
+        "id": "uk-context-2",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "з",
+        "зв'язку",
+        "за"
+      ],
+      "completions": [
+        "зв'язку",
+        "за",
+        "зі"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "зв'язку"
+        ],
+        "before": "у з",
+        "id": "uk-context-3",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "щ",
+        "що",
+        "щоб"
+      ],
+      "completions": [
+        "що",
+        "щоб",
+        "ще"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "що"
+        ],
+        "before": "тому щ",
+        "id": "uk-context-4",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "я",
+        "як",
+        "які"
+      ],
+      "completions": [
+        "як",
+        "які",
+        "якщо"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "який",
+          "яка",
+          "яке"
+        ],
+        "before": "будь я",
+        "id": "uk-context-5",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "д",
+        "добре",
+        "до"
+      ],
+      "completions": [
+        "добре",
+        "до",
+        "для"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "добре",
+          "дякую"
+        ],
+        "before": "дуже д",
+        "id": "uk-context-6",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "ш",
+        "швидко",
+        "школи"
+      ],
+      "completions": [
+        "швидко",
+        "школи",
+        "шлях"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "швидко"
+        ],
+        "before": "дуже ш",
+        "id": "uk-context-7",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "д",
+        "до",
+        "для"
+      ],
+      "completions": [
+        "до",
+        "для",
+        "дуже"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "добре"
+        ],
+        "before": "все д",
+        "id": "uk-context-8",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "п",
+        "подобається",
+        "про"
+      ],
+      "completions": [
+        "подобається",
+        "про",
+        "по"
+      ],
+      "corrections": [],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "потрібно"
+        ],
+        "before": "мені п",
+        "id": "uk-context-9",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "б",
+        "було",
+        "буде"
+      ],
+      "completions": [
+        "було",
+        "буде",
+        "був"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "було"
+        ],
+        "before": "можна б",
+        "id": "uk-context-10",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "з",
+        "зробити",
+        "за"
+      ],
+      "completions": [
+        "зробити",
+        "за",
+        "знати"
+      ],
+      "corrections": [],
+      "first": true,
+      "indexed": true,
+      "known": true,
+      "test": {
+        "accepted": [
+          "зробити"
+        ],
+        "before": "потрібно з",
+        "id": "uk-context-11",
+        "kind": "corpus-completion",
+        "language": "uk"
+      },
+      "visible": true
+    }
+  ],
+  "changes": {
+    "first": {
+      "improved": [],
+      "regressed": []
+    },
+    "visible": {
+      "improved": [],
+      "regressed": []
+    }
+  }
+}
