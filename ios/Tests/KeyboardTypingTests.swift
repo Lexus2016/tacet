@@ -2,6 +2,21 @@ import XCTest
 @testable import Tacet
 
 final class KeyboardTypingTests: XCTestCase {
+    func testPhraseHistoryIsBoundedAndStopsAtSentenceBoundaries() throws {
+        XCTAssertEqual(KeyboardWord.precedingWords(in: "Я Пойду на "), ["пойду", "на"])
+        XCTAssertEqual(KeyboardWord.precedingWords(in: "пойду. На "), ["на"])
+        XCTAssertEqual(KeyboardWord.precedingWords(in: "пойду\nна "), ["на"])
+        XCTAssertEqual(KeyboardWord.precedingWords(in: "пойду, на "), ["на"])
+        XCTAssertEqual(KeyboardWord.precedingWords(in: "пойду  \tна "), ["пойду", "на"])
+        XCTAssertTrue(KeyboardWord.precedingWords(in: String(repeating: "x", count: 49) + " ").isEmpty)
+        let middle = try XCTUnwrap(KeyboardWord(before: "Пойду на про", after: "гу", selection: nil))
+        XCTAssertEqual(middle.contextWords, ["пойду", "на"])
+        XCTAssertEqual(middle.previous, "на")
+        let selected = try XCTUnwrap(KeyboardWord(before: "Пойду на ", after: "", selection: "прогу"))
+        XCTAssertEqual(selected.contextWords, middle.contextWords)
+        XCTAssertEqual(selected.previous, "на")
+    }
+
     func testSentenceCapitalizationFollowsContext() {
         let mode = KeyboardCapitalization.sentences
         XCTAssertTrue(mode.startsUppercase(after: ""))

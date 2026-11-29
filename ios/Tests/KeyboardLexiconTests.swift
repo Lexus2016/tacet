@@ -2,6 +2,36 @@ import XCTest
 @testable import Tacet
 
 final class KeyboardLexiconTests: XCTestCase {
+    func testPhraseFormsDistinguishVerbsFromNounsAndLongerContexts() async throws {
+        let engine = KeyboardCompletionLexicon()
+        for (layout, before, expected) in [
+            (KeyboardLayout.russian, "Пойду прогу", "прогуляюсь"),
+            (.russian, "Я пойду на прогу", "прогулку"),
+            (.russian, "Вернулся с прогу", "прогулки"),
+            (.russian, "Хочу прогу", "прогуляться"),
+            (.ukrainian, "Піду прогу", "прогулятися"),
+            (.ukrainian, "Піду на прогу", "прогулянку"),
+            (.ukrainian, "Повернувся з прогу", "прогулянки"),
+            (.english, "He is wal", "walking"), (.english, "a long wal", "walk")
+        ] {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
+            let result = await engine.match(for: word, layout: layout)
+            XCTAssertEqual(result.choices(for: word).dropFirst().first, expected, before)
+        }
+        await engine.prepare(.russian)
+        let unhinted = try XCTUnwrap(KeyboardWord(before: "прогу", after: "", selection: nil))
+        let boundary = try XCTUnwrap(KeyboardWord(before: "Пойду. прогу", after: "", selection: nil))
+        let plain = await engine.match(for: unhinted, layout: .russian)
+        let stopped = await engine.match(for: boundary, layout: .russian)
+        XCTAssertEqual(plain.completions, stopped.completions)
+        let known = try XCTUnwrap(KeyboardWord(before: "Пойду прогулки", after: "", selection: nil))
+        let protected = await engine.match(for: known, layout: .russian)
+        XCTAssertTrue(protected.known)
+        XCTAssertTrue(protected.corrections.isEmpty)
+        XCTAssertEqual(protected.choices(for: known).first, "прогулки")
+    }
+
     private func index(_ layout: KeyboardLayout) throws -> KeyboardLexiconIndex {
         try KeyboardLexiconIndex(url: XCTUnwrap(KeyboardLexiconIndex.bundledURL(for: layout)))
     }

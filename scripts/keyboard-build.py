@@ -64,6 +64,50 @@ def ensure(condition: bool, message: str):
         raise ValueError(message)
 
 
+def validate_phrase_hints(seeds: dict):
+    """Bound authored phrase data. / Обмежити власні підказки фраз."""
+    for code, language in seeds.items():
+        phrases = language.get("phrases", {})
+        ensure(code in LANGUAGES and isinstance(phrases, dict) and len(phrases) <= 256,
+               "Invalid phrase table / Хибна таблиця фраз")
+        for phrase, words in phrases.items():
+            parts = phrase.split(" ")
+            ensure(1 <= len(parts) <= 2 and all(valid_word(word) for word in parts)
+                   and phrase == normalized(phrase), "Invalid phrase context / Хибний контекст фрази")
+            ensure(isinstance(words, list) and 1 <= len(words) <= 8
+                   and all(isinstance(word, str) and valid_word(word) and word == normalized(word) for word in words)
+                   and len(set(words)) == len(words), "Invalid phrase candidates / Хибні варіанти фрази")
+
+
+def validate_phrase_vocabulary(seeds: dict):
+    """Reject hints the shipped runtime would silently drop. / Відхилити підказки, які рушій непомітно відкине."""
+    for code, language in seeds.items():
+        wanted = {word.encode() for words in language.get("phrases", {}).values() for word in words}
+        if not wanted:
+            continue
+        path = OUT / f"lexicon-{code}.twlx"
+        ensure(path.is_file(), f"Build base pack first / Спершу зберіть базовий пакет: {code}")
+        data = path.read_bytes()
+        validate_pack(data)
+        _, terms, _, records, strings, _ = struct.unpack_from("<6I", data, 8)
+        for index in range(terms):
+            offset, length, _ = struct.unpack_from("<3I", data, records + index * 12)
+            wanted.discard(data[strings + offset:strings + offset + length])
+            if not wanted:
+                break
+        ensure(not wanted, f"Phrase words missing from pack / Слів фрази немає у пакеті: {code}: "
+               + ", ".join(word.decode() for word in sorted(wanted)))
+
+
+def write_overrides(seeds: dict, manifest: dict):
+    validate_phrase_hints(seeds)
+    validate_phrase_vocabulary(seeds)
+    path = OUT / "overrides.json"
+    write_json(path, seeds)
+    manifest["overrides"] = {"file": path.name, "sha256": digest(path.read_bytes())}
+    manifest.setdefault("builder", {})["seed_sha256"] = digest((ROOT / "scripts/keyboard-seeds.json").read_bytes())
+
+
 def raw_url(repo: str, path: str) -> str:
     return f"https://raw.githubusercontent.com/{repo}/{REVISIONS[repo]}/{path}"
 
@@ -450,11 +494,30 @@ def main():
     parser.add_argument("--corpus-dir", type=Path)
     parser.add_argument("--without-corpora", action="store_true")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--overrides-only", action="store_true")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     manifest_path = OUT / "manifest.json"
+    if args.overrides_only:
+        ensure(not (args.check or args.pinyin or args.pinyin_only), "Conflicting build modes / Несумісні режими")
+        manifest = json.loads(manifest_path.read_text())
+        ensure(manifest.get("languages"), "Build base packs first / Спершу зберіть базові пакети")
+        seeds = json.loads((ROOT / "scripts/keyboard-seeds.json").read_text())
+        write_overrides(seeds, manifest)
+        write_json(manifest_path, manifest)
+        print(json.dumps({"updated_overrides": True, "phrase_contexts": sum(len(x.get("phrases", {})) for x in seeds.values())}))
+        return
     if args.check:
         manifest = json.loads(manifest_path.read_text())
+        seeds = json.loads((ROOT / "scripts/keyboard-seeds.json").read_text())
+        validate_phrase_hints(seeds)
+        validate_phrase_vocabulary(seeds)
+        overrides = (OUT / "overrides.json").read_bytes()
+        ensure(json.loads(overrides) == seeds, "Overrides differ from seeds / Підказки відрізняються від джерела")
+        ensure(digest((ROOT / "scripts/keyboard-seeds.json").read_bytes()) == manifest["builder"]["seed_sha256"],
+               "Seed checksum mismatch / Змінилася контрольна сума джерела")
+        if "overrides" in manifest:
+            ensure(digest(overrides) == manifest["overrides"]["sha256"], "Overrides checksum mismatch / Змінилися підказки")
         for code, expected in manifest["languages"].items():
             actual = validate_pack((OUT / expected["file"]).read_bytes())
             ensure(all(actual[key] == expected[key] for key in actual), f"Pack checksum/metadata mismatch / Змінився пакет: {code}")
@@ -497,8 +560,8 @@ def main():
             write_json(manifest_path, manifest)
         if args.pinyin or args.pinyin_only:
             manifest["pinyin"] = build_pinyin(sources)
-        write_json(OUT / "overrides.json", seeds)
         manifest["builder"] = {"version": 1, "wordfreq": "3.1.1", "seed_sha256": digest((ROOT / "scripts/keyboard-seeds.json").read_bytes()), "limit": args.limit}
+        write_overrides(seeds, manifest)
         manifest["sources"] = sources.lock
         write_json(manifest_path, manifest)
     finally:

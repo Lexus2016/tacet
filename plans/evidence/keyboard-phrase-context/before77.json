@@ -1,0 +1,759 @@
+{
+  "cases_sha256": "3f25d0f69c642f813954c68239e4296a1fae0f753ff0eedb8216717fec0d4361",
+  "source_sha256": {
+    "KeyboardTyping.swift": "1eea85759a6397a43cf5f73b518da4dc458a962beba3a44b3e90fc5c861af646",
+    "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+    "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+    "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+    "KeyboardSuggestionEngine.swift": "622ae16281c5163910925d50969b319a57d74bd959181b6bbd0b3cef093d724f"
+  },
+  "summary": {
+    "all": {
+      "cases": 24,
+      "first": 8,
+      "visible": 10
+    },
+    "phrase-completion": {
+      "cases": 24,
+      "first": 8,
+      "visible": 10
+    },
+    "language-en": {
+      "cases": 6,
+      "first": 2,
+      "visible": 2
+    },
+    "language-uk": {
+      "cases": 9,
+      "first": 3,
+      "visible": 3
+    },
+    "language-ru": {
+      "cases": 9,
+      "first": 3,
+      "visible": 5
+    }
+  },
+  "observations": [
+    {
+      "choices": [
+        "wal",
+        "walk",
+        "wall"
+      ],
+      "completions": [
+        "walk",
+        "wall",
+        "walking"
+      ],
+      "corrections": [
+        "was",
+        "way",
+        "war"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "walking"
+        ],
+        "before": "He is wal",
+        "id": "en-phrase-19",
+        "kind": "phrase-completion",
+        "language": "en"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "wal",
+        "walk",
+        "wall"
+      ],
+      "completions": [
+        "walk",
+        "wall",
+        "walking"
+      ],
+      "corrections": [
+        "was",
+        "way",
+        "war"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "walking"
+        ],
+        "before": "They are wal",
+        "id": "en-phrase-20",
+        "kind": "phrase-completion",
+        "language": "en"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "wor",
+        "work",
+        "world"
+      ],
+      "completions": [
+        "work",
+        "world",
+        "working"
+      ],
+      "corrections": [
+        "for",
+        "or",
+        "work"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "working"
+        ],
+        "before": "He is wor",
+        "id": "en-phrase-21",
+        "kind": "phrase-completion",
+        "language": "en"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "wor",
+        "work",
+        "world"
+      ],
+      "completions": [
+        "work",
+        "world",
+        "working"
+      ],
+      "corrections": [
+        "for",
+        "or",
+        "work"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "working"
+        ],
+        "before": "They are wor",
+        "id": "en-phrase-22",
+        "kind": "phrase-completion",
+        "language": "en"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "wal",
+        "walk",
+        "wall"
+      ],
+      "completions": [
+        "walk",
+        "wall",
+        "walking"
+      ],
+      "corrections": [
+        "way",
+        "was",
+        "war"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "walk"
+        ],
+        "before": "a long wal",
+        "id": "en-phrase-23",
+        "kind": "phrase-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "wal",
+        "walk",
+        "wall"
+      ],
+      "completions": [
+        "walk",
+        "wall",
+        "walking"
+      ],
+      "corrections": [
+        "way",
+        "was",
+        "war"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "walk"
+        ],
+        "before": "after a long wal",
+        "id": "en-phrase-24",
+        "kind": "phrase-completion",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулятися"
+        ],
+        "before": "Піду прогу",
+        "id": "uk-phrase-10",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулятися"
+        ],
+        "before": "Я піду прогу",
+        "id": "uk-phrase-11",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулятися"
+        ],
+        "before": "Завтра піду прогу",
+        "id": "uk-phrase-12",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулянку"
+        ],
+        "before": "Піду на прогу",
+        "id": "uk-phrase-13",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулянку"
+        ],
+        "before": "Я піду на прогу",
+        "id": "uk-phrase-14",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулянки"
+        ],
+        "before": "Повернувся з прогу",
+        "id": "uk-phrase-15",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулянки"
+        ],
+        "before": "Після довгої прогу",
+        "id": "uk-phrase-16",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулятися"
+        ],
+        "before": "Хочу прогу",
+        "id": "uk-phrase-17",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулянки",
+        "прогулянка"
+      ],
+      "completions": [
+        "прогулянки",
+        "прогулянка",
+        "прогулянку"
+      ],
+      "corrections": [
+        "прошу",
+        "рогу",
+        "прощу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулянки"
+        ],
+        "before": "Люблю прогу",
+        "id": "uk-phrase-18",
+        "kind": "phrase-completion",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогуляюсь"
+        ],
+        "before": "Пойду прогу",
+        "id": "ru-phrase-1",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогуляюсь"
+        ],
+        "before": "Я пойду прогу",
+        "id": "ru-phrase-2",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогуляюсь"
+        ],
+        "before": "Завтра пойду прогу",
+        "id": "ru-phrase-3",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулку"
+        ],
+        "before": "Пойду на прогу",
+        "id": "ru-phrase-4",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулку"
+        ],
+        "before": "Я пойду на прогу",
+        "id": "ru-phrase-5",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулки"
+        ],
+        "before": "Вернулся с прогу",
+        "id": "ru-phrase-6",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулки"
+        ],
+        "before": "После долгой прогу",
+        "id": "ru-phrase-7",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": false,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогуляться"
+        ],
+        "before": "Хочу прогу",
+        "id": "ru-phrase-8",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": false
+    },
+    {
+      "choices": [
+        "прогу",
+        "прогулки",
+        "прогулку"
+      ],
+      "completions": [
+        "прогулки",
+        "прогулку",
+        "прогулка"
+      ],
+      "corrections": [
+        "прошу",
+        "прощу",
+        "прозу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "прогулки"
+        ],
+        "before": "Люблю прогу",
+        "id": "ru-phrase-9",
+        "kind": "phrase-completion",
+        "language": "ru"
+      },
+      "visible": true
+    }
+  ]
+}

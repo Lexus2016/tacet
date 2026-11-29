@@ -1,0 +1,221 @@
+{
+  "description": "User-reported continuation with contrastive forms; authored phrase coverage, not general grammar accuracy. / Приклад користувача й контрастні форми; перевірка фраз, не загальна граматична точність.",
+  "cases": [
+    {
+      "id": "ru-phrase-1",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ]
+    },
+    {
+      "id": "ru-phrase-2",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Я пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ]
+    },
+    {
+      "id": "ru-phrase-3",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Завтра пойду прогу",
+      "accepted": [
+        "прогуляюсь"
+      ]
+    },
+    {
+      "id": "ru-phrase-4",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Пойду на прогу",
+      "accepted": [
+        "прогулку"
+      ]
+    },
+    {
+      "id": "ru-phrase-5",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Я пойду на прогу",
+      "accepted": [
+        "прогулку"
+      ]
+    },
+    {
+      "id": "ru-phrase-6",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Вернулся с прогу",
+      "accepted": [
+        "прогулки"
+      ]
+    },
+    {
+      "id": "ru-phrase-7",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "После долгой прогу",
+      "accepted": [
+        "прогулки"
+      ]
+    },
+    {
+      "id": "ru-phrase-8",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Хочу прогу",
+      "accepted": [
+        "прогуляться"
+      ]
+    },
+    {
+      "id": "ru-phrase-9",
+      "language": "ru",
+      "kind": "phrase-completion",
+      "before": "Люблю прогу",
+      "accepted": [
+        "прогулки"
+      ]
+    },
+    {
+      "id": "uk-phrase-10",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Піду прогу",
+      "accepted": [
+        "прогулятися"
+      ]
+    },
+    {
+      "id": "uk-phrase-11",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Я піду прогу",
+      "accepted": [
+        "прогулятися"
+      ]
+    },
+    {
+      "id": "uk-phrase-12",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Завтра піду прогу",
+      "accepted": [
+        "прогулятися"
+      ]
+    },
+    {
+      "id": "uk-phrase-13",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Піду на прогу",
+      "accepted": [
+        "прогулянку"
+      ]
+    },
+    {
+      "id": "uk-phrase-14",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Я піду на прогу",
+      "accepted": [
+        "прогулянку"
+      ]
+    },
+    {
+      "id": "uk-phrase-15",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Повернувся з прогу",
+      "accepted": [
+        "прогулянки"
+      ]
+    },
+    {
+      "id": "uk-phrase-16",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Після довгої прогу",
+      "accepted": [
+        "прогулянки"
+      ]
+    },
+    {
+      "id": "uk-phrase-17",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Хочу прогу",
+      "accepted": [
+        "прогулятися"
+      ]
+    },
+    {
+      "id": "uk-phrase-18",
+      "language": "uk",
+      "kind": "phrase-completion",
+      "before": "Люблю прогу",
+      "accepted": [
+        "прогулянки"
+      ]
+    },
+    {
+      "id": "en-phrase-19",
+      "language": "en",
+      "kind": "phrase-completion",
+      "before": "He is wal",
+      "accepted": [
+        "walking"
+      ]
+    },
+    {
+      "id": "en-phrase-20",
+      "language": "en",
+      "kind": "phrase-completion",
+      "before": "They are wal",
+      "accepted": [
+        "walking"
+      ]
+    },
+    {
+      "id": "en-phrase-21",
+      "language": "en",
+      "kind": "phrase-completion",
+      "before": "He is wor",
+      "accepted": [
+        "working"
+      ]
+    },
+    {
+      "id": "en-phrase-22",
+      "language": "en",
+      "kind": "phrase-completion",
+      "before": "They are wor",
+      "accepted": [
+        "working"
+      ]
+    },
+    {
+      "id": "en-phrase-23",
+      "language": "en",
+      "kind": "phrase-completion",
+      "before": "a long wal",
+      "accepted": [
+        "walk"
+      ]
+    },
+    {
+      "id": "en-phrase-24",
+      "language": "en",
+      "kind": "phrase-completion",
+      "before": "after a long wal",
+      "accepted": [
+        "walk"
+      ]
+    }
+  ]
+}

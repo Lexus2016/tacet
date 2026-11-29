@@ -72,6 +72,7 @@ struct KeyboardWord: Equatable, Sendable {
     let selected: Bool
     let trailing: String
     let previous: String?
+    let contextWords: [String]
 
     init?(before: String?, after: String?, selection: String?) {
         if let selection, !selection.isEmpty {
@@ -84,6 +85,7 @@ struct KeyboardWord: Equatable, Sendable {
             trailing = ""
             addsSpace = false
             previous = Self.precedingWord(in: before ?? "")
+            contextWords = Self.precedingWords(in: before ?? "")
             return
         }
         let reversed = (before ?? "").reversed().prefix(49).prefix(while: Self.isWordCharacter)
@@ -94,6 +96,7 @@ struct KeyboardWord: Equatable, Sendable {
         let word = left + trailing
         let preceding = String((before ?? "").dropLast(reversed.count))
         previous = Self.precedingWord(in: preceding)
+        contextWords = Self.precedingWords(in: preceding)
         if word.isEmpty {
             guard before?.last?.isWhitespace == true, previous != nil,
                   after?.first.map(Self.isWordCharacter) != true else { return nil }
@@ -128,6 +131,24 @@ struct KeyboardWord: Equatable, Sendable {
         guard let last = end.first, last.isLetter || last == "'" || last == "’" || last == "ʼ" else { return nil }
         let word = String(end.prefix(48).prefix(while: Self.isWordCharacter).reversed())
         return word.isEmpty ? nil : completionKey(word)
+    }
+
+    // Ephemeral two-word context stops at punctuation/newlines; only the last word is learned.
+    // Тимчасовий контекст двох слів зупиняється на пунктуації/новому рядку; навчання зберігає лише останнє слово.
+    static func precedingWords(in text: String) -> [String] {
+        var remaining = text.suffix(160)
+        var words: [String] = []
+        for _ in 0..<2 {
+            while remaining.last == " " || remaining.last == "\t" { remaining.removeLast() }
+            guard remaining.last?.isLetter == true else { break }
+            let reversed = remaining.reversed().prefix(49).prefix(while: isWordCharacter)
+            guard !reversed.isEmpty, reversed.count < 49 else { break }
+            let word = String(reversed.reversed())
+            guard word.first?.isLetter == true else { break }
+            words.append(completionKey(word))
+            remaining = remaining.dropLast(word.count)
+        }
+        return Array(words.reversed())
     }
 
     func matchingCase(_ candidate: String) -> String {

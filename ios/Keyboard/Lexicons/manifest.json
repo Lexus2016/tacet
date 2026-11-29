@@ -1,7 +1,7 @@
 {
   "builder": {
     "limit": 75000,
-    "seed_sha256": "bc365f29190cb272400b1e108b45a7a636cc184bcc7a98f0c1b8cdcd762e6e0c",
+    "seed_sha256": "94f8ecaf01a86963bcbe6ccf876bfcdf41cc3e44e451d9749f475b42d7f0a9c4",
     "version": 1,
     "wordfreq": "3.1.1"
   },
@@ -349,6 +349,10 @@
       ],
       "terms": 75082
     }
+  },
+  "overrides": {
+    "file": "overrides.json",
+    "sha256": "01e3a72768b32db0e70146ff5df6fbcd8e9a7b6122af7c9bc64ec6c17a969643"
   },
   "pinyin": {
     "baseline_sha256": "f318b65b9837e5a57954944776c938aae98e4a7645a26a41d56c031c1de7d9d2",

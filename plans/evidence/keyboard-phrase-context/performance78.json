@@ -1,0 +1,173 @@
+{
+  "baseline_git_revision": "9ac386211a7ba664a3bb697848aff75d8db4f406",
+  "comparison": {
+    "standard_warm_p95_ms": {
+      "baseline77": 1.1425,
+      "current78": 1.167917,
+      "change_percent": 2.2246827133479252
+    },
+    "standard_warm_max_ms": {
+      "baseline77": 1.827875,
+      "current78": 1.922417,
+      "change_percent": 5.17223551938728
+    },
+    "record_choice_cpu_ms": {
+      "baseline77": 4.238125,
+      "current78": 3.85525,
+      "change_percent": -9.034065772010036
+    },
+    "next_match_ms": {
+      "baseline77": 0.222625,
+      "current78": 0.20325,
+      "change_percent": -8.702975856260531
+    },
+    "ru_parser_match_p95_ms": {
+      "baseline77": 1.010625,
+      "current78": 0.949125,
+      "change_percent": -6.085343228200379
+    },
+    "ru_parser_match_max_ms": {
+      "baseline77": 1.575792,
+      "current78": 1.074042,
+      "change_percent": -31.841131316823546
+    }
+  },
+  "standard_timed_queries_per_version": 2080,
+  "ru_parser_timed_queries_per_version": 900,
+  "warm_storage_calls": {
+    "baseline77": {
+      "standard": {
+        "readLearning": 0,
+        "readSettings": 0
+      },
+      "ru": {
+        "readLearning": 0,
+        "readSettings": 0
+      }
+    },
+    "current78": {
+      "standard": {
+        "readLearning": 0,
+        "readSettings": 0
+      },
+      "ru": {
+        "readLearning": 0,
+        "readSettings": 0
+      }
+    }
+  },
+  "target_p95_ms": 3,
+  "target_pass_both_standard_and_parser": true,
+  "source_sha256": {
+    "baseline77": {
+      "KeyboardTyping.swift": "1eea85759a6397a43cf5f73b518da4dc458a962beba3a44b3e90fc5c861af646",
+      "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+      "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+      "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+      "KeyboardSuggestionEngine.swift": "622ae16281c5163910925d50969b319a57d74bd959181b6bbd0b3cef093d724f"
+    },
+    "current78": {
+      "KeyboardTyping.swift": "58311e86cbad1646fd284b112c8d60ec759f9db64cf9356e35c6a11ef6286783",
+      "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+      "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+      "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+      "KeyboardSuggestionEngine.swift": "2e1644aca8f7d2116c26552dfc31ce10bd8859626f38f9f4f707b8534064fc7c"
+    }
+  },
+  "source_and_resources_reverified": true,
+  "baseline_resources_exact_from_git": true,
+  "changed_resources_between_versions": [
+    "overrides.json"
+  ],
+  "ru_observations": {
+    "baseline77": [
+      {
+        "before": "Пойду прогу",
+        "completions": [
+          "прогулки",
+          "прогулку",
+          "прогулка"
+        ],
+        "corrections": [
+          "прошу",
+          "прощу",
+          "прозу"
+        ],
+        "preferred": []
+      },
+      {
+        "before": "Пойду на прогу",
+        "completions": [
+          "прогулки",
+          "прогулку",
+          "прогулка"
+        ],
+        "corrections": [
+          "прошу",
+          "прощу",
+          "прозу"
+        ],
+        "preferred": []
+      },
+      {
+        "before": "Вернулся с прогу",
+        "completions": [
+          "прогулки",
+          "прогулку",
+          "прогулка"
+        ],
+        "corrections": [
+          "прошу",
+          "прощу",
+          "прозу"
+        ],
+        "preferred": []
+      }
+    ],
+    "current78": [
+      {
+        "before": "Пойду прогу",
+        "completions": [
+          "прогуляюсь",
+          "прогуляться",
+          "прогулки"
+        ],
+        "corrections": [
+          "прошу",
+          "прощу",
+          "прозу"
+        ],
+        "preferred": []
+      },
+      {
+        "before": "Пойду на прогу",
+        "completions": [
+          "прогулку",
+          "прогулки",
+          "прогулка"
+        ],
+        "corrections": [
+          "прошу",
+          "прощу",
+          "прозу"
+        ],
+        "preferred": []
+      },
+      {
+        "before": "Вернулся с прогу",
+        "completions": [
+          "прогулки",
+          "прогулку",
+          "прогулка"
+        ],
+        "corrections": [
+          "прошу",
+          "прощу",
+          "прозу"
+        ],
+        "preferred": []
+      }
+    ]
+  },
+  "limits": "One sequential run per version; optimized native macOS actual actor with fake JSON/validation bridge, no real Keychain/UI/iPhone latency. Standard intervals exclude KeyboardWord construction; separate900RU intervals include construction+await match for3short strings,300repetitions each. RU learned storage starts empty because original fixture supplies learned words only for EN/UK; shared2k supplementary+256manual EN preserved. Original standard benchmark body unchanged; extra conditional RU branch/harness function is outside all standard intervals. No statistical significance claim."
+}

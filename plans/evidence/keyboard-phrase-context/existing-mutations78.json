@@ -1,0 +1,2411 @@
+{
+  "cases_sha256": "af80e01cd7a6d7b9ebd588b0a8da9cfe93269d73096a3d94697bc8c6a21c424f",
+  "source_sha256": {
+    "KeyboardTyping.swift": "58311e86cbad1646fd284b112c8d60ec759f9db64cf9356e35c6a11ef6286783",
+    "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+    "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+    "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+    "KeyboardSuggestionEngine.swift": "2e1644aca8f7d2116c26552dfc31ce10bd8859626f38f9f4f707b8534064fc7c"
+  },
+  "summary": {
+    "all": {
+      "cases": 90,
+      "first": 90,
+      "visible": 90
+    },
+    "synthetic-correction": {
+      "cases": 90,
+      "first": 90,
+      "visible": 90
+    },
+    "language-en": {
+      "cases": 45,
+      "first": 45,
+      "visible": 45
+    },
+    "language-uk": {
+      "cases": 45,
+      "first": 45,
+      "visible": 45
+    }
+  },
+  "observations": [
+    {
+      "choices": [
+        "meetting",
+        "meeting",
+        "getting"
+      ],
+      "completions": [],
+      "corrections": [
+        "meeting",
+        "getting",
+        "setting"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "meeting"
+        ],
+        "after": " next.",
+        "before": "meetting",
+        "id": "en-meeting-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "meeing",
+        "meeting",
+        "seeing"
+      ],
+      "completions": [],
+      "corrections": [
+        "meeting",
+        "seeing",
+        "peeing"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "meeting"
+        ],
+        "after": " next.",
+        "before": "meeing",
+        "id": "en-meeting-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "meeitng",
+        "meeting",
+        "seeing"
+      ],
+      "completions": [],
+      "corrections": [
+        "meeting",
+        "seeing",
+        "meetings"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "meeting"
+        ],
+        "after": " next.",
+        "before": "meeitng",
+        "id": "en-meeting-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "beauttiful",
+        "beautiful"
+      ],
+      "completions": [],
+      "corrections": [
+        "beautiful"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "beautiful"
+        ],
+        "after": " next.",
+        "before": "beauttiful",
+        "id": "en-beautiful-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "beauiful",
+        "beautiful"
+      ],
+      "completions": [],
+      "corrections": [
+        "beautiful"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "beautiful"
+        ],
+        "after": " next.",
+        "before": "beauiful",
+        "id": "en-beautiful-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "beauitful",
+        "beautiful"
+      ],
+      "completions": [],
+      "corrections": [
+        "beautiful"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "beautiful"
+        ],
+        "after": " next.",
+        "before": "beauitful",
+        "id": "en-beautiful-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "imporrtant",
+        "important"
+      ],
+      "completions": [],
+      "corrections": [
+        "important"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "important"
+        ],
+        "after": " next.",
+        "before": "imporrtant",
+        "id": "en-important-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "impotant",
+        "important",
+        "impotent"
+      ],
+      "completions": [],
+      "corrections": [
+        "important",
+        "impotent",
+        "implant"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "important"
+        ],
+        "after": " next.",
+        "before": "impotant",
+        "id": "en-important-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "impotrant",
+        "important",
+        "impotent"
+      ],
+      "completions": [],
+      "corrections": [
+        "important",
+        "impotent"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "important"
+        ],
+        "after": " next.",
+        "before": "impotrant",
+        "id": "en-important-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "compuuter",
+        "computer",
+        "computers"
+      ],
+      "completions": [],
+      "corrections": [
+        "computer",
+        "computers",
+        "commuter"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "computer"
+        ],
+        "after": " next.",
+        "before": "compuuter",
+        "id": "en-computer-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "compter",
+        "computer",
+        "copter"
+      ],
+      "completions": [],
+      "corrections": [
+        "computer",
+        "copter",
+        "complex"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "computer"
+        ],
+        "after": " next.",
+        "before": "compter",
+        "id": "en-computer-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "comptuer",
+        "computer",
+        "computers"
+      ],
+      "completions": [],
+      "corrections": [
+        "computer",
+        "computers",
+        "composer"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "computer"
+        ],
+        "after": " next.",
+        "before": "comptuer",
+        "id": "en-computer-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "informmation",
+        "information",
+        "inflammation"
+      ],
+      "completions": [],
+      "corrections": [
+        "information",
+        "inflammation"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "information"
+        ],
+        "after": " next.",
+        "before": "informmation",
+        "id": "en-information-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "inforation",
+        "information",
+        "innovation"
+      ],
+      "completions": [],
+      "corrections": [
+        "information",
+        "innovation",
+        "inflation"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "information"
+        ],
+        "after": " next.",
+        "before": "inforation",
+        "id": "en-information-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "inforamtion",
+        "information",
+        "infraction"
+      ],
+      "completions": [],
+      "corrections": [
+        "information",
+        "infraction"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "information"
+        ],
+        "after": " next.",
+        "before": "inforamtion",
+        "id": "en-information-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "addrress",
+        "address"
+      ],
+      "completions": [],
+      "corrections": [
+        "address"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "address"
+        ],
+        "after": " next.",
+        "before": "addrress",
+        "id": "en-address-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "addess",
+        "address",
+        "adders"
+      ],
+      "completions": [],
+      "corrections": [
+        "address",
+        "adders",
+        "added"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "address"
+        ],
+        "after": " next.",
+        "before": "addess",
+        "id": "en-address-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "adderss",
+        "address",
+        "adders"
+      ],
+      "completions": [],
+      "corrections": [
+        "address",
+        "adders",
+        "adverse"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "address"
+        ],
+        "after": " next.",
+        "before": "adderss",
+        "id": "en-address-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "availlable",
+        "available"
+      ],
+      "completions": [],
+      "corrections": [
+        "available"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "available"
+        ],
+        "after": " next.",
+        "before": "availlable",
+        "id": "en-available-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "avaiable",
+        "available",
+        "variable"
+      ],
+      "completions": [],
+      "corrections": [
+        "available",
+        "variable",
+        "viable"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "available"
+        ],
+        "after": " next.",
+        "before": "avaiable",
+        "id": "en-available-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "avaialble",
+        "available"
+      ],
+      "completions": [],
+      "corrections": [
+        "available"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "available"
+        ],
+        "after": " next.",
+        "before": "avaialble",
+        "id": "en-available-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "diffeerent",
+        "different"
+      ],
+      "completions": [],
+      "corrections": [
+        "different"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "different"
+        ],
+        "after": " next.",
+        "before": "diffeerent",
+        "id": "en-different-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "diffrent",
+        "different",
+        "diffident"
+      ],
+      "completions": [],
+      "corrections": [
+        "different",
+        "diffident"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "different"
+        ],
+        "after": " next.",
+        "before": "diffrent",
+        "id": "en-different-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "diffreent",
+        "different",
+        "diffident"
+      ],
+      "completions": [],
+      "corrections": [
+        "different",
+        "diffident"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "different"
+        ],
+        "after": " next.",
+        "before": "diffreent",
+        "id": "en-different-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "businness",
+        "business",
+        "guinness"
+      ],
+      "completions": [],
+      "corrections": [
+        "business",
+        "guinness",
+        "busyness"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "business"
+        ],
+        "after": " next.",
+        "before": "businness",
+        "id": "en-business-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "busiess",
+        "business",
+        "busiest"
+      ],
+      "completions": [],
+      "corrections": [
+        "business",
+        "busiest",
+        "busies"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "business"
+        ],
+        "after": " next.",
+        "before": "busiess",
+        "id": "en-business-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "busienss",
+        "business",
+        "busiest"
+      ],
+      "completions": [],
+      "corrections": [
+        "business",
+        "busiest",
+        "busyness"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "business"
+        ],
+        "after": " next.",
+        "before": "busienss",
+        "id": "en-business-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "appoinntment",
+        "appointment",
+        "appointments"
+      ],
+      "completions": [],
+      "corrections": [
+        "appointment",
+        "appointments"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "appointment"
+        ],
+        "after": " next.",
+        "before": "appoinntment",
+        "id": "en-appointment-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "appoitment",
+        "appointment",
+        "appointments"
+      ],
+      "completions": [],
+      "corrections": [
+        "appointment",
+        "appointments"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "appointment"
+        ],
+        "after": " next.",
+        "before": "appoitment",
+        "id": "en-appointment-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "appoitnment",
+        "appointment",
+        "appointments"
+      ],
+      "completions": [],
+      "corrections": [
+        "appointment",
+        "appointments"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "appointment"
+        ],
+        "after": " next.",
+        "before": "appoitnment",
+        "id": "en-appointment-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "messsage",
+        "message",
+        "messages"
+      ],
+      "completions": [],
+      "corrections": [
+        "message",
+        "messages",
+        "massage"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "message"
+        ],
+        "after": " next.",
+        "before": "messsage",
+        "id": "en-message-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "mesage",
+        "message",
+        "menage"
+      ],
+      "completions": [],
+      "corrections": [
+        "message",
+        "menage",
+        "manage"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "message"
+        ],
+        "after": " next.",
+        "before": "mesage",
+        "id": "en-message-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "mesasge",
+        "message",
+        "messages"
+      ],
+      "completions": [],
+      "corrections": [
+        "message",
+        "messages",
+        "massage"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "message"
+        ],
+        "after": " next.",
+        "before": "mesasge",
+        "id": "en-message-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "questtion",
+        "question",
+        "questions"
+      ],
+      "completions": [],
+      "corrections": [
+        "question",
+        "questions"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "question"
+        ],
+        "after": " next.",
+        "before": "questtion",
+        "id": "en-question-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "quesion",
+        "question",
+        "questions"
+      ],
+      "completions": [],
+      "corrections": [
+        "question",
+        "questions",
+        "fusion"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "question"
+        ],
+        "after": " next.",
+        "before": "quesion",
+        "id": "en-question-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "quesiton",
+        "question",
+        "questions"
+      ],
+      "completions": [],
+      "corrections": [
+        "question",
+        "questions"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "question"
+        ],
+        "after": " next.",
+        "before": "quesiton",
+        "id": "en-question-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "answwer",
+        "answer",
+        "answers"
+      ],
+      "completions": [],
+      "corrections": [
+        "answer",
+        "answers"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "answer"
+        ],
+        "after": " next.",
+        "before": "answwer",
+        "id": "en-answer-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "anser",
+        "answer",
+        "anger"
+      ],
+      "completions": [],
+      "corrections": [
+        "answer",
+        "anger",
+        "after"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "answer"
+        ],
+        "after": " next.",
+        "before": "anser",
+        "id": "en-answer-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "ansewr",
+        "answer",
+        "answers"
+      ],
+      "completions": [],
+      "corrections": [
+        "answer",
+        "answers",
+        "anger"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "answer"
+        ],
+        "after": " next.",
+        "before": "ansewr",
+        "id": "en-answer-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "workking",
+        "working",
+        "worrying"
+      ],
+      "completions": [],
+      "corrections": [
+        "working",
+        "worrying",
+        "wording"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "working"
+        ],
+        "after": " next.",
+        "before": "workking",
+        "id": "en-working-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "woring",
+        "working",
+        "boring"
+      ],
+      "completions": [],
+      "corrections": [
+        "working",
+        "boring",
+        "wiring"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "working"
+        ],
+        "after": " next.",
+        "before": "woring",
+        "id": "en-working-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "worikng",
+        "working",
+        "boring"
+      ],
+      "completions": [],
+      "corrections": [
+        "working",
+        "boring",
+        "wording"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "working"
+        ],
+        "after": " next.",
+        "before": "worikng",
+        "id": "en-working-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "languuage",
+        "language",
+        "languages"
+      ],
+      "completions": [],
+      "corrections": [
+        "language",
+        "languages"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "language"
+        ],
+        "after": " next.",
+        "before": "languuage",
+        "id": "en-language-repeat",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "langage",
+        "language",
+        "manage"
+      ],
+      "completions": [],
+      "corrections": [
+        "language",
+        "manage",
+        "languages"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "language"
+        ],
+        "after": " next.",
+        "before": "langage",
+        "id": "en-language-delete",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "langauge",
+        "language",
+        "languages"
+      ],
+      "completions": [],
+      "corrections": [
+        "language",
+        "languages"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "language"
+        ],
+        "after": " next.",
+        "before": "langauge",
+        "id": "en-language-transpose",
+        "kind": "synthetic-correction",
+        "language": "en"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "повідоммлення",
+        "повідомлення",
+        "повідомленні"
+      ],
+      "completions": [],
+      "corrections": [
+        "повідомлення",
+        "повідомленні",
+        "повідомленням"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "повідомлення"
+        ],
+        "after": " next.",
+        "before": "повідоммлення",
+        "id": "uk-повідомлення-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "повідолення",
+        "повідомлення",
+        "повідомленні"
+      ],
+      "completions": [],
+      "corrections": [
+        "повідомлення",
+        "повідомленні",
+        "повідомленням"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "повідомлення"
+        ],
+        "after": " next.",
+        "before": "повідолення",
+        "id": "uk-повідомлення-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "повідолмення",
+        "повідомлення",
+        "повідомленні"
+      ],
+      "completions": [],
+      "corrections": [
+        "повідомлення",
+        "повідомленні",
+        "повідомленням"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "повідомлення"
+        ],
+        "after": " next.",
+        "before": "повідолмення",
+        "id": "uk-повідомлення-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "можливвість",
+        "можливість",
+        "можливістю"
+      ],
+      "completions": [],
+      "corrections": [
+        "можливість",
+        "можливістю"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "можливість"
+        ],
+        "after": " next.",
+        "before": "можливвість",
+        "id": "uk-можливість-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "можлиість",
+        "можливість",
+        "можливістю"
+      ],
+      "completions": [],
+      "corrections": [
+        "можливість",
+        "можливістю"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "можливість"
+        ],
+        "after": " next.",
+        "before": "можлиість",
+        "id": "uk-можливість-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "можлиівсть",
+        "можливість",
+        "можливістю"
+      ],
+      "completions": [],
+      "corrections": [
+        "можливість",
+        "можливістю"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "можливість"
+        ],
+        "after": " next.",
+        "before": "можлиівсть",
+        "id": "uk-можливість-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "завттра",
+        "завтра",
+        "автора"
+      ],
+      "completions": [],
+      "corrections": [
+        "завтра",
+        "автора",
+        "затвора"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "завтра"
+        ],
+        "after": " next.",
+        "before": "завттра",
+        "id": "uk-завтра-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "завра",
+        "завтра",
+        "зара"
+      ],
+      "completions": [],
+      "corrections": [
+        "завтра",
+        "зара",
+        "лавра"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "завтра"
+        ],
+        "after": " next.",
+        "before": "завра",
+        "id": "uk-завтра-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "заврта",
+        "завтра",
+        "карта"
+      ],
+      "completions": [],
+      "corrections": [
+        "завтра",
+        "карта",
+        "марта"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "завтра"
+        ],
+        "after": " next.",
+        "before": "заврта",
+        "id": "uk-завтра-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "зусттріч",
+        "зустріч",
+        "зустрічі"
+      ],
+      "completions": [],
+      "corrections": [
+        "зустріч",
+        "зустрічі",
+        "зустрів"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "зустріч"
+        ],
+        "after": " next.",
+        "before": "зусттріч",
+        "id": "uk-зустріч-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "зусріч",
+        "зустріч",
+        "зустрічі"
+      ],
+      "completions": [],
+      "corrections": [
+        "зустріч",
+        "зустрічі",
+        "зустрів"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "зустріч"
+        ],
+        "after": " next.",
+        "before": "зусріч",
+        "id": "uk-зустріч-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "зусртіч",
+        "зустріч",
+        "зустрічі"
+      ],
+      "completions": [],
+      "corrections": [
+        "зустріч",
+        "зустрічі",
+        "зустрів"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "зустріч"
+        ],
+        "after": " next.",
+        "before": "зусртіч",
+        "id": "uk-зустріч-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "допоммога",
+        "допомога",
+        "допомоги"
+      ],
+      "completions": [],
+      "corrections": [
+        "допомога",
+        "допомоги",
+        "допомогу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "допомога"
+        ],
+        "after": " next.",
+        "before": "допоммога",
+        "id": "uk-допомога-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "допоога",
+        "допомога",
+        "допомоги"
+      ],
+      "completions": [],
+      "corrections": [
+        "допомога",
+        "допомоги",
+        "допомогу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "допомога"
+        ],
+        "after": " next.",
+        "before": "допоога",
+        "id": "uk-допомога-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "допоомга",
+        "допомога",
+        "допомоги"
+      ],
+      "completions": [],
+      "corrections": [
+        "допомога",
+        "допомоги",
+        "допомогу"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "допомога"
+        ],
+        "after": " next.",
+        "before": "допоомга",
+        "id": "uk-допомога-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "питаання",
+        "питання",
+        "читання"
+      ],
+      "completions": [],
+      "corrections": [
+        "питання",
+        "читання",
+        "питанням"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "питання"
+        ],
+        "after": " next.",
+        "before": "питаання",
+        "id": "uk-питання-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "питння",
+        "питання",
+        "питань"
+      ],
+      "completions": [],
+      "corrections": [
+        "питання",
+        "питань",
+        "читання"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "питання"
+        ],
+        "after": " next.",
+        "before": "питння",
+        "id": "uk-питання-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "питнаня",
+        "питання",
+        "питань"
+      ],
+      "completions": [],
+      "corrections": [
+        "питання",
+        "питань",
+        "читання"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "питання"
+        ],
+        "after": " next.",
+        "before": "питнаня",
+        "id": "uk-питання-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "відпоовідь",
+        "відповідь",
+        "відповіді"
+      ],
+      "completions": [],
+      "corrections": [
+        "відповідь",
+        "відповіді"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "відповідь"
+        ],
+        "after": " next.",
+        "before": "відпоовідь",
+        "id": "uk-відповідь-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "відпвідь",
+        "відповідь",
+        "відповіді"
+      ],
+      "completions": [],
+      "corrections": [
+        "відповідь",
+        "відповіді",
+        "відвід"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "відповідь"
+        ],
+        "after": " next.",
+        "before": "відпвідь",
+        "id": "uk-відповідь-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "відпвоідь",
+        "відповідь",
+        "відповіді"
+      ],
+      "completions": [],
+      "corrections": [
+        "відповідь",
+        "відповіді"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "відповідь"
+        ],
+        "after": " next.",
+        "before": "відпвоідь",
+        "id": "uk-відповідь-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "дякууємо",
+        "дякуємо"
+      ],
+      "completions": [],
+      "corrections": [
+        "дякуємо"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "дякуємо"
+        ],
+        "after": " next.",
+        "before": "дякууємо",
+        "id": "uk-дякуємо-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "дякємо",
+        "дякуємо",
+        "даємо"
+      ],
+      "completions": [],
+      "corrections": [
+        "дякуємо",
+        "даємо",
+        "діємо"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "дякуємо"
+        ],
+        "after": " next.",
+        "before": "дякємо",
+        "id": "uk-дякуємо-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "дякєумо",
+        "дякуємо"
+      ],
+      "completions": [],
+      "corrections": [
+        "дякуємо"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "дякуємо"
+        ],
+        "after": " next.",
+        "before": "дякєумо",
+        "id": "uk-дякуємо-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "правиильно",
+        "правильно",
+        "правильна"
+      ],
+      "completions": [],
+      "corrections": [
+        "правильно",
+        "правильна",
+        "правильне"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "правильно"
+        ],
+        "after": " next.",
+        "before": "правиильно",
+        "id": "uk-правильно-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "правльно",
+        "правильно",
+        "правильна"
+      ],
+      "completions": [],
+      "corrections": [
+        "правильно",
+        "правильна",
+        "правильне"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "правильно"
+        ],
+        "after": " next.",
+        "before": "правльно",
+        "id": "uk-правильно-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "правлиьно",
+        "правильно",
+        "правильна"
+      ],
+      "completions": [],
+      "corrections": [
+        "правильно",
+        "правильна",
+        "правильне"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "правильно"
+        ],
+        "after": " next.",
+        "before": "правлиьно",
+        "id": "uk-правильно-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "працююємо",
+        "працюємо"
+      ],
+      "completions": [],
+      "corrections": [
+        "працюємо"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "працюємо"
+        ],
+        "after": " next.",
+        "before": "працююємо",
+        "id": "uk-працюємо-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "працємо",
+        "працюємо",
+        "граємо"
+      ],
+      "completions": [],
+      "corrections": [
+        "працюємо",
+        "граємо",
+        "працями"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "працюємо"
+        ],
+        "after": " next.",
+        "before": "працємо",
+        "id": "uk-працюємо-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "працєюмо",
+        "працюємо"
+      ],
+      "completions": [],
+      "corrections": [
+        "працюємо"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "працюємо"
+        ],
+        "after": " next.",
+        "before": "працєюмо",
+        "id": "uk-працюємо-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогррама",
+        "програма",
+        "програми"
+      ],
+      "completions": [],
+      "corrections": [
+        "програма",
+        "програми",
+        "програму"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "програма"
+        ],
+        "after": " next.",
+        "before": "прогррама",
+        "id": "uk-програма-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогама",
+        "програма",
+        "програми"
+      ],
+      "completions": [],
+      "corrections": [
+        "програма",
+        "програми",
+        "програму"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "програма"
+        ],
+        "after": " next.",
+        "before": "прогама",
+        "id": "uk-програма-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "прогарма",
+        "програма",
+        "програми"
+      ],
+      "completions": [],
+      "corrections": [
+        "програма",
+        "програми",
+        "програму"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "програма"
+        ],
+        "after": " next.",
+        "before": "прогарма",
+        "id": "uk-програма-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "підтрримка",
+        "підтримка",
+        "підтримку"
+      ],
+      "completions": [],
+      "corrections": [
+        "підтримка",
+        "підтримку",
+        "підтримки"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "підтримка"
+        ],
+        "after": " next.",
+        "before": "підтрримка",
+        "id": "uk-підтримка-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "підтимка",
+        "підтримка",
+        "підтримку"
+      ],
+      "completions": [],
+      "corrections": [
+        "підтримка",
+        "підтримку",
+        "підтримки"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "підтримка"
+        ],
+        "after": " next.",
+        "before": "підтимка",
+        "id": "uk-підтримка-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "підтирмка",
+        "підтримка",
+        "підтримку"
+      ],
+      "completions": [],
+      "corrections": [
+        "підтримка",
+        "підтримку",
+        "підтримки"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "підтримка"
+        ],
+        "after": " next.",
+        "before": "підтирмка",
+        "id": "uk-підтримка-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "потріібно",
+        "потрібно",
+        "потрібна"
+      ],
+      "completions": [],
+      "corrections": [
+        "потрібно",
+        "потрібна",
+        "потрібні"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "потрібно"
+        ],
+        "after": " next.",
+        "before": "потріібно",
+        "id": "uk-потрібно-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "потрбно",
+        "потрібно",
+        "потрібна"
+      ],
+      "completions": [],
+      "corrections": [
+        "потрібно",
+        "потрібна",
+        "потрібні"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "потрібно"
+        ],
+        "after": " next.",
+        "before": "потрбно",
+        "id": "uk-потрібно-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "потрбіно",
+        "потрібно",
+        "потрібна"
+      ],
+      "completions": [],
+      "corrections": [
+        "потрібно",
+        "потрібна",
+        "потрібні"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "потрібно"
+        ],
+        "after": " next.",
+        "before": "потрбіно",
+        "id": "uk-потрібно-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "україннська",
+        "українська",
+        "українські"
+      ],
+      "completions": [],
+      "corrections": [
+        "українська",
+        "українські",
+        "українську"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "українська"
+        ],
+        "after": " next.",
+        "before": "україннська",
+        "id": "uk-українська-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "україська",
+        "українська",
+        "українські"
+      ],
+      "completions": [],
+      "corrections": [
+        "українська",
+        "українські",
+        "українську"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "українська"
+        ],
+        "after": " next.",
+        "before": "україська",
+        "id": "uk-українська-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "україснька",
+        "українська",
+        "українські"
+      ],
+      "completions": [],
+      "corrections": [
+        "українська",
+        "українські",
+        "українську"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "українська"
+        ],
+        "after": " next.",
+        "before": "україснька",
+        "id": "uk-українська-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "сьогоодні",
+        "сьогодні"
+      ],
+      "completions": [],
+      "corrections": [
+        "сьогодні"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "сьогодні"
+        ],
+        "after": " next.",
+        "before": "сьогоодні",
+        "id": "uk-сьогодні-repeat",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "сьогдні",
+        "сьогодні"
+      ],
+      "completions": [],
+      "corrections": [
+        "сьогодні"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "сьогодні"
+        ],
+        "after": " next.",
+        "before": "сьогдні",
+        "id": "uk-сьогодні-delete",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    },
+    {
+      "choices": [
+        "сьогдоні",
+        "сьогодні"
+      ],
+      "completions": [],
+      "corrections": [
+        "сьогодні"
+      ],
+      "first": true,
+      "indexed": true,
+      "known": false,
+      "test": {
+        "accepted": [
+          "сьогодні"
+        ],
+        "after": " next.",
+        "before": "сьогдоні",
+        "id": "uk-сьогодні-transpose",
+        "kind": "synthetic-correction",
+        "language": "uk"
+      },
+      "visible": true
+    }
+  ],
+  "changes": {
+    "first": {
+      "improved": [],
+      "regressed": []
+    },
+    "visible": {
+      "improved": [],
+      "regressed": []
+    }
+  }
+}

@@ -38,6 +38,20 @@ The legacy 3,000-word lists remain a fallback. Noncommercial raw VESUM data is n
 
 Each language contains `words`, `replacements` (mistake → replacement), and `contexts` (previous word → prioritized following words). Authored seeds are recorded separately from corpus statistics. Never add private messages or users' personal vocabularies here.
 
+Необов’язкове поле `phrases` — нормалізована фраза з одного чи двох попередніх слів → до 8 окремих слів у пріоритетному порядку. Воно уточнює лише доповнення після початку набору нового слова. Довший збіг має перевагу: `пойду` → `прогуляюсь`, `пойду на` → `прогулку`, `вернулся с` → `прогулки`. Це вручну перевірені підказки, а не повна граматична модель. Слова мають бути в мовному пакеті; нові словоформи спершу додаються до `words` зі звичайною перебудовою мови.
+
+Optional `phrases` maps one or two normalized preceding words to up to 8 prioritized single-word candidates. It refines completion only once the next word has started; the longest context wins. These are authored hints, not a general grammar model. Candidates must exist in the language pack; add new forms to `words` and rebuild that language first.
+
+Якщо змінено лише підказки для вже наявних слів, бази можна не перебудовувати. Команда оновлює `overrides.json` та його контрольну суму в описі комплекту; перевірка також звіряє вихідний файл і підказки.
+
+Hint-only changes for existing words do not require rebuilding binary packs. The command refreshes overrides and manifest checksums; validation checks source/override consistency too.
+
+```sh
+python3 scripts/keyboard-build.py --overrides-only
+python3 scripts/keyboard-build.py --check
+python3 scripts/keyboard-build-tests.py
+```
+
 Слова нормалізуються до NFC, нижнього регістру та єдиного апострофа. Зберігаються літери, комбінувальні знаки й внутрішні апострофи/дефіси; адреси, числа та URL не стають словниковими словами.
 
 Keys use NFC, lowercase and a canonical apostrophe. Letters, combining marks and internal apostrophes/hyphens remain; URLs, addresses and digit strings are excluded.

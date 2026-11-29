@@ -10,6 +10,7 @@ import json
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("keyboard_build", Path(__file__).with_name("keyboard-build.py"))
@@ -18,6 +19,24 @@ spec.loader.exec_module(builder)
 
 
 class KeyboardPackTests(unittest.TestCase):
+    def test_phrase_hints_reject_words_absent_from_existing_pack(self):
+        with tempfile.TemporaryDirectory() as temporary, patch.object(builder, 'OUT', Path(temporary)):
+            (builder.OUT / 'lexicon-en.twlx').write_bytes(self.data)
+            builder.validate_phrase_vocabulary({'en': {'phrases': {'say': ['hello']}}})
+            with self.assertRaisesRegex(ValueError, 'Phrase words missing'):
+                builder.validate_phrase_vocabulary({'en': {'phrases': {'say': ['zzztacetphrasefixture']}}})
+
+    def test_phrase_hints_accept_bounded_normalized_contexts(self):
+        builder.validate_phrase_hints({'ru': {'phrases': {'пойду': ['прогуляюсь'], 'пойду на': ['прогулку']}}})
+
+    def test_phrase_hints_reject_invalid_or_unbounded_data(self):
+        for phrases in [{'Я пойду': ['прогуляюсь']}, {'я пойду на': ['прогулку']},
+                        {'пойду  на': ['прогулку']}, {'пойду': ['прогуляюсь'] * 9},
+                        {'пойду': ['прогуляюсь', 'прогуляюсь']}, {'пойду': ['два слова']},
+                        {'пойду': ['']}, {'пойду': []}]:
+            with self.subTest(phrases=phrases), self.assertRaises(ValueError):
+                builder.validate_phrase_hints({'ru': {'phrases': phrases}})
+
     def setUp(self):
         self.words = {"привіт": 5000, "привід": 3000, "п'ять": 4000, "їжа": 3500, "hello": 6000, "नमस्ते": 4200}
         self.data, self.info = builder.make_pack(self.words)

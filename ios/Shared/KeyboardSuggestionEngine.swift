@@ -24,11 +24,13 @@ actor KeyboardCompletionLexicon {
     private struct Overrides: Decodable {
         var replacements: [String: String]
         var contexts: [String: [String]]
-        enum CodingKeys: String, CodingKey { case replacements, contexts }
+        var phrases: [String: [String]]
+        enum CodingKeys: String, CodingKey { case replacements, contexts, phrases }
         init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             replacements = try container.decodeIfPresent([String: String].self, forKey: .replacements) ?? [:]
             contexts = try container.decodeIfPresent([String: [String]].self, forKey: .contexts) ?? [:]
+            phrases = try container.decodeIfPresent([String: [String]].self, forKey: .phrases) ?? [:]
         }
     }
     private struct Vocabulary {
@@ -37,6 +39,7 @@ actor KeyboardCompletionLexicon {
         let known: Set<String>
         let context: [String: [ContextWord]]
         let authoredContext: [String: [String]]
+        let phrases: [String: [String]]
         let replacements: [String: String]
         let typoModel: KeyboardTypoModel
     }
@@ -109,14 +112,26 @@ actor KeyboardCompletionLexicon {
         } ?? [:]
         let selectedContext = word.previous.flatMap { personal?.contexts[$0] } ?? [:]
         let authoredContext = Set((vocabulary.authoredContext[word.previous ?? ""] ?? []).map(KeyboardWord.completionKey))
+        var phraseHints: [String] = []
+        if !prefix.isEmpty {
+            for length in [2, 1] where word.contextWords.count >= length {
+                if let hints = vocabulary.phrases[word.contextWords.suffix(length).joined(separator: " ")] {
+                    phraseHints = Array(hints.prefix(8))
+                    break
+                }
+            }
+        }
+        let phraseWeights = Dictionary(phraseHints.enumerated().map {
+            (KeyboardWord.completionKey($0.element), max(1_200, 4_000 - $0.offset * 1_200))
+        }, uniquingKeysWith: max)
         var rankCache: [String: Int] = [:]
         func rank(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
             if let cached = rankCache[candidate.word] { return cached + candidate.frequency }
             let key = KeyboardWord.completionKey(candidate.word)
             let count = personal?.words[key]?.count ?? 0
             let boost = min(1_600, count * 180) + min(2_400, (selectedContext[key] ?? 0) * 350)
-                + (authoredContext.contains(key) ? 3_000
-                   : min(2_400, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 400)))
+                + max(phraseWeights[key] ?? 0, authoredContext.contains(key) ? 3_000
+                      : min(2_400, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 400)))
             rankCache[candidate.word] = boost
             return candidate.frequency + boost
         }
@@ -141,7 +156,9 @@ actor KeyboardCompletionLexicon {
         var candidates = vocabulary.index?.completions(for: prefix, limit: 16) ?? []
         // Retrieve contextual words before the global shortlist can discard them.
         // Додаємо контекстні слова до того, як загальний короткий список зможе їх відкинути.
-        let contextual = context.keys.sorted().compactMap { vocabulary.index?.candidate(for: $0) }
+        let contextual = Set(context.keys).union(phraseWeights.keys).sorted().compactMap {
+            vocabulary.index?.candidate(for: $0)
+        }
         candidates += contextual.filter { $0.word.hasPrefix(prefix) }
         if vocabulary.index == nil {
             candidates = vocabulary.fallback.enumerated().filter { $0.element.hasPrefix(prefix) }
@@ -261,6 +278,7 @@ actor KeyboardCompletionLexicon {
         }
         let value = Vocabulary(index: index, fallback: fallback, known: Set(fallback), context: combined,
                                authoredContext: overrides?.contexts ?? [:],
+                               phrases: overrides?.phrases ?? [:],
                                replacements: overrides?.replacements ?? [:], typoModel: KeyboardTypoModel(layout: layout))
         active = value
         activeLayout = layout
