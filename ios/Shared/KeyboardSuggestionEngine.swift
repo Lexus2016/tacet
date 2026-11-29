@@ -8,6 +8,16 @@ actor KeyboardCompletionLexicon {
         var predictions: [String] = []
         var preferred: [String] = []
         var indexed = false
+
+        func choices(for word: KeyboardWord, checkerWords: [String] = [], checkerMisspelled: Bool = false) -> [String] {
+            if word.text.isEmpty { return Array(predictions.prefix(3)) }
+            // Revisiting a word prioritizes fixes so completions cannot hide them in the two available slots.
+            // При поверненні до слова виправлення мають перевагу, щоб доповнення не займали обидва місця.
+            let revising = !word.canComplete || !word.addsSpace
+            let fixes = revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections
+            let alternatives = preferred + (revising ? fixes + completions : completions + fixes)
+            return [word.text] + word.options(alternatives).prefix(2)
+        }
     }
     struct Supplement: Sendable { let input: String; let output: String }
     private struct ContextWord: Codable { let word: String; let count: Int }

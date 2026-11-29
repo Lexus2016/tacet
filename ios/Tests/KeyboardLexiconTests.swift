@@ -127,6 +127,48 @@ final class KeyboardLexiconTests: XCTestCase {
         await engine.release()
     }
 
+    func testInteriorTyposRemainVisibleAtEveryCaretPositionWithFollowingText() async throws {
+        let engine = KeyboardCompletionLexicon()
+        for (layout, typo, expected) in [(KeyboardLayout.english, "helo", "hello"),
+                                          (.english, "keybpard", "keyboard"),
+                                          (.english, "workd", "world"),
+                                          (.ukrainian, "клпвіатура", "клавіатура")] {
+            await engine.prepare(layout)
+            for position in 0...typo.count {
+                let word = try XCTUnwrap(KeyboardWord(before: "👋 " + typo.prefix(position),
+                                                     after: typo.dropFirst(position) + ", other words!", selection: nil))
+                XCTAssertEqual(word.text, typo)
+                let match = await engine.match(for: word, layout: layout)
+                XCTAssertTrue(match.choices(for: word).contains(expected), "\(typo), caret \(position)")
+                XCTAssertEqual(word.replacement(expected), expected)
+            }
+            let selected = try XCTUnwrap(KeyboardWord(before: "👋 ", after: ", other words!", selection: typo))
+            let match = await engine.match(for: selected, layout: layout)
+            XCTAssertTrue(match.choices(for: selected).contains(expected))
+        }
+    }
+
+    func testSuggestionOrderingDistinguishesRevisingFromContinuingToType() throws {
+        let match = KeyboardCompletionLexicon.Match(known: false, completions: ["heloise", "helots"],
+                                                     corrections: ["hello", "help"])
+        let typing = try XCTUnwrap(KeyboardWord(before: "helo", after: "", selection: nil))
+        XCTAssertEqual(match.choices(for: typing), ["helo", "heloise", "helots"])
+        for after in [" next words", ", next words!", "\nnext line"] {
+            let revising = try XCTUnwrap(KeyboardWord(before: "helo", after: after, selection: nil))
+            XCTAssertEqual(match.choices(for: revising), ["helo", "hello", "help"])
+        }
+        let middle = try XCTUnwrap(KeyboardWord(before: "he", after: "lo", selection: nil))
+        XCTAssertEqual(match.choices(for: middle), ["helo", "hello", "help"])
+        XCTAssertEqual(match.choices(for: middle, checkerWords: ["heloise", "helots"]), ["helo", "hello", "help"])
+        let preferred = KeyboardCompletionLexicon.Match(known: false, completions: ["heloise"],
+                                                         corrections: ["hello"], preferred: ["My phrase"])
+        XCTAssertEqual(preferred.choices(for: middle), ["helo", "My phrase", "hello"])
+        let boundary = try XCTUnwrap(KeyboardWord(before: "say ", after: "", selection: nil))
+        let next = KeyboardCompletionLexicon.Match(known: false, completions: [], corrections: [],
+                                                  predictions: ["hello", "hi", "hey", "goodbye"])
+        XCTAssertEqual(next.choices(for: boundary), ["hello", "hi", "hey"])
+    }
+
     func testSharedDictionaryPersistsExpandsAndClearsOnlyLearning() async throws {
         #if !targetEnvironment(simulator)
         throw XCTSkip("Dictionary mutation fixtures run only in the isolated simulator.")

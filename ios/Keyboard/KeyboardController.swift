@@ -760,17 +760,8 @@ final class KeyboardController: UIInputViewController {
 
     private func suggestions(for context: SuggestionContext, match: KeyboardCompletionLexicon.Match,
                              checker: CheckerResult?) -> Suggestions {
-        if context.word.text.isEmpty {
-            return Suggestions(context: context, choices: Array(match.predictions.prefix(3)))
-        }
-        let system = checker?.words ?? []
-        // Continuations of what is typed come first; our own typo fixes outrank the system's only
-        // when the system also considers the word misspelled.
-        // Спершу продовження набраного; власні виправлення одруківок випереджають системні лише
-        // тоді, коли система теж вважає слово помилковим.
-        let ordered = match.preferred + match.completions
-            + (checker?.misspelled == true ? match.corrections + system : system + match.corrections)
-        return Suggestions(context: context, choices: [context.word.text] + context.word.options(ordered).prefix(2))
+        Suggestions(context: context, choices: match.choices(for: context.word, checkerWords: checker?.words ?? [],
+                                                           checkerMisspelled: checker?.misspelled == true))
     }
 
     private func checkerResult(for word: KeyboardWord, layout: KeyboardLayout, known: Bool) -> CheckerResult {
@@ -1265,7 +1256,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     @objc private func keyFeedback() {
-        impact(intensity: 0.45)
+        impact(intensity: 0.55)
     }
 
     private func impact(intensity: CGFloat) {

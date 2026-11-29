@@ -1,0 +1,74 @@
+[
+  {
+    "before": "Say helo to my friend.",
+    "cursor_utf16": 6,
+    "selection_utf16": 0,
+    "suggestions": [
+      "“helo”",
+      "hello",
+      "help"
+    ],
+    "after": "Say hello to my friend.",
+    "pass": true
+  },
+  {
+    "before": "Say helo, my friend!",
+    "cursor_utf16": 8,
+    "selection_utf16": 0,
+    "suggestions": [
+      "“helo”",
+      "hello",
+      "help"
+    ],
+    "after": "Say hello, my friend!",
+    "pass": true
+  },
+  {
+    "before": "👋 keybpard works\nnext line.",
+    "cursor_utf16": 5,
+    "selection_utf16": 0,
+    "suggestions": [
+      "“keybpard”",
+      "keyboard",
+      "keyboards"
+    ],
+    "after": "👋 keyboard works\nnext line.",
+    "pass": true
+  },
+  {
+    "before": "Say helo to my friend.",
+    "cursor_utf16": 4,
+    "selection_utf16": 4,
+    "suggestions": [
+      "“helo”",
+      "hello",
+      "help"
+    ],
+    "after": "Say hello to my friend.",
+    "pass": true
+  },
+  {
+    "before": "Моя клпвіатура працює добре.",
+    "cursor_utf16": 7,
+    "selection_utf16": 0,
+    "suggestions": [
+      "«клпвіатура»",
+      "клавіатура",
+      "клавіатури"
+    ],
+    "after": "Моя клавіатура працює добре.",
+    "pass": true
+  },
+  {
+    "before": "The workd is beautiful.",
+    "cursor_utf16": 6,
+    "selection_utf16": 0,
+    "suggestions": [
+      "“workd”",
+      "world",
+      "work"
+    ],
+    "after": "The world is beautiful.",
+    "pass": true
+  }
+]

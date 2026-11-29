@@ -1,0 +1,16 @@
+{
+  "warm_match": {
+    "count": 2080,
+    "max_ms": 1.443084,
+    "p50_ms": 0.274542,
+    "p95_ms": 1.178834,
+    "p99_ms": 1.236709
+  },
+  "queries": 2080,
+  "warm_storage_calls": {
+    "readLearning": 0,
+    "readSettings": 0
+  },
+  "record_choice_cpu_ms": 3.560417,
+  "first_match_after_choice_ms": 0.158042
+}
