@@ -20,7 +20,7 @@
       "Switch with the iPhone globe key.",
       "Word suggestions stay on your iPhone."
     ],
-    "voiceFootnote": "Voice features require sign-in and Full Access. Ensemble uses plan minutes and internet.",
+    "voiceFootnote": "Voice features need internet, sign-in and Full Access. Usage counts toward your plan.",
     "localFootnote": "Keyboard typing and suggestions work locally.",
     "sample": "Let’s meet tomorrow. I have a few ideas to share.",
     "editing": "Could you please let me know when you have a moment to talk about our plans for tomorrow?",
@@ -52,7 +52,7 @@
       "Перемикайтеся глобусом iPhone.",
       "Підказки слів працюють на iPhone."
     ],
-    "voiceFootnote": "Для голосу потрібні вхід і повний доступ. Ensemble використовує хвилини тарифу та інтернет.",
+    "voiceFootnote": "Для голосових функцій потрібні інтернет, вхід і повний доступ. Використовуються хвилини тарифу.",
     "localFootnote": "Набір і підказки працюють на пристрої.",
     "sample": "Зустріньмося завтра. Маю кілька ідей, якими хочу поділитися.",
     "editing": "Будь ласка, повідомте, коли матимете вільну хвилину, щоб обговорити наші плани на завтра.",
@@ -84,7 +84,7 @@
       "Wechsle mit der Globustaste des iPhone.",
       "Wortvorschläge bleiben auf deinem iPhone."
     ],
-    "voiceFootnote": "Sprachfunktionen benötigen Anmeldung und vollen Zugriff. Ensemble nutzt Tarifminuten und Internet.",
+    "voiceFootnote": "Sprachfunktionen benötigen Internet, Anmeldung und vollen Zugriff. Die Nutzung zählt zu deinem Tarif.",
     "localFootnote": "Tippen und Wortvorschläge funktionieren lokal.",
     "sample": "Treffen wir uns morgen. Ich habe ein paar Ideen, die ich teilen möchte.",
     "editing": "Sag mir bitte Bescheid, wenn du einen Moment Zeit hast, um über unsere Pläne für morgen zu sprechen.",
@@ -116,7 +116,7 @@
       "Cambia con el globo del iPhone.",
       "Las sugerencias se quedan en tu iPhone."
     ],
-    "voiceFootnote": "La voz requiere iniciar sesión y acceso total. Ensemble utiliza minutos del plan e internet.",
+    "voiceFootnote": "Las funciones de voz requieren internet, iniciar sesión y acceso total. El uso cuenta para tu plan.",
     "localFootnote": "La escritura y las sugerencias funcionan en el dispositivo.",
     "sample": "Quedamos mañana. Tengo algunas ideas que me gustaría compartir.",
     "editing": "Avísame cuando tengas un momento para hablar de nuestros planes para mañana.",
@@ -148,7 +148,7 @@
       "Changez avec la touche globe de l’iPhone.",
       "Les suggestions restent sur votre iPhone."
     ],
-    "voiceFootnote": "La voix nécessite une connexion au compte et l’accès complet. Ensemble utilise internet et les minutes du forfait.",
+    "voiceFootnote": "Les fonctions vocales nécessitent internet, une connexion au compte et l’accès complet. L’usage est décompté du forfait.",
     "localFootnote": "La saisie et les suggestions fonctionnent sur l’appareil.",
     "sample": "Retrouvons-nous demain. J’ai quelques idées à partager.",
     "editing": "Dis-moi quand tu auras un moment pour parler de nos projets pour demain.",
@@ -180,7 +180,7 @@
       "Cambia con il tasto globo di iPhone.",
       "I suggerimenti restano sul tuo iPhone."
     ],
-    "voiceFootnote": "La voce richiede accesso all’account e accesso completo. Ensemble usa internet e i minuti del piano.",
+    "voiceFootnote": "Le funzioni vocali richiedono internet, accesso all’account e accesso completo. L’utilizzo viene conteggiato nel piano.",
     "localFootnote": "Scrittura e suggerimenti funzionano sul dispositivo.",
     "sample": "Vediamoci domani. Ho qualche idea da condividere.",
     "editing": "Fammi sapere quando hai un momento per parlare dei nostri programmi per domani.",
@@ -212,7 +212,7 @@
       "Przełączaj języki globusem iPhone’a.",
       "Podpowiedzi pozostają na Twoim iPhonie."
     ],
-    "voiceFootnote": "Funkcje głosowe wymagają konta i pełnego dostępu. Ensemble korzysta z internetu i minut planu.",
+    "voiceFootnote": "Funkcje głosowe wymagają internetu, logowania i pełnego dostępu. Zużycie jest wliczane do planu.",
     "localFootnote": "Pisanie i podpowiedzi działają na urządzeniu.",
     "sample": "Spotkajmy się jutro. Mam kilka pomysłów, którymi chcę się podzielić.",
     "editing": "Daj mi znać, kiedy znajdziesz chwilę, aby porozmawiać o naszych planach na jutro.",
@@ -244,7 +244,7 @@
       "Alterne com o globo do iPhone.",
       "As sugestões ficam no seu iPhone."
     ],
-    "voiceFootnote": "A voz requer conta e acesso completo. O Ensemble utiliza internet e minutos do plano.",
+    "voiceFootnote": "As funções de voz requerem internet, sessão iniciada e acesso completo. A utilização conta para o teu plano.",
     "localFootnote": "A escrita e as sugestões funcionam no dispositivo.",
     "sample": "Encontramo-nos amanhã. Tenho algumas ideias para partilhar.",
     "editing": "Diga-me quando tiver um momento para falarmos dos nossos planos para amanhã.",
@@ -276,7 +276,7 @@
       "Переключайтесь глобусом iPhone.",
       "Подсказки слов работают на вашем iPhone."
     ],
-    "voiceFootnote": "Для голоса нужны вход и полный доступ. Ensemble использует минуты тарифа и интернет.",
+    "voiceFootnote": "Для голосовых функций нужны интернет, вход и полный доступ. Используются минуты тарифа.",
     "localFootnote": "Набор и подсказки работают на устройстве.",
     "sample": "Встретимся завтра. У меня есть несколько идей, которыми хочу поделиться.",
     "editing": "Пожалуйста, сообщите, когда у вас будет свободная минута, чтобы обсудить наши планы на завтра.",
@@ -308,7 +308,7 @@
       "Přepínejte glóbem na iPhonu.",
       "Návrhy slov zůstávají na vašem iPhonu."
     ],
-    "voiceFootnote": "Hlas vyžaduje přihlášení a plný přístup. Ensemble používá internet a minuty tarifu.",
+    "voiceFootnote": "Hlasové funkce vyžadují internet, přihlášení a plný přístup. Použití se započítává do tarifu.",
     "localFootnote": "Psaní a návrhy fungují v zařízení.",
     "sample": "Sejdeme se zítra. Mám několik nápadů, o které se chci podělit.",
     "editing": "Dejte mi prosím vědět, až budete mít chvilku na probrání našich plánů na zítřek.",
@@ -340,7 +340,7 @@
       "iPhone के ग्लोब बटन से भाषा बदलें।",
       "शब्द सुझाव आपके iPhone पर ही रहते हैं।"
     ],
-    "voiceFootnote": "आवाज़ के लिए साइन इन और पूर्ण पहुँच चाहिए। Ensemble इंटरनेट और प्लान के मिनट इस्तेमाल करता है।",
+    "voiceFootnote": "आवाज़ की सुविधाओं के लिए इंटरनेट, साइन इन और पूर्ण पहुँच चाहिए। उपयोग आपके प्लान में गिना जाता है।",
     "localFootnote": "टाइपिंग और सुझाव डिवाइस पर काम करते हैं।",
     "sample": "कल मिलते हैं। मेरे पास साझा करने के लिए कुछ विचार हैं।",
     "editing": "कृपया बताइए कि कल की हमारी योजनाओं पर बात करने के लिए आपके पास कब समय होगा।",
@@ -372,7 +372,7 @@
       "通过 iPhone 的地球键切换。",
       "词语建议在你的 iPhone 上运行。"
     ],
-    "voiceFootnote": "语音功能需要登录并开启完全访问。Ensemble 使用套餐分钟数和互联网。",
+    "voiceFootnote": "语音功能需要联网、登录及完全访问权限。使用量计入套餐。",
     "localFootnote": "键盘输入和词语建议在设备上运行。",
     "sample": "我们明天见。我有几个想法想与你分享。",
     "editing": "请告诉我你什么时候有空，我们可以聊一聊明天的计划。",

@@ -1,3 +1,7 @@
+# Current pass / Поточний огляд
+
+See finish/REVIEW.md for the current mastered12-film package. The text below records the previous silent visual drafts and remains historical evidence. / Поточний комплект12роликів зі звуком описаний у finish/REVIEW.md. Нижче попередній огляд німих чернеток,збережений як історія.
+
 # Review / Перегляд
 
 Chosen story: one thought becomes a send-ready message, then a shorter polite edit and an explicitly requested translation. Rejected: typo/globe tutorial as lead; multiple-app day montage without authorized footage. English primary, all12 localized editions. Product screenshots are genuine; inserted text is explicitly illustrative.

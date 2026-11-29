@@ -46,3 +46,9 @@ Local preparation complete:12locales,60fields,72originals,144screenshots,4real-U
 Owner requested localized videos and pictures for every supported language after rejecting the18s tutorial as the main explanation. Preserve the original actual-action previews, add12 illustrative30s1080×1920 films and clearer screenshot headlines. Source/check/render/decode proof under marketing/app-store84/promo-v2. All144screenshots updated; descriptions remain12localized sets. Narration scripts prepared in12languages, paid audio pending explicit current-price consent. No shipping source change and no new Apple submission implied.
 
 Користувач попросив відео й знімки всіма підтримуваними мовами. Збережено початкові записи справжніх дій; додано12рекламних сюжетів по30с та зрозуміліші заголовки144знімків. Є12мовних описів. Озвучення підготовлене текстом, оплата потребує окремого погодження. Код продукту й статус Apple не змінюються.
+
+## Premium sound pass / Преміальне оформлення й звук
+
+UGCinstructions updated27bc44b76489. ENvoice generated once with explicit25credit approval; balance1165→1140. Full57-wordSRT and retimed voice clock prepared.12music masters use track-specific verifiedCC0instrumental.144screenshots refined,all12reviewed. New gallery uses *-final.mp4. Current decoded/probe/payload/loudness evidence is promo-v2/evidence/finished.10additional voiced editions quoted253credits,explicit approval pending; zhlanguage rejected bystudio,do not substitute anotherlanguage silently. NoAppleupload,ownerjointreviewboundarypreserved.
+
+Оновлені інструкціїUGC,погоджений англійський голос за25кредитів,57слів і субтитри.12роликів мають ліцензовануCC0музику.144зображення впорядковані,усі12мовпереглянуті. Докази кінцевих файлів збережені. Для10іншихголосівзапитано253кредити; китайська в цьому сервісі не підтримується. ЗавантаженняAppleне виконано,спільний перегляд попереду.

@@ -8,7 +8,12 @@
   "operation": "tts",
   "voice": "Christian - Warm Documentary Narrator",
   "source_video": "renders/tacet-en-promo-v2.mp4",
-  "paid_call_authorized": false,
-  "spent_credits": 0,
-  "note": "Requote if project or price changes; source is actual30s rendered visual. No new video generation."
+  "paid_call_authorized": true,
+  "spent_credits": 25,
+  "note": "Requote if project or price changes; source is actual30s rendered visual. No new video generation.",
+  "balance_before": 1165,
+  "balance_after": 1140,
+  "settlement_pending": false,
+  "job_id": "7ba526c4-ed45-410e-8f77-1651ac728584",
+  "skill_version": "27bc44b76489"
 }

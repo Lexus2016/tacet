@@ -1,0 +1,552 @@
+{
+  "uk": {
+    "project_id": "682545bf-6426-4e70-aa07-1a212e33cf24",
+    "revision": 1,
+    "voice_name": "Yevheniia - Warm & Bright for narration",
+    "voice_id": "Bn2Tw7ruLKdtFQ6xcEkG",
+    "voice_language": "uk",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 25,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Наступне повідомлення можна не набирати. Із…",
+          "engine": null,
+          "credits": 25,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 25
+            }
+          ],
+          "voice_id": "Bn2Tw7ruLKdtFQ6xcEkG",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "599f280640697b10",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "de": {
+    "project_id": "671815fc-cc29-4885-af1c-5a14ac240995",
+    "revision": 1,
+    "voice_name": "Deno - Narration",
+    "voice_id": "HjOaYj6MbeXMsfgkRHNj",
+    "voice_language": "de",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 26,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Die nächste Nachricht musst du nicht…",
+          "engine": null,
+          "credits": 26,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 26
+            }
+          ],
+          "voice_id": "HjOaYj6MbeXMsfgkRHNj",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "50c46b07fb41dcdc",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "es": {
+    "project_id": "304ae537-8b85-49bc-9fed-a36528e52da5",
+    "revision": 1,
+    "voice_name": "Crispectiva - Narration",
+    "voice_id": "4n1jGYd1zjCDY2w2PzGW",
+    "voice_language": "es",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 26,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Tu próximo mensaje no tiene que…",
+          "engine": null,
+          "credits": 26,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 26
+            }
+          ],
+          "voice_id": "4n1jGYd1zjCDY2w2PzGW",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "70395752c6c25dff",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "fr": {
+    "project_id": "73b3cf51-9457-4905-b34f-43051d64d35e",
+    "revision": 1,
+    "voice_name": "Vince Diamond - Narration",
+    "voice_id": "Yk6Xue9DyUzaIwh4NkmP",
+    "voice_language": "fr",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 29,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Votre prochain message n’a pas besoin…",
+          "engine": null,
+          "credits": 29,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 29
+            }
+          ],
+          "voice_id": "Yk6Xue9DyUzaIwh4NkmP",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "420284d9ec8a193d",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "it": {
+    "project_id": "baa80d69-d1a9-4de0-9110-32b69442ede3",
+    "revision": 1,
+    "voice_name": "Andrea - Narration",
+    "voice_id": "5fgZaMf1PCRsOIq0jbnW",
+    "voice_language": "it",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 27,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Il tuo prossimo messaggio non deve…",
+          "engine": null,
+          "credits": 27,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 27
+            }
+          ],
+          "voice_id": "5fgZaMf1PCRsOIq0jbnW",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "83b63d044488f552",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "pl": {
+    "project_id": "3884ab32-d714-4950-80c2-a2536912e6b6",
+    "revision": 1,
+    "voice_name": "Jacek - Narration",
+    "voice_id": "e3WIS9BUv6I0HZ9v36L2",
+    "voice_language": "pl",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 24,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Następnej wiadomości nie musisz pisać ręcznie.…",
+          "engine": null,
+          "credits": 24,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 24
+            }
+          ],
+          "voice_id": "e3WIS9BUv6I0HZ9v36L2",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "3efafd7b6bd1bce7",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "pt": {
+    "project_id": "be26cbf1-1d57-402c-8016-4308fbbc5444",
+    "revision": 1,
+    "voice_name": "Fabio Souzan - Narration",
+    "voice_id": "17ala2THZ6YghHimBcQ5",
+    "voice_language": "pt",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 26,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Não precisas de escrever a tua…",
+          "engine": null,
+          "credits": 26,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 26
+            }
+          ],
+          "voice_id": "17ala2THZ6YghHimBcQ5",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "7c42178c82d8281b",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "ru": {
+    "project_id": "5103a6cb-072f-4f64-94fd-6298e52c0817",
+    "revision": 1,
+    "voice_name": "Alina - Narration",
+    "voice_id": "obFhmRTxMCcBnoAHlct8",
+    "voice_language": "ru",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 25,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Следующее сообщение можно не набирать. С…",
+          "engine": null,
+          "credits": 25,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 25
+            }
+          ],
+          "voice_id": "obFhmRTxMCcBnoAHlct8",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "30431e6bb675abf9",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "cs": {
+    "project_id": "46c493c0-3d91-47e1-9bf0-ed2ea889a7b0",
+    "revision": 1,
+    "voice_name": "Anna - Soft Czech Female",
+    "voice_id": "GaDF5kWNz57xAx6dqms2",
+    "voice_language": "cs",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 23,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "Další zprávu nemusíte psát ručně. S…",
+          "engine": null,
+          "credits": 23,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 23
+            }
+          ],
+          "voice_id": "GaDF5kWNz57xAx6dqms2",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "78cb0b4e93db5891",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  },
+  "hi": {
+    "project_id": "58157477-6015-49a0-b41e-6c42d0660652",
+    "revision": 1,
+    "voice_name": "Jigar - Documentary narration",
+    "voice_id": "ZTF9aKGgWB8D4uxqLRUi",
+    "voice_language": "hi",
+    "quote": {
+      "unit": "credits",
+      "spent_credits": 0,
+      "estimate_credits": 22,
+      "scenes_revision": 1,
+      "lipsync_tier": "standard",
+      "lipsync_credits": {},
+      "is_hold": true,
+      "economy_credits": null,
+      "scene_plan": [
+        {
+          "id": "s1",
+          "film_index": 1,
+          "card_index": 1,
+          "first_words": "अगला संदेश टाइप करना ज़रूरी नहीं।…",
+          "engine": null,
+          "credits": 22,
+          "ready": false,
+          "cost_breakdown": [
+            {
+              "operation": "tts",
+              "credits": 22
+            }
+          ],
+          "voice_id": "ZTF9aKGgWB8D4uxqLRUi",
+          "voice_auto_pick": false,
+          "voice_auto_pick_pending": false,
+          "warnings": [],
+          "actor_ids": [],
+          "references": [],
+          "reference_mode": "none"
+        }
+      ],
+      "extras": [],
+      "voice_track_missing": [],
+      "studio_voice_unusable": [],
+      "likeness_rights_missing": [],
+      "unrunnable_pins": [],
+      "likeness_actors": {},
+      "likeness_photos_missing": []
+    },
+    "checked": {
+      "findings": [],
+      "scenario_hash": "1a97d33b5155fcfb",
+      "semantic_status": "skipped",
+      "checked_by_writer": false
+    },
+    "authorized": false
+  }
+}

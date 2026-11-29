@@ -1,0 +1,51 @@
+1
+00:00:00,250 --> 00:00:01,934
+Your next message doesn’t have to
+
+2
+00:00:02,018 --> 00:00:03,197
+start with typing.
+
+3
+00:00:03,366 --> 00:00:05,892
+With Tacet, speak naturally and turn
+
+4
+00:00:05,976 --> 00:00:07,829
+your thoughts into clear text.
+
+5
+00:00:11,184 --> 00:00:11,942
+Need it shorter?
+
+6
+00:00:12,195 --> 00:00:13,711
+Select the text and say what
+
+7
+00:00:13,753 --> 00:00:14,468
+to change.
+
+8
+00:00:17,684 --> 00:00:19,663
+Writing to someone in another language?
+
+9
+00:00:19,789 --> 00:00:21,474
+Ask Tacet to translate.
+
+10
+00:00:23,684 --> 00:00:25,705
+Voice typing, voice edits, and a
+
+11
+00:00:25,789 --> 00:00:27,811
+keyboard that stays with you.
+
+12
+00:00:27,853 --> 00:00:28,568
+Tacet.
+
+13
+00:00:28,737 --> 00:00:29,863
+Say what you mean.

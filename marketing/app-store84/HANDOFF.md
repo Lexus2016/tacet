@@ -1,3 +1,23 @@
+# Current finished-media pass / Поточне оформлення зі звуком
+
+Use the12 **promo-v2/renders/tacet-<locale>-final.mp4** files in the gallery. Every one has licensed music and localized on-screen text. EN additionally has narration and fullSRT.10other voice editions await253credit consent; Chinese speech is unsupported by current studio,so the Chinese film uses localized text+music.144screenshots now use restrained neutral/paleblue/navy styling without decorative counts,cornerlines or internal-mode tags.12descriptions remain in metadata. See promo-v2/finish/REVIEW.md and promo-v2/evidence/finished/final-validation.json for current evidence. The new illustrative30s marketing films are separate from the original18s App Previews; do not upload them as Apple previews without the separate compliance pass. No Apple upload or submission in this work; joint review first.
+
+У галереї використані12файлів **promo-v2/renders/tacet-<locale>-final.mp4** із музикою й місцевими написами. Англійський також має начитку й повні субтитри.10інших начиток очікують погодження253кредитів; китайський ролик із місцевими написами й музикою.144зображення оформлені стримано,без декоративних номерів,рисок і назв внутрішніх режимів.12описів лишаються в metadata. Поточні докази — у файлах огляду й перевірки вище. Нові30срекламні приклади окремі від початкових18свідеозаписів дляApple. До завантаження потрібні спільний перегляд і окрема перевірка вимогApple.
+
+Reproduce sound / Відтворення звуку:
+
+```sh
+python3 scripts/store-promo-finish.py en
+# Check, snapshot and render / Перевірити,переглянути й скласти:
+# /tmp/tacet-premium-en -> promo-v2/renders/tacet-en-timed.mp4
+python3 scripts/store-promo-master.py
+python3 scripts/store-finished-validate.py
+node scripts/store-gallery.mjs
+node scripts/store-gallery-validate.mjs
+```
+
+The next section records the original package and Apple checklist; the current final filenames above supersede its silent-promo state. / Далі початковий комплект і порядок дійApple; наведені вище кінцеві файли замінюють стан німих рекламних чернеток.
+
 # Tacet84 store package / Матеріали магазину Tacet84
 
 ## Ready locally / Готове місцево

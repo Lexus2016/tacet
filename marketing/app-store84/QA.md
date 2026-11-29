@@ -1,3 +1,15 @@
+# Current premium review package / Поточний комплект для перегляду
+
+Current:144screenshots with0text-fit failures,12descriptions/60exact exported fields,12final30s films with sound. EN has57preserved narrated words plusSRT; other11have licensed music and localized headlines/commands. All12master codec/hash/video-payload checks pass. Music-only masters−14.16LUFS,EN−15.65LUFS; true peaks−1.90/−1.94dBTP. No shipping code change. Fresh visual review12grids+ENseams found noP0/P1. Technical audio checks do not substitute for owner listening/iPhone playback/native-speaker review. Current evidence:promo-v2/evidence/finished/final-validation.json and promo-v2/finish/REVIEW.md.
+
+Наявні144зображення без помилок вміщення,12описів/60полів,12кінцевих30сроликів зі звуком. Англійський має57слів начитки й субтитри,решта11—музику й місцеві написи. Перевірено формат,суми,відеопотік,гучність і безпечні піки. Код продукту не змінено. Візуальних суттєвих проблем не виявлено. Людське прослуховування й перегляд наiPhoneпопереду; їх не підміняють технічні вимірювання.10додаткових начиток не оплачені,ціна253кредити. ПоданняAppleне виконано.
+
+Internal ratings:visual coverage9/10,maintainability9/10,readability9/10,product performance10/10. Full narrated12-language/public-store readiness remains unverified; not rated10/10. These are internal judgments,not audience or conversion evidence.
+
+Внутрішня оцінка:повнота зображення9/10,підтримка9/10,читабельність9/10,вплив на швидкість продукту10/10. Повну озвучку12мовами й готовність публічного випуску не підтверджено; оцінку10/10дляцього не ставимо.
+
+## Previous checks / Попередні перевірки
+
 # Quality evidence / Підтвердження якості
 
 ## Local package / Місцевий комплект
