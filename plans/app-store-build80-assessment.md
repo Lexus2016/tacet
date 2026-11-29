@@ -8,7 +8,7 @@ Recommendation: submit the corrected package after Apple accepts it and reviewer
 
 ## Перевірено зараз / Checked now
 
-- Підписані тести iOS для виправлення підказок успішні. Пакет79 експортований, але Apple відхилила мовні ідентифікатори; у80 вони виправляються. Завантаження80 ще потребує кінцевого підтвердження. Signed iOS suggestion tests passed. Package79 exported but Apple's validation rejected nested language identifiers;80 corrects them and still requires a terminal upload receipt.
+- Підписані тести iOS для виправлення підказок успішні. Пакет79 експортований, але Apple відхилила мовні ідентифікатори; у80 вони виправляються. Apple прийняла завантаження80 (`Upload succeeded`) і підтвердила оброблення; його завершення ще не перевірене. Signed iOS suggestion tests passed. Package79 exported but Apple's validation rejected nested language identifiers;80 corrects them; Apple accepted its upload and confirmed processing, with processing completion unverified.
 - У коді є згода на сторонню хмарну обробку, відкликання згоди, посилання на політику приватності та видалення акаунта. Політика описує локальну роботу клавіатури й умови зберігання постачальниками, включно з можливими30днями Groq. Ця перевірка коду не доводить фактичну роботу входу чи видалення в бойовому середовищі. Source contains third-party processing consent/withdrawal, privacy link and account deletion. The policy distinguishes local typing and provider retention, including possible30-day Groq logging. Static inspection does not verify production sign-in/deletion.
 
 ## Попередній запис, не поточна перевірка / Historical record, not live verification
