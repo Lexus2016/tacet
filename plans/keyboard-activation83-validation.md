@@ -35,9 +35,9 @@ Updated app setup guidance, [English store description](app-store-english81.md) 
 
 ## Remaining / Залишилося
 
-Physical signed-in cold activation and return, actual no-charge TestFlight purchase/restore, English primary metadata and first subscription submission. Upload83 is in progress; do not retry without reading its receipt. Preserve queued80/manual release. Build82 purchase fixes and English-only legal pages remain included.
+Actual no-charge TestFlight purchase/restore, English primary metadata and first subscription submission. Apple accepted83 for processing at17:21 local time; TestFlight availability is not yet verified. Preserve queued80/manual release. Build82 purchase fixes and English-only legal pages remain included.
 
-Холодна активація на iPhone після входу, тестова покупка й відновлення, англійські поля та перше подання підписок. Завантаження83 триває; перед повторенням прочитати результат. Подання80і ручний випуск зберегти. Виправлення82включені.
+Тестова покупка й відновлення, англійські поля та перше подання підписок. Apple прийняла83 на обробку о17:21; доступність у TestFlight ще не перевірено. Подання80і ручний випуск зберегти. Виправлення82включені.
 
 ## Session duration / Тривалість сеансу
 
@@ -70,6 +70,18 @@ Simulator cleanup: original keyboard list and app preferences restored, temporar
 
 ## Quality assessment / Оцінка якості
 
-For the implemented duration/activation slice: functionality8/10 (signed-in physical activation still pending), maintainability9/10, usability9/10, typing performance9/10 (no engine changes; no physical latency benchmark). These are bounded engineering assessments, not a10/10 launch-readiness claim. Independent peer review was unavailable because of the advisor's monthly limit and is not counted as a pass.
+For the implemented duration/activation slice: functionality9/10 (physical activation confirmed by owner; automatic resume not independently observed), maintainability9/10, usability9/10, typing performance9/10 (no engine changes; no physical latency benchmark). These are bounded engineering assessments, not a10/10 launch-readiness claim. Independent peer review was unavailable because of the advisor's monthly limit and is not counted as a pass.
 
-Для зміни тривалості й активації: функціональність8/10 (активація після входу на фізичному телефоні ще очікує), підтримуваність9/10, зручність9/10, швидкість набору9/10 (рушій незмінний; затримку на телефоні не виміряно). Це обмежені оцінки реалізації, а не твердження про готовність випуску на10/10. Незалежний рецензент недоступний через місячний ліміт; успішного висновку йому не приписуємо.
+Для зміни тривалості й активації: функціональність9/10 (власник підтвердив активацію; автоматичне продовження незалежно не спостерігалося), підтримуваність9/10, зручність9/10, швидкість набору9/10 (рушій незмінний; затримку на телефоні не виміряно). Це обмежені оцінки реалізації, а не твердження про готовність випуску на10/10. Незалежний рецензент недоступний через місячний ліміт; успішного висновку йому не приписуємо.
+
+The owner confirmed on the physical iPhone83: inactive keyboard microphone opened Tacet, ready duration was60minutes, dictation worked after return. This is owner-reported device evidence, not an automated audio trace. [Physical confirmation](evidence/activation83/physical83.json).
+
+Власник підтвердив на iPhone83: неактивний мікрофон відкрив Tacet, готовність показала60хвилин, після повернення диктування працює. Це перевірка власником на пристрої, а не автоматичний запис звукового шляху.
+
+Apple upload completed successfully once and the package entered processing. [Upload receipt](evidence/activation83/upload83.json). This is not an App Review submission or proof of TestFlight availability.
+
+Завантаження в Apple завершилося успішно з першої спроби; пакет перейшов на обробку. Це ще не подання на модерацію й не доказ доступності в TestFlight.
+
+Source commit `7817e22f` was pushed and matched `origin/lite`. GitHub CI46283330410 passed macOS build/tests and repository secret scanning; Pages46283329790 succeeded. Local iOS checks are recorded separately. Final evidence-only follow-up does not change the tested production source. [CI receipt](evidence/activation83/ci83.json).
+
+Зміни `7817e22f` відправлено й звірено з `origin/lite`. Перевірка GitHub46283330410 успішно склала й протестувала macOS та перевірила секрети; викладка сторінок46283329790 успішна. Локальні тести iOS зазначені окремо. Остаточне доповнення доказів не змінює перевірений робочий код.

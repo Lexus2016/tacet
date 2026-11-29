@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "build": "83",
+  "upload": "succeeded",
+  "apple_state": "processing",
+  "accepted_at_local": "2026-11-29 17:21:44 Europe/Madrid",
+  "attempts": 1,
+  "testflight_availability_verified": false,
+  "app_review_submission_changed": false
+}

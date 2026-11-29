@@ -1,0 +1,18 @@
+{
+  "source_commit": "7817e22fc308067bf9a8c6f8176d83d32c2744a6",
+  "ci": {
+    "run_id": 46283330410,
+    "status": "completed",
+    "conclusion": "success",
+    "checks": [
+      "macOS build and tests",
+      "repository secret scan"
+    ]
+  },
+  "pages": {
+    "run_id": 46283329790,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "ios_tests": "separately run locally:81 total,78 passed,3 skipped,0 failed"
+}

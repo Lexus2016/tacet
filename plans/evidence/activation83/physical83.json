@@ -1,0 +1,10 @@
+{
+  "build": "83",
+  "evidence_type": "user confirmation on physical iPhone",
+  "inactive_microphone_opened_tacet": true,
+  "ready_duration_minutes": 60,
+  "dictation_worked_after_return": true,
+  "user_answer": "Так, відкрився, 60 хвилин, диктування працює",
+  "automatic_resume_independently_observed": false,
+  "sandbox_purchase_verified": false
+}
