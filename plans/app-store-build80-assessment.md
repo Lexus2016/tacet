@@ -1,30 +1,35 @@
-# Модерація App Store: збірка 80 / App Store review: build80
+# Модерація App Store: збірка 80 / App Store review: build 80
 
 Дата / Date: 2026-11-29.
 
-Рекомендація: доцільно подати новий виправлений пакет після його приймання Apple та перевірки входу рецензента. Схвалення можна отримати з ручним випуском, щоб окремо обрати момент появи в магазині. Успішне завантаження TestFlight саме по собі не подає застосунок на модерацію App Store.
+**Версію 1.0 (80) подано на модерацію App Store; статус Waiting for Review.** Подання виконане один раз 29.11.2026 о 14:43 Europe/Madrid. Apple показала `1 Item Submitted`; квитанцію та картку версії після подання перечитано окремо. Ручний випуск збережений: схвалення ще очікується, публічного випуску не виконано.
 
-Recommendation: submit the corrected package after Apple accepts it and reviewer sign-in is verified. Keep manual release so approval and public availability remain separate. A successful TestFlight upload does not itself submit an App Store version for review.
+**Version 1.0 (80) submitted to App Store review; status Waiting for Review.** Submitted once on 2026-11-29 at 14:43 Europe/Madrid. Apple displayed `1 Item Submitted`; submission receipt and version page were separately reread. Manual release remains enabled: approval is pending and no public release was performed.
 
-## Перевірено зараз / Checked now
+Квитанція / Receipt: [подання Apple / Apple submission](https://appstoreconnect.apple.com/apps/6839115501/distribution/reviewsubmissions/details/2f88a92a-8a8f-423a-8fda-d56b3cf04002). Ідентифікатор / ID: `2f88a92a-8a8f-423a-8fda-d56b3cf04002`. [Доказ без приватних значень / Sanitized evidence](evidence/keyboard-final-audit/appstore80.json).
 
-- Підписані тести iOS для виправлення підказок успішні. Пакет79 експортований, але Apple відхилила мовні ідентифікатори; у80 вони виправляються. Apple прийняла завантаження80 (`Upload succeeded`) і підтвердила оброблення; його завершення ще не перевірене. Signed iOS suggestion tests passed. Package79 exported but Apple's validation rejected nested language identifiers;80 corrects them; Apple accepted its upload and confirmed processing, with processing completion unverified.
-- У коді є згода на сторонню хмарну обробку, відкликання згоди, посилання на політику приватності та видалення акаунта. Політика описує локальну роботу клавіатури й умови зберігання постачальниками, включно з можливими30днями Groq. Ця перевірка коду не доводить фактичну роботу входу чи видалення в бойовому середовищі. Source contains third-party processing consent/withdrawal, privacy link and account deletion. The policy distinguishes local typing and provider retention, including possible30-day Groq logging. Static inspection does not verify production sign-in/deletion.
+## Перевірено / Verified
 
-## Попередній запис, не поточна перевірка / Historical record, not live verification
+- Apple відхилила 79 через вкладені мовні ідентифікатори. У 80 виправлено 11 ідентифікаторів, англійський збережено. Завантаження 80 прийняте, оброблення завершене. Apple rejected 79's nested language identifiers; 80 corrects eleven IDs and retains English identity. Upload accepted and processing completed.
+- На фізичному iPhone встановлено 1.0 (80), номер окремо прочитано. Підписані тести: 75 загалом, 72 успішні, 3 пропущені, 0 помилок. Physical iPhone installation 1.0 (80) independently reread. Signed tests: 75 total, 72 passed, 3 skipped, 0 failed. [Звіт / Audit](keyboard-final-audit.md).
+- **Tacet Internal: 1.0 (80), Testing**. **Tacet Public Beta: 1.0 (80), Waiting for Review** після одного подання на перевірку зовнішнього тестування. Попередня 0.1.0 (29) збережена. Зовнішнє встановлення 80 очікує схвалення Apple. Internal 80 Testing; external 80 submitted once for Beta App Review and Waiting for Review; previous 29 preserved. External installation 80 awaits approval. [Доказ / Evidence](evidence/keyboard-final-audit/testflight80.json).
+- У TestFlight збережені й перечитані посилання приватності, обов'язковість входу, актуальний опис та інструкції рецензента. Використано той самий наявний спеціальний обліковий запис, що й у картці App Store; приватні значення не включені до звіту. TestFlight privacy URL, sign-in requirement, current description and reviewer instructions saved and reloaded. Existing dedicated App Store reviewer credentials reused; no private values included in evidence.
+- У картці App Store збережені 6 знімків, нові інструкції для 80, той самий обліковий запис і ручний випуск. Кандидата перечитано перед поданням; після подання знову підтверджені 80 та ручний випуск. App Store listing retains six screenshots, updated 80 instructions, unchanged reviewer account and manual release. Candidate reloaded before submission; build 80 and manual release reread afterward.
 
-За записом від27.11 картку1.0 підготували зі збіркою67, ручним випуском, українськими знімками, даними приватності та доступом рецензента. Чи вона вже подана, які дані зараз збережені, чи чинний доступ рецензента й статус європейських торгових відомостей — у цьому сеансі не підтверджено. Доступ засобом керування браузером до App Store Connect заборонений правилом середовища; його не обходили.
+## Історія заміни / Replacement history
 
-A Nov27 record says version1.0 was prepared with build67, manual release, Ukrainian screenshots, privacy declarations and reviewer access. Current submission state, saved metadata, reviewer credentials validity and EU trader status are unverified in this session. Computer-use access to App Store Connect was prohibited by environment URL policy; no bypass was used.
+Коли користувач відкрив потрібну вкладку Safari, керування нею працювало. Попередній загальний висновок про неможливість браузерного доступу був надто широким і замінений поточною перевіркою; обхід обмежень не застосовувався.
 
-## Конкретний шлях / Concrete path
+Safari control worked after the user opened the intended tab. The earlier blanket browser-access prohibition conclusion was too broad and was superseded by the current successful check; no restriction bypass was used.
 
-1. Після завершення оброблення80 в Apple вибрати саме **1.0 (80)** у картці потрібної версії; попередню67 не лишати випадково. Якщо1.0 вже подана або випущена, спочатку звірити її стан, а не подавати повторно. After Apple processes80, select **1.0 (80)** for the appropriate app version, replacing67 if still selected. If1.0 is already submitted/released, inspect that state before changing anything.
-2. Перевірити незастарілі зображення клавіатури, дані приватності й чинний тестовий вхід. Рецензент має пройти вхід без особистої поштової скриньки власника та перевірити диктування/клавіатуру. Verify current keyboard screenshots, privacy data and a working non-expiring reviewer sign-in that requires no access to the owner's mailbox.
-3. Залишити ручний випуск. Після перевірки картки скористатися `Add for Review`, потім `Submit for Review`; підтвердженням подання є `Waiting for Review` або `In Review`. Retain manual release. After inspecting metadata, use `Add for Review`, then `Submit for Review`; confirm `Waiting for Review` or `In Review`.
+Початкова жива версія 1.0 зі збіркою 67 вже очікувала перевірки. Її залишили в черзі до готовності 80, потім скасували старе подання для заміни, зберегли 80 й оновлені інструкції та створили нове подання. Наявну сторонню чернетку не змінювали. Квитанція нового подання містить один елемент — App Version 1.0 (80).
 
-У цьому сеансі подання App Store **не виконане** й поточний стан картки **не перевірений**. Автоматично ставити позначку «готово до модерації» за результатами лише тестів клавіатури було б неправильно.
+The initial live version 1.0 with build 67 was already Waiting for Review. It stayed queued until 80 was ready, then its submission was canceled for replacement, 80 and updated instructions saved, and a new submission created. An existing unrelated draft was preserved. The new receipt contains one item: App Version 1.0 (80).
 
-App Store submission **has not been performed**, and the live listing **has not been verified**. Keyboard test results alone cannot establish complete review readiness.
+## Межі перевірки / Verification limits
+
+Приймання подання Apple не означає схвалення. Фактичний вхід рецензента й видалення акаунта в бойовому середовищі в цьому кроці не перевірялися. У коді раніше перевірені згода на сторонню хмарну обробку, відкликання згоди, політика приватності й видалення акаунта; це окремий статичний доказ. Загальна інженерна оцінка клавіатури залишається 9/10 із мовними обмеженнями, описаними в основному звіті.
+
+Apple submission acceptance is not approval. Production reviewer sign-in and account deletion were not exercised in this step. Source had previously been checked for third-party processing consent/withdrawal, privacy policy and account deletion; this remains separate static evidence. Overall keyboard engineering assessment remains 9/10, with language coverage limits documented in the main audit.
 
 Офіційні вимоги / Official requirements: [вибір збірки / choose build](https://developer.apple.com/help/app-store-connect/manage-builds/choose-a-build-to-submit), [дані рецензента / review information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information), [ручний випуск / manual release](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/select-an-app-store-version-release-option).

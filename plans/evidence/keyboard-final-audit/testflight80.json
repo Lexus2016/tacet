@@ -3,15 +3,15 @@
   "distribution_exported": true,
   "apple_identifier_rule_local_check_passed": true,
   "testflight_uploaded": true,
-  "testflight_group_available": null,
+  "testflight_group_available": true,
   "upload_attempts": 1,
-  "status_en": "Apple accepted build80 and confirmed processing. Group availability and App Store submission remain unverified because browser URL access is prohibited.",
-  "status_uk": "Apple прийняла80й підтвердила оброблення. Доступність групі та подання App Store не перевірені через заборону доступу до адреси браузером.",
+  "status_en": "Internal 80 Testing verified. External 80 submitted once for Beta App Review and Waiting for Review. Safari access worked after the user opened the intended tab; earlier blanket blocker claim superseded.",
+  "status_uk": "Внутрішня збірка 80 доступна для тестування. Зовнішня 80 подана один раз на перевірку Apple й очікує перевірки. Safari працював після відкриття потрібної вкладки користувачем; попередній загальний висновок про недоступність замінений.",
   "upload_exit_code": 0,
   "verified_at_utc": "2026-11-29T13:21:19.101274+00:00",
   "processing_confirmed": true,
-  "processing_complete": false,
-  "testflight_group_availability_verified": false,
+  "processing_complete": true,
+  "testflight_group_availability_verified": true,
   "source_commit": "2f552ca716c68a2b0cc3c0b1294ff16fb5d447e4",
   "receipt_markers": [
     "Uploading “Tacet.ipa” is complete.",
@@ -19,5 +19,24 @@
     "Upload succeeded.",
     "EXPORT SUCCEEDED"
   ],
-  "upload_log_sha256": "29f42991409c3d0338ab8b7b76404c2c5f5ced483d51e9377f56dbb4dc53f727"
+  "upload_log_sha256": "29f42991409c3d0338ab8b7b76404c2c5f5ced483d51e9377f56dbb4dc53f727",
+  "safari_access_restored": true,
+  "internal_group": {
+    "name": "Tacet Internal",
+    "build": "1.0 (80)",
+    "status": "Testing",
+    "prior29_preserved": true
+  },
+  "external_group": {
+    "name": "Tacet Public Beta",
+    "build": "1.0 (80)",
+    "status": "Waiting for Review",
+    "beta_review_submitted": true,
+    "submission_count": 1,
+    "prior29_preserved": true
+  },
+  "external_testers_can_install80": false,
+  "live_verified_at_utc": "2026-11-29T13:37:33.658693+00:00",
+  "appstore80_submission_verified": true,
+  "app_store_status": "Waiting for Review"
 }
