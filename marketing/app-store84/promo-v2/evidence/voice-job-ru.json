@@ -1,0 +1,11 @@
+{
+  "language": "ru",
+  "project_id": "5103a6cb-072f-4f64-94fd-6298e52c0817",
+  "cap": 25,
+  "result": {
+    "status": "queued",
+    "charged_credits": 25,
+    "job_id": "0a9b5023-889e-4143-b249-80dda1b51523",
+    "scenes_revision": 1
+  }
+}

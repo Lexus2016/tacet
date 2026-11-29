@@ -1,0 +1,325 @@
+{
+  "words": [
+    {
+      "word": "Votre",
+      "start": 0.0,
+      "end": 0.32
+    },
+    {
+      "word": "prochain",
+      "start": 0.4,
+      "end": 0.64
+    },
+    {
+      "word": "message",
+      "start": 0.88,
+      "end": 1.12
+    },
+    {
+      "word": "n’a",
+      "start": 1.2,
+      "end": 1.36
+    },
+    {
+      "word": "pas",
+      "start": 1.44,
+      "end": 1.52
+    },
+    {
+      "word": "besoin",
+      "start": 1.6,
+      "end": 1.84
+    },
+    {
+      "word": "d’être",
+      "start": 1.88,
+      "end": 2.08
+    },
+    {
+      "word": "tapé.",
+      "start": 2.16,
+      "end": 2.88
+    },
+    {
+      "word": "Avec",
+      "start": 2.92,
+      "end": 3.12
+    },
+    {
+      "word": "Tacet,",
+      "start": 3.16,
+      "end": 3.84
+    },
+    {
+      "word": "parlez",
+      "start": 3.92,
+      "end": 4.16
+    },
+    {
+      "word": "naturellement",
+      "start": 4.36,
+      "end": 4.88
+    },
+    {
+      "word": "et",
+      "start": 4.96,
+      "end": 5.12
+    },
+    {
+      "word": "transformez",
+      "start": 5.36,
+      "end": 5.68
+    },
+    {
+      "word": "vos",
+      "start": 5.8,
+      "end": 5.92
+    },
+    {
+      "word": "idées",
+      "start": 6.0,
+      "end": 6.24
+    },
+    {
+      "word": "en",
+      "start": 6.32,
+      "end": 6.4
+    },
+    {
+      "word": "texte",
+      "start": 6.48,
+      "end": 6.72
+    },
+    {
+      "word": "clair.",
+      "start": 6.88,
+      "end": 7.6
+    },
+    {
+      "word": "Vous",
+      "start": 7.64,
+      "end": 7.68
+    },
+    {
+      "word": "le",
+      "start": 7.76,
+      "end": 7.787
+    },
+    {
+      "word": "voulez",
+      "start": 7.813,
+      "end": 8.0
+    },
+    {
+      "word": "plus",
+      "start": 8.08,
+      "end": 8.16
+    },
+    {
+      "word": "court",
+      "start": 8.32,
+      "end": 8.48
+    },
+    {
+      "word": "?",
+      "start": 8.72,
+      "end": 8.76
+    },
+    {
+      "word": "Sélectionnez",
+      "start": 8.8,
+      "end": 9.28
+    },
+    {
+      "word": "le",
+      "start": 9.36,
+      "end": 9.44
+    },
+    {
+      "word": "texte,",
+      "start": 9.6,
+      "end": 10.0
+    },
+    {
+      "word": "touchez",
+      "start": 10.027,
+      "end": 10.24
+    },
+    {
+      "word": "le",
+      "start": 10.28,
+      "end": 10.32
+    },
+    {
+      "word": "micro",
+      "start": 10.4,
+      "end": 10.8
+    },
+    {
+      "word": "et",
+      "start": 10.96,
+      "end": 11.04
+    },
+    {
+      "word": "dites",
+      "start": 11.12,
+      "end": 11.28
+    },
+    {
+      "word": "quoi",
+      "start": 11.36,
+      "end": 11.52
+    },
+    {
+      "word": "changer.",
+      "start": 11.6,
+      "end": 12.24
+    },
+    {
+      "word": "Vous",
+      "start": 12.32,
+      "end": 12.4
+    },
+    {
+      "word": "écrivez",
+      "start": 12.44,
+      "end": 12.747
+    },
+    {
+      "word": "dans",
+      "start": 12.773,
+      "end": 12.88
+    },
+    {
+      "word": "une",
+      "start": 12.96,
+      "end": 13.04
+    },
+    {
+      "word": "autre",
+      "start": 13.08,
+      "end": 13.28
+    },
+    {
+      "word": "langue",
+      "start": 13.36,
+      "end": 13.52
+    },
+    {
+      "word": "?",
+      "start": 13.76,
+      "end": 13.8
+    },
+    {
+      "word": "Demandez",
+      "start": 13.84,
+      "end": 14.16
+    },
+    {
+      "word": "à",
+      "start": 14.2,
+      "end": 14.24
+    },
+    {
+      "word": "Tacet",
+      "start": 14.32,
+      "end": 14.64
+    },
+    {
+      "word": "de",
+      "start": 14.68,
+      "end": 14.72
+    },
+    {
+      "word": "traduire.",
+      "start": 14.8,
+      "end": 15.6
+    },
+    {
+      "word": "Dictée",
+      "start": 15.76,
+      "end": 16.08
+    },
+    {
+      "word": "et",
+      "start": 16.12,
+      "end": 16.16
+    },
+    {
+      "word": "modification",
+      "start": 16.24,
+      "end": 16.88
+    },
+    {
+      "word": "vocale",
+      "start": 16.92,
+      "end": 17.36
+    },
+    {
+      "word": "dans",
+      "start": 17.387,
+      "end": 17.44
+    },
+    {
+      "word": "le",
+      "start": 17.52,
+      "end": 17.6
+    },
+    {
+      "word": "clavier",
+      "start": 17.68,
+      "end": 18.0
+    },
+    {
+      "word": "de",
+      "start": 18.04,
+      "end": 18.08
+    },
+    {
+      "word": "votre",
+      "start": 18.16,
+      "end": 18.32
+    },
+    {
+      "word": "iPhone.",
+      "start": 18.56,
+      "end": 19.12
+    },
+    {
+      "word": "Tacet.",
+      "start": 19.16,
+      "end": 20.0
+    },
+    {
+      "word": "Dites",
+      "start": 20.04,
+      "end": 20.24
+    },
+    {
+      "word": "ce",
+      "start": 20.28,
+      "end": 20.32
+    },
+    {
+      "word": "que",
+      "start": 20.36,
+      "end": 20.4
+    },
+    {
+      "word": "vous",
+      "start": 20.48,
+      "end": 20.64
+    },
+    {
+      "word": "pensez.",
+      "start": 20.747,
+      "end": 21.28
+    }
+  ],
+  "timing_schema_version": 1,
+  "source_sha256": "b04c1358e0b253a5e92a4173412ea9b26daa3ed777857fc93388eed484800651",
+  "transcript_sha256": "2d2c0d1ec0c03bc82cd52d00b60b7e94d2cd3e1e94b9be2228a4742d2a58cfc4",
+  "language": "fr",
+  "method": "generation",
+  "created_at": "2026-11-29T20:16:55.465844+00:00"
+}

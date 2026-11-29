@@ -1,0 +1,20 @@
+[
+  {
+    "language": "cs",
+    "phase": "snapshot",
+    "ok": true,
+    "receipt": "evidence/finished/cs/snapshot.json"
+  },
+  {
+    "language": "ru",
+    "phase": "snapshot",
+    "ok": true,
+    "receipt": "evidence/finished/ru/snapshot.json"
+  },
+  {
+    "language": "hi",
+    "phase": "snapshot",
+    "ok": true,
+    "receipt": "evidence/finished/hi/snapshot.json"
+  }
+]

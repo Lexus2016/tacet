@@ -1,0 +1,80 @@
+{
+  "balance_before": 1140,
+  "balance_after": 887,
+  "batch_spent_credits": 253,
+  "approved_batch_cap": 253,
+  "previous_english_spent_credits": 25,
+  "total_narration_spent_credits": 278,
+  "jobs": [
+    {
+      "language": "uk",
+      "project_id": "682545bf-6426-4e70-aa07-1a212e33cf24",
+      "job_id": "0ad295fb-96ca-4e50-829b-5c77e7552d92",
+      "held_credits": 25,
+      "settled_credits": 25
+    },
+    {
+      "language": "de",
+      "project_id": "671815fc-cc29-4885-af1c-5a14ac240995",
+      "job_id": "cc2f9035-f06c-4ee2-a07b-e8ae432c8ba1",
+      "held_credits": 26,
+      "settled_credits": 26
+    },
+    {
+      "language": "es",
+      "project_id": "304ae537-8b85-49bc-9fed-a36528e52da5",
+      "job_id": "6fe0f123-da0a-4c15-8dc0-882b17a9c0aa",
+      "held_credits": 26,
+      "settled_credits": 26
+    },
+    {
+      "language": "fr",
+      "project_id": "73b3cf51-9457-4905-b34f-43051d64d35e",
+      "job_id": "349b2b97-d3da-4211-ad8e-0a7ae6d7b293",
+      "held_credits": 29,
+      "settled_credits": 29
+    },
+    {
+      "language": "it",
+      "project_id": "baa80d69-d1a9-4de0-9110-32b69442ede3",
+      "job_id": "9bf3324f-e494-4a06-a39a-37026c662bb8",
+      "held_credits": 27,
+      "settled_credits": 27
+    },
+    {
+      "language": "pl",
+      "project_id": "3884ab32-d714-4950-80c2-a2536912e6b6",
+      "job_id": "ecea3b91-8ca9-4d81-a8aa-6624325f7c5d",
+      "held_credits": 24,
+      "settled_credits": 24
+    },
+    {
+      "language": "pt",
+      "project_id": "be26cbf1-1d57-402c-8016-4308fbbc5444",
+      "job_id": "f0b11cea-d215-4ac7-b775-87a92269f8f6",
+      "held_credits": 26,
+      "settled_credits": 26
+    },
+    {
+      "language": "ru",
+      "project_id": "5103a6cb-072f-4f64-94fd-6298e52c0817",
+      "job_id": "0a9b5023-889e-4143-b249-80dda1b51523",
+      "held_credits": 25,
+      "settled_credits": 25
+    },
+    {
+      "language": "cs",
+      "project_id": "46c493c0-3d91-47e1-9bf0-ed2ea889a7b0",
+      "job_id": "667ee334-cf01-4d9e-8f4c-495b46a7c5d2",
+      "held_credits": 23,
+      "settled_credits": 23
+    },
+    {
+      "language": "hi",
+      "project_id": "58157477-6015-49a0-b41e-6c42d0660652",
+      "job_id": "d0133d04-bfd2-4c4c-ad51-87bd7cf825ce",
+      "held_credits": 22,
+      "settled_credits": 22
+    }
+  ]
+}

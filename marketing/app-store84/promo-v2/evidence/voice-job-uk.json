@@ -1,0 +1,11 @@
+{
+  "language": "uk",
+  "project_id": "682545bf-6426-4e70-aa07-1a212e33cf24",
+  "cap": 25,
+  "result": {
+    "status": "queued",
+    "charged_credits": 25,
+    "job_id": "0ad295fb-96ca-4e50-829b-5c77e7552d92",
+    "scenes_revision": 1
+  }
+}

@@ -1,0 +1,77 @@
+◆  Capturing review frames (beats, seams, phone) from tacet-premium-cs
+[HyperFrames] Not inlining "assets/fonts/noto-sc.ttf" (16.9 MB exceeds the 2 MB inline limit). The bundle may not be self-contained.
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)")
+
+   Fonts: 3 loaded
+   Review: 10 beat(s) and 4 seam(s) within 0–30s
+[hyperframes] snapshot: frame 1/30 at 0.3s
+[hyperframes] snapshot: frame 2/30 at 2.5s
+[hyperframes] snapshot: frame 3/30 at 5.3s
+[hyperframes] snapshot: frame 4/30 at 6.778s
+[hyperframes] snapshot: frame 5/30 at 8.855s
+[hyperframes] snapshot: frame 6/30 at 12.508s
+[hyperframes] snapshot: frame 7/30 at 16.76s
+[hyperframes] snapshot: frame 8/30 at 19.553s
+[hyperframes] snapshot: frame 9/30 at 22.945s
+[hyperframes] snapshot: frame 10/30 at 26.322s
+[hyperframes] snapshot: frame 11/30 at 4.8s
+[hyperframes] snapshot: frame 12/30 at 4.9s
+[hyperframes] snapshot: frame 13/30 at 5s
+[hyperframes] snapshot: frame 14/30 at 5.1s
+[hyperframes] snapshot: frame 15/30 at 5.2s
+[hyperframes] snapshot: frame 16/30 at 8.355s
+[hyperframes] snapshot: frame 17/30 at 8.455s
+[hyperframes] snapshot: frame 18/30 at 8.555s
+[hyperframes] snapshot: frame 19/30 at 8.655s
+[hyperframes] snapshot: frame 20/30 at 8.755s
+[hyperframes] snapshot: frame 21/30 at 16.26s
+[hyperframes] snapshot: frame 22/30 at 16.36s
+[hyperframes] snapshot: frame 23/30 at 16.46s
+[hyperframes] snapshot: frame 24/30 at 16.56s
+[hyperframes] snapshot: frame 25/30 at 16.66s
+[hyperframes] snapshot: frame 26/30 at 22.445s
+[hyperframes] snapshot: frame 27/30 at 22.545s
+[hyperframes] snapshot: frame 28/30 at 22.645s
+[hyperframes] snapshot: frame 29/30 at 22.745s
+[hyperframes] snapshot: frame 30/30 at 22.845s
+   Revision: none (unversioned)
+   State: /private/tmp/tacet-premium-cs/.hyperframes/video-state.json
+
+◇  30 snapshots saved to /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-01-at-0.3s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-02-at-2.5s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-03-at-5.3s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-04-at-6.778s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-05-at-8.855s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-06-at-12.508s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-07-at-16.76s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-08-at-19.553s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-09-at-22.945s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/beat-10-at-26.322s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-01-1-at-4.8s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-01-2-at-4.9s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-01-3-at-5s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-01-4-at-5.1s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-01-5-at-5.2s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-02-1-at-8.355s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-02-2-at-8.455s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-02-3-at-8.555s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-02-4-at-8.655s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-02-5-at-8.755s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-03-1-at-16.26s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-03-2-at-16.36s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-03-3-at-16.46s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-03-4-at-16.56s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-03-5-at-16.66s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-04-1-at-22.445s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-04-2-at-22.545s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-04-3-at-22.645s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-04-4-at-22.745s.png
+   /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/seam-04-5-at-22.845s.png
+   Beat sheet (settled frame per scene): /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/review-beats.jpg
+     0.3s scene-0 + beat:scene0 · 2.5s scene-0 mid · 5.3s scene-1 + beat:scene1 · 6.778s scene-1 mid · 8.855s scene-2 + beat:scene2 · 12.508s scene-2 mid · 16.76s scene-3 + beat:scene3 · 19.553s scene-3 mid · 22.945s scene-4 + beat:scene4 · 26.322s scene-4 mid
+   Seam 1 at 5s (scene-0 -> scene-1): /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/review-seam-01.jpg
+   Seam 2 at 8.555s (scene-1 -> scene-2): /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/review-seam-02.jpg
+   Seam 3 at 16.46s (scene-2 -> scene-3): /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/review-seam-03.jpg
+   Seam 4 at 22.645s (scene-3 -> scene-4): /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/review-seam-04.jpg
+   Phone sheet (beats at 360 px wide): /private/tmp/tacet-premium-cs/.hyperframes/artifacts/snapshots/27a5adc9-7570-4c3e-b563-a399f467bb96/review-phone.jpg

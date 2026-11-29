@@ -1,0 +1,20 @@
+[
+  {
+    "language": "cs",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/finished/cs/check.json"
+  },
+  {
+    "language": "ru",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/finished/ru/check.json"
+  },
+  {
+    "language": "hi",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/finished/hi/check.json"
+  }
+]

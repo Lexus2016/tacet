@@ -33,11 +33,13 @@ assert abs(float(probe['format']['duration'])-30)<.01 and 2_000_000<finished_voi
 retimed = []
 for word in words:
     midpoint = (word['start'] + word['end']) / 2
-    segment = next(s for s in segments if s['in'] <= midpoint < s['out'] + .06)
+    segment = next(s for s in segments if s['in'] <= midpoint < s['out'])
     begin = segment['start'] + (word['start'] - segment['in']) / plan['tempo']
     end = segment['start'] + (min(word['end'], segment['out']) - segment['in']) / plan['tempo']
     retimed.append({'word': word['word'], 'start': max(0,begin), 'end': min(30,end)})
 assert len(retimed) == len(words) and retimed[-1]['end'] < 30
+assert all(0 <= word['start'] <= word['end'] < 30 for word in retimed)
+assert all(a['end'] <= b['start'] + .001 for a,b in zip(retimed,retimed[1:]))
 (root / f'assets/voice/{lang}-timed-words.json').write_text(json.dumps(retimed,ensure_ascii=False,indent=2)+'\n')
 def stamp(seconds):
     ms = round(seconds * 1000)

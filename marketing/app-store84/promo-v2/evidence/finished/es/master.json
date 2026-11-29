@@ -1,12 +1,12 @@
 {
   "language": "es",
   "file": "renders/tacet-es-final.mp4",
-  "narrated": false,
+  "narrated": true,
   "music": "Clouds / HoliznaCC0 / CC0",
-  "loudness_lufs": "-14.16",
-  "true_peak_db": "-1.90",
-  "bytes": 1929300,
-  "sha256": "92543ef907c33021bf3dcd1291e405527e5c472b1aad44417e71adc5b3e32ab7",
-  "voice_words_preserved": false,
+  "loudness_lufs": "-15.86",
+  "true_peak_db": "-1.89",
+  "bytes": 1942378,
+  "sha256": "0430631e98498791d73623e408dc452219a5cda1b90f2dc600e07db69d4ed55f",
+  "voice_words_preserved": true,
   "apple_uploaded": false
 }

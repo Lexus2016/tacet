@@ -1,0 +1,307 @@
+[
+  {
+    "word": "Não",
+    "start": 0.25,
+    "end": 0.41000000000000003
+  },
+  {
+    "word": "precisas",
+    "start": 0.53,
+    "end": 0.89
+  },
+  {
+    "word": "de",
+    "start": 0.93,
+    "end": 0.97
+  },
+  {
+    "word": "escrever",
+    "start": 1.01,
+    "end": 1.37
+  },
+  {
+    "word": "a",
+    "start": 1.397,
+    "end": 1.423
+  },
+  {
+    "word": "tua",
+    "start": 1.45,
+    "end": 1.61
+  },
+  {
+    "word": "próxima",
+    "start": 1.69,
+    "end": 2.01
+  },
+  {
+    "word": "mensagem",
+    "start": 2.29,
+    "end": 2.57
+  },
+  {
+    "word": "à",
+    "start": 2.61,
+    "end": 2.65
+  },
+  {
+    "word": "mão.",
+    "start": 2.73,
+    "end": 3.17
+  },
+  {
+    "word": "Com",
+    "start": 3.37,
+    "end": 3.45
+  },
+  {
+    "word": "o",
+    "start": 3.49,
+    "end": 3.53
+  },
+  {
+    "word": "Tacet,",
+    "start": 3.61,
+    "end": 4.25
+  },
+  {
+    "word": "fala",
+    "start": 4.33,
+    "end": 4.57
+  },
+  {
+    "word": "naturalmente",
+    "start": 4.73,
+    "end": 5.45
+  },
+  {
+    "word": "e",
+    "start": 5.53,
+    "end": 5.61
+  },
+  {
+    "word": "transforma",
+    "start": 5.85,
+    "end": 6.13
+  },
+  {
+    "word": "as",
+    "start": 6.17,
+    "end": 6.25
+  },
+  {
+    "word": "tuas",
+    "start": 6.33,
+    "end": 6.49
+  },
+  {
+    "word": "ideias",
+    "start": 6.57,
+    "end": 7.05
+  },
+  {
+    "word": "em",
+    "start": 7.13,
+    "end": 7.21
+  },
+  {
+    "word": "texto",
+    "start": 7.29,
+    "end": 7.61
+  },
+  {
+    "word": "claro.",
+    "start": 7.69,
+    "end": 8.09
+  },
+  {
+    "word": "Queres",
+    "start": 9.31,
+    "end": 9.55
+  },
+  {
+    "word": "algo",
+    "start": 9.63,
+    "end": 9.71
+  },
+  {
+    "word": "mais",
+    "start": 9.75,
+    "end": 9.870000000000001
+  },
+  {
+    "word": "curto?",
+    "start": 9.950000000000001,
+    "end": 10.59
+  },
+  {
+    "word": "Seleciona",
+    "start": 10.71,
+    "end": 11.123000000000001
+  },
+  {
+    "word": "o",
+    "start": 11.177,
+    "end": 11.23
+  },
+  {
+    "word": "texto,",
+    "start": 11.43,
+    "end": 11.790000000000001
+  },
+  {
+    "word": "toca",
+    "start": 11.83,
+    "end": 12.030000000000001
+  },
+  {
+    "word": "no",
+    "start": 12.110000000000001,
+    "end": 12.19
+  },
+  {
+    "word": "microfone",
+    "start": 12.35,
+    "end": 12.83
+  },
+  {
+    "word": "e",
+    "start": 12.91,
+    "end": 12.99
+  },
+  {
+    "word": "diz",
+    "start": 13.15,
+    "end": 13.31
+  },
+  {
+    "word": "o",
+    "start": 13.35,
+    "end": 13.39
+  },
+  {
+    "word": "que",
+    "start": 13.43,
+    "end": 13.47
+  },
+  {
+    "word": "mudar.",
+    "start": 13.51,
+    "end": 14.07
+  },
+  {
+    "word": "Escreves",
+    "start": 17.21,
+    "end": 17.61
+  },
+  {
+    "word": "noutra",
+    "start": 17.65,
+    "end": 17.85
+  },
+  {
+    "word": "língua?",
+    "start": 17.93,
+    "end": 18.41
+  },
+  {
+    "word": "Pede",
+    "start": 18.57,
+    "end": 18.73
+  },
+  {
+    "word": "ao",
+    "start": 18.77,
+    "end": 18.810000000000002
+  },
+  {
+    "word": "Tacet",
+    "start": 18.89,
+    "end": 19.29
+  },
+  {
+    "word": "para",
+    "start": 19.369999999999997,
+    "end": 19.45
+  },
+  {
+    "word": "traduzir.",
+    "start": 19.53,
+    "end": 20.21
+  },
+  {
+    "word": "Ditado",
+    "start": 23.35,
+    "end": 23.830000000000002
+  },
+  {
+    "word": "e",
+    "start": 23.87,
+    "end": 23.91
+  },
+  {
+    "word": "edição",
+    "start": 24.03,
+    "end": 24.39
+  },
+  {
+    "word": "por",
+    "start": 24.470000000000002,
+    "end": 24.55
+  },
+  {
+    "word": "voz",
+    "start": 24.630000000000003,
+    "end": 24.950000000000003
+  },
+  {
+    "word": "no",
+    "start": 25.03,
+    "end": 25.11
+  },
+  {
+    "word": "teclado",
+    "start": 25.19,
+    "end": 25.67
+  },
+  {
+    "word": "do",
+    "start": 25.75,
+    "end": 25.830000000000002
+  },
+  {
+    "word": "teu",
+    "start": 25.91,
+    "end": 26.07
+  },
+  {
+    "word": "iPhone.",
+    "start": 26.310000000000002,
+    "end": 26.75
+  },
+  {
+    "word": "Tacet.",
+    "start": 26.950000000000003,
+    "end": 27.630000000000003
+  },
+  {
+    "word": "Diz",
+    "start": 27.830000000000002,
+    "end": 27.990000000000002
+  },
+  {
+    "word": "o",
+    "start": 28.07,
+    "end": 28.123
+  },
+  {
+    "word": "que",
+    "start": 28.177,
+    "end": 28.23
+  },
+  {
+    "word": "pensas.",
+    "start": 28.27,
+    "end": 29.03
+  }
+]

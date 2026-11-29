@@ -1,0 +1,250 @@
+{
+  "words": [
+    {
+      "word": "Další",
+      "start": 0.0,
+      "end": 0.4
+    },
+    {
+      "word": "zprávu",
+      "start": 0.44,
+      "end": 0.88
+    },
+    {
+      "word": "nemusíte",
+      "start": 0.92,
+      "end": 1.36
+    },
+    {
+      "word": "psát",
+      "start": 1.44,
+      "end": 1.68
+    },
+    {
+      "word": "ručně.",
+      "start": 1.76,
+      "end": 2.16
+    },
+    {
+      "word": "S",
+      "start": 2.48,
+      "end": 2.56
+    },
+    {
+      "word": "Tacet",
+      "start": 2.6,
+      "end": 2.96
+    },
+    {
+      "word": "mluvte",
+      "start": 3.0,
+      "end": 3.28
+    },
+    {
+      "word": "přirozeně",
+      "start": 3.32,
+      "end": 3.84
+    },
+    {
+      "word": "a",
+      "start": 4.0,
+      "end": 4.08
+    },
+    {
+      "word": "měňte",
+      "start": 4.12,
+      "end": 4.4
+    },
+    {
+      "word": "myšlenky",
+      "start": 4.48,
+      "end": 4.88
+    },
+    {
+      "word": "v",
+      "start": 4.96,
+      "end": 5.0
+    },
+    {
+      "word": "jasný",
+      "start": 5.04,
+      "end": 5.36
+    },
+    {
+      "word": "text.",
+      "start": 5.44,
+      "end": 5.84
+    },
+    {
+      "word": "Chcete",
+      "start": 6.08,
+      "end": 6.4
+    },
+    {
+      "word": "ho",
+      "start": 6.44,
+      "end": 6.48
+    },
+    {
+      "word": "kratší?",
+      "start": 6.56,
+      "end": 7.04
+    },
+    {
+      "word": "Označte",
+      "start": 7.44,
+      "end": 7.92
+    },
+    {
+      "word": "text,",
+      "start": 8.12,
+      "end": 8.48
+    },
+    {
+      "word": "klepněte",
+      "start": 8.56,
+      "end": 8.88
+    },
+    {
+      "word": "na",
+      "start": 8.92,
+      "end": 8.96
+    },
+    {
+      "word": "mikrofon",
+      "start": 9.0,
+      "end": 9.52
+    },
+    {
+      "word": "a",
+      "start": 9.68,
+      "end": 9.76
+    },
+    {
+      "word": "řekněte,",
+      "start": 9.8,
+      "end": 10.24
+    },
+    {
+      "word": "co",
+      "start": 10.32,
+      "end": 10.4
+    },
+    {
+      "word": "změnit.",
+      "start": 10.48,
+      "end": 10.96
+    },
+    {
+      "word": "Píšete",
+      "start": 11.28,
+      "end": 11.6
+    },
+    {
+      "word": "v",
+      "start": 11.64,
+      "end": 11.68
+    },
+    {
+      "word": "jiném",
+      "start": 11.72,
+      "end": 11.92
+    },
+    {
+      "word": "jazyce?",
+      "start": 12.0,
+      "end": 12.4
+    },
+    {
+      "word": "Požádejte",
+      "start": 12.72,
+      "end": 13.2
+    },
+    {
+      "word": "Tacet",
+      "start": 13.28,
+      "end": 13.6
+    },
+    {
+      "word": "o",
+      "start": 13.68,
+      "end": 13.72
+    },
+    {
+      "word": "překlad.",
+      "start": 13.76,
+      "end": 14.4
+    },
+    {
+      "word": "Diktování",
+      "start": 14.56,
+      "end": 15.2
+    },
+    {
+      "word": "a",
+      "start": 15.24,
+      "end": 15.28
+    },
+    {
+      "word": "hlasové",
+      "start": 15.32,
+      "end": 15.76
+    },
+    {
+      "word": "úpravy",
+      "start": 15.84,
+      "end": 16.16
+    },
+    {
+      "word": "přímo",
+      "start": 16.24,
+      "end": 16.56
+    },
+    {
+      "word": "v",
+      "start": 16.6,
+      "end": 16.64
+    },
+    {
+      "word": "klávesnici",
+      "start": 16.68,
+      "end": 17.28
+    },
+    {
+      "word": "iPhonu.",
+      "start": 17.36,
+      "end": 18.04
+    },
+    {
+      "word": "Tacet.",
+      "start": 18.24,
+      "end": 19.04
+    },
+    {
+      "word": "Řekněte,",
+      "start": 19.12,
+      "end": 19.76
+    },
+    {
+      "word": "co",
+      "start": 19.8,
+      "end": 19.84
+    },
+    {
+      "word": "si",
+      "start": 19.92,
+      "end": 20.0
+    },
+    {
+      "word": "myslíte.",
+      "start": 20.12,
+      "end": 20.88
+    }
+  ],
+  "timing_schema_version": 1,
+  "source_sha256": "0db8f6423617a0f480f26c8d5639a77aef50b5de6f1cbf41111576b46bea0deb",
+  "transcript_sha256": "067903bebe53048a2ab91bf9a9adf24467b2df581786227f963113cf679f5334",
+  "language": "cs",
+  "method": "generation",
+  "created_at": "2026-11-29T20:19:35.453487+00:00"
+}

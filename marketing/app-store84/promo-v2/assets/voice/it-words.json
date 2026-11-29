@@ -1,0 +1,305 @@
+{
+  "words": [
+    {
+      "word": "Il",
+      "start": 0.0,
+      "end": 0.16
+    },
+    {
+      "word": "tuo",
+      "start": 0.187,
+      "end": 0.24
+    },
+    {
+      "word": "prossimo",
+      "start": 0.32,
+      "end": 0.72
+    },
+    {
+      "word": "messaggio",
+      "start": 0.84,
+      "end": 1.36
+    },
+    {
+      "word": "non",
+      "start": 1.52,
+      "end": 1.68
+    },
+    {
+      "word": "deve",
+      "start": 1.76,
+      "end": 1.92
+    },
+    {
+      "word": "iniziare",
+      "start": 2.0,
+      "end": 2.48
+    },
+    {
+      "word": "digitando.",
+      "start": 2.56,
+      "end": 3.48
+    },
+    {
+      "word": "Con",
+      "start": 3.68,
+      "end": 3.84
+    },
+    {
+      "word": "Tacet,",
+      "start": 3.88,
+      "end": 4.56
+    },
+    {
+      "word": "parla",
+      "start": 4.64,
+      "end": 4.88
+    },
+    {
+      "word": "in",
+      "start": 4.92,
+      "end": 4.96
+    },
+    {
+      "word": "modo",
+      "start": 5.08,
+      "end": 5.2
+    },
+    {
+      "word": "naturale",
+      "start": 5.307,
+      "end": 5.76
+    },
+    {
+      "word": "e",
+      "start": 5.92,
+      "end": 6.0
+    },
+    {
+      "word": "trasforma",
+      "start": 6.12,
+      "end": 6.48
+    },
+    {
+      "word": "i",
+      "start": 6.52,
+      "end": 6.56
+    },
+    {
+      "word": "tuoi",
+      "start": 6.6,
+      "end": 6.72
+    },
+    {
+      "word": "pensieri",
+      "start": 6.8,
+      "end": 7.28
+    },
+    {
+      "word": "in",
+      "start": 7.36,
+      "end": 7.52
+    },
+    {
+      "word": "testo",
+      "start": 7.6,
+      "end": 7.88
+    },
+    {
+      "word": "chiaro.",
+      "start": 7.92,
+      "end": 8.48
+    },
+    {
+      "word": "Lo",
+      "start": 8.64,
+      "end": 8.72
+    },
+    {
+      "word": "vuoi",
+      "start": 8.76,
+      "end": 8.88
+    },
+    {
+      "word": "più",
+      "start": 8.92,
+      "end": 9.04
+    },
+    {
+      "word": "breve?",
+      "start": 9.12,
+      "end": 9.6
+    },
+    {
+      "word": "Seleziona",
+      "start": 9.76,
+      "end": 10.16
+    },
+    {
+      "word": "il",
+      "start": 10.2,
+      "end": 10.24
+    },
+    {
+      "word": "testo,",
+      "start": 10.32,
+      "end": 10.88
+    },
+    {
+      "word": "tocca",
+      "start": 10.96,
+      "end": 11.12
+    },
+    {
+      "word": "il",
+      "start": 11.16,
+      "end": 11.2
+    },
+    {
+      "word": "microfono",
+      "start": 11.4,
+      "end": 11.84
+    },
+    {
+      "word": "e",
+      "start": 11.92,
+      "end": 12.0
+    },
+    {
+      "word": "di’",
+      "start": 12.08,
+      "end": 12.32
+    },
+    {
+      "word": "cosa",
+      "start": 12.4,
+      "end": 12.48
+    },
+    {
+      "word": "cambiare.",
+      "start": 12.56,
+      "end": 13.2
+    },
+    {
+      "word": "Scrivi",
+      "start": 13.36,
+      "end": 13.68
+    },
+    {
+      "word": "in",
+      "start": 13.72,
+      "end": 13.76
+    },
+    {
+      "word": "un’altra",
+      "start": 13.84,
+      "end": 14.08
+    },
+    {
+      "word": "lingua?",
+      "start": 14.16,
+      "end": 14.56
+    },
+    {
+      "word": "Chiedi",
+      "start": 14.8,
+      "end": 15.04
+    },
+    {
+      "word": "a",
+      "start": 15.067,
+      "end": 15.093
+    },
+    {
+      "word": "Tacet",
+      "start": 15.12,
+      "end": 15.52
+    },
+    {
+      "word": "di",
+      "start": 15.56,
+      "end": 15.6
+    },
+    {
+      "word": "tradurre.",
+      "start": 15.68,
+      "end": 16.24
+    },
+    {
+      "word": "Dettatura",
+      "start": 16.48,
+      "end": 16.96
+    },
+    {
+      "word": "e",
+      "start": 17.04,
+      "end": 17.08
+    },
+    {
+      "word": "modifiche",
+      "start": 17.12,
+      "end": 17.56
+    },
+    {
+      "word": "vocali",
+      "start": 17.6,
+      "end": 18.08
+    },
+    {
+      "word": "nella",
+      "start": 18.12,
+      "end": 18.32
+    },
+    {
+      "word": "tastiera",
+      "start": 18.4,
+      "end": 18.8
+    },
+    {
+      "word": "del",
+      "start": 18.88,
+      "end": 18.96
+    },
+    {
+      "word": "tuo",
+      "start": 19.0,
+      "end": 19.12
+    },
+    {
+      "word": "iPhone.",
+      "start": 19.2,
+      "end": 19.84
+    },
+    {
+      "word": "Tacet.",
+      "start": 20.0,
+      "end": 20.72
+    },
+    {
+      "word": "Di’",
+      "start": 20.88,
+      "end": 21.067
+    },
+    {
+      "word": "quello",
+      "start": 21.093,
+      "end": 21.28
+    },
+    {
+      "word": "che",
+      "start": 21.36,
+      "end": 21.44
+    },
+    {
+      "word": "pensi.",
+      "start": 21.52,
+      "end": 22.24
+    }
+  ],
+  "timing_schema_version": 1,
+  "source_sha256": "001fc0a30f19561349a12b0b25ee8076e56c090a2f160024200660707d0d6f5b",
+  "transcript_sha256": "9c42036ff33edab0afc4d33a8e65d0ad9fe1ae2aab868deb184e49e8ad6bebf5",
+  "language": "it",
+  "method": "generation",
+  "created_at": "2026-11-29T20:17:14.159150+00:00"
+}

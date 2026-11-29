@@ -1,8 +1,16 @@
 # Current premium review package / Поточний комплект для перегляду
 
-Current:144screenshots with0text-fit failures,12descriptions/60exact exported fields,12final30s films with sound. EN has57preserved narrated words plusSRT; other11have licensed music and localized headlines/commands. All12master codec/hash/video-payload checks pass. Music-only masters−14.16LUFS,EN−15.65LUFS; true peaks−1.90/−1.94dBTP. No shipping code change. Fresh visual review12grids+ENseams found noP0/P1. Technical audio checks do not substitute for owner listening/iPhone playback/native-speaker review. Current evidence:promo-v2/evidence/finished/final-validation.json and promo-v2/finish/REVIEW.md.
+Current delivery: 12 localized 30-second films with licensed music and on-screen instructions; 11 include narration and full SRT (all except Chinese). Ten new voices cost 253 credits, balance 1140 → 887; prior English 25, total 278. All 592 words preserved. Current evidence: `promo-v2/finish/REVIEW.md`, `promo-v2/evidence/finished/final-validation.json`, `promo-v2/evidence/narration-spend.json`. No Apple upload. Joint listening/iPhone review and Chinese narration remain open.
 
-Наявні144зображення без помилок вміщення,12описів/60полів,12кінцевих30сроликів зі звуком. Англійський має57слів начитки й субтитри,решта11—музику й місцеві написи. Перевірено формат,суми,відеопотік,гучність і безпечні піки. Код продукту не змінено. Візуальних суттєвих проблем не виявлено. Людське прослуховування й перегляд наiPhoneпопереду; їх не підміняють технічні вимірювання.10додаткових начиток не оплачені,ціна253кредити. ПоданняAppleне виконано.
+Поточний комплект: 12 роликів із музикою й місцевими написами; 11 із диктором та повними субтитрами. Китайський поки без диктора. Десять нових голосів коштували 253 кредити, баланс 1140 → 887; разом із попереднім англійським — 278. Усі 592 слова збережено. Перед завантаженням до Apple — наш спільний перегляд і прослуховування на iPhone. Нові 30-секундні рекламні приклади відрізняються від окремих 18-секундних записів справжніх дій для Apple.
+
+## Current internal assessment / Поточна внутрішня оцінка
+
+Asset functionality 9/10 (Chinese narration missing); script maintainability 9/10 (one reproducible pipeline and exact receipts); usability 8/10 (readable reviewed frames, but human listening and phone comprehension unverified); shipping-code performance 10/10 for this change scope (no app code modified). These assess coverage and implementation, not subjective film quality, conversion or public-release readiness. No criterion below 8; final owner review is still required.
+
+Повнота матеріалів 9/10: китайського диктора немає. Зрозумілість і підтримка сценаріїв 9/10: один відтворюваний шлях і точні результати. Зручність 8/10: кадри читабельні, але людське прослуховування й розуміння на телефоні ще не перевірені. Вплив цієї зміни на швидкість продукту 10/10: код застосунку не змінено. Це оцінка обсягу й виконання, а не доказ якості сприйняття чи готовності до публічного випуску.
+
+## Earlier preparation record / Попередній перебіг підготовки
 
 Internal ratings:visual coverage9/10,maintainability9/10,readability9/10,product performance10/10. Full narrated12-language/public-store readiness remains unverified; not rated10/10. These are internal judgments,not audience or conversion evidence.
 

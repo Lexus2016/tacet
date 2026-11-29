@@ -1,0 +1,297 @@
+[
+  {
+    "word": "Tu",
+    "start": 0.25,
+    "end": 0.41000000000000003
+  },
+  {
+    "word": "próximo",
+    "start": 0.45,
+    "end": 0.81
+  },
+  {
+    "word": "mensaje",
+    "start": 1.0899999999999999,
+    "end": 1.37
+  },
+  {
+    "word": "no",
+    "start": 1.53,
+    "end": 1.61
+  },
+  {
+    "word": "tiene",
+    "start": 1.77,
+    "end": 2.01
+  },
+  {
+    "word": "que",
+    "start": 2.09,
+    "end": 2.17
+  },
+  {
+    "word": "empezar",
+    "start": 2.25,
+    "end": 2.57
+  },
+  {
+    "word": "tecleando.",
+    "start": 2.65,
+    "end": 3.21
+  },
+  {
+    "word": "Con",
+    "start": 3.53,
+    "end": 3.69
+  },
+  {
+    "word": "Tacet,",
+    "start": 3.77,
+    "end": 4.41
+  },
+  {
+    "word": "habla",
+    "start": 4.49,
+    "end": 4.73
+  },
+  {
+    "word": "con",
+    "start": 4.81,
+    "end": 4.89
+  },
+  {
+    "word": "naturalidad",
+    "start": 5.09,
+    "end": 5.69
+  },
+  {
+    "word": "y",
+    "start": 5.73,
+    "end": 5.77
+  },
+  {
+    "word": "convierte",
+    "start": 5.85,
+    "end": 6.25
+  },
+  {
+    "word": "tus",
+    "start": 6.33,
+    "end": 6.49
+  },
+  {
+    "word": "ideas",
+    "start": 6.57,
+    "end": 6.97
+  },
+  {
+    "word": "en",
+    "start": 7.05,
+    "end": 7.13
+  },
+  {
+    "word": "texto",
+    "start": 7.21,
+    "end": 7.53
+  },
+  {
+    "word": "claro.",
+    "start": 7.61,
+    "end": 8.129999999999999
+  },
+  {
+    "word": "¿Lo",
+    "start": 9.635,
+    "end": 9.715
+  },
+  {
+    "word": "quieres",
+    "start": 9.795,
+    "end": 10.035
+  },
+  {
+    "word": "más",
+    "start": 10.075,
+    "end": 10.195
+  },
+  {
+    "word": "breve?",
+    "start": 10.275,
+    "end": 10.594999999999999
+  },
+  {
+    "word": "Selecciona",
+    "start": 10.915,
+    "end": 11.355
+  },
+  {
+    "word": "el",
+    "start": 11.395,
+    "end": 11.435
+  },
+  {
+    "word": "texto,",
+    "start": 11.475,
+    "end": 12.115
+  },
+  {
+    "word": "toca",
+    "start": 12.155,
+    "end": 12.355
+  },
+  {
+    "word": "el",
+    "start": 12.395,
+    "end": 12.435
+  },
+  {
+    "word": "micrófono",
+    "start": 12.515,
+    "end": 12.995
+  },
+  {
+    "word": "y",
+    "start": 13.155,
+    "end": 13.235
+  },
+  {
+    "word": "di",
+    "start": 13.315,
+    "end": 13.395
+  },
+  {
+    "word": "qué",
+    "start": 13.555,
+    "end": 13.635
+  },
+  {
+    "word": "cambiar.",
+    "start": 13.715,
+    "end": 14.395
+  },
+  {
+    "word": "¿Escribes",
+    "start": 17.46,
+    "end": 17.86
+  },
+  {
+    "word": "en",
+    "start": 17.939999999999998,
+    "end": 18.02
+  },
+  {
+    "word": "otro",
+    "start": 18.060000000000002,
+    "end": 18.18
+  },
+  {
+    "word": "idioma?",
+    "start": 18.259999999999998,
+    "end": 18.740000000000002
+  },
+  {
+    "word": "Pide",
+    "start": 18.9,
+    "end": 19.14
+  },
+  {
+    "word": "a",
+    "start": 19.18,
+    "end": 19.22
+  },
+  {
+    "word": "Tacet",
+    "start": 19.3,
+    "end": 19.619999999999997
+  },
+  {
+    "word": "que",
+    "start": 19.7,
+    "end": 19.78
+  },
+  {
+    "word": "traduzca.",
+    "start": 19.9,
+    "end": 20.58
+  },
+  {
+    "word": "Dictado",
+    "start": 23.665,
+    "end": 24.065
+  },
+  {
+    "word": "y",
+    "start": 24.145,
+    "end": 24.185000000000002
+  },
+  {
+    "word": "edición",
+    "start": 24.225,
+    "end": 24.625
+  },
+  {
+    "word": "por",
+    "start": 24.705000000000002,
+    "end": 24.785
+  },
+  {
+    "word": "voz,",
+    "start": 24.865000000000002,
+    "end": 25.225
+  },
+  {
+    "word": "en",
+    "start": 25.345,
+    "end": 25.425
+  },
+  {
+    "word": "el",
+    "start": 25.465,
+    "end": 25.505
+  },
+  {
+    "word": "teclado",
+    "start": 25.585,
+    "end": 25.985
+  },
+  {
+    "word": "de",
+    "start": 26.025000000000002,
+    "end": 26.065
+  },
+  {
+    "word": "tu",
+    "start": 26.145,
+    "end": 26.225
+  },
+  {
+    "word": "iPhone.",
+    "start": 26.305,
+    "end": 26.905
+  },
+  {
+    "word": "Tacet.",
+    "start": 27.105,
+    "end": 27.745
+  },
+  {
+    "word": "Di",
+    "start": 27.905,
+    "end": 28.065
+  },
+  {
+    "word": "lo",
+    "start": 28.105,
+    "end": 28.145
+  },
+  {
+    "word": "que",
+    "start": 28.225,
+    "end": 28.305
+  },
+  {
+    "word": "piensas.",
+    "start": 28.385,
+    "end": 29.105
+  }
+]

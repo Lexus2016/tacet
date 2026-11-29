@@ -52,3 +52,10 @@ Owner requested localized videos and pictures for every supported language after
 UGCinstructions updated27bc44b76489. ENvoice generated once with explicit25credit approval; balance1165→1140. Full57-wordSRT and retimed voice clock prepared.12music masters use track-specific verifiedCC0instrumental.144screenshots refined,all12reviewed. New gallery uses *-final.mp4. Current decoded/probe/payload/loudness evidence is promo-v2/evidence/finished.10additional voiced editions quoted253credits,explicit approval pending; zhlanguage rejected bystudio,do not substitute anotherlanguage silently. NoAppleupload,ownerjointreviewboundarypreserved.
 
 Оновлені інструкціїUGC,погоджений англійський голос за25кредитів,57слів і субтитри.12роликів мають ліцензовануCC0музику.144зображення впорядковані,усі12мовпереглянуті. Докази кінцевих файлів збережені. Для10іншихголосівзапитано253кредити; китайська в цьому сервісі не підтримується. ЗавантаженняAppleне виконано,спільний перегляд попереду.
+
+
+## Completed localized narration / Створене мовне озвучення
+
+User approved ten quoted voices capped at 253 credits. All ten completed and settled once (balance 1140 → 887); English pilot 25 was preserved, total spend 278. Final set: 12 music films, 11 narrated, 11 full SRT, 592 source words retained. Chinese narration unsupported by selected service. Per-language clocks use actual word timings and natural speed; final master retains the video payload. Current review/evidence: marketing/app-store84/promo-v2/finish/REVIEW.md and evidence/finished/final-validation.json. No shipping code or Apple administration changed. Owner iPhone/listening review before upload remains open.
+
+Користувач погодив десять голосів за 253 кредити. Усі створено один раз, баланс 1140 → 887; попереднє англійське за 25 збережене, разом 278. Комплект: 12 роликів з музикою, 11 з начиткою й повними субтитрами, усі 592 слова збережені. Китайське озвучення сервіс не підтримує. Монтаж враховує фактичні часові позначки слів. Код продукту й адміністрування Apple не змінювались. До завантаження — спільний перегляд та прослуховування на iPhone.

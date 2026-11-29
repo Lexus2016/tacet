@@ -1,0 +1,20 @@
+[
+  {
+    "language": "ru",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/finished/ru/render.log"
+  },
+  {
+    "language": "cs",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/finished/cs/render.log"
+  },
+  {
+    "language": "hi",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/finished/hi/render.log"
+  }
+]

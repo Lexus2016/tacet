@@ -1,0 +1,66 @@
+[
+  {
+    "language": "uk",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.097258+00:00",
+    "voice_id": null
+  },
+  {
+    "language": "fr",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.166242+00:00",
+    "voice_id": null
+  },
+  {
+    "language": "it",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.230583+00:00",
+    "voice_id": null
+  },
+  {
+    "language": "pl",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.296540+00:00",
+    "voice_id": null
+  },
+  {
+    "language": "pt",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.364546+00:00",
+    "voice_id": null
+  },
+  {
+    "language": "ru",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.442762+00:00",
+    "voice_id": null
+  },
+  {
+    "language": "cs",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.517151+00:00",
+    "voice_id": null
+  },
+  {
+    "language": "hi",
+    "id": "s1",
+    "scenes_revision": 2,
+    "frozen": true,
+    "frozen_at": "2026-11-29T20:24:18.585184+00:00",
+    "voice_id": null
+  }
+]

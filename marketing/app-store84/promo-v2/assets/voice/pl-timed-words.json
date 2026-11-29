@@ -1,0 +1,242 @@
+[
+  {
+    "word": "Następnej",
+    "start": 0.25,
+    "end": 0.73
+  },
+  {
+    "word": "wiadomości",
+    "start": 0.77,
+    "end": 1.37
+  },
+  {
+    "word": "nie",
+    "start": 1.45,
+    "end": 1.53
+  },
+  {
+    "word": "musisz",
+    "start": 1.61,
+    "end": 1.85
+  },
+  {
+    "word": "pisać",
+    "start": 1.93,
+    "end": 2.25
+  },
+  {
+    "word": "ręcznie.",
+    "start": 2.33,
+    "end": 2.89
+  },
+  {
+    "word": "Z",
+    "start": 3.05,
+    "end": 3.09
+  },
+  {
+    "word": "Tacet",
+    "start": 3.13,
+    "end": 3.53
+  },
+  {
+    "word": "mów",
+    "start": 3.61,
+    "end": 3.77
+  },
+  {
+    "word": "naturalnie",
+    "start": 4.01,
+    "end": 4.41
+  },
+  {
+    "word": "i",
+    "start": 4.57,
+    "end": 4.65
+  },
+  {
+    "word": "zmieniaj",
+    "start": 4.73,
+    "end": 5.05
+  },
+  {
+    "word": "myśli",
+    "start": 5.13,
+    "end": 5.37
+  },
+  {
+    "word": "w",
+    "start": 5.41,
+    "end": 5.45
+  },
+  {
+    "word": "czytelny",
+    "start": 5.53,
+    "end": 5.85
+  },
+  {
+    "word": "tekst.",
+    "start": 5.93,
+    "end": 6.41
+  },
+  {
+    "word": "Ma",
+    "start": 8.975,
+    "end": 9.055
+  },
+  {
+    "word": "być",
+    "start": 9.134999999999998,
+    "end": 9.254999999999999
+  },
+  {
+    "word": "krócej?",
+    "start": 9.294999999999998,
+    "end": 9.895
+  },
+  {
+    "word": "Zaznacz",
+    "start": 10.094999999999999,
+    "end": 10.495
+  },
+  {
+    "word": "tekst,",
+    "start": 10.614999999999998,
+    "end": 11.055
+  },
+  {
+    "word": "dotknij",
+    "start": 11.135,
+    "end": 11.455
+  },
+  {
+    "word": "mikrofonu",
+    "start": 11.508,
+    "end": 12.014999999999999
+  },
+  {
+    "word": "i",
+    "start": 12.094999999999999,
+    "end": 12.174999999999999
+  },
+  {
+    "word": "powiedz,",
+    "start": 12.334999999999999,
+    "end": 12.694999999999999
+  },
+  {
+    "word": "co",
+    "start": 12.735,
+    "end": 12.815
+  },
+  {
+    "word": "zmienić.",
+    "start": 12.895,
+    "end": 13.575
+  },
+  {
+    "word": "Piszesz",
+    "start": 16.72,
+    "end": 16.987000000000002
+  },
+  {
+    "word": "w",
+    "start": 17.013,
+    "end": 17.04
+  },
+  {
+    "word": "innym",
+    "start": 17.12,
+    "end": 17.28
+  },
+  {
+    "word": "języku?",
+    "start": 17.36,
+    "end": 18.0
+  },
+  {
+    "word": "Poproś",
+    "start": 18.160000000000004,
+    "end": 18.48
+  },
+  {
+    "word": "Tacet",
+    "start": 18.520000000000003,
+    "end": 18.880000000000003
+  },
+  {
+    "word": "o",
+    "start": 18.907000000000004,
+    "end": 18.933
+  },
+  {
+    "word": "tłumaczenie.",
+    "start": 18.96,
+    "end": 19.8
+  },
+  {
+    "word": "Dyktowanie",
+    "start": 22.945,
+    "end": 23.584999999999997
+  },
+  {
+    "word": "i",
+    "start": 23.625,
+    "end": 23.665
+  },
+  {
+    "word": "edycja",
+    "start": 23.744999999999997,
+    "end": 24.064999999999998
+  },
+  {
+    "word": "głosem",
+    "start": 24.144999999999996,
+    "end": 24.544999999999998
+  },
+  {
+    "word": "w",
+    "start": 24.584999999999997,
+    "end": 24.624999999999996
+  },
+  {
+    "word": "klawiaturze",
+    "start": 24.665,
+    "end": 25.145
+  },
+  {
+    "word": "Twojego",
+    "start": 25.185,
+    "end": 25.505
+  },
+  {
+    "word": "iPhone’a.",
+    "start": 25.584999999999997,
+    "end": 26.264999999999997
+  },
+  {
+    "word": "Tacet.",
+    "start": 26.464999999999996,
+    "end": 27.104999999999997
+  },
+  {
+    "word": "Powiedz",
+    "start": 27.264999999999997,
+    "end": 27.665
+  },
+  {
+    "word": "to,",
+    "start": 27.744999999999997,
+    "end": 27.985
+  },
+  {
+    "word": "co",
+    "start": 28.064999999999998,
+    "end": 28.145
+  },
+  {
+    "word": "myślisz.",
+    "start": 28.224999999999998,
+    "end": 29.025
+  }
+]

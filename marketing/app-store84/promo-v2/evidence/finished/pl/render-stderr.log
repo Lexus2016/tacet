@@ -1,0 +1,55 @@
+Checking browser...
+Browser: cache
+[INFO] [Render] Pipeline started {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","platform":"darwin","arch":"arm64","nodeVersion":"v24.16.0","fps":{"num":30,"den":1},"format":"mp4","quality":"high","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeout":300000,"browserTimeout":120000,"pageNavigationTimeout":60000,"playerReadyTimeout":45000}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"pipeline","status":"checkpoint","elapsedMs":2,"message":"started","format":"mp4","quality":"high","browserGpuMode":"auto","forceScreenshot":false,"protocolTimeoutMs":300000,"pageNavigationTimeoutMs":60000,"playerReadyTimeoutMs":45000,"requestedWorkers":"auto"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"compile","status":"start","elapsedMs":3,"needsAlpha":false}
+[INFO] Compiled composition metadata {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","entryFile":"index.html","staticDuration":30,"width":1080,"height":1920,"videoCount":0,"audioCount":1,"renderModeHints":{"recommendScreenshot":false,"reasons":[]}}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"compile","status":"end","elapsedMs":258,"durationMs":255,"needsAlpha":false}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"compile","status":"checkpoint","elapsedMs":260,"message":"composition metadata resolved","width":1080,"height":1920,"videoCount":0,"audioCount":1,"imageCount":7,"deviceScaleFactor":1,"forceScreenshot":false,"compositionHash":"f7c97b6fe1d7908b"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"browser_probe","status":"start","elapsedMs":260,"forceScreenshot":false,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"browser_probe","status":"end","elapsedMs":299,"durationMs":39,"forceScreenshot":false,"stagePhase":"calibrating"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"browser_probe","status":"checkpoint","elapsedMs":300,"message":"duration resolved","durationSeconds":30,"totalFrames":900,"compositionHash":"f7c97b6fe1d7908b","beginFrameStalled":false}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"video_extract","status":"start","elapsedMs":300,"videoCount":0}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"video_extract","status":"end","elapsedMs":332,"durationMs":32,"videoCount":0}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"video_extract","status":"checkpoint","elapsedMs":334,"message":"frames resolved","videoCount":0,"extractedVideoCount":0,"totalFramesExtracted":0,"maxFramesPerVideo":0,"avgFramesPerExtractedVideo":null,"vfrPreflightCount":null,"vfrPreflightMs":null,"cacheHits":null,"cacheMisses":null,"transientRetries":null,"minVideoFrameCoverageRatio":null,"authoredTimedClipCount":7}
+[INFO] [Render] No HDR sources detected, rendering SDR {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"hdr_detection","status":"checkpoint","elapsedMs":335,"message":"resolved","requestedHdrMode":"auto","effectiveHdr":"sdr","nativeHdrVideoCount":0,"nativeHdrImageCount":0}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"audio_process","status":"start","elapsedMs":335,"audioCount":1}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"file_server","status":"start","elapsedMs":335,"reused":false}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"file_server","status":"end","elapsedMs":338,"durationMs":3}
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (Apple)" renderer="ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)")
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"capture_calibration","status":"start","elapsedMs":531,"stagePhase":"calibrating","forceScreenshot":false,"totalFrames":900,"framesCompleted":0,"captureMode":"drawelement","captureOperation":"drawElement"}
+[INFO] [Render] Calibration config {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","protocolTimeout":30000,"parentProtocolTimeout":300000,"forceScreenshot":false,"totalFrames":900}
+[INFO] Launching browser for capture calibration... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] Initializing calibration session... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] [audio] phases {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","prepare":170,"groups":0,"mix":82,"master":0,"encode":284,"guard":374}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"audio_process","status":"end","elapsedMs":1246,"durationMs":911,"audioCount":1}
+[INFO] Calibration session ready, capturing test frames... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] Calibration: capturing test frame 1/5... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] Calibration: capturing test frame 2/5... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] Calibration: capturing test frame 3/5... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] Calibration: capturing test frame 4/5... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] Calibration: capturing test frame 5/5... {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] Calibration complete, estimated cost: 51ms/frame (p95) {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"capture_calibration","status":"end","elapsedMs":2154,"durationMs":1623,"stagePhase":"calibrating","forceScreenshot":false,"totalFrames":900,"framesCompleted":0,"captureMode":"drawelement","captureOperation":"drawElement"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"capture_calibration","status":"checkpoint","elapsedMs":2154,"message":"resolved","forceScreenshot":false,"browserGpuMode":"hardware","multiplier":1,"p95Ms":51,"medianMs":48}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"worker_resolution","status":"checkpoint","elapsedMs":2154,"message":"resolved","workerCount":8}
+[INFO] [Render] Fast capture: default-on drawElement disabled for this render: parallel capture has no runtime self-verification. Set PRODUCER_EXPERIMENTAL_FAST_CAPTURE=true to override. {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72"}
+[INFO] streaming-encode gate {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","enabled":false,"reason":"multi_worker","configFlag":true,"durationCapEnabled":false,"outputFormat":"mp4","workerCount":8,"durationSeconds":30,"maxDurationSeconds":240}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"capture_strategy","status":"checkpoint","elapsedMs":2155,"message":"resolved","workerCount":8,"forceScreenshot":false,"captureBeyondViewport":null,"useStreamingEncode":false,"useLayeredComposite":false,"usePageSideCompositing":false,"hasHdrContent":false,"hasShaderTransitions":false,"isPngSequence":false}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"capture_disk","status":"start","elapsedMs":2156,"stagePhase":"capturing","needsAlpha":false,"workerCount":8,"forceScreenshot":false,"totalFrames":900,"framesCompleted":0,"captureMode":"screenshot","captureOperation":"captureScreenshot"}
+[static-dedup] reused 88/113 frame(s) (78%), est. ~4224ms saved (avg 48ms/frame)
+[static-dedup] reused 89/113 frame(s) (79%), est. ~4005ms saved (avg 45ms/frame)
+[static-dedup] reused 88/113 frame(s) (78%), est. ~3872ms saved (avg 44ms/frame)
+[static-dedup] reused 86/112 frame(s) (77%), est. ~3612ms saved (avg 42ms/frame)
+[static-dedup] reused 88/113 frame(s) (78%), est. ~3960ms saved (avg 45ms/frame)
+[static-dedup] reused 86/112 frame(s) (77%), est. ~3870ms saved (avg 45ms/frame)
+[static-dedup] reused 84/112 frame(s) (75%), est. ~3780ms saved (avg 45ms/frame)
+[static-dedup] reused 84/112 frame(s) (75%), est. ~3696ms saved (avg 44ms/frame)
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"capture_disk","status":"end","elapsedMs":6374,"durationMs":4218,"stagePhase":"capturing","needsAlpha":false,"workerCount":8,"forceScreenshot":false,"totalFrames":900,"framesCompleted":900,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"encode","status":"start","elapsedMs":6374,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":8,"forceScreenshot":false,"totalFrames":900,"framesCompleted":900,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render] Encoded frames while capturing {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","framesFed":440,"totalFrames":900}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"encode","status":"end","elapsedMs":7332,"durationMs":958,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":8,"forceScreenshot":false,"totalFrames":900,"framesCompleted":900,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"assemble","status":"start","elapsedMs":7333,"stagePhase":"capturing","hasAudio":true,"workerCount":8,"forceScreenshot":false,"totalFrames":900,"framesCompleted":900,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"assemble","status":"end","elapsedMs":7588,"durationMs":255,"stagePhase":"capturing","hasAudio":true,"workerCount":8,"forceScreenshot":false,"totalFrames":900,"framesCompleted":900,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"7206a0d3-c2e4-49da-9b53-81acbd5d9a72","phase":"pipeline","status":"checkpoint","elapsedMs":7621,"message":"artifact validated","totalElapsedMs":7617}

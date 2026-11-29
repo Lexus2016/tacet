@@ -1,0 +1,267 @@
+[
+  {
+    "word": "Die",
+    "start": 0.25,
+    "end": 0.41000000000000003
+  },
+  {
+    "word": "nächste",
+    "start": 0.46299999999999997,
+    "end": 0.73
+  },
+  {
+    "word": "Nachricht",
+    "start": 0.81,
+    "end": 1.21
+  },
+  {
+    "word": "musst",
+    "start": 1.25,
+    "end": 1.37
+  },
+  {
+    "word": "du",
+    "start": 1.45,
+    "end": 1.53
+  },
+  {
+    "word": "nicht",
+    "start": 1.583,
+    "end": 1.69
+  },
+  {
+    "word": "tippen.",
+    "start": 1.77,
+    "end": 2.33
+  },
+  {
+    "word": "Sprich",
+    "start": 2.57,
+    "end": 2.81
+  },
+  {
+    "word": "mit",
+    "start": 2.89,
+    "end": 2.97
+  },
+  {
+    "word": "Tacet",
+    "start": 3.05,
+    "end": 3.45
+  },
+  {
+    "word": "natürlich",
+    "start": 3.53,
+    "end": 4.01
+  },
+  {
+    "word": "und",
+    "start": 4.09,
+    "end": 4.25
+  },
+  {
+    "word": "erhalte",
+    "start": 4.29,
+    "end": 4.65
+  },
+  {
+    "word": "klaren",
+    "start": 4.73,
+    "end": 5.05
+  },
+  {
+    "word": "Text.",
+    "start": 5.13,
+    "end": 5.65
+  },
+  {
+    "word": "Kürzer",
+    "start": 9.25,
+    "end": 9.57
+  },
+  {
+    "word": "gewünscht?",
+    "start": 9.65,
+    "end": 10.21
+  },
+  {
+    "word": "Markiere",
+    "start": 10.370000000000001,
+    "end": 10.77
+  },
+  {
+    "word": "den",
+    "start": 10.850000000000001,
+    "end": 10.93
+  },
+  {
+    "word": "Text,",
+    "start": 11.010000000000002,
+    "end": 11.57
+  },
+  {
+    "word": "tippe",
+    "start": 11.65,
+    "end": 11.81
+  },
+  {
+    "word": "aufs",
+    "start": 11.89,
+    "end": 12.05
+  },
+  {
+    "word": "Mikrofon",
+    "start": 12.103,
+    "end": 12.69
+  },
+  {
+    "word": "und",
+    "start": 12.77,
+    "end": 12.93
+  },
+  {
+    "word": "sage,",
+    "start": 12.97,
+    "end": 13.303
+  },
+  {
+    "word": "was",
+    "start": 13.357000000000001,
+    "end": 13.41
+  },
+  {
+    "word": "du",
+    "start": 13.49,
+    "end": 13.57
+  },
+  {
+    "word": "ändern",
+    "start": 13.69,
+    "end": 13.85
+  },
+  {
+    "word": "möchtest.",
+    "start": 13.89,
+    "end": 14.370000000000001
+  },
+  {
+    "word": "Für",
+    "start": 17.11,
+    "end": 17.189999999999998
+  },
+  {
+    "word": "eine",
+    "start": 17.269999999999996,
+    "end": 17.43
+  },
+  {
+    "word": "andere",
+    "start": 17.509999999999998,
+    "end": 17.75
+  },
+  {
+    "word": "Sprache",
+    "start": 17.83,
+    "end": 18.229999999999997
+  },
+  {
+    "word": "bitte",
+    "start": 18.31,
+    "end": 18.549999999999997
+  },
+  {
+    "word": "Tacet",
+    "start": 18.63,
+    "end": 19.03
+  },
+  {
+    "word": "um",
+    "start": 19.11,
+    "end": 19.189999999999998
+  },
+  {
+    "word": "eine",
+    "start": 19.243,
+    "end": 19.349999999999998
+  },
+  {
+    "word": "Übersetzung.",
+    "start": 19.39,
+    "end": 20.229999999999997
+  },
+  {
+    "word": "Diktieren",
+    "start": 22.93,
+    "end": 23.41
+  },
+  {
+    "word": "und",
+    "start": 23.490000000000002,
+    "end": 23.57
+  },
+  {
+    "word": "Bearbeiten",
+    "start": 23.65,
+    "end": 24.21
+  },
+  {
+    "word": "mit",
+    "start": 24.29,
+    "end": 24.369999999999997
+  },
+  {
+    "word": "deiner",
+    "start": 24.41,
+    "end": 24.61
+  },
+  {
+    "word": "Stimme,",
+    "start": 24.689999999999998,
+    "end": 25.25
+  },
+  {
+    "word": "direkt",
+    "start": 25.33,
+    "end": 25.729999999999997
+  },
+  {
+    "word": "in",
+    "start": 25.769999999999996,
+    "end": 25.810000000000002
+  },
+  {
+    "word": "der",
+    "start": 25.89,
+    "end": 25.97
+  },
+  {
+    "word": "iPhone-Tastatur.",
+    "start": 26.049999999999997,
+    "end": 27.17
+  },
+  {
+    "word": "Tacet.",
+    "start": 27.409999999999997,
+    "end": 28.089999999999996
+  },
+  {
+    "word": "Sag,",
+    "start": 28.29,
+    "end": 28.583
+  },
+  {
+    "word": "was",
+    "start": 28.637,
+    "end": 28.689999999999998
+  },
+  {
+    "word": "du",
+    "start": 28.769999999999996,
+    "end": 28.85
+  },
+  {
+    "word": "meinst.",
+    "start": 28.89,
+    "end": 29.490000000000002
+  }
+]

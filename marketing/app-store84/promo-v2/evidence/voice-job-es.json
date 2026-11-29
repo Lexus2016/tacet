@@ -1,0 +1,11 @@
+{
+  "language": "es",
+  "project_id": "304ae537-8b85-49bc-9fed-a36528e52da5",
+  "cap": 26,
+  "result": {
+    "status": "queued",
+    "charged_credits": 26,
+    "job_id": "6fe0f123-da0a-4c15-8dc0-882b17a9c0aa",
+    "scenes_revision": 1
+  }
+}

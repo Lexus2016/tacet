@@ -1,0 +1,384 @@
+{
+  "ok": true,
+  "outputDir": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780",
+  "frames": [
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-01-at-0.3s.png",
+      "time": 0.3,
+      "role": "beat",
+      "label": "scene-0 + beat:scene0"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-02-at-2.5s.png",
+      "time": 2.5,
+      "role": "beat",
+      "label": "scene-0 mid"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-03-at-5.3s.png",
+      "time": 5.3,
+      "role": "beat",
+      "label": "scene-1 + beat:scene1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-04-at-7.208s.png",
+      "time": 7.208,
+      "role": "beat",
+      "label": "scene-1 mid"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-05-at-9.715s.png",
+      "time": 9.715,
+      "role": "beat",
+      "label": "scene-2 + beat:scene2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-06-at-13.327s.png",
+      "time": 13.327,
+      "role": "beat",
+      "label": "scene-2 mid"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-07-at-17.54s.png",
+      "time": 17.54,
+      "role": "beat",
+      "label": "scene-3 + beat:scene3"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-08-at-20.333s.png",
+      "time": 20.333,
+      "role": "beat",
+      "label": "scene-3 mid"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-09-at-23.725s.png",
+      "time": 23.725,
+      "role": "beat",
+      "label": "scene-4 + beat:scene4"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-10-at-26.713s.png",
+      "time": 26.713,
+      "role": "beat",
+      "label": "scene-4 mid"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-1-at-4.8s.png",
+      "time": 4.8,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-2-at-4.9s.png",
+      "time": 4.9,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-3-at-5s.png",
+      "time": 5,
+      "role": "seam",
+      "label": "cut scene-0 -> scene-1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-4-at-5.1s.png",
+      "time": 5.1,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-5-at-5.2s.png",
+      "time": 5.2,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-1-at-9.215s.png",
+      "time": 9.215,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-2-at-9.315s.png",
+      "time": 9.315,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-3-at-9.415s.png",
+      "time": 9.415,
+      "role": "seam",
+      "label": "cut scene-1 -> scene-2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-4-at-9.515s.png",
+      "time": 9.515,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-5-at-9.615s.png",
+      "time": 9.615,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-1-at-17.04s.png",
+      "time": 17.04,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-2-at-17.14s.png",
+      "time": 17.14,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-3-at-17.24s.png",
+      "time": 17.24,
+      "role": "seam",
+      "label": "cut scene-2 -> scene-3"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-4-at-17.34s.png",
+      "time": 17.34,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-5-at-17.44s.png",
+      "time": 17.44,
+      "role": "seam",
+      "label": "+0.2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-1-at-23.225s.png",
+      "time": 23.225,
+      "role": "seam",
+      "label": "cut -0.2"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-2-at-23.325s.png",
+      "time": 23.325,
+      "role": "seam",
+      "label": "-0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-3-at-23.425s.png",
+      "time": 23.425,
+      "role": "seam",
+      "label": "cut scene-3 -> scene-4"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-4-at-23.525s.png",
+      "time": 23.525,
+      "role": "seam",
+      "label": "+0.1"
+    },
+    {
+      "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-5-at-23.625s.png",
+      "time": 23.625,
+      "role": "seam",
+      "label": "+0.2"
+    }
+  ],
+  "contactSheets": [
+    "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-beats.jpg",
+    "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-01.jpg",
+    "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-02.jpg",
+    "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-03.jpg",
+    "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-04.jpg",
+    "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-phone.jpg"
+  ],
+  "review": {
+    "window": [
+      0,
+      30
+    ],
+    "scenes": [
+      {
+        "id": "scene-0",
+        "start": 0,
+        "end": 5
+      },
+      {
+        "id": "scene-1",
+        "start": 5,
+        "end": 9.415
+      },
+      {
+        "id": "scene-2",
+        "start": 9.415,
+        "end": 17.24
+      },
+      {
+        "id": "scene-3",
+        "start": 17.24,
+        "end": 23.425
+      },
+      {
+        "id": "scene-4",
+        "start": 23.425,
+        "end": 30
+      }
+    ],
+    "beats": [
+      {
+        "time": 0.3,
+        "label": "scene-0 + beat:scene0",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-01-at-0.3s.png"
+      },
+      {
+        "time": 2.5,
+        "label": "scene-0 mid",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-02-at-2.5s.png"
+      },
+      {
+        "time": 5.3,
+        "label": "scene-1 + beat:scene1",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-03-at-5.3s.png"
+      },
+      {
+        "time": 7.208,
+        "label": "scene-1 mid",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-04-at-7.208s.png"
+      },
+      {
+        "time": 9.715,
+        "label": "scene-2 + beat:scene2",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-05-at-9.715s.png"
+      },
+      {
+        "time": 13.327,
+        "label": "scene-2 mid",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-06-at-13.327s.png"
+      },
+      {
+        "time": 17.54,
+        "label": "scene-3 + beat:scene3",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-07-at-17.54s.png"
+      },
+      {
+        "time": 20.333,
+        "label": "scene-3 mid",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-08-at-20.333s.png"
+      },
+      {
+        "time": 23.725,
+        "label": "scene-4 + beat:scene4",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-09-at-23.725s.png"
+      },
+      {
+        "time": 26.713,
+        "label": "scene-4 mid",
+        "path": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/beat-10-at-26.713s.png"
+      }
+    ],
+    "seams": [
+      {
+        "time": 5,
+        "from": "scene-0",
+        "to": "scene-1",
+        "times": [
+          4.8,
+          4.9,
+          5,
+          5.1,
+          5.2
+        ],
+        "paths": [
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-1-at-4.8s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-2-at-4.9s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-3-at-5s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-4-at-5.1s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-01-5-at-5.2s.png"
+        ],
+        "sheet": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-01.jpg"
+      },
+      {
+        "time": 9.415,
+        "from": "scene-1",
+        "to": "scene-2",
+        "times": [
+          9.215,
+          9.315,
+          9.415,
+          9.515,
+          9.615
+        ],
+        "paths": [
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-1-at-9.215s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-2-at-9.315s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-3-at-9.415s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-4-at-9.515s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-02-5-at-9.615s.png"
+        ],
+        "sheet": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-02.jpg"
+      },
+      {
+        "time": 17.24,
+        "from": "scene-2",
+        "to": "scene-3",
+        "times": [
+          17.04,
+          17.14,
+          17.24,
+          17.34,
+          17.44
+        ],
+        "paths": [
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-1-at-17.04s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-2-at-17.14s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-3-at-17.24s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-4-at-17.34s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-03-5-at-17.44s.png"
+        ],
+        "sheet": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-03.jpg"
+      },
+      {
+        "time": 23.425,
+        "from": "scene-3",
+        "to": "scene-4",
+        "times": [
+          23.225,
+          23.325,
+          23.425,
+          23.525,
+          23.625
+        ],
+        "paths": [
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-1-at-23.225s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-2-at-23.325s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-3-at-23.425s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-4-at-23.525s.png",
+          "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/seam-04-5-at-23.625s.png"
+        ],
+        "sheet": "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-04.jpg"
+      }
+    ],
+    "sheets": {
+      "beats": [
+        "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-beats.jpg"
+      ],
+      "seams": [
+        "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-01.jpg",
+        "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-02.jpg",
+        "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-03.jpg",
+        "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-seam-04.jpg"
+      ],
+      "phone": [
+        "/private/tmp/tacet-premium-es/.hyperframes/artifacts/snapshots/90323c37-b297-418c-830c-0e36b91c9780/review-phone.jpg"
+      ]
+    },
+    "notes": []
+  },
+  "_meta": {
+    "version": "0.9.106",
+    "latestVersion": "0.9.106",
+    "updateAvailable": false,
+    "checkedAt": "2026-11-29T19:07:01.273Z",
+    "skillsOutdated": 0,
+    "skillsMissing": 0
+  }
+}

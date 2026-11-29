@@ -1,0 +1,250 @@
+{
+  "words": [
+    {
+      "word": "Następnej",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "word": "wiadomości",
+      "start": 0.52,
+      "end": 1.12
+    },
+    {
+      "word": "nie",
+      "start": 1.2,
+      "end": 1.28
+    },
+    {
+      "word": "musisz",
+      "start": 1.36,
+      "end": 1.6
+    },
+    {
+      "word": "pisać",
+      "start": 1.68,
+      "end": 2.0
+    },
+    {
+      "word": "ręcznie.",
+      "start": 2.08,
+      "end": 2.64
+    },
+    {
+      "word": "Z",
+      "start": 2.8,
+      "end": 2.84
+    },
+    {
+      "word": "Tacet",
+      "start": 2.88,
+      "end": 3.28
+    },
+    {
+      "word": "mów",
+      "start": 3.36,
+      "end": 3.52
+    },
+    {
+      "word": "naturalnie",
+      "start": 3.76,
+      "end": 4.16
+    },
+    {
+      "word": "i",
+      "start": 4.32,
+      "end": 4.4
+    },
+    {
+      "word": "zmieniaj",
+      "start": 4.48,
+      "end": 4.8
+    },
+    {
+      "word": "myśli",
+      "start": 4.88,
+      "end": 5.12
+    },
+    {
+      "word": "w",
+      "start": 5.16,
+      "end": 5.2
+    },
+    {
+      "word": "czytelny",
+      "start": 5.28,
+      "end": 5.6
+    },
+    {
+      "word": "tekst.",
+      "start": 5.68,
+      "end": 6.16
+    },
+    {
+      "word": "Ma",
+      "start": 6.48,
+      "end": 6.56
+    },
+    {
+      "word": "być",
+      "start": 6.64,
+      "end": 6.76
+    },
+    {
+      "word": "krócej?",
+      "start": 6.8,
+      "end": 7.4
+    },
+    {
+      "word": "Zaznacz",
+      "start": 7.6,
+      "end": 8.0
+    },
+    {
+      "word": "tekst,",
+      "start": 8.12,
+      "end": 8.56
+    },
+    {
+      "word": "dotknij",
+      "start": 8.64,
+      "end": 8.96
+    },
+    {
+      "word": "mikrofonu",
+      "start": 9.013,
+      "end": 9.52
+    },
+    {
+      "word": "i",
+      "start": 9.6,
+      "end": 9.68
+    },
+    {
+      "word": "powiedz,",
+      "start": 9.84,
+      "end": 10.2
+    },
+    {
+      "word": "co",
+      "start": 10.24,
+      "end": 10.32
+    },
+    {
+      "word": "zmienić.",
+      "start": 10.4,
+      "end": 11.08
+    },
+    {
+      "word": "Piszesz",
+      "start": 11.28,
+      "end": 11.547
+    },
+    {
+      "word": "w",
+      "start": 11.573,
+      "end": 11.6
+    },
+    {
+      "word": "innym",
+      "start": 11.68,
+      "end": 11.84
+    },
+    {
+      "word": "języku?",
+      "start": 11.92,
+      "end": 12.56
+    },
+    {
+      "word": "Poproś",
+      "start": 12.72,
+      "end": 13.04
+    },
+    {
+      "word": "Tacet",
+      "start": 13.08,
+      "end": 13.44
+    },
+    {
+      "word": "o",
+      "start": 13.467,
+      "end": 13.493
+    },
+    {
+      "word": "tłumaczenie.",
+      "start": 13.52,
+      "end": 14.36
+    },
+    {
+      "word": "Dyktowanie",
+      "start": 14.56,
+      "end": 15.2
+    },
+    {
+      "word": "i",
+      "start": 15.24,
+      "end": 15.28
+    },
+    {
+      "word": "edycja",
+      "start": 15.36,
+      "end": 15.68
+    },
+    {
+      "word": "głosem",
+      "start": 15.76,
+      "end": 16.16
+    },
+    {
+      "word": "w",
+      "start": 16.2,
+      "end": 16.24
+    },
+    {
+      "word": "klawiaturze",
+      "start": 16.28,
+      "end": 16.76
+    },
+    {
+      "word": "Twojego",
+      "start": 16.8,
+      "end": 17.12
+    },
+    {
+      "word": "iPhone’a.",
+      "start": 17.2,
+      "end": 17.88
+    },
+    {
+      "word": "Tacet.",
+      "start": 18.08,
+      "end": 18.72
+    },
+    {
+      "word": "Powiedz",
+      "start": 18.88,
+      "end": 19.28
+    },
+    {
+      "word": "to,",
+      "start": 19.36,
+      "end": 19.6
+    },
+    {
+      "word": "co",
+      "start": 19.68,
+      "end": 19.76
+    },
+    {
+      "word": "myślisz.",
+      "start": 19.84,
+      "end": 20.64
+    }
+  ],
+  "timing_schema_version": 1,
+  "source_sha256": "8b6127f127516366f2cd9e53c7b7d21b61fe2420df37a02a27af0296bb5329b2",
+  "transcript_sha256": "020b8820dc97e3a8ed68d2ed6c4b9c80cc5c6e95500a3894b2c78c895a557a46",
+  "language": "pl",
+  "method": "generation",
+  "created_at": "2026-11-29T20:18:25.786216+00:00"
+}

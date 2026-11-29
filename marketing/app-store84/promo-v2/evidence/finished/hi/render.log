@@ -1,0 +1,68 @@
+
+◆  Rendering tacet-premium-hi → /Users/admin/_Projects/TypeWhisperLite/marketing/app-store84/promo-v2/renders/tacet-hi-timed.mp4
+   30fps · delivery · auto workers (18 cores usable)
+   GPU: browser GPU (auto-detect)
+
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+@hf-progress {"code":"compile","pct":5}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+@hf-progress {"code":"extract_video","pct":10}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+@hf-progress {"code":"process_audio","pct":20}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (0/3 ready)
+@hf-progress {"code":"start_browsers","done":0,"total":3,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (1/3 ready)
+@hf-progress {"code":"start_browsers","done":1,"total":3,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 1/900 (3 workers)
+@hf-progress {"code":"capture","done":1,"total":900,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Streaming frame 2/900 (3 workers)
+@hf-progress {"code":"capture","done":2,"total":900,"pct":25}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Streaming frame 52/900 (3 workers)
+@hf-progress {"code":"capture","done":52,"total":900,"pct":28}
+  ████████░░░░░░░░░░░░░░░░░  33%  Streaming frame 123/900 (3 workers)
+@hf-progress {"code":"capture","done":123,"total":900,"pct":33}
+  █████████░░░░░░░░░░░░░░░░  36%  Streaming frame 178/900 (3 workers)
+@hf-progress {"code":"capture","done":178,"total":900,"pct":36}
+  ██████████░░░░░░░░░░░░░░░  41%  Streaming frame 257/900 (3 workers)
+@hf-progress {"code":"capture","done":257,"total":900,"pct":41}
+  ███████████░░░░░░░░░░░░░░  45%  Streaming frame 321/900 (3 workers)
+@hf-progress {"code":"capture","done":321,"total":900,"pct":45}
+  ████████████░░░░░░░░░░░░░  49%  Streaming frame 389/900 (3 workers)
+@hf-progress {"code":"capture","done":389,"total":900,"pct":49}
+  █████████████░░░░░░░░░░░░  53%  Streaming frame 456/900 (3 workers)
+@hf-progress {"code":"capture","done":456,"total":900,"pct":53}
+  ██████████████░░░░░░░░░░░  56%  Streaming frame 515/900 (3 workers)
+@hf-progress {"code":"capture","done":515,"total":900,"pct":56}
+  ███████████████░░░░░░░░░░  61%  Streaming frame 591/900 (3 workers)
+@hf-progress {"code":"capture","done":591,"total":900,"pct":61}
+  ████████████████░░░░░░░░░  66%  Streaming frame 665/900 (3 workers)
+@hf-progress {"code":"capture","done":665,"total":900,"pct":66}
+  █████████████████░░░░░░░░  69%  Streaming frame 725/900 (3 workers)
+@hf-progress {"code":"capture","done":725,"total":900,"pct":69}
+  ██████████████████░░░░░░░  74%  Streaming frame 795/900 (3 workers)
+@hf-progress {"code":"capture","done":795,"total":900,"pct":74}
+  ███████████████████░░░░░░  79%  Streaming frame 883/900 (3 workers)
+@hf-progress {"code":"capture","done":883,"total":900,"pct":79}
+  ████████████████████░░░░░  80%  Streaming frame 900/900 (3 workers)
+@hf-progress {"code":"capture","done":900,"total":900,"pct":80}
+  ██████████████████████░░░  89%  Encoding frame 785/900
+@hf-progress {"code":"encode","done":785,"total":900,"pct":89}
+  ██████████████████████░░░  90%  Encoding frame 900/900
+@hf-progress {"code":"encode","done":900,"total":900,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":30,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":30,"total":30,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /Users/admin/_Projects/TypeWhisperLite/marketing/app-store84/promo-v2/renders/tacet-hi-timed.mp4
+   1.5 MB · 30.0s video · rendered in 10.8s
+   drawelement capture · hardware gpu · compile 0.3s · extract 0.0s · audio 0.9s · probe 0.0s · setup 2.4s · capture 7.7s · encode (during capture) 7.7s · assemble 0.3s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?src=cli
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[245,248,252]}}
