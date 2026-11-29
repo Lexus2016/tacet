@@ -142,6 +142,12 @@ struct AccountPlanView: View {
             if let error { Text(error).font(.caption).foregroundStyle(.red) }
             if pending { ProgressView().controlSize(.small) }
             if info == nil && !pending { Button("Check now") { select(nil) } }
+            #if os(iOS)
+            NavigationLink("Choose a plan") {
+                Form { Section { MobilePurchasesView { Task { await load(showProgress: true) } } } }
+                    .navigationTitle("Tacet plans")
+            }
+            #endif
             OnDeviceDictationView()
         }
         .disabled(pending)
@@ -229,6 +235,8 @@ struct AccountPlanView: View {
         switch info.plan {
         case "free": String(localized: "Free")
         case "paused": String(localized: "Paused")
+        case "basic": "Tacet Basic"
+        case "pro": "Tacet Pro"
         case "unlimited": String(localized: "Unlimited") + " · " + (info.available.first { $0.id == "unlimited" }?.title ?? "")
         default: info.available.first { $0.id == info.plan }?.title ?? info.plan
         }

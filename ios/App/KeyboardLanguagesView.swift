@@ -1,29 +1,51 @@
 import SwiftUI
 import UIKit
 
-struct KeyboardLanguagesView: View {
-    @Environment(\.openURL) private var openURL
+/// The same short setup is used in Settings and the first-run tour.
+/// Ті самі короткі кроки підключення використані в налаштуваннях і під час першого запуску.
+struct KeyboardSetupSteps: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Label("1. Open iPhone Settings", systemImage: "gearshape")
+                .font(.headline)
+            Link("Open Settings", destination: URL(string: UIApplication.openSettingsURLString)!)
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .accessibilityIdentifier("keyboard-system-settings")
+            VStack(alignment: .leading, spacing: 4) {
+                Text("2. Add your languages").font(.headline)
+                Text("Tap Keyboards. Turn on the Tacet languages you need.")
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("3. Allow voice typing").font(.headline)
+                Text("Turn on Allow Full Access for dictation. Typing works without it.")
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
 
+struct KeyboardLanguagesView: View {
     var body: some View {
         Form {
+            Section { KeyboardSetupSteps().padding(.vertical, 4) }
+            Section("Start typing") {
+                Text("Open a message. Hold the globe key and choose a Tacet language.")
+            }
+            Section("Use your voice") {
+                Text("In Tacet, tap Enable dictation. Return to your message and tap the keyboard microphone.")
+            }
             Section {
-                Text("Add and remove Tacet languages in iPhone Settings. Each language is a separate keyboard in the system globe menu.")
-                Button("Open iPhone Settings") {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                DisclosureGroup("More help") {
+                    Text("If you cannot find Keyboards: open Settings → General → Keyboard → Keyboards → Add New Keyboard. Choose Tacet, then a language.")
+                    Text("Open each Tacet language and turn on Allow Full Access for voice typing.")
+                    Text("Optional: assign Enable Tacet dictation to the iPhone Action Button in Settings.")
                 }
-                .accessibilityIdentifier("keyboard-system-settings")
-            }
-            Section("Set up your languages") {
-                Text("Go to General → Keyboard → Keyboards → Add New Keyboard, then select the Tacet languages you need.")
-                Text("Hold the globe key to choose a keyboard. Tap it to switch to the next one.")
-                Text("For dictation, turn on Allow Full Access for each Tacet keyboard you add.")
-            }
-            Section("Available languages") {
-                ForEach(KeyboardLayout.allCases) { layout in
-                    Text("Tacet — \(layout.name)")
+                DisclosureGroup("Available languages") {
+                    ForEach(KeyboardLayout.allCases) { layout in Text(layout.name) }
                 }
             }
         }
-        .navigationTitle("Keyboard languages")
+        .navigationTitle("Set up keyboard")
     }
 }

@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "build": "81",
+  "ipaSHA256": "d51ce9be98e7718807cbc7b8d98dbfc2b6a8e5cbe8371579556674e9c8ddf031",
+  "archiveBinarySHA256": "dbba9b9a8ae20722d66175ae6ea836587aac8aef115f6954d7f8a12dbe5d93c4",
+  "noPrivateKeys": true,
+  "export": "succeeded"
+}

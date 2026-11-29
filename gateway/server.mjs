@@ -1,3 +1,4 @@
+import { openAppleBilling } from './apple-billing.mjs';
 import { timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -179,7 +180,7 @@ function send(res, status, data) {
 
 export function createGateway({ configPath, registryPath, usagePath, pilotAccounts, emailLogin, adminToken, clientToken,
   apiKey, groqKey, ollamaKey, fetchUpstream, now, cooldown, timeouts,
-  maxInFlight = 8, maxAudioBytesInFlight = 24 * 1024 * 1024, localAdmin = false }) {
+  appleServices, maxInFlight = 8, maxAudioBytesInFlight = 24 * 1024 * 1024, localAdmin = false }) {
   const credentials = { openrouter: apiKey?.trim(), groq: groqKey?.trim(), ollama: ollamaKey?.trim() };
   const connections = Object.fromEntries(Object.entries(credentials).map(([name, key]) => [name, Boolean(key)]));
   const configured = Object.values(connections).some(Boolean);
@@ -191,13 +192,15 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
   const store = openRouteStore(configPath);
   const managed = Boolean(emailLogin);
   const usage = openClientUsage({ registryPath, databasePath: usagePath, clientToken, adminToken, managed, now });
-  const accountPlans = openAccountPlans({ path: usagePath, pilotAccounts, managed, now });
+  let appleBilling;
+  const accountPlans = openAccountPlans({ path: usagePath, pilotAccounts, managed, now, subscriptionPeriod: account => appleBilling?.period(account) });
   let accounts;
   const login = emailLogin && openAccountLogin({ ...emailLogin, path: usagePath, now,
     isBlocked: account => Boolean(accounts?.isBlocked(account)) });
   // The user console needs the account tables, so it exists only where email sign-in does.
   // Адмінці користувачів потрібні таблиці акаунтів, тож вона є лише там, де є вхід за поштою.
   accounts = login && accountPlans ? openAccountAdmin({ path: usagePath, now }) : undefined;
+  appleBilling = accounts && openAppleBilling({ path: usagePath, services: appleServices, now });
   const trustedLoginProxies = new Set(emailLogin?.trustedProxies);
   const identify = req => {
     const client = login?.identify(req.headers.authorization) ?? usage.identify(req.headers.authorization);
@@ -266,6 +269,22 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
         if (!client) throw new GatewayError(401, 'unauthorized', 'Device sign-in is required');
         accounts?.guard(client.account);
         return send(res, 200, req.method === 'GET' ? login.devices(client) : login.revoke(client, path.split('/').at(-1)));
+      }
+
+      if (path === '/v1/billing/apple/notifications' && req.method === 'POST') {
+        if (!appleBilling) throw new GatewayError(503, 'apple_unavailable', 'Apple purchases are not configured');
+        const input = await readJson(req, 64 * 1024);
+        return send(res, 200, await appleBilling.notification(input?.signedPayload));
+      }
+      if (path === '/v1/billing/apple/account' && req.method === 'GET' ||
+          path === '/v1/billing/apple/transactions' && req.method === 'POST') {
+        const client = login?.identify(req.headers.authorization);
+        if (!client) throw new GatewayError(401, 'unauthorized', 'Device sign-in is required');
+        accounts.guard(client.account);
+        if (!appleBilling) throw new GatewayError(503, 'apple_unavailable', 'Apple purchases are not configured');
+        if (req.method === 'GET') return send(res, 200, appleBilling.catalog(client));
+        const input = await readJson(req, 40 * 1024);
+        return send(res, 200, await appleBilling.purchase(client, input?.signedTransaction));
       }
 
       if (req.method === 'GET' && path === '/v1/models') {
@@ -393,5 +412,6 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
   if (accountPlans) server.once('close', accountPlans.close);
   if (login) server.once('close', login.close);
   if (accounts) server.once('close', accounts.close);
+  if (appleBilling) server.once('close', () => appleBilling.close());
   return server;
 }

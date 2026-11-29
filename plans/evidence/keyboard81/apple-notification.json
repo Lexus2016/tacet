@@ -1,0 +1,11 @@
+{
+  "environment": "Sandbox",
+  "verifiedAt": "2026-11-29T14:49:22.319Z",
+  "attempts": [
+    {
+      "attemptDate": 1795963744060,
+      "sendAttemptResult": "SUCCESS"
+    }
+  ],
+  "signedPayloadReturned": true
+}

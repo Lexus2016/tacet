@@ -1,0 +1,20 @@
+{
+  "ios": {
+    "total": 79,
+    "passed": 76,
+    "skipped": 3,
+    "failed": 0
+  },
+  "mac": {
+    "total": 100,
+    "passed": 100,
+    "skipped": 0,
+    "failed": 0
+  },
+  "gateway": {
+    "tests": 49,
+    "pass": 49,
+    "fail": 0,
+    "skipped": 0
+  }
+}

@@ -8,12 +8,13 @@ import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { createGateway } from './server.mjs';
 
-async function fixture(t, extra = {}) {
+async function fixture(t, extra = {}, gatewayOptions = {}) {
   const root = await mkdtemp(join(tmpdir(), 'tacet-login-'));
   const usagePath = join(root, 'usage.sqlite');
   const outbox = [];
   let time = Date.UTC(2026, 10, 25);
   const options = {
+    ...gatewayOptions,
     configPath: join(root, 'routes.json'), usagePath, adminToken: 'test-administrator-key-only',
     apiKey: 'substitute-only', now: () => time,
     fetchUpstream: async () => Response.json({ choices: [{ message: { content: 'Вітаю!' }, finish_reason: 'stop' }],
@@ -376,4 +377,36 @@ test('the owner console lists users and applies plans, blocks, payments and remo
   db.close();
   assert.equal((await admin('/unknown-account')).status, 404);
   assert.equal((await admin('/a/b/c/d')).status, 404);
+});
+
+
+test('Apple HTTP routes require account sign-in and verify purchase before changing shared access', async t => {
+  let payload;
+  const signed = 'signed-apple-http-fixture'.repeat(3);
+  const appleServices = { Production: {
+    verifier: {
+      async verifyAndDecodeTransaction(value) { if (value !== signed) throw Error('invalid'); return payload; },
+      async verifyAndDecodeNotification() { throw Error('invalid'); },
+    },
+    client: { async getAllSubscriptionStatuses() {
+      return { data: [{ lastTransactions: [{ originalTransactionId: '1', signedTransactionInfo: signed, status: 1 }] }] };
+    } },
+  } };
+  const f = await fixture(t, {}, { appleServices });
+  assert.equal((await f.request('/billing/apple/account')).status, 401);
+  const target = f.device('iPhone', 'ios');
+  const token = (await f.connect('apple-owner@example.test', target)).body.token;
+  const catalog = await f.request('/billing/apple/account', { token });
+  assert.equal(catalog.status, 200);
+  assert.equal(catalog.body.products.length, 4);
+  payload = { transactionId: '1', originalTransactionId: '1', productId: catalog.body.products[0],
+    appAccountToken: catalog.body.appAccountToken, type: 'Auto-Renewable Subscription', inAppOwnershipType: 'PURCHASED',
+    purchaseDate: f.time(), expiresDate: f.time() + 30 * 86400_000 };
+  assert.equal((await f.request('/billing/apple/transactions', { token, data: { signedTransaction: 'forged'.repeat(12) } })).status, 400);
+  assert.equal((await f.request('/account/plan', { token })).body.plan, 'free');
+  assert.equal((await f.request('/billing/apple/transactions', { token, data: { signedTransaction: signed } })).status, 200);
+  assert.equal((await f.request('/account/plan', { token })).body.plan, 'basic');
+  const other = (await f.connect('another@example.test', f.device('Other', 'ios'))).body.token;
+  assert.equal((await f.request('/billing/apple/transactions', { token: other, data: { signedTransaction: signed } })).status, 409);
+  assert.equal((await f.request('/billing/apple/notifications', { data: { signedPayload: 'forged'.repeat(12) } })).status, 400);
 });

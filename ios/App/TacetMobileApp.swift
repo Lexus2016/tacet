@@ -130,6 +130,7 @@ private struct SessionView: View {
             }
         }
         .task {
+            MobilePurchases.shared.start()
             let accepted = await MobileGateway.checkAccess()
             guard !Task.isCancelled else { return }
             hasAccess = accepted
@@ -151,10 +152,12 @@ private struct SessionView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { openedFromKeyboard = false }
+            if phase == .active, hasAccess { Task { await MobilePurchases.shared.refreshEntitlements() } }
         }
         // Tacet Solo downloads by itself on Wi-Fi; over mobile data the user is asked once.
         // Tacet Solo завантажується сам через Wi-Fi; через мобільну мережу питаємо користувача один раз.
         .task(id: hasAccess) {
+            if hasAccess { Task { await MobilePurchases.shared.refreshEntitlements() } }
             let layouts = KeyboardLayout.guidanceLayouts(
                 system: UserDefaults.standard.object(forKey: "AppleKeyboards"),
                 fallback: (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults)

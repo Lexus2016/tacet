@@ -217,6 +217,7 @@
 "Delete your Tacet account?" = "Видалити акаунт Tacet?";
 "Account email" = "Електронна пошта акаунта";
 "Delete account" = "Видалити акаунт";
+"Deleting your Tacet account does not cancel your Apple subscription. Cancel it in Apple settings before deleting your account." = "Видалення акаунта Tacet не скасовує підписку Apple. Спочатку скасуйте її в налаштуваннях Apple, потім видаляйте акаунт.";
 "This permanently deletes your account, plan, usage and device list, and signs out every device. Type the account email to confirm. This cannot be undone." = "Це остаточно видалить акаунт, тариф, використання й перелік пристроїв та вийде з акаунта на всіх пристроях. Введіть пошту акаунта для підтвердження. Скасувати це неможливо.";
 "Deleting account…" = "Видалення акаунта…";
 "The email does not match this account. Nothing was deleted." = "Пошта не збігається з цим акаунтом. Нічого не видалено.";
@@ -338,3 +339,46 @@
 "Open each Tacet language and turn on Allow Full Access. Voice features need it; typing does not." = "Відкрийте кожну мову Tacet та увімкніть «Дозволити повний доступ». Це потрібно для голосових функцій, але не для набору.";
 
 "Type nihao in the practice field, then choose 你好 above the keyboard." = "Наберіть nihao у навчальному полі та виберіть 你好 над клавіатурою.";
+
+"1. Open iPhone Settings" = "1. Відкрийте налаштування iPhone";
+"2. Add your languages" = "2. Додайте мови";
+"Tap Keyboards. Turn on the Tacet languages you need." = "Натисніть «Клавіатури». Увімкніть потрібні мови Tacet.";
+"3. Allow voice typing" = "3. Увімкніть голосовий набір";
+"Turn on Allow Full Access for dictation. Typing works without it." = "Для диктування увімкніть «Повний доступ». Для набору букв він не потрібен.";
+"Start typing" = "Як писати";
+"Open a message. Hold the globe key and choose a Tacet language." = "Відкрийте повідомлення. Затисніть 🌐 і виберіть мову Tacet.";
+"Use your voice" = "Як диктувати";
+"In Tacet, tap Enable dictation. Return to your message and tap the keyboard microphone." = "У Tacet натисніть «Увімкнути диктування». Поверніться до повідомлення й натисніть мікрофон на клавіатурі.";
+"More help" = "Докладніше";
+"If you cannot find Keyboards: open Settings → General → Keyboard → Keyboards → Add New Keyboard. Choose Tacet, then a language." = "Якщо не бачите «Клавіатури»: відкрийте Налаштування → Загальні → Клавіатура → Клавіатури → Додати клавіатуру. Виберіть Tacet, потім мову.";
+"Open each Tacet language and turn on Allow Full Access for voice typing." = "Відкрийте кожну мову Tacet й увімкніть «Повний доступ» для диктування.";
+"Optional: assign Enable Tacet dictation to the iPhone Action Button in Settings." = "За бажанням: у налаштуваннях iPhone призначте «Увімкнути диктування Tacet» на кнопку дії.";
+"Set up keyboard" = "Підключення";
+"Turn this on only when you want a translation. Leave it off to keep the language you speak." = "Увімкніть, якщо потрібен переклад. Залиште вимкненим, щоб писати мовою, якою говорите.";
+"More" = "Додатково";
+
+"Purchases are temporarily unavailable. Your current plan still works." = "Купівля тимчасово недоступна. Ваш поточний тариф працює.";
+"Purchase confirmed. Your Tacet plan is updated." = "Покупку підтверджено. Тариф Tacet оновлено.";
+"Waiting for Apple to approve the purchase. Your plan will update automatically." = "Очікуємо підтвердження покупки від Apple. Тариф оновиться автоматично.";
+"Purchases restored. Your Tacet plan is updated." = "Покупки відновлено. Тариф Tacet оновлено.";
+"No active Apple subscription found for this account." = "Активної підписки Apple для цього акаунта не знайдено.";
+"Apple could not verify this purchase. Try restoring purchases." = "Apple не підтвердила покупку. Спробуйте відновити покупки.";
+"Your purchase is saved by Apple. Restore purchases to update your Tacet plan." = "Apple зберегла покупку. Натисніть «Відновити покупки», щоб оновити тариф Tacet.";
+"Sign in to your Tacet account to purchase or restore a subscription." = "Увійдіть в акаунт Tacet, щоб придбати або відновити підписку.";
+"This Apple subscription belongs to another Tacet account. Sign in to the original account to restore it." = "Ця підписка Apple належить іншому акаунту Tacet. Для відновлення увійдіть у той акаунт, де її придбали.";
+"Your purchase is safe with Apple. We could not update your Tacet plan. Try restoring purchases shortly." = "Покупка збережена в Apple. Не вдалося оновити тариф Tacet. Спробуйте відновити покупки трохи пізніше.";
+"Choose a plan" = "Оберіть тариф";
+"Billing period" = "Період оплати";
+"Monthly" = "Щомісяця";
+"Yearly" = "Щороку";
+"600 Ensemble minutes each month · 3 devices" = "600 хвилин Ensemble щомісяця · 3 пристрої";
+"2,000 Ensemble minutes each month · 8 devices" = "2000 хвилин Ensemble щомісяця · 8 пристроїв";
+"Subscribe for %@ / year" = "Підписатися за %@ / рік";
+"Subscribe for %@ / month" = "Підписатися за %@ / місяць";
+"Restore purchases" = "Відновити покупки";
+"Manage Apple subscription" = "Керувати підпискою Apple";
+"Subscriptions renew automatically until cancelled in your Apple settings. The price and period are confirmed by Apple before you pay. Annual plans include a new allowance every month. Unused monthly minutes do not roll over." = "Підписка поновлюється автоматично, доки ви не скасуєте її в налаштуваннях Apple. Перед оплатою Apple покаже ціну й період. У річному тарифі пакет хвилин оновлюється щомісяця. Невикористані місячні хвилини не переносяться.";
+"When Ensemble minutes run out, dictation continues with Tacet Solo. Your first paid month also includes your remaining free minutes." = "Коли хвилини Ensemble закінчаться, диктування продовжить Tacet Solo. До першого оплаченого місяця також додається залишок ваших безплатних хвилин.";
+"Terms of use" = "Умови користування";
+
+"Tacet plans" = "Тарифи Tacet";

@@ -219,12 +219,6 @@ final class KeyboardController: UIInputViewController {
         var expires = Date().addingTimeInterval(4)
     }
 
-    private struct WakeRequest {
-        let field: Field
-        let layout: KeyboardLayout
-        let expires: Date
-    }
-
     private struct SuggestionContext: Equatable {
         let field: Field
         let layout: KeyboardLayout
@@ -252,7 +246,7 @@ final class KeyboardController: UIInputViewController {
         let local: Bool
     }
 
-    private static var wakeRequest: WakeRequest?
+    private var spaceShortcut = KeyboardSpaceShortcut()
 
     private enum KeyPage { case letters, numbers, extended }
 
@@ -376,6 +370,7 @@ final class KeyboardController: UIInputViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         visible = false
+        spaceShortcut.reset()
         spaceLanguageUntil = nil
         spaceLanguageTask?.cancel()
         spaceLanguageLabel?.removeFromSuperview()
@@ -473,6 +468,9 @@ final class KeyboardController: UIInputViewController {
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
+        // Hosts can send using their own button and clear the field without a Return event.
+        // Застосунок може надіслати власною кнопкою й очистити поле без події Enter.
+        if page != .letters, !textDocumentProxy.hasText { returnToLetters() }
         clearPinyinIfFieldChanged()
         if let pending, pending.field != Field(textDocumentProxy) {
             cancelPending()
@@ -1008,14 +1006,6 @@ final class KeyboardController: UIInputViewController {
         let space = key("", accessibility: String(localized: "Space"), isModifier: true) { [weak self] in
             guard let self else { return }
             insertBoundary(" ")
-            // Like the system keyboard, a space typed on the numbers or symbols page returns to letters.
-            // Як у системній клавіатурі, пробіл на сторінці цифр чи символів повертає до літер.
-            guard page != .letters else { return }
-            page = .letters
-            manualShift = false
-            uppercase = false
-            refreshAutomaticCase()
-            buildKeys()
         }
         let trackpadHold = UILongPressGestureRecognizer(target: self, action: #selector(holdSpace(_:)))
         trackpadHold.minimumPressDuration = 0.38
@@ -1032,11 +1022,22 @@ final class KeyboardController: UIInputViewController {
             self?.insertBoundary("\n")
         }
         bottom.addArrangedSubview(returnKey)
+        keys.addArrangedSubview(bottom)
+        // End the mode key under the first letter in row three, on every page and rotation.
+        // Край перемикача режиму збігається з першою літерою третього ряду на всіх сторінках.
+        let count = CGFloat(layout.keys[2].count)
+        let wideControls = layout == .english || layout.usesPinyin
+        let fraction = (wideControls ? 2.5 : 2) / (count + (wideControls ? 3 : 2))
+        let modeWidth = numbers.widthAnchor.constraint(equalTo: keys.widthAnchor, multiplier: fraction,
+            constant: 6 - fraction * (count + 1) * 6 - (globe.isHidden ? 0 : 46))
+        // A visible system globe must not squeeze the mode key below a usable touch target.
+        // Видима системна куля не повинна звужувати перемикач нижче зручної ширини дотику.
+        modeWidth.priority = .defaultHigh
         NSLayoutConstraint.activate([
-            numbers.widthAnchor.constraint(equalToConstant: 42),
+            modeWidth,
+            numbers.widthAnchor.constraint(greaterThanOrEqualToConstant: 42),
             returnKey.widthAnchor.constraint(equalToConstant: 90)
         ])
-        keys.addArrangedSubview(bottom)
         view.bringSubviewToFront(statusLabel)
         view.bringSubviewToFront(keyPreview)
         scheduleSuggestions()
@@ -1086,7 +1087,6 @@ final class KeyboardController: UIInputViewController {
         clearPinyinIfFieldChanged()
         if pinyin.text.count >= KeyboardPinyinComposition.maximumLength { commitPinyin() }
         if pinyinField == nil { pinyinField = Field(proxy) }
-        Self.wakeRequest = nil
         cancelPending()
         lastEdit = .now
         if errorUntil > Date() {
@@ -1154,6 +1154,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func insertLetter(_ text: String) {
+        spaceShortcut.reset()
         if !appendPinyin(text) { edit { $0.insertText(text) } }
         guard page == .letters else { return }
         manualShift = false
@@ -1162,16 +1163,44 @@ final class KeyboardController: UIInputViewController {
 
     private func insertBoundary(_ text: String) {
         if commitPinyin(choice: pinyinCandidates.first,
-                        suffix: text == " " && !pinyinCandidates.isEmpty ? "" : text) { return }
-        let before = page == .letters && capitalization == .sentences
-            ? textDocumentProxy.documentContextBeforeInput ?? "" : ""
-        edit { $0.insertText(text) }
-        guard page == .letters else { return }
+                        suffix: text == " " && !pinyinCandidates.isEmpty ? "" : text) {
+            spaceShortcut.reset()
+            returnToLetters()
+            return
+        }
+        let proxy = textDocumentProxy
+        let before = proxy.documentContextBeforeInput ?? ""
+        let literalSpaces = proxy.keyboardType == .URL || proxy.keyboardType == .emailAddress
+            || proxy.isSecureTextEntry == true
+        let replace = text == " " && !literalSpaces && spaceShortcut.replacesSpace(
+            before: proxy.documentContextBeforeInput, after: proxy.documentContextAfterInput,
+            selection: proxy.selectedText, document: proxy.documentID, now: ProcessInfo.processInfo.systemUptime)
+        let inserted = replace ? ". " : text
+        edit(keepingSpaceShortcut: text == " " && !literalSpaces) {
+            if replace { $0.deleteBackward() }
+            $0.insertText(inserted)
+        }
+        if page != .letters {
+            returnToLetters()
+        } else {
+            manualShift = false
+            setUppercase(capitalization.startsUppercase(after: (replace ? String(before.dropLast()) : before) + inserted))
+        }
+    }
+
+    /// Space and every Return action (including Send) share the same return to letters.
+    /// Пробіл і всі дії Enter (зокрема надсилання) однаково повертають до літер.
+    private func returnToLetters() {
+        guard page != .letters else { return }
+        page = .letters
         manualShift = false
-        setUppercase(capitalization.startsUppercase(after: before + text))
+        uppercase = false
+        refreshAutomaticCase()
+        buildKeys()
     }
 
     private func deleteLetter() {
+        spaceShortcut.reset()
         if deletePinyinLetter() { return }
         let proxy = textDocumentProxy
         let before = proxy.documentContextBeforeInput ?? ""
@@ -1369,7 +1398,7 @@ final class KeyboardController: UIInputViewController {
             commitPinyin()
             endDeleteRepeat()
             cancelPending()
-            Self.wakeRequest = nil
+            spaceShortcut.reset()
             trackpad = Trackpad(document: textDocumentProxy.documentID, anchor: point)
             keys.alpha = 0.35
             clearPreview()
@@ -1508,8 +1537,8 @@ final class KeyboardController: UIInputViewController {
         return button
     }
 
-    private func edit(_ action: (UITextDocumentProxy) -> Void) {
-        Self.wakeRequest = nil
+    private func edit(keepingSpaceShortcut: Bool = false, _ action: (UITextDocumentProxy) -> Void) {
+        if !keepingSpaceShortcut { spaceShortcut.reset() }
         cancelPending()
         lastEdit = .now
         action(textDocumentProxy)
@@ -1536,10 +1565,9 @@ final class KeyboardController: UIInputViewController {
                 request.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: request.field.selection))
                 pending = request
             } else if pending == nil, let status, status.phase == .ready, status.expires > Date() {
-                Self.wakeRequest = nil
                 try beginDictation(status, layout: layout)
             } else if pending == nil, status == nil {
-                try openTacet()
+                showError(String(localized: "Open Tacet or use the Action Button to start dictation."))
             } else if pending == nil {
                 showError(String(localized: "The previous dictation is finishing."))
             }
@@ -1563,30 +1591,6 @@ final class KeyboardController: UIInputViewController {
         errorMessage = nil
     }
 
-    private func openTacet() throws {
-        if let wake = Self.wakeRequest, wake.expires > Date() { return }
-        let url = try DictationBridge.wakeURL()
-        Self.wakeRequest = WakeRequest(field: Field(textDocumentProxy), layout: layout,
-                                      expires: Date().addingTimeInterval(DictationBridge.wakeTimeout))
-        // Resolve the application via UIKit's responder chain for the containing app.
-        // Отримуємо застосунок-власник через ланцюжок відповідачів UIKit.
-        var responder: UIResponder? = self
-        while let current = responder {
-            if let application = current as? UIApplication {
-                application.open(url) { [weak self] opened in
-                    if !opened {
-                        Self.wakeRequest = nil
-                        self?.showError(String(localized: "Open Tacet or use the Action Button to start dictation."))
-                    }
-                }
-                return
-            }
-            responder = current.next
-        }
-        Self.wakeRequest = nil
-        showError(String(localized: "Open Tacet or use the Action Button to start dictation."))
-    }
-
     private func poll() async {
         guard visible else { return }
         // Not every host reports a caret move (a tap on a word) to the keyboard, so also notice here
@@ -1597,7 +1601,7 @@ final class KeyboardController: UIInputViewController {
            suggestionContext(in: textDocumentProxy) != suggestions?.context {
             scheduleSuggestions()
         }
-        if pending == nil, Self.wakeRequest == nil,
+        if pending == nil,
            (!touchedKeys.isEmpty || trackpad != nil || deleteRepeat != nil || .now - lastEdit < .milliseconds(280)) {
             return
         }
@@ -1611,15 +1615,6 @@ final class KeyboardController: UIInputViewController {
             let updated = try await Task.detached(priority: .utility) { try DictationBridge.status() }.value
             guard visible, !Task.isCancelled else { return }
             status = updated.flatMap { $0.expires > Date() ? $0 : nil }
-            if let wake = Self.wakeRequest {
-                if wake.expires <= Date() {
-                    Self.wakeRequest = nil
-                } else if pending == nil, let status, status.phase == .ready,
-                          wake.field == Field(textDocumentProxy) {
-                    Self.wakeRequest = nil
-                    try beginDictation(status, layout: wake.layout)
-                }
-            }
             if let request = pending {
                 if request.field != Field(textDocumentProxy) {
                     cancelPending()
@@ -1633,11 +1628,10 @@ final class KeyboardController: UIInputViewController {
             }
         } catch {
             guard visible, !Task.isCancelled else { return }
-            let requestedDictation = pending != nil || Self.wakeRequest != nil
+            let requestedDictation = pending != nil
             cancelPending()
             status = nil
             if requestedDictation {
-                Self.wakeRequest = nil
                 showError(error.localizedDescription)
             }
         }
@@ -1752,6 +1746,6 @@ final class KeyboardController: UIInputViewController {
         dictationButton.accessibilityValue = state.local ? String(localized: "Tacet Solo") : nil
         dictationButton.accessibilityLabel = title
         dictationButton.accessibilityHint = !state.hasSession
-            ? String(localized: "Opens Tacet to enable dictation.") : nil
+            ? String(localized: "Open Tacet or use the Action Button to start dictation.") : nil
     }
 }

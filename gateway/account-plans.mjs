@@ -91,7 +91,7 @@ function textUnits(input) {
   return input.messages.reduce((sum, message) => sum + Buffer.byteLength(message.content) + 16, input.max_tokens);
 }
 
-export function openAccountPlans({ path, pilotAccounts, managed = false, now = Date.now }) {
+export function openAccountPlans({ path, pilotAccounts, managed = false, now = Date.now, subscriptionPeriod }) {
   if (!pilotAccounts?.length && !managed) return undefined;
   if (!path) throw new TypeError('Pilot plans require a usage database / Тестові тарифи потребують бази обліку');
   const allowed = new Set(pilotAccounts);
@@ -177,7 +177,8 @@ export function openAccountPlans({ path, pilotAccounts, managed = false, now = D
     if (!client.account) throw new GatewayError(403, 'account_required', 'An account access key is required');
     const date = new Date(now());
     const day = date.toISOString().slice(0, 10);
-    const month = day.slice(0, 7);
+    const paid = subscriptionPeriod?.(client.account);
+    const month = paid?.id ?? day.slice(0, 7);
     const resetsAt = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 1)).toISOString();
     const saved = readPlan.get(client.account)?.plan;
     const plan = Object.hasOwn(catalog, saved) ? saved : 'free';
@@ -186,8 +187,9 @@ export function openAccountPlans({ path, pilotAccounts, managed = false, now = D
     const used = once ?? monthly;
     // 'once' marks an allowance that never renews. / 'once' позначає запас, який не поновлюється.
     const audioPeriod = once ? 'once' : 'month';
-    const audioResetsAt = once ? null : resetsAt;
-    const limits = once?.bonus ? { ...catalog[plan], audioSeconds: catalog[plan].audioSeconds + once.bonus } : catalog[plan];
+    const audioResetsAt = once ? null : paid?.resetsAt ?? resetsAt;
+    const bonus = once?.bonus ?? paid?.bonus ?? 0;
+    const limits = bonus ? { ...catalog[plan], audioSeconds: catalog[plan].audioSeconds + bonus } : catalog[plan];
     const deviceAllowed = client.managed || client.seat <= limits.devices;
     const canSwitch = !client.managed && allowed.has(client.account);
     return { plan, day, month, resetsAt, audioPeriod, audioResetsAt, limits, ...(client.review && { review: true }),
@@ -235,6 +237,7 @@ export function openAccountPlans({ path, pilotAccounts, managed = false, now = D
           throw new GatewayError(429, 'plan_quota', 'The shared monthly allowance has been reached');
         }
         changeUsage.run(client.account, snapshot.month, kind === 'audio' ? amount : 0, kind === 'text' ? amount : 0);
+        if (snapshot.month.startsWith('apple:')) changeUsage.run(client.account, snapshot.day.slice(0, 7), kind === 'audio' ? amount : 0, kind === 'text' ? amount : 0);
         if (kind === 'audio') changeDailyAudio.run(client.account, snapshot.day, amount);
         if (snapshot.audioPeriod === 'once') chargeFree(client, kind === 'audio' ? amount : 0, kind === 'text' ? amount : 0);
         return snapshot;
@@ -249,6 +252,7 @@ export function openAccountPlans({ path, pilotAccounts, managed = false, now = D
         const refund = charge - amount;
         if (refund) transaction(() => {
           changeUsage.run(client.account, snapshot.month, kind === 'audio' ? refund : 0, kind === 'text' ? refund : 0);
+          if (snapshot.month.startsWith('apple:')) changeUsage.run(client.account, snapshot.day.slice(0, 7), kind === 'audio' ? refund : 0, kind === 'text' ? refund : 0);
           if (kind === 'audio') changeDailyAudio.run(client.account, snapshot.day, refund);
           if (snapshot.audioPeriod === 'once') chargeFree(client, kind === 'audio' ? refund : 0, kind === 'text' ? refund : 0);
         });

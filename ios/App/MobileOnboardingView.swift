@@ -211,15 +211,7 @@ struct MobileOnboardingView: View {
     private var scrollContent: some View {
         switch tour.step {
         case .keyboard:
-            card {
-                numbered(1, "Open Settings, then General, Keyboard, Keyboards.")
-                numbered(2, "Tap Add New Keyboard and add the Tacet languages you need.")
-                numbered(3, "Open each Tacet language and turn on Allow Full Access. Voice features need it; typing does not.")
-            }
-            Button {
-                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-            } label: { Label("Open Settings", systemImage: "gearshape") }
-                .buttonStyle(.bordered).controlSize(.large)
+            card { KeyboardSetupSteps() }
         case .session:
             card {
                 Text("Tacet keeps the microphone ready for 15 minutes at a time, so voice works the moment you tap it in any app.")

@@ -1,0 +1,15 @@
+{
+  "source_files_match": [
+    "apple-billing.mjs",
+    "account-plans.mjs",
+    "main.mjs",
+    "server.mjs",
+    "package-lock.json"
+  ],
+  "public_status": {
+    "/healthz": 200,
+    "/v1/billing/apple/account": 401
+  },
+  "release": "iap81",
+  "port": 18789
+}

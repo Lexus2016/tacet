@@ -99,27 +99,22 @@ private struct MobileKeyboardSettings: View {
     var body: some View {
         Form {
             Section {
-                NavigationLink("Keyboard languages", value: MobileSettingsPage.keyboardLanguages)
+                NavigationLink("Set up keyboard", value: MobileSettingsPage.keyboardLanguages)
                 NavigationLink("Your words and shortcuts", value: MobileSettingsPage.dictionary)
                 Toggle("Translate to the keyboard language", isOn: $translatesToLayout)
             } footer: {
-                Text("The layout sets the language for direct dictation. With translation enabled, it sets the language of the result.")
-            }
-            Section("Keyboard access") {
-                Text("In iPhone Settings, go to General → Keyboard → Keyboards → Add New Keyboard. Add the Tacet languages you need. Enable Allow Full Access on each one for dictation. Hold the globe key to choose a language.")
-                Link("Open Tacet Settings", destination: URL(string: UIApplication.openSettingsURLString)!)
-            }
-            Section("Quick start") {
-                Text("You can assign “Enable Tacet dictation” to the iPhone Action Button in Settings.")
+                Text("Turn this on only when you want a translation. Leave it off to keep the language you speak.")
             }
             if let url = Bundle.main.url(forResource: "ATTRIBUTION", withExtension: "txt"),
                let credits = try? String(contentsOf: url, encoding: .utf8) {
                 Section {
-                    NavigationLink("Keyboard dictionary credits") {
-                        ScrollView {
-                            Text(credits).frame(maxWidth: .infinity, alignment: .leading).padding()
+                    DisclosureGroup("More") {
+                        NavigationLink("Keyboard dictionary credits") {
+                            ScrollView {
+                                Text(credits).frame(maxWidth: .infinity, alignment: .leading).padding()
+                            }
+                            .navigationTitle("Keyboard dictionary credits")
                         }
-                        .navigationTitle("Keyboard dictionary credits")
                     }
                 }
             }

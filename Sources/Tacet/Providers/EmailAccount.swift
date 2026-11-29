@@ -361,6 +361,7 @@ struct EmailAccountConnection<Legacy: View>: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("This permanently deletes your account, plan, usage and device list, and signs out every device. Type the account email to confirm. This cannot be undone.")
+            Text("Deleting your Tacet account does not cancel your Apple subscription. Cancel it in Apple settings before deleting your account.")
         }
         .confirmationDialog("Tacet account", isPresented: $showsConfirmation, presenting: confirming) { change in
             Button(change.label, role: .destructive) { apply(change) }

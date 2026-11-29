@@ -1,0 +1,93 @@
+[
+  {
+    "case": "mode-key-alignment",
+    "z": {
+      "x": 63,
+      "y": 696,
+      "width": 34,
+      "height": 54
+    },
+    "mode": {
+      "x": 6,
+      "y": 750,
+      "width": 91,
+      "height": 53
+    },
+    "pass": true
+  },
+  {
+    "case": "double-space",
+    "before": "Hello",
+    "expected": "Hello. ",
+    "actual": "Hello. ",
+    "two_taps_seconds": 1.1057661669910885,
+    "pass": true
+  },
+  {
+    "case": "double-space",
+    "before": "Привіт",
+    "expected": "Привіт. ",
+    "actual": "Привіт. ",
+    "two_taps_seconds": 1.0789823330123909,
+    "pass": true
+  },
+  {
+    "case": "double-space",
+    "before": "2026",
+    "expected": "2026. ",
+    "actual": "2026. ",
+    "two_taps_seconds": 1.049281332991086,
+    "pass": true
+  },
+  {
+    "case": "double-space",
+    "before": "",
+    "expected": "  ",
+    "actual": "  ",
+    "two_taps_seconds": 1.09236312500434,
+    "pass": true
+  },
+  {
+    "case": "double-space",
+    "before": "Hello.",
+    "expected": "Hello.  ",
+    "actual": "Hello.  ",
+    "two_taps_seconds": 1.0722812080057338,
+    "pass": true
+  },
+  {
+    "case": "letters-after-boundary",
+    "extended": false,
+    "boundary": "Пробіл",
+    "actual": "Hello ",
+    "pass": true
+  },
+  {
+    "case": "letters-after-boundary",
+    "extended": false,
+    "boundary": "Новий рядок",
+    "actual": "Hello\n",
+    "pass": true
+  },
+  {
+    "case": "letters-after-boundary",
+    "extended": true,
+    "boundary": "Пробіл",
+    "actual": "Hello ",
+    "pass": true
+  },
+  {
+    "case": "letters-after-boundary",
+    "extended": true,
+    "boundary": "Новий рядок",
+    "actual": "Hello\n",
+    "pass": true
+  },
+  {
+    "case": "inactive-microphone",
+    "status": [
+      "Дозвольте повний доступ у Налаштуваннях."
+    ],
+    "host_still_visible": true
+  }
+]

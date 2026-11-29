@@ -52,7 +52,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
   <div class="lang" role="navigation" aria-label="Language"><a href="#uk" lang="uk">Українська</a><a href="#en" lang="en">English</a></div>
   <section class="language" id="uk" lang="uk">
     <h1>Політика приватності</h1>
-    <p class="meta">Оновлено 27 листопада 2026</p>
+    <p class="meta">Оновлено 29 листопада 2026</p>
 
     <p>Tacet — застосунок для диктування й редагування тексту голосом на Mac та iPhone. Цей текст пояснює, які дані ми обробляємо, навіщо, кому їх передаємо й як ви можете ними керувати.</p>
     <h2>1. Хто відповідає за дані</h2>
@@ -60,7 +60,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
 
     <h2>2. Які дані ми обробляємо</h2>
     <ul>
-      <li><strong>Акаунт.</strong> Адреса електронної пошти (для коду входу), дата реєстрації та останнього входу, тариф і, коли з’являться платні тарифи, дати й суми оплат.</li>
+      <li><strong>Акаунт.</strong> Адреса електронної пошти (для коду входу), дата реєстрації та останнього входу, тариф, дати й суми оплат, назва підписки Apple, стан підписки та номери транзакцій для перевірки покупки й відновлення доступу.</li>
       <li><strong>Пристрої.</strong> Випадковий ідентифікатор пристрою, його назва, платформа (Mac чи iPhone) і час входу. На iPhone ідентифікатор зберігається у Зв’язці ключів; на Mac його обчислено з апаратного номера, а сам номер ми не отримуємо.</li>
       <li><strong>Використання.</strong> Кількість секунд диктування й оброблених токенів за днем, платформою та моделлю — для лімітів і тарифу. Окремий лічильник разового безплатного запасу ведеться для акаунта й для пристрою.</li>
       <li><strong>Голос і текст у хмарі.</strong> Коли ви користуєтеся хмарними функціями (Tacet Ensemble), на наш сервер надходить звук диктування, а для виправлення, перекладу чи голосової правки — текст, зокрема виділений фрагмент. Наш сервер не зберігає ні звук, ні текст: вони лишаються в пам’яті, доки триває обробка. Про постачальників, до яких вони потрапляють далі, див. розділ 4.</li>
@@ -84,7 +84,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
       <tr><td>Amazon Web Services (SES)</td><td>Надсилання листів із кодом входу</td></tr>
       <tr><td>GitHub</td><td>Розповсюдження оновлень для Mac і цей сайт</td></tr>
     </table>
-    <p>Коли з’являться оплати, платежі обробляють Apple (App Store) і Stripe (Mac); ми не бачимо даних вашої картки.</p>
+    <p>Оплати підписок на iPhone обробляє Apple (App Store); ми не бачимо даних вашої картки. Підписка прив’язана до вашого акаунта Tacet і діє також на Mac.</p>
     <p>Запити йдуть до постачальників у порядку, який ми налаштували; частина — напряму, а не через OpenRouter. У нашому обліковому записі OpenRouter увімкнено нульове зберігання даних (запит виконується лише на кінцевих точках, що не зберігають дані) і вимкнено навчання на запитах. За умовами Groq вміст запитів за замовчуванням не зберігається, але вхідні й вихідні дані можуть тимчасово записуватися до 30 днів для усунення збоїв чи розслідування зловживань, якщо не ввімкнено режим нульового зберігання. Ollama Cloud, за своєю політикою, обробляє запити тимчасово й не використовує їх для навчання. Тож ми не можемо обіцяти, що жоден із постачальників ніде не збереже запит, окрім випадків, де це прямо сказано вище; умови кожного постачальника діють окремо. Ми не продаємо дані й не показуємо рекламу.</p>
 
     <h2>5. Згода на хмарну обробку</h2>
@@ -94,7 +94,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
     <ul>
       <li>Дані акаунта зберігаються, доки акаунт існує.</li>
       <li><strong>Видалення акаунта:</strong> у застосунку — там, де написано «Ви увійшли в Tacet» (поруч із кнопкою «Вийти з акаунта»), натисніть «Видалити акаунт…», або листом на <a href="mailto:support@murable.ai">support@murable.ai</a>. Видаляються акаунт, тариф, використання та перелік пристроїв, а всі пристрої виходять з акаунта.</li>
-      <li>Лишаються записи про оплати (суми, дати, номери) — для обліку; знеособлені записи пристроїв — щоб видалення акаунта не давало нового безплатного запасу; журнал дій без вільного тексту.</li>
+      <li>Лишаються записи про оплати й підписки (суми, дати, номери та стан) — для обліку й захисту від повторного використання покупки; знеособлені записи пристроїв — щоб видалення акаунта не давало нового безплатного запасу; журнал дій без вільного тексту.</li>
       <li>Журнали доступу сервера — до 14 днів.</li>
     </ul>
 
@@ -113,7 +113,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
   </section>
   <section class="language" id="en" lang="en">
     <h1>Privacy policy</h1>
-    <p class="meta">Updated 27 November 2026</p>
+    <p class="meta">Updated 29 November 2026</p>
 
     <p>Tacet is an app for dictating and editing text by voice on Mac and iPhone. This page explains what data we process, why, who receives it and how you can control it.</p>
     <h2>1. Who is responsible for your data</h2>
@@ -121,7 +121,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
 
     <h2>2. What we process</h2>
     <ul>
-      <li><strong>Account.</strong> Your email address (for the sign-in code), registration and last sign-in dates, your plan and, once paid plans exist, payment dates and amounts.</li>
+      <li><strong>Account.</strong> Your email address (for the sign-in code), registration and last sign-in dates, your plan, payment dates and amounts, Apple subscription product, subscription status and transaction identifiers to verify purchases and restore access.</li>
       <li><strong>Devices.</strong> A random device identifier, its name, its platform (Mac or iPhone) and the sign-in time. On iPhone the identifier is kept in the Keychain; on Mac it is derived from a hardware identifier, and we never receive that identifier itself.</li>
       <li><strong>Usage.</strong> Seconds of dictation and processed tokens per day, platform and model, to apply limits and your plan. A one-time free allowance is counted for the account and for the device.</li>
       <li><strong>Voice and text in the cloud.</strong> When you use the cloud features (Tacet Ensemble), your dictation audio reaches our server and, for correction, translation or voice edits, so does text, including the selected passage. Our server does not store audio or text: they stay in memory only while they are processed. For the providers that receive them next, see section 4.</li>
@@ -145,7 +145,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
       <tr><td>Amazon Web Services (SES)</td><td>Sending sign-in code emails</td></tr>
       <tr><td>GitHub</td><td>Delivering Mac updates and hosting this site</td></tr>
     </table>
-    <p>Once payments exist, Apple (App Store) and Stripe (Mac) process them; we never see your card details.</p>
+    <p>Apple (App Store) processes subscriptions purchased on iPhone; we never see your card details. The subscription is linked to your Tacet account and also applies on Mac.</p>
     <p>Requests go to providers in an order we configure; some go directly rather than through OpenRouter. Our OpenRouter account uses zero data retention (a request is carried out only on endpoints that do not retain data) and has training on requests turned off. Under Groq’s terms the content of requests is not retained by default, but inputs and outputs may be logged temporarily for up to 30 days to troubleshoot failures or investigate abuse unless zero data retention is enabled. Ollama Cloud states that it processes requests transiently and does not train on them. We therefore cannot promise that no provider keeps a request anywhere beyond what is stated above; each provider’s own terms also apply. We do not sell data and show no ads.</p>
 
     <h2>5. Consent to cloud processing</h2>
@@ -155,7 +155,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
     <ul>
       <li>Account data is kept while the account exists.</li>
       <li><strong>Deleting your account:</strong> in the app, where it says “Signed in to Tacet” (next to the “Sign out” button), choose “Delete account…”, or write to <a href="mailto:support@murable.ai">support@murable.ai</a>. The account, plan, usage and device list are deleted and every device is signed out.</li>
-      <li>What remains: payment records (amounts, dates, references) for accounting; anonymous device records, so that deleting an account does not grant a new free allowance; a log of administrative actions without free text.</li>
+      <li>What remains: payment and subscription records (amounts, dates, references and status) for accounting and to prevent reuse of a purchase; anonymous device records, so that deleting an account does not grant a new free allowance; a log of administrative actions without free text.</li>
       <li>Server access logs: up to 14 days.</li>
     </ul>
 

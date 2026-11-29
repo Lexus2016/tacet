@@ -1,0 +1,10 @@
+{
+  "version": "1.0",
+  "build": "81",
+  "upload": "succeeded",
+  "uploadedAtLocal": "2026-11-29 16:01:59.294",
+  "processing": "started",
+  "testFlightAvailability": "not_independently_verified",
+  "archiveBinarySHA256": "dbba9b9a8ae20722d66175ae6ea836587aac8aef115f6954d7f8a12dbe5d93c4",
+  "appStoreSubmission": "build80_preserved"
+}

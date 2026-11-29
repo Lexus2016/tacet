@@ -2,6 +2,48 @@ import XCTest
 @testable import Tacet
 
 final class KeyboardTypingTests: XCTestCase {
+    func testDoubleSpaceShortcutEndsWordsAcrossLanguagesAndNumbers() {
+        for word in ["Hello", "Привіт", "Привет", "cafe\u{301}", "你好", "2026", "«Привіт»"] {
+            var shortcut = KeyboardSpaceShortcut()
+            let document = UUID()
+            XCTAssertFalse(shortcut.replacesSpace(before: word, after: " tomorrow", selection: nil, document: document, now: 1))
+            XCTAssertTrue(shortcut.replacesSpace(before: word + " ", after: " tomorrow", selection: nil, document: document, now: 1.2), word)
+            XCTAssertFalse(shortcut.replacesSpace(before: word + ". ", after: " tomorrow", selection: nil, document: document, now: 1.3))
+        }
+    }
+
+    func testDoubleSpaceShortcutPreservesIndentationAndPunctuation() {
+        for before in [nil, "", " ", "\n", "\t", "Hello.", "Really?", "Hi!", "word,", "word  "] as [String?] {
+            var shortcut = KeyboardSpaceShortcut()
+            XCTAssertFalse(shortcut.replacesSpace(before: before, after: nil, selection: nil, document: nil, now: 1))
+            XCTAssertFalse(shortcut.replacesSpace(before: before.map { $0 + " " }, after: nil, selection: nil, document: nil, now: 1.1))
+        }
+    }
+
+    func testDoubleSpaceShortcutRejectsStaleChangedOrSelectedContext() {
+        let document = UUID()
+        for scenario in 0..<6 {
+            var shortcut = KeyboardSpaceShortcut()
+            XCTAssertFalse(shortcut.replacesSpace(before: "Hello", after: "next", selection: nil, document: document, now: 1))
+            XCTAssertFalse(shortcut.replacesSpace(before: scenario == 0 ? "Other " : "Hello ",
+                after: scenario == 1 ? "changed" : "next", selection: scenario == 2 ? "selected" : nil,
+                document: scenario == 3 ? UUID() : document, now: scenario == 4 ? 2 : scenario == 5 ? 0.9 : 1.1))
+        }
+        var shortcut = KeyboardSpaceShortcut()
+        XCTAssertFalse(shortcut.replacesSpace(before: "Hello", after: nil, selection: "selected", document: document, now: 1))
+        XCTAssertFalse(shortcut.replacesSpace(before: "Hello ", after: nil, selection: nil, document: document, now: 1.1))
+    }
+
+    func testDoubleSpaceShortcutBoundsContextAndResetsOnOtherEdits() {
+        var shortcut = KeyboardSpaceShortcut()
+        let text = String(repeating: "слово ", count: 100) + "Привіт"
+        XCTAssertFalse(shortcut.replacesSpace(before: text, after: nil, selection: nil, document: nil, now: 1))
+        XCTAssertTrue(shortcut.replacesSpace(before: text + " ", after: nil, selection: nil, document: nil, now: 1.1))
+        XCTAssertFalse(shortcut.replacesSpace(before: "Hello", after: nil, selection: nil, document: nil, now: 2))
+        shortcut.reset()
+        XCTAssertFalse(shortcut.replacesSpace(before: "Hello ", after: nil, selection: nil, document: nil, now: 2.1))
+    }
+
     func testPhraseHistoryIsBoundedAndStopsAtSentenceBoundaries() throws {
         XCTAssertEqual(KeyboardWord.precedingWords(in: "Я Пойду на "), ["пойду", "на"])
         XCTAssertEqual(KeyboardWord.precedingWords(in: "пойду. На "), ["на"])

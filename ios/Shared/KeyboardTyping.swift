@@ -22,6 +22,35 @@ enum KeyboardCapitalization {
     }
 }
 
+/// A quick second space ends a sentence only in the unchanged field after a word.
+/// Швидкий другий пробіл завершує речення лише в незміненому полі після слова.
+struct KeyboardSpaceShortcut {
+    private var expectedBefore: String?
+    private var expectedAfter: String?
+    private var document: UUID?
+    private var lastSpace: TimeInterval?
+
+    mutating func reset() { self = Self() }
+
+    mutating func replacesSpace(before: String?, after: String?, selection: String?,
+                               document: UUID?, now: TimeInterval) -> Bool {
+        let replace = selection?.isEmpty != false && expectedBefore != nil
+            && before.map { String($0.suffix(64)) } == expectedBefore
+            && after.map { String($0.prefix(32)) } == expectedAfter
+            && document == self.document
+            && lastSpace.map { now >= $0 && now - $0 <= 0.8 } == true
+        reset()
+        if replace { return true }
+        guard selection?.isEmpty != false, let before, let last = before.last,
+              last.isLetter || last.isNumber || "\"'”’»)]}".contains(last) else { return false }
+        expectedBefore = String((before.suffix(63) + " ").suffix(64))
+        expectedAfter = after.map { String($0.prefix(32)) }
+        self.document = document
+        lastSpace = now
+        return false
+    }
+}
+
 struct KeyboardPinyinComposition {
     static let maximumLength = 32
     private(set) var text = ""
