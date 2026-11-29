@@ -1,0 +1,9 @@
+{
+  "source": "https://developer.apple.com/system-status/",
+  "snapshot_utc": "2026-11-29 16:50:59",
+  "app_store_connect": "available",
+  "app_processing": "available",
+  "app_upload": "available",
+  "testflight": "available",
+  "scope": "public status only; not evidence of individual package acceptance"
+}

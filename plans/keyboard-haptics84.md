@@ -47,10 +47,24 @@ Signed Release84 and package verification passed. Installation succeeded; an ind
 
 Evidence / Докази: [package](evidence/haptics84/package84.json), [signed artifact](evidence/haptics84/artifact84.json), [installation](evidence/haptics84/installed84.json), [source](evidence/haptics84/source84.json).
 
-The owner was asked to switch away/back to Tacet and assess isolated taps, fast typing and hold-to-delete. No TestFlight upload84 has been initiated; retain83 there until physical feedback. No new typing loop, haptic timer, network or storage call was added to input handling. Source diff shows only profile/comments and build number.
+The owner was asked to switch away/back to Tacet and assess isolated taps, fast typing and hold-to-delete. After the owner requested upload, the existing signed84 archive was fingerprint-checked and one TestFlight upload started. This upload instruction is not an independent tactile measurement. No new typing loop, haptic timer, network or storage call was added to input handling. Source diff shows only profile/comments and build number.
 
-Власникові надіслано перевірку: перемкнутися з Tacet і назад, спробувати окремі дотики, швидкий набір та утримання видалення. Завантаження84 у TestFlight не запускалося; до оцінки відчуття там лишається83. До набору не додано циклу, таймера вібрації, мережевого запиту чи читання сховища. Зміни коду містять лише профіль, пояснення та номер збірки.
+Власникові надіслано перевірку: перемкнутися з Tacet і назад, спробувати окремі дотики, швидкий набір та утримання видалення. Після прохання власника завантажити84 звірено контрольні суми наявного підписаного архіву й розпочато одну спробу завантаження. Ця вказівка не є незалежним вимірюванням відчуття. До набору не додано циклу, таймера вібрації, мережевого запиту чи читання сховища. Зміни коду містять лише профіль, пояснення та номер збірки.
 
 Engineering assessment / Інженерна оцінка: functionality8/10 within compiled-event checks; code quality9/10; performance9/10 within unchanged input-path scope. Physical feel has no honest numeric score before owner feedback. No new full test run was needed for this isolated parameter change; the signed archive compiles all keyboard targets and the package checker verifies the result.
 
 Оцінка в перевірених межах: функціональність8/10 за складанням і оглядом подій; якість коду9/10; швидкість9/10 у межах незміненого шляху введення. Фізичне відчуття не має чесної числової оцінки до відповіді власника. Повний повтор усіх тестів для зміни параметра не потрібен; підписаний архів складає всі мовні клавіатури, перевірка пакета звіряє результат.
+
+[TestFlight notes / Примітки TestFlight](testflight-notes84.txt) are prepared copy, not an assertion that actual Apple metadata was edited. Текст підготовлено для копіювання; фактичні поля Apple не змінювалися.
+
+GitHub CI46285293789 passed macOS build/tests and secret scanning for sourcea359abe1; Pages46285293213 succeeded. [CI receipt](evidence/haptics84/ci84.json). Перевірка GitHub46285293789 успішно склала й протестувала macOS та перевірила секрети; викладка сторінок46285293213 успішна.
+
+## TestFlight upload / Завантаження TestFlight
+
+On the owner's request,84 was uploaded once from the fingerprint-verified signed archive. Xcode exited0 and Apple accepted the package for processing at17:55:14 Europe/Madrid on2026-11-29. TestFlight install availability has not yet been independently observed. No App Review submission or actual store metadata was changed. [Upload receipt](evidence/haptics84/upload84.json).
+
+За вказівкою власника84 завантажено один раз із перевіреного підписаного архіву. Xcode завершився кодом0; Apple прийняла пакет на обробку2026-11-29 о17:55:14 за місцевим часом. Доступність установлення через TestFlight ще не спостерігалася незалежно. Подання на модерацію й фактичні поля магазину не змінювалися.
+
+The public Apple status snapshot showed App Upload, App Processing and TestFlight available during the wait; that was not used as proof of this individual upload. [Status snapshot](evidence/haptics84/apple-status84.json).
+
+Під час очікування публічна сторінка Apple показувала доступність служб завантаження, обробки та TestFlight; це не вважалося доказом прийняття саме нашого пакета.

@@ -1,0 +1,2 @@
+Keyboard taps now use a crisper system haptic profile. Please compare isolated taps, fast typing and hold-to-delete. The numeric intensity setting is unchanged; the feel can differ between iPhone models.
+Build83 features remain: opening Tacet from the keyboard to activate dictation and a 15/30/60-minute session choice, default 60.
