@@ -40,3 +40,9 @@
 Local preparation complete:12locales,60fields,72originals,144screenshots,4real-UI18s videos. Canonical copy: `marketing/app-store84/locales.json`; gallery: `marketing/app-store84/index.html`; validation: `evidence/final-validation.json`; exact Apple application gates: `HANDOFF.md`. EN exact copy independent review passed. Both video checks passed with intentional silence; fresh visual review noP0/P1. Temporary test removed, Xcode project regenerated, capture markers removed, own simulator stopped. Product code unchanged.
 
 Місцеву підготовку завершено:12мов,60полів,72оригінали,144знімки,4ролики по18с. Галерея, перевірки й порядок застосування в папці матеріалів. Незалежний огляд англійського опису пройдено, обидва відео перевірено. Тимчасові зміни прибрано; код продукту не змінювався. Поля Apple, подання84, тестова покупка й доступ рецензента потребують зазначених зовнішніх підтверджень.
+
+## Revision: all-language benefit story / Доповнення: користь усіма мовами
+
+Owner requested localized videos and pictures for every supported language after rejecting the18s tutorial as the main explanation. Preserve the original actual-action previews, add12 illustrative30s1080×1920 films and clearer screenshot headlines. Source/check/render/decode proof under marketing/app-store84/promo-v2. All144screenshots updated; descriptions remain12localized sets. Narration scripts prepared in12languages, paid audio pending explicit current-price consent. No shipping source change and no new Apple submission implied.
+
+Користувач попросив відео й знімки всіма підтримуваними мовами. Збережено початкові записи справжніх дій; додано12рекламних сюжетів по30с та зрозуміліші заголовки144знімків. Є12мовних описів. Озвучення підготовлене текстом, оплата потребує окремого погодження. Код продукту й статус Apple не змінюються.

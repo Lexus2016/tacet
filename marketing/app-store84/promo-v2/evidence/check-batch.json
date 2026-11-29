@@ -1,0 +1,74 @@
+[
+  {
+    "language": "en",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/en/check.json"
+  },
+  {
+    "language": "uk",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/uk/check.json"
+  },
+  {
+    "language": "de",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/de/check.json"
+  },
+  {
+    "language": "es",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/es/check.json"
+  },
+  {
+    "language": "fr",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/fr/check.json"
+  },
+  {
+    "language": "it",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/it/check.json"
+  },
+  {
+    "language": "pl",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/pl/check.json"
+  },
+  {
+    "language": "pt",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/pt/check.json"
+  },
+  {
+    "language": "ru",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/ru/check.json"
+  },
+  {
+    "language": "cs",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/cs/check.json"
+  },
+  {
+    "language": "hi",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/hi/check.json"
+  },
+  {
+    "language": "zh",
+    "phase": "check",
+    "ok": true,
+    "receipt": "evidence/zh/check.json"
+  }
+]

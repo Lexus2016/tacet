@@ -1,0 +1,104 @@
+
+◆  Rendering tacet-promo-v2-uk → /Users/admin/_Projects/TypeWhisperLite/marketing/app-store84/promo-v2/renders/tacet-uk-promo-v2.mp4
+   30fps · delivery · auto workers (18 cores usable)
+   GPU: browser GPU (auto-detect)
+
+  Parallel drawElement capture is off for this install after two failed frame checks; it returns with the next version or after 20 more renders. Re-enable now with HF_DE_PARALLEL_ROUTER=true.
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+@hf-progress {"code":"compile","pct":5}
+  ██░░░░░░░░░░░░░░░░░░░░░░░  10%  Extracting video frames
+@hf-progress {"code":"extract_video","pct":10}
+  █████░░░░░░░░░░░░░░░░░░░░  20%  Processing audio tracks
+@hf-progress {"code":"process_audio","pct":20}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Checking browser GPU
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Measuring capture speed
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture
+@hf-progress {"code":"start_browsers","pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (0/8 ready)
+@hf-progress {"code":"start_browsers","done":0,"total":8,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting browsers (1/8 ready)
+@hf-progress {"code":"start_browsers","done":1,"total":8,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 1/900 (8 workers)
+@hf-progress {"code":"capture","done":1,"total":900,"pct":25}
+  ██████░░░░░░░░░░░░░░░░░░░  26%  Capturing frame 10/900 (8 workers)
+@hf-progress {"code":"capture","done":10,"total":900,"pct":26}
+  ██████░░░░░░░░░░░░░░░░░░░  27%  Capturing frame 46/900 (8 workers)
+@hf-progress {"code":"capture","done":46,"total":900,"pct":27}
+  ███████░░░░░░░░░░░░░░░░░░  28%  Capturing frame 55/900 (8 workers)
+@hf-progress {"code":"capture","done":55,"total":900,"pct":28}
+  ███████░░░░░░░░░░░░░░░░░░  29%  Capturing frame 74/900 (8 workers)
+@hf-progress {"code":"capture","done":74,"total":900,"pct":29}
+  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 95/900 (8 workers)
+@hf-progress {"code":"capture","done":95,"total":900,"pct":30}
+  ███████░░░░░░░░░░░░░░░░░░  30%  Capturing frame 104/900 (8 workers)
+@hf-progress {"code":"capture","done":104,"total":900,"pct":30}
+  ███████░░░░░░░░░░░░░░░░░░  31%  Capturing frame 114/900 (8 workers)
+@hf-progress {"code":"capture","done":114,"total":900,"pct":31}
+  ████████░░░░░░░░░░░░░░░░░  33%  Capturing frame 153/900 (8 workers)
+@hf-progress {"code":"capture","done":153,"total":900,"pct":33}
+  ██████████░░░░░░░░░░░░░░░  42%  Capturing frame 336/900 (8 workers)
+@hf-progress {"code":"capture","done":336,"total":900,"pct":42}
+  ████████████░░░░░░░░░░░░░  49%  Capturing frame 474/900 (8 workers)
+@hf-progress {"code":"capture","done":474,"total":900,"pct":49}
+  █████████████░░░░░░░░░░░░  54%  Capturing frame 578/900 (8 workers)
+@hf-progress {"code":"capture","done":578,"total":900,"pct":54}
+  ██████████████░░░░░░░░░░░  59%  Capturing frame 684/900 (8 workers)
+@hf-progress {"code":"capture","done":684,"total":900,"pct":59}
+  ████████████████░░░░░░░░░  64%  Capturing frame 788/900 (8 workers)
+@hf-progress {"code":"capture","done":788,"total":900,"pct":64}
+  █████████████████░░░░░░░░  68%  Capturing frame 866/900 (8 workers)
+@hf-progress {"code":"capture","done":866,"total":900,"pct":68}
+  █████████████████░░░░░░░░  70%  Capturing frame 891/900 (8 workers)
+@hf-progress {"code":"capture","done":891,"total":900,"pct":70}
+  █████████████████░░░░░░░░  70%  Capturing frame 900/900 (8 workers)
+@hf-progress {"code":"capture","done":900,"total":900,"pct":70}
+  ██████████████████░░░░░░░  75%  Encoding video
+@hf-progress {"code":"encode","done":0,"total":900,"pct":75}
+  ███████████████████░░░░░░  78%  Encoding frame 156/900
+@hf-progress {"code":"encode","done":156,"total":900,"pct":78}
+  ███████████████████░░░░░░  78%  Encoding frame 209/900
+@hf-progress {"code":"encode","done":209,"total":900,"pct":78}
+  ███████████████████░░░░░░  79%  Encoding frame 263/900
+@hf-progress {"code":"encode","done":263,"total":900,"pct":79}
+  ████████████████████░░░░░  80%  Encoding frame 317/900
+@hf-progress {"code":"encode","done":317,"total":900,"pct":80}
+  ████████████████████░░░░░  81%  Encoding frame 374/900
+@hf-progress {"code":"encode","done":374,"total":900,"pct":81}
+  ████████████████████░░░░░  82%  Encoding frame 427/900
+@hf-progress {"code":"encode","done":427,"total":900,"pct":82}
+  ████████████████████░░░░░  83%  Encoding frame 478/900
+@hf-progress {"code":"encode","done":478,"total":900,"pct":83}
+  █████████████████████░░░░  84%  Encoding frame 535/900
+@hf-progress {"code":"encode","done":535,"total":900,"pct":84}
+  █████████████████████░░░░  85%  Encoding frame 591/900
+@hf-progress {"code":"encode","done":591,"total":900,"pct":85}
+  █████████████████████░░░░  86%  Encoding frame 648/900
+@hf-progress {"code":"encode","done":648,"total":900,"pct":86}
+  █████████████████████░░░░  87%  Encoding frame 703/900
+@hf-progress {"code":"encode","done":703,"total":900,"pct":87}
+  ██████████████████████░░░  88%  Encoding frame 761/900
+@hf-progress {"code":"encode","done":761,"total":900,"pct":88}
+  ██████████████████████░░░  89%  Encoding frame 819/900
+@hf-progress {"code":"encode","done":819,"total":900,"pct":89}
+  ██████████████████████░░░  90%  Encoding frame 877/900
+@hf-progress {"code":"encode","done":877,"total":900,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 900/900
+@hf-progress {"code":"encode","done":900,"total":900,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":30,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":30,"total":30,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  /Users/admin/_Projects/TypeWhisperLite/marketing/app-store84/promo-v2/renders/tacet-uk-promo-v2.mp4
+   1.2 MB · 30.0s video · rendered in 12.0s
+   screenshot capture · hardware gpu · compile 0.2s · extract 0.0s · audio 0.0s · probe 0.0s · setup 2.0s · capture 5.8s · encode 3.5s · assemble 0.1s
+   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?src=cli
+  [hyperframes] Agent feedback: hyperframes feedback --rating <0-10> --comment "..."
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[245,248,252]}}

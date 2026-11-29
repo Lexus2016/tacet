@@ -1,0 +1,14 @@
+{
+  "project_id": "c803f34c-dc39-4789-85bd-fd53b5415075",
+  "language": "en",
+  "scene": "s1",
+  "revision": 1,
+  "estimate_credits": 25,
+  "is_hold": true,
+  "operation": "tts",
+  "voice": "Christian - Warm Documentary Narrator",
+  "source_video": "renders/tacet-en-promo-v2.mp4",
+  "paid_call_authorized": false,
+  "spent_credits": 0,
+  "note": "Requote if project or price changes; source is actual30s rendered visual. No new video generation."
+}

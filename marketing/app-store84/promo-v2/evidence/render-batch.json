@@ -1,0 +1,38 @@
+[
+  {
+    "language": "uk",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/uk/render.log"
+  },
+  {
+    "language": "de",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/de/render.log"
+  },
+  {
+    "language": "es",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/es/render.log"
+  },
+  {
+    "language": "fr",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/fr/render.log"
+  },
+  {
+    "language": "it",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/it/render.log"
+  },
+  {
+    "language": "pl",
+    "phase": "render",
+    "ok": true,
+    "receipt": "evidence/pl/render.log"
+  }
+]

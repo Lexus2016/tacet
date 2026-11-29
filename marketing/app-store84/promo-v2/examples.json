@@ -1,0 +1,74 @@
+{
+  "en": {
+    "long": "Hi team, I’ll be ten minutes late. Can we start at 3:10? Thanks!",
+    "short": "Sorry, 10 minutes late. Could we start at 3:10?",
+    "translated": "Perdón, llegaré 10 minutos tarde. ¿Podemos empezar a las 15:10?",
+    "raw": "hi team i will be ten minutes late i will be ten minutes late can we start at three ten thanks"
+  },
+  "uk": {
+    "long": "Колеги, я запізнюся на 10 хвилин. Можемо почати о 15:10? Дякую!",
+    "short": "Перепрошую, запізнюся на 10 хвилин. Почнемо о 15:10?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?",
+    "raw": "колеги я запізнюся на десять хвилин я запізнюся на десять хвилин можемо почати о п’ятнадцятій десять дякую"
+  },
+  "de": {
+    "raw": "team ich komme zehn minuten später ich komme zehn minuten später können wir um fünfzehn uhr zehn starten danke",
+    "long": "Hallo zusammen, ich komme zehn Minuten später. Können wir um 15:10 anfangen? Danke!",
+    "short": "Entschuldigung, ich komme 10 Minuten später. Können wir um 15:10 starten?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "es": {
+    "raw": "equipo llegaré diez minutos tarde llegaré diez minutos tarde podemos empezar a las tres y diez gracias",
+    "long": "Hola, equipo. Llegaré diez minutos tarde. ¿Podemos empezar a las 15:10? ¡Gracias!",
+    "short": "Disculpad, llegaré 10 minutos tarde. ¿Podemos empezar a las 15:10?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "fr": {
+    "raw": "bonjour je serai en retard de dix minutes je serai en retard de dix minutes pouvons nous commencer à quinze heures dix merci",
+    "long": "Bonjour à tous, j’aurai dix minutes de retard. Pouvons-nous commencer à 15 h 10 ? Merci !",
+    "short": "Désolé pour les 10 minutes de retard. Pouvons-nous commencer à 15 h 10 ?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "it": {
+    "raw": "ciao arriverò con dieci minuti di ritardo arriverò con dieci minuti di ritardo possiamo iniziare alle quindici e dieci grazie",
+    "long": "Ciao a tutti, arriverò con dieci minuti di ritardo. Possiamo iniziare alle 15:10? Grazie!",
+    "short": "Scusate, sono in ritardo di 10 minuti. Possiamo iniziare alle 15:10?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "pl": {
+    "raw": "cześć spóźnię się dziesięć minut spóźnię się dziesięć minut czy możemy zacząć o piętnastej dziesięć dziękuję",
+    "long": "Cześć, spóźnię się dziesięć minut. Czy możemy zacząć o 15:10? Dziękuję!",
+    "short": "Przepraszam za 10 minut spóźnienia. Możemy zacząć o 15:10?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "pt": {
+    "raw": "olá vou chegar dez minutos atrasado vou chegar dez minutos atrasado podemos começar às quinze e dez obrigado",
+    "long": "Olá a todos, vou chegar dez minutos atrasado. Podemos começar às 15:10? Obrigado!",
+    "short": "Desculpem os 10 minutos de atraso. Podemos começar às 15:10?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "ru": {
+    "raw": "коллеги я опоздаю на десять минут я опоздаю на десять минут можем начать в пятнадцать десять спасибо",
+    "long": "Коллеги, я опоздаю на десять минут. Можем начать в 15:10? Спасибо!",
+    "short": "Извините, опоздаю на 10 минут. Можем начать в 15:10?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "cs": {
+    "raw": "ahoj přijdu o deset minut později přijdu o deset minut později můžeme začít v patnáct deset děkuji",
+    "long": "Ahoj, přijdu o deset minut později. Můžeme začít v 15:10? Děkuji!",
+    "short": "Omlouvám se za 10 minut zpoždění. Můžeme začít v 15:10?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "hi": {
+    "raw": "साथियों मैं दस मिनट देर से आऊँगा मैं दस मिनट देर से आऊँगा क्या हम तीन बजकर दस मिनट पर शुरू कर सकते हैं धन्यवाद",
+    "long": "साथियों, मैं दस मिनट देर से आऊँगा। क्या हम 15:10 पर शुरू कर सकते हैं? धन्यवाद!",
+    "short": "क्षमा करें, मुझे 10 मिनट की देर होगी। क्या हम 15:10 पर शुरू करें?",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  },
+  "zh": {
+    "raw": "各位我会晚到十分钟我会晚到十分钟我们能在十五点十分开始吗谢谢",
+    "long": "各位，我会晚到十分钟。我们能在15:10开始吗？谢谢！",
+    "short": "不好意思，我会晚到10分钟。我们15:10开始可以吗？",
+    "translated": "Sorry, I’m running 10 minutes late. Could we start at 3:10 p.m.?"
+  }
+}

@@ -1,0 +1,35 @@
+Captured de raw
+Captured de long
+Captured de selected
+Captured de short
+Captured de translate-selected
+Captured de translated
+Captured es raw
+Captured es long
+Captured es selected
+Captured es short
+Captured es translate-selected
+Captured es translated
+Captured fr raw
+Captured fr long
+Captured fr selected
+Captured fr short
+Captured fr translate-selected
+Captured fr translated
+Captured it raw
+Captured it long
+Captured it selected
+Captured it short
+Captured it translate-selected
+Captured it translated
+Captured pl raw
+Captured pl long
+Captured pl selected
+Captured pl short
+Captured pl translate-selected
+Captured pl translated
+Traceback (most recent call last):
+  File "/Users/admin/_Projects/TypeWhisperLite/scripts/store-promo-capture.py", line 30, in <module>
+    else:raise RuntimeError('Wrong/missing actual keyboard '+lang+'/'+kind)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Wrong/missing actual keyboard pt/raw

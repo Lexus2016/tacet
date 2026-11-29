@@ -13,7 +13,7 @@ Short videos: `video/renders/tacet-en-app-store.mp4` and `tacet-uk-app-store.mp4
 ## Apply in Apple / Застосувати в Apple
 
 1. Verify84has finished processing and is selectable. Preserve the existing80submission until the replacement is ready; do not cancel it merely because an upload succeeded. Keep manual release.
-2. Add English (U.S.) and the desired supported localizations. Paste the five fields from each corresponding `metadata` folder. Upload01–06 screenshots in order into the matching device-size slot. Upload the matching EN/UK App Preview. Other localizations have screenshots/copy but no localized video in this package; omit their preview or use English only if intentional.
+2. Add English (U.S.) and the desired supported localizations. Paste the five fields from each corresponding `metadata` folder. Upload01–06 screenshots in order into the matching device-size slot. Upload the matching EN/UK App Preview. All12 locales also have a separate30s illustrative promotional explainer under promo-v2/renders. Those are silent visual drafts and must NOT be uploaded as App Preview without an Apple-format/editorial compliance pass. Keep the real-interaction EN/UK previews distinct.
 3. Set support URL `https://lexus2016.github.io/tacet/support.html`, marketing URL `https://lexus2016.github.io/tacet/`, privacy URL `https://lexus2016.github.io/tacet/privacy.html`. Terms/Privacy public pages are English. Do not change public URLs just to localize screenshots.
 4. Select English (U.S.) as Primary Language when Apple permits it. Apple's guidance may require that localization and matching-size screenshots to have been approved first. If blocked for that reason, submit the English localization first and change Primary Language after approval. Do not claim it changed until saved and re-read.
 5. Verify actual Sandbox purchase, server-confirmed plan/quota and Restore Purchases on the installed84. Confirm no-active-subscription messaging when appropriate. Check all four initial subscription products are attached to this first version if not yet approved. Product visibility alone does not verify a purchase.
@@ -21,7 +21,7 @@ Short videos: `video/renders/tacet-en-app-store.mp4` and `tacet-uk-app-store.mp4
 7. Re-read saved English fields, image/video processing status, selected84, subscriptions, reviewer fields and manual release. Save a confirmation receipt before submitting. If80must be withdrawn to edit, do so only now with 84and all checks ready. Submit, then verify Waiting for Review/In Review for84; upload/processing/TestFlight are separate statuses.
 
 1. Переконатися, що84оброблено й можна вибрати. Зберігати подання80до готовності заміни. Залишити ручний випуск.
-2. Додати English (U.S.) та потрібні мови, вставити відповідні поля, завантажити знімки01–06 у потрібний розмір. Відео є англійською й українською; для решти мов ролик можна не додавати.
+2. Додати English (U.S.) та потрібні мови, вставити відповідні поля, завантажити знімки01–06 у потрібний розмір. Справжні відеозаписи для Apple є англійською й українською. Нові рекламні30с ролики є всіма12мовами в promo-v2/renders; вони без звуку й містять позначені ілюстративні приклади. Їх не завантажувати як відео Apple без окремої перевірки формату й правил.
 3. Вставити наведені адреси підтримки, сторінки й приватності. Правові сторінки англійською.
 4. Основна мова — English (U.S.). Якщо Apple вимагає спочатку схвалити англійські матеріали, пройти цей крок і змінити основну мову після схвалення. Перечитати збережене значення.
 5. На84перевірити справжню тестову покупку, підтвердження тарифу й хвилин сервером та відновлення. Перевірити приєднання чотирьох перших підписок до версії. Видимі ціни ще не доводять успішну покупку.
@@ -55,3 +55,9 @@ In `video/`, use the installed HyperFrames skill launcher with CLI0.9.106 to che
 - https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 - https://developer.apple.com/app-store/review/guidelines/#accurate-metadata
 - https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information
+
+## Revised localized promotion / Оновлена мовна реклама
+
+promo-v2/copy.json and examples.json are the canonical12-language promo sources. One fictional thought becomes a polished message, voice-edit example and chosen translation. Each film1080×1920,30fps,30s; labeled illustrative, actual keyboard. Narration scripts prepared, current exports silent. No paid generation approved. Reproduce with scripts/store-promo-build.py, store-promo-batch.py check/snapshot/render, then store-promo-validate.py. Isolated temporary projects COPY assets: render intentionally blocks linked scripts outside project. Keep fonts and their licenses. Gallery places each locale's film beside its screenshots and description. See promo-v2/REVIEW.md and evidence/final-validation.json.
+
+Єдині джерела нового сюжету — promo-v2/copy.json та examples.json.12роликів по30с показують оформлення думки, голосове редагування й переклад за вибором. Справжня клавіатура, ілюстративні результати; поточні файли без звуку. Тексти диктора готові, платної згоди ще немає. Сценарії відтворення й точна перевірка в scripts/store-promo-*. Галерея показує ролик, знімки й опис відповідною мовою. Нові матеріали не змінюють статусу модерації чи перевірки покупки.

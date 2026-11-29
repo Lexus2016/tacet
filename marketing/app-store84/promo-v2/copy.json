@@ -1,0 +1,266 @@
+{
+  "en": {
+    "titles": [
+      "Say it\nTacet writes it",
+      "Your thought\nReady to send",
+      "Don’t rewrite it\nSay what to change",
+      "Translate\nWhen you ask",
+      "Write with\nyour voice"
+    ],
+    "details": [
+      "Voice typing in your iPhone keyboard.",
+      "Clear sentences. Fewer repeated words.",
+      "Select text. Tap the mic. Say your edit.",
+      "Select text. Tap the mic. Ask for a translation.",
+      "Speak, edit and translate in your iPhone keyboard."
+    ],
+    "commandShort": "Mic → “Shorter, and more polite”",
+    "commandTranslate": "“Translate to Spanish”",
+    "example": "Illustrative example · Actual Tacet keyboard",
+    "cta": "Discover Tacet",
+    "legal": "Online voice processing needs internet. Sign-in and Full Access required.",
+    "narration": "Your next message doesn’t have to start with typing. With Tacet, speak naturally and turn your thoughts into clear text. Need it shorter? Select the text and say what to change. Writing to someone in another language? Ask Tacet to translate. Voice typing, voice edits, and a keyboard that stays with you. Tacet. Say what you mean."
+  },
+  "uk": {
+    "titles": [
+      "Ви говорите\nTacet пише",
+      "Ваша думка\nГотова до надсилання",
+      "Не переписуйте\nСкажіть, що змінити",
+      "Перекладайте\nКоли попросите",
+      "Пишіть\nсвоїм голосом"
+    ],
+    "details": [
+      "Голосовий набір у клавіатурі iPhone.",
+      "Оформлені речення. Менше повторів.",
+      "Виділіть текст. Натисніть мікрофон. Скажіть, що змінити.",
+      "Виділіть текст. Натисніть мікрофон і попросіть перекласти.",
+      "Диктуйте, редагуйте й перекладайте у клавіатурі iPhone."
+    ],
+    "commandShort": "Мікрофон → «Коротше й ввічливіше»",
+    "commandTranslate": "«Переклади англійською»",
+    "example": "Ілюстративний приклад · Клавіатура Tacet",
+    "cta": "Спробуйте Tacet",
+    "legal": "Голосове оброблення в мережі потребує інтернету. Потрібні вхід і повний доступ.",
+    "narration": "Наступне повідомлення можна не набирати. Із Tacet говоріть природно й отримуйте зрозумілий текст. Треба коротше? Виділіть написане та скажіть, що змінити. Пишете людині, яка говорить іншою мовою? Попросіть Tacet перекласти. Голосовий набір і редагування — просто у клавіатурі вашого iPhone. Tacet. Скажіть те, що хочете сказати."
+  },
+  "de": {
+    "titles": [
+      "Du sprichst\nTacet schreibt",
+      "Dein Gedanke\nBereit zum Senden",
+      "Nicht neu tippen\nSag, was du änderst",
+      "Übersetzen\nAuf deinen Wunsch",
+      "Schreib mit\ndeiner Stimme"
+    ],
+    "details": [
+      "Spracheingabe in deiner iPhone-Tastatur.",
+      "Klare Sätze. Weniger Wiederholungen.",
+      "Text markieren. Mikrofon antippen. Änderung sagen.",
+      "Text markieren. Mikrofon antippen. Übersetzung anfordern.",
+      "Diktieren, bearbeiten und übersetzen in deiner iPhone-Tastatur."
+    ],
+    "commandShort": "Mikrofon → „Kürzer und höflicher“",
+    "commandTranslate": "„Übersetze ins Englische“",
+    "example": "Illustratives Beispiel · Echte Tacet-Tastatur",
+    "cta": "Entdecke Tacet",
+    "legal": "Online-Sprachverarbeitung braucht Internet. Anmeldung und voller Zugriff erforderlich.",
+    "narration": "Die nächste Nachricht musst du nicht tippen. Sprich mit Tacet natürlich und erhalte klaren Text. Kürzer gewünscht? Markiere den Text, tippe aufs Mikrofon und sage, was du ändern möchtest. Für eine andere Sprache bitte Tacet um eine Übersetzung. Diktieren und Bearbeiten mit deiner Stimme, direkt in der iPhone-Tastatur. Tacet. Sag, was du meinst."
+  },
+  "es": {
+    "titles": [
+      "Tú hablas\nTacet escribe",
+      "Tu idea\nLista para enviar",
+      "No lo reescribas\nDile qué cambiar",
+      "Traduce\nCuando lo pidas",
+      "Escribe\ncon tu voz"
+    ],
+    "details": [
+      "Dictado en el teclado de tu iPhone.",
+      "Frases claras. Menos repeticiones.",
+      "Selecciona el texto. Toca el micro. Di qué cambiar.",
+      "Selecciona el texto. Toca el micro y pide traducirlo.",
+      "Dicta, edita y traduce en el teclado de tu iPhone."
+    ],
+    "commandShort": "Micro → «Más breve y amable»",
+    "commandTranslate": "«Traduce al inglés»",
+    "example": "Ejemplo ilustrativo · Teclado Tacet real",
+    "cta": "Descubre Tacet",
+    "legal": "La voz en línea requiere internet, iniciar sesión y acceso total.",
+    "narration": "Tu próximo mensaje no tiene que empezar tecleando. Con Tacet, habla con naturalidad y convierte tus ideas en texto claro. ¿Lo quieres más breve? Selecciona el texto, toca el micrófono y di qué cambiar. ¿Escribes en otro idioma? Pide a Tacet que traduzca. Dictado y edición por voz, en el teclado de tu iPhone. Tacet. Di lo que piensas."
+  },
+  "fr": {
+    "titles": [
+      "Vous parlez\nTacet écrit",
+      "Votre idée\nPrête à envoyer",
+      "Ne réécrivez pas\nDites quoi changer",
+      "Traduisez\nSur votre demande",
+      "Écrivez\navec votre voix"
+    ],
+    "details": [
+      "La dictée dans le clavier de votre iPhone.",
+      "Des phrases claires. Moins de répétitions.",
+      "Sélectionnez le texte. Touchez le micro. Dictez la modification.",
+      "Sélectionnez le texte. Touchez le micro et demandez la traduction.",
+      "Dictez, modifiez et traduisez dans le clavier de votre iPhone."
+    ],
+    "commandShort": "Micro → « Plus court et poli »",
+    "commandTranslate": "« Traduis en anglais »",
+    "example": "Exemple illustratif · Clavier Tacet réel",
+    "cta": "Découvrez Tacet",
+    "legal": "La voix en ligne nécessite internet, une connexion au compte et l’accès complet.",
+    "narration": "Votre prochain message n’a pas besoin d’être tapé. Avec Tacet, parlez naturellement et transformez vos idées en texte clair. Vous le voulez plus court ? Sélectionnez le texte, touchez le micro et dites quoi changer. Vous écrivez dans une autre langue ? Demandez à Tacet de traduire. Dictée et modification vocale dans le clavier de votre iPhone. Tacet. Dites ce que vous pensez."
+  },
+  "it": {
+    "titles": [
+      "Tu parli\nTacet scrive",
+      "Il tuo pensiero\nPronto da inviare",
+      "Non riscrivere\nDi’ cosa cambiare",
+      "Traduci\nQuando lo chiedi",
+      "Scrivi\ncon la tua voce"
+    ],
+    "details": [
+      "La dettatura nella tastiera del tuo iPhone.",
+      "Frasi chiare. Meno ripetizioni.",
+      "Seleziona il testo. Tocca il microfono. Di’ cosa cambiare.",
+      "Seleziona il testo. Tocca il microfono e chiedi la traduzione.",
+      "Detta, modifica e traduci nella tastiera del tuo iPhone."
+    ],
+    "commandShort": "Microfono → «Più breve e cortese»",
+    "commandTranslate": "«Traduci in inglese»",
+    "example": "Esempio illustrativo · Tastiera Tacet reale",
+    "cta": "Scopri Tacet",
+    "legal": "La voce online richiede internet, un account connesso e accesso completo.",
+    "narration": "Il tuo prossimo messaggio non deve iniziare digitando. Con Tacet, parla in modo naturale e trasforma i tuoi pensieri in testo chiaro. Lo vuoi più breve? Seleziona il testo, tocca il microfono e di’ cosa cambiare. Scrivi in un’altra lingua? Chiedi a Tacet di tradurre. Dettatura e modifiche vocali nella tastiera del tuo iPhone. Tacet. Di’ quello che pensi."
+  },
+  "pl": {
+    "titles": [
+      "Mówisz\nTacet pisze",
+      "Twoja myśl\nGotowa do wysłania",
+      "Nie przepisuj\nPowiedz, co zmienić",
+      "Tłumacz\nGdy poprosisz",
+      "Pisz\nswoim głosem"
+    ],
+    "details": [
+      "Dyktowanie w klawiaturze Twojego iPhone’a.",
+      "Jasne zdania. Mniej powtórzeń.",
+      "Zaznacz tekst. Dotknij mikrofonu. Powiedz, co zmienić.",
+      "Zaznacz tekst. Dotknij mikrofonu i poproś o tłumaczenie.",
+      "Dyktuj, edytuj i tłumacz w klawiaturze iPhone’a."
+    ],
+    "commandShort": "Mikrofon → „Krócej i uprzejmiej”",
+    "commandTranslate": "„Przetłumacz na angielski”",
+    "example": "Przykład ilustracyjny · Klawiatura Tacet",
+    "cta": "Poznaj Tacet",
+    "legal": "Głos online wymaga internetu, logowania i pełnego dostępu.",
+    "narration": "Następnej wiadomości nie musisz pisać ręcznie. Z Tacet mów naturalnie i zmieniaj myśli w czytelny tekst. Ma być krócej? Zaznacz tekst, dotknij mikrofonu i powiedz, co zmienić. Piszesz w innym języku? Poproś Tacet o tłumaczenie. Dyktowanie i edycja głosem w klawiaturze Twojego iPhone’a. Tacet. Powiedz to, co myślisz."
+  },
+  "pt": {
+    "titles": [
+      "Tu falas\nO Tacet escreve",
+      "A tua ideia\nPronta a enviar",
+      "Não reescrevas\nDiz o que mudar",
+      "Traduz\nQuando pedires",
+      "Escreve\ncom a tua voz"
+    ],
+    "details": [
+      "Ditado no teclado do teu iPhone.",
+      "Frases claras. Menos repetições.",
+      "Seleciona o texto. Toca no microfone. Diz o que mudar.",
+      "Seleciona o texto. Toca no microfone e pede a tradução.",
+      "Dita, edita e traduz no teclado do teu iPhone."
+    ],
+    "commandShort": "Microfone → «Mais curto e delicado»",
+    "commandTranslate": "«Traduz para inglês»",
+    "example": "Exemplo ilustrativo · Teclado Tacet real",
+    "cta": "Descobre o Tacet",
+    "legal": "A voz online requer internet, sessão iniciada e acesso completo.",
+    "narration": "Não precisas de escrever a tua próxima mensagem à mão. Com o Tacet, fala naturalmente e transforma as tuas ideias em texto claro. Queres algo mais curto? Seleciona o texto, toca no microfone e diz o que mudar. Escreves noutra língua? Pede ao Tacet para traduzir. Ditado e edição por voz no teclado do teu iPhone. Tacet. Diz o que pensas."
+  },
+  "ru": {
+    "titles": [
+      "Вы говорите\nTacet пишет",
+      "Ваша мысль\nГотова к отправке",
+      "Не переписывайте\nСкажите, что менять",
+      "Переводите\nКогда попросите",
+      "Пишите\nсвоим голосом"
+    ],
+    "details": [
+      "Голосовой ввод в клавиатуре iPhone.",
+      "Оформленные фразы. Меньше повторов.",
+      "Выделите текст. Нажмите микрофон. Скажите, что изменить.",
+      "Выделите текст. Нажмите микрофон и попросите перевести.",
+      "Диктуйте, редактируйте и переводите в клавиатуре iPhone."
+    ],
+    "commandShort": "Микрофон → «Короче и вежливее»",
+    "commandTranslate": "«Переведи на английский»",
+    "example": "Иллюстративный пример · Клавиатура Tacet",
+    "cta": "Попробуйте Tacet",
+    "legal": "Голосовая обработка в сети требует интернета, входа и полного доступа.",
+    "narration": "Следующее сообщение можно не набирать. С Tacet говорите естественно и получайте понятный текст. Нужно короче? Выделите написанное, нажмите микрофон и скажите, что изменить. Пишете на другом языке? Попросите Tacet перевести. Голосовой ввод и редактирование прямо в клавиатуре iPhone. Tacet. Скажите то, что хотите сказать."
+  },
+  "cs": {
+    "titles": [
+      "Vy mluvíte\nTacet píše",
+      "Vaše myšlenka\nPřipravena k odeslání",
+      "Nepřepisujte\nŘekněte, co změnit",
+      "Překládejte\nKdyž požádáte",
+      "Pište\nsvým hlasem"
+    ],
+    "details": [
+      "Diktování v klávesnici vašeho iPhonu.",
+      "Jasné věty. Méně opakování.",
+      "Označte text. Klepněte na mikrofon. Řekněte, co změnit.",
+      "Označte text. Klepněte na mikrofon a požádejte o překlad.",
+      "Diktujte, upravujte a překládejte v klávesnici iPhonu."
+    ],
+    "commandShort": "Mikrofon → „Kratší a zdvořilejší“",
+    "commandTranslate": "„Přelož do angličtiny“",
+    "example": "Ilustrační příklad · Klávesnice Tacet",
+    "cta": "Poznejte Tacet",
+    "legal": "Hlas online vyžaduje internet, přihlášení a plný přístup.",
+    "narration": "Další zprávu nemusíte psát ručně. S Tacet mluvte přirozeně a měňte myšlenky v jasný text. Chcete ho kratší? Označte text, klepněte na mikrofon a řekněte, co změnit. Píšete v jiném jazyce? Požádejte Tacet o překlad. Diktování a hlasové úpravy přímo v klávesnici iPhonu. Tacet. Řekněte, co si myslíte."
+  },
+  "hi": {
+    "titles": [
+      "आप बोलें\nTacet लिखे",
+      "आपकी बात\nभेजने को तैयार",
+      "फिर से न लिखें\nबताएँ क्या बदलना है",
+      "अनुवाद करें\nजब आप चाहें",
+      "अपनी आवाज़\nसे लिखें"
+    ],
+    "details": [
+      "आपके iPhone कीबोर्ड में बोलकर लिखना।",
+      "साफ़ वाक्य। कम दोहराव।",
+      "टेक्स्ट चुनें। माइक दबाएँ। बदलाव बताएँ।",
+      "टेक्स्ट चुनें। माइक दबाकर अनुवाद करने को कहें।",
+      "iPhone कीबोर्ड में बोलें, बदलें और अनुवाद करें।"
+    ],
+    "commandShort": "माइक → “छोटा और विनम्र करें”",
+    "commandTranslate": "“अंग्रेज़ी में अनुवाद करें”",
+    "example": "केवल उदाहरण · असली Tacet कीबोर्ड",
+    "cta": "Tacet आज़माएँ",
+    "legal": "ऑनलाइन आवाज़ के लिए इंटरनेट, साइन इन और पूर्ण पहुँच चाहिए।",
+    "narration": "अगला संदेश टाइप करना ज़रूरी नहीं। Tacet के साथ सहज बोलें और अपनी बात साफ़ टेक्स्ट में पाएँ। छोटा करना है? टेक्स्ट चुनें, माइक दबाएँ और बदलाव बताएँ। किसी दूसरी भाषा में लिख रहे हैं? Tacet से अनुवाद करने को कहें। आपके iPhone कीबोर्ड में बोलकर लिखना और संपादन करना। Tacet। अपनी बात कहें।"
+  },
+  "zh": {
+    "titles": [
+      "你说\nTacet 来写",
+      "你的想法\n整理好，就能发送",
+      "不用重写\n说出你想怎么改",
+      "需要时\n再叫它翻译",
+      "用你的\n声音来写"
+    ],
+    "details": [
+      "iPhone 键盘里的语音输入。",
+      "句子更清楚，重复更少。",
+      "选中文字，点麦克风，说出修改要求。",
+      "选中文字，点麦克风，请它翻译。",
+      "在 iPhone 键盘中听写、修改和翻译。"
+    ],
+    "commandShort": "麦克风 →「简短、礼貌」",
+    "commandTranslate": "「翻译成英语」",
+    "example": "功能示例 · 真实 Tacet 键盘",
+    "cta": "了解 Tacet",
+    "legal": "在线语音处理需要联网、登录及完全访问权限。",
+    "narration": "下一条消息，不一定要打字。用 Tacet 自然地说，把想法变成清楚的文字。想短一点？选中文字，点麦克风，说出修改要求。要用另一种语言写？请 Tacet 翻译。语音输入和语音修改，就在你的 iPhone 键盘里。Tacet，说出你想说的话。"
+  }
+}
