@@ -131,8 +131,8 @@ final class CloudAvailability: @unchecked Sendable {
     /// Не nil, доки мережевого шляху немає взагалі. Читаємо поточний шлях під час кожного виклику,
     /// тож пропущене оновлення не може лишити хмару заблокованою.
     func blocked() -> LocalFallback? {
-        let (forced, evaluated) = lock.withLock { (forcedOnline, evaluated) }
-        let online = forced ?? (!evaluated || monitor?.currentPath.status != .unsatisfied)
+        let (forced, wasEvaluated) = lock.withLock { (forcedOnline, evaluated) }
+        let online = forced ?? (!wasEvaluated || monitor?.currentPath.status != .unsatisfied)
         return online ? nil : .unreachable
     }
 
