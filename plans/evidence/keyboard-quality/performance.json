@@ -1,0 +1,36 @@
+{
+  "baseline_revision": "5def622cd04842d102c11143e6c4d6021b687c2f",
+  "baseline": {
+    "warm": {
+      "count": 2080,
+      "max_ms": 1.497084,
+      "p50_ms": 0.309917,
+      "p95_ms": 1.257834,
+      "p99_ms": 1.328458
+    },
+    "queries": 2080,
+    "storage_calls": {
+      "readLearning": 0,
+      "readSettings": 0
+    },
+    "choice_cpu_ms": 3.911125,
+    "next_match_ms": 0.191042
+  },
+  "final77": {
+    "warm": {
+      "count": 2080,
+      "max_ms": 1.321375,
+      "p50_ms": 0.22975,
+      "p95_ms": 1.130583,
+      "p99_ms": 1.194292
+    },
+    "queries": 2080,
+    "storage_calls": {
+      "readLearning": 0,
+      "readSettings": 0
+    },
+    "choice_cpu_ms": 3.887958,
+    "next_match_ms": 0.188625
+  },
+  "limits": "One sequential run per version on Mac with synthetic storage; not physical iPhone touch latency. / По одному прогону на Mac зі штучним сховищем; не затримка фізичного iPhone."
+}

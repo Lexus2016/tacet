@@ -1,0 +1,251 @@
+{
+  "description": "Additional natural phrase probes not copied from authored context seeds; weights frozen before this run. / Додаткові природні фрази поза ручними контекстними доповненнями; ваги зафіксовано до запуску.",
+  "cases": [
+    {
+      "id": "en-context-0",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "need h",
+      "accepted": [
+        "help"
+      ]
+    },
+    {
+      "id": "en-context-1",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "would l",
+      "accepted": [
+        "like"
+      ]
+    },
+    {
+      "id": "en-context-2",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "have b",
+      "accepted": [
+        "been"
+      ]
+    },
+    {
+      "id": "en-context-3",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "going t",
+      "accepted": [
+        "to"
+      ]
+    },
+    {
+      "id": "en-context-4",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "make s",
+      "accepted": [
+        "sure"
+      ]
+    },
+    {
+      "id": "en-context-5",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "take c",
+      "accepted": [
+        "care"
+      ]
+    },
+    {
+      "id": "en-context-6",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "next w",
+      "accepted": [
+        "week"
+      ]
+    },
+    {
+      "id": "en-context-7",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "last n",
+      "accepted": [
+        "night"
+      ]
+    },
+    {
+      "id": "en-context-8",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "right n",
+      "accepted": [
+        "now"
+      ]
+    },
+    {
+      "id": "en-context-9",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "at h",
+      "accepted": [
+        "home"
+      ]
+    },
+    {
+      "id": "en-context-10",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "a l",
+      "accepted": [
+        "lot"
+      ]
+    },
+    {
+      "id": "en-context-11",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "of c",
+      "accepted": [
+        "course"
+      ]
+    },
+    {
+      "id": "en-context-12",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "let m",
+      "accepted": [
+        "me"
+      ]
+    },
+    {
+      "id": "en-context-13",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "let u",
+      "accepted": [
+        "us"
+      ]
+    },
+    {
+      "id": "en-context-14",
+      "language": "en",
+      "kind": "corpus-completion",
+      "before": "want t",
+      "accepted": [
+        "to"
+      ]
+    },
+    {
+      "id": "uk-context-0",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "сьогодні в",
+      "accepted": [
+        "ввечері"
+      ]
+    },
+    {
+      "id": "uk-context-1",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "завтра в",
+      "accepted": [
+        "вранці"
+      ]
+    },
+    {
+      "id": "uk-context-2",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "на д",
+      "accepted": [
+        "думку"
+      ]
+    },
+    {
+      "id": "uk-context-3",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "у з",
+      "accepted": [
+        "зв'язку"
+      ]
+    },
+    {
+      "id": "uk-context-4",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "тому щ",
+      "accepted": [
+        "що"
+      ]
+    },
+    {
+      "id": "uk-context-5",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "будь я",
+      "accepted": [
+        "який",
+        "яка",
+        "яке"
+      ]
+    },
+    {
+      "id": "uk-context-6",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "дуже д",
+      "accepted": [
+        "добре",
+        "дякую"
+      ]
+    },
+    {
+      "id": "uk-context-7",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "дуже ш",
+      "accepted": [
+        "швидко"
+      ]
+    },
+    {
+      "id": "uk-context-8",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "все д",
+      "accepted": [
+        "добре"
+      ]
+    },
+    {
+      "id": "uk-context-9",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "мені п",
+      "accepted": [
+        "потрібно"
+      ]
+    },
+    {
+      "id": "uk-context-10",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "можна б",
+      "accepted": [
+        "було"
+      ]
+    },
+    {
+      "id": "uk-context-11",
+      "language": "uk",
+      "kind": "corpus-completion",
+      "before": "потрібно з",
+      "accepted": [
+        "зробити"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1022 @@
+{
+  "description": "Authored scenarios frozen before ranking changes; diagnostic coverage, not a representative user accuracy estimate. / Приклади зафіксовано до змін; це перевірка сценаріїв, а не оцінка точності для всіх користувачів.",
+  "cases": [
+    {
+      "id": "uk-correction-1",
+      "language": "uk",
+      "kind": "correction",
+      "before": "превіт",
+      "after": " next.",
+      "accepted": [
+        "привіт"
+      ]
+    },
+    {
+      "id": "uk-correction-2",
+      "language": "uk",
+      "kind": "correction",
+      "before": "привкт",
+      "after": " next.",
+      "accepted": [
+        "привіт"
+      ]
+    },
+    {
+      "id": "uk-correction-3",
+      "language": "uk",
+      "kind": "correction",
+      "before": "клпвіатура",
+      "after": " next.",
+      "accepted": [
+        "клавіатура"
+      ]
+    },
+    {
+      "id": "uk-correction-4",
+      "language": "uk",
+      "kind": "correction",
+      "before": "налаштуваня",
+      "after": " next.",
+      "accepted": [
+        "налаштування"
+      ]
+    },
+    {
+      "id": "uk-correction-5",
+      "language": "uk",
+      "kind": "correction",
+      "before": "диктуваня",
+      "after": " next.",
+      "accepted": [
+        "диктування"
+      ]
+    },
+    {
+      "id": "uk-correction-6",
+      "language": "uk",
+      "kind": "correction",
+      "before": "підключеня",
+      "after": " next.",
+      "accepted": [
+        "підключення"
+      ]
+    },
+    {
+      "id": "uk-correction-7",
+      "language": "uk",
+      "kind": "correction",
+      "before": "розпізнаваня",
+      "after": " next.",
+      "accepted": [
+        "розпізнавання"
+      ]
+    },
+    {
+      "id": "uk-correction-8",
+      "language": "uk",
+      "kind": "correction",
+      "before": "дякуб",
+      "after": " next.",
+      "accepted": [
+        "дякую"
+      ]
+    },
+    {
+      "id": "uk-correction-9",
+      "language": "uk",
+      "kind": "correction",
+      "before": "дякюю",
+      "after": " next.",
+      "accepted": [
+        "дякую"
+      ]
+    },
+    {
+      "id": "uk-correction-10",
+      "language": "uk",
+      "kind": "correction",
+      "before": "будь ласуа",
+      "after": " next.",
+      "accepted": [
+        "ласка"
+      ]
+    },
+    {
+      "id": "uk-correction-11",
+      "language": "uk",
+      "kind": "correction",
+      "before": "доброго раеку",
+      "after": " next.",
+      "accepted": [
+        "ранку"
+      ]
+    },
+    {
+      "id": "uk-correction-12",
+      "language": "uk",
+      "kind": "correction",
+      "before": "добрий дееь",
+      "after": " next.",
+      "accepted": [
+        "день"
+      ]
+    },
+    {
+      "id": "uk-correction-13",
+      "language": "uk",
+      "kind": "correction",
+      "before": "гарного вечрра",
+      "after": " next.",
+      "accepted": [
+        "вечора"
+      ]
+    },
+    {
+      "id": "uk-correction-14",
+      "language": "uk",
+      "kind": "correction",
+      "before": "до зустрччі",
+      "after": " next.",
+      "accepted": [
+        "зустрічі"
+      ]
+    },
+    {
+      "id": "uk-correction-15",
+      "language": "uk",
+      "kind": "correction",
+      "before": "до побаченя",
+      "after": " next.",
+      "accepted": [
+        "побачення"
+      ]
+    },
+    {
+      "id": "uk-correction-16",
+      "language": "uk",
+      "kind": "correction",
+      "before": "пятниця",
+      "after": " next.",
+      "accepted": [
+        "п'ятниця",
+        "п’ятниця"
+      ]
+    },
+    {
+      "id": "uk-correction-17",
+      "language": "uk",
+      "kind": "correction",
+      "before": "компютер",
+      "after": " next.",
+      "accepted": [
+        "комп'ютер",
+        "комп’ютер"
+      ]
+    },
+    {
+      "id": "uk-correction-18",
+      "language": "uk",
+      "kind": "correction",
+      "before": "помилуа",
+      "after": " next.",
+      "accepted": [
+        "помилка"
+      ]
+    },
+    {
+      "id": "uk-correction-19",
+      "language": "uk",
+      "kind": "correction",
+      "before": "перепрошуую",
+      "after": " next.",
+      "accepted": [
+        "перепрошую"
+      ]
+    },
+    {
+      "id": "uk-correction-20",
+      "language": "uk",
+      "kind": "correction",
+      "before": "сьогрдні",
+      "after": " next.",
+      "accepted": [
+        "сьогодні"
+      ]
+    },
+    {
+      "id": "en-correction-21",
+      "language": "en",
+      "kind": "correction",
+      "before": "hellp",
+      "after": " next.",
+      "accepted": [
+        "hello"
+      ]
+    },
+    {
+      "id": "en-correction-22",
+      "language": "en",
+      "kind": "correction",
+      "before": "keybpard",
+      "after": " next.",
+      "accepted": [
+        "keyboard"
+      ]
+    },
+    {
+      "id": "en-correction-23",
+      "language": "en",
+      "kind": "correction",
+      "before": "workd",
+      "after": " next.",
+      "accepted": [
+        "world"
+      ]
+    },
+    {
+      "id": "en-correction-24",
+      "language": "en",
+      "kind": "correction",
+      "before": "tommorow",
+      "after": " next.",
+      "accepted": [
+        "tomorrow"
+      ]
+    },
+    {
+      "id": "en-correction-25",
+      "language": "en",
+      "kind": "correction",
+      "before": "freind",
+      "after": " next.",
+      "accepted": [
+        "friend"
+      ]
+    },
+    {
+      "id": "en-correction-26",
+      "language": "en",
+      "kind": "correction",
+      "before": "definately",
+      "after": " next.",
+      "accepted": [
+        "definitely"
+      ]
+    },
+    {
+      "id": "en-correction-27",
+      "language": "en",
+      "kind": "correction",
+      "before": "accomodation",
+      "after": " next.",
+      "accepted": [
+        "accommodation"
+      ]
+    },
+    {
+      "id": "en-correction-28",
+      "language": "en",
+      "kind": "correction",
+      "before": "becuase",
+      "after": " next.",
+      "accepted": [
+        "because"
+      ]
+    },
+    {
+      "id": "en-correction-29",
+      "language": "en",
+      "kind": "correction",
+      "before": "langauge",
+      "after": " next.",
+      "accepted": [
+        "language"
+      ]
+    },
+    {
+      "id": "en-correction-30",
+      "language": "en",
+      "kind": "correction",
+      "before": "messgae",
+      "after": " next.",
+      "accepted": [
+        "message"
+      ]
+    },
+    {
+      "id": "en-correction-31",
+      "language": "en",
+      "kind": "correction",
+      "before": "setings",
+      "after": " next.",
+      "accepted": [
+        "settings"
+      ]
+    },
+    {
+      "id": "en-correction-32",
+      "language": "en",
+      "kind": "correction",
+      "before": "connectoin",
+      "after": " next.",
+      "accepted": [
+        "connection"
+      ]
+    },
+    {
+      "id": "en-correction-33",
+      "language": "en",
+      "kind": "correction",
+      "before": "thsi",
+      "after": " next.",
+      "accepted": [
+        "this"
+      ]
+    },
+    {
+      "id": "en-correction-34",
+      "language": "en",
+      "kind": "correction",
+      "before": "exmaple",
+      "after": " next.",
+      "accepted": [
+        "example"
+      ]
+    },
+    {
+      "id": "en-correction-35",
+      "language": "en",
+      "kind": "correction",
+      "before": "good mirning",
+      "after": " next.",
+      "accepted": [
+        "morning"
+      ]
+    },
+    {
+      "id": "en-correction-36",
+      "language": "en",
+      "kind": "correction",
+      "before": "thank yiu",
+      "after": " next.",
+      "accepted": [
+        "you"
+      ]
+    },
+    {
+      "id": "en-correction-37",
+      "language": "en",
+      "kind": "correction",
+      "before": "see yiu",
+      "after": " next.",
+      "accepted": [
+        "you"
+      ]
+    },
+    {
+      "id": "en-correction-38",
+      "language": "en",
+      "kind": "correction",
+      "before": "best regatds",
+      "after": " next.",
+      "accepted": [
+        "regards"
+      ]
+    },
+    {
+      "id": "en-correction-39",
+      "language": "en",
+      "kind": "correction",
+      "before": "happy birhday",
+      "after": " next.",
+      "accepted": [
+        "birthday"
+      ]
+    },
+    {
+      "id": "en-correction-40",
+      "language": "en",
+      "kind": "correction",
+      "before": "please sebd",
+      "after": " next.",
+      "accepted": [
+        "send"
+      ]
+    },
+    {
+      "id": "uk-completion-41",
+      "language": "uk",
+      "kind": "completion",
+      "before": "доброго р",
+      "accepted": [
+        "ранку"
+      ]
+    },
+    {
+      "id": "uk-completion-42",
+      "language": "uk",
+      "kind": "completion",
+      "before": "гарного д",
+      "accepted": [
+        "дня"
+      ]
+    },
+    {
+      "id": "uk-completion-43",
+      "language": "uk",
+      "kind": "completion",
+      "before": "дякую в",
+      "accepted": [
+        "вам"
+      ]
+    },
+    {
+      "id": "uk-completion-44",
+      "language": "uk",
+      "kind": "completion",
+      "before": "будь л",
+      "accepted": [
+        "ласка"
+      ]
+    },
+    {
+      "id": "uk-completion-45",
+      "language": "uk",
+      "kind": "completion",
+      "before": "до з",
+      "accepted": [
+        "зустрічі"
+      ]
+    },
+    {
+      "id": "uk-completion-46",
+      "language": "uk",
+      "kind": "completion",
+      "before": "до п",
+      "accepted": [
+        "побачення"
+      ]
+    },
+    {
+      "id": "uk-completion-47",
+      "language": "uk",
+      "kind": "completion",
+      "before": "на з",
+      "accepted": [
+        "зв'язку",
+        "зв’язку"
+      ]
+    },
+    {
+      "id": "uk-completion-48",
+      "language": "uk",
+      "kind": "completion",
+      "before": "як с",
+      "accepted": [
+        "справи"
+      ]
+    },
+    {
+      "id": "uk-completion-49",
+      "language": "uk",
+      "kind": "completion",
+      "before": "з п",
+      "accepted": [
+        "повагою"
+      ]
+    },
+    {
+      "id": "uk-completion-50",
+      "language": "uk",
+      "kind": "completion",
+      "before": "налаш",
+      "accepted": [
+        "налаштування"
+      ]
+    },
+    {
+      "id": "en-completion-51",
+      "language": "en",
+      "kind": "completion",
+      "before": "good m",
+      "accepted": [
+        "morning"
+      ]
+    },
+    {
+      "id": "en-completion-52",
+      "language": "en",
+      "kind": "completion",
+      "before": "thank y",
+      "accepted": [
+        "you"
+      ]
+    },
+    {
+      "id": "en-completion-53",
+      "language": "en",
+      "kind": "completion",
+      "before": "see y",
+      "accepted": [
+        "you"
+      ]
+    },
+    {
+      "id": "en-completion-54",
+      "language": "en",
+      "kind": "completion",
+      "before": "looking f",
+      "accepted": [
+        "forward"
+      ]
+    },
+    {
+      "id": "en-completion-55",
+      "language": "en",
+      "kind": "completion",
+      "before": "best r",
+      "accepted": [
+        "regards"
+      ]
+    },
+    {
+      "id": "en-completion-56",
+      "language": "en",
+      "kind": "completion",
+      "before": "happy b",
+      "accepted": [
+        "birthday"
+      ]
+    },
+    {
+      "id": "en-completion-57",
+      "language": "en",
+      "kind": "completion",
+      "before": "talk s",
+      "accepted": [
+        "soon"
+      ]
+    },
+    {
+      "id": "en-completion-58",
+      "language": "en",
+      "kind": "completion",
+      "before": "please s",
+      "accepted": [
+        "send"
+      ]
+    },
+    {
+      "id": "en-completion-59",
+      "language": "en",
+      "kind": "completion",
+      "before": "keyb",
+      "accepted": [
+        "keyboard"
+      ]
+    },
+    {
+      "id": "en-completion-60",
+      "language": "en",
+      "kind": "completion",
+      "before": "tomor",
+      "accepted": [
+        "tomorrow"
+      ]
+    },
+    {
+      "id": "uk-prediction-61",
+      "language": "uk",
+      "kind": "prediction",
+      "before": "доброго ",
+      "accepted": [
+        "ранку"
+      ]
+    },
+    {
+      "id": "uk-prediction-62",
+      "language": "uk",
+      "kind": "prediction",
+      "before": "будь ",
+      "accepted": [
+        "ласка"
+      ]
+    },
+    {
+      "id": "uk-prediction-63",
+      "language": "uk",
+      "kind": "prediction",
+      "before": "як ",
+      "accepted": [
+        "справи"
+      ]
+    },
+    {
+      "id": "uk-prediction-64",
+      "language": "uk",
+      "kind": "prediction",
+      "before": "гарного ",
+      "accepted": [
+        "дня"
+      ]
+    },
+    {
+      "id": "uk-prediction-65",
+      "language": "uk",
+      "kind": "prediction",
+      "before": "до ",
+      "accepted": [
+        "зустрічі",
+        "побачення"
+      ]
+    },
+    {
+      "id": "en-prediction-66",
+      "language": "en",
+      "kind": "prediction",
+      "before": "good ",
+      "accepted": [
+        "morning"
+      ]
+    },
+    {
+      "id": "en-prediction-67",
+      "language": "en",
+      "kind": "prediction",
+      "before": "thank ",
+      "accepted": [
+        "you"
+      ]
+    },
+    {
+      "id": "en-prediction-68",
+      "language": "en",
+      "kind": "prediction",
+      "before": "looking ",
+      "accepted": [
+        "forward"
+      ]
+    },
+    {
+      "id": "en-prediction-69",
+      "language": "en",
+      "kind": "prediction",
+      "before": "happy ",
+      "accepted": [
+        "birthday"
+      ]
+    },
+    {
+      "id": "en-prediction-70",
+      "language": "en",
+      "kind": "prediction",
+      "before": "best ",
+      "accepted": [
+        "regards"
+      ]
+    },
+    {
+      "id": "de-correction-71",
+      "language": "de",
+      "kind": "correction",
+      "before": "tastatir",
+      "after": " next.",
+      "accepted": [
+        "tastatur"
+      ]
+    },
+    {
+      "id": "de-completion-72",
+      "language": "de",
+      "kind": "completion",
+      "before": "guten m",
+      "accepted": [
+        "morgen"
+      ]
+    },
+    {
+      "id": "de-prediction-73",
+      "language": "de",
+      "kind": "prediction",
+      "before": "vielen ",
+      "accepted": [
+        "dank"
+      ]
+    },
+    {
+      "id": "es-correction-74",
+      "language": "es",
+      "kind": "correction",
+      "before": "teclqdo",
+      "after": " next.",
+      "accepted": [
+        "teclado"
+      ]
+    },
+    {
+      "id": "es-completion-75",
+      "language": "es",
+      "kind": "completion",
+      "before": "buenos d",
+      "accepted": [
+        "días"
+      ]
+    },
+    {
+      "id": "es-prediction-76",
+      "language": "es",
+      "kind": "prediction",
+      "before": "muchas ",
+      "accepted": [
+        "gracias"
+      ]
+    },
+    {
+      "id": "fr-correction-77",
+      "language": "fr",
+      "kind": "correction",
+      "before": "clavirr",
+      "after": " next.",
+      "accepted": [
+        "clavier"
+      ]
+    },
+    {
+      "id": "fr-completion-78",
+      "language": "fr",
+      "kind": "completion",
+      "before": "merci b",
+      "accepted": [
+        "beaucoup"
+      ]
+    },
+    {
+      "id": "fr-prediction-79",
+      "language": "fr",
+      "kind": "prediction",
+      "before": "bonne ",
+      "accepted": [
+        "journée"
+      ]
+    },
+    {
+      "id": "it-correction-80",
+      "language": "it",
+      "kind": "correction",
+      "before": "tastirra",
+      "after": " next.",
+      "accepted": [
+        "tastiera"
+      ]
+    },
+    {
+      "id": "it-completion-81",
+      "language": "it",
+      "kind": "completion",
+      "before": "grazie m",
+      "accepted": [
+        "mille"
+      ]
+    },
+    {
+      "id": "it-prediction-82",
+      "language": "it",
+      "kind": "prediction",
+      "before": "per ",
+      "accepted": [
+        "favore"
+      ]
+    },
+    {
+      "id": "pl-correction-83",
+      "language": "pl",
+      "kind": "correction",
+      "before": "klawiatira",
+      "after": " next.",
+      "accepted": [
+        "klawiatura"
+      ]
+    },
+    {
+      "id": "pl-completion-84",
+      "language": "pl",
+      "kind": "completion",
+      "before": "dzień d",
+      "accepted": [
+        "dobry"
+      ]
+    },
+    {
+      "id": "pl-prediction-85",
+      "language": "pl",
+      "kind": "prediction",
+      "before": "bardzo ",
+      "accepted": [
+        "dziękuję"
+      ]
+    },
+    {
+      "id": "pt-correction-86",
+      "language": "pt",
+      "kind": "correction",
+      "before": "teclqdo",
+      "after": " next.",
+      "accepted": [
+        "teclado"
+      ]
+    },
+    {
+      "id": "pt-completion-87",
+      "language": "pt",
+      "kind": "completion",
+      "before": "bom d",
+      "accepted": [
+        "dia"
+      ]
+    },
+    {
+      "id": "pt-prediction-88",
+      "language": "pt",
+      "kind": "prediction",
+      "before": "muito ",
+      "accepted": [
+        "obrigado",
+        "obrigada"
+      ]
+    },
+    {
+      "id": "ru-correction-89",
+      "language": "ru",
+      "kind": "correction",
+      "before": "клавиатуоа",
+      "after": " next.",
+      "accepted": [
+        "клавиатура"
+      ]
+    },
+    {
+      "id": "ru-completion-90",
+      "language": "ru",
+      "kind": "completion",
+      "before": "доброе у",
+      "accepted": [
+        "утро"
+      ]
+    },
+    {
+      "id": "ru-prediction-91",
+      "language": "ru",
+      "kind": "prediction",
+      "before": "спасибо ",
+      "accepted": [
+        "вам"
+      ]
+    },
+    {
+      "id": "cs-correction-92",
+      "language": "cs",
+      "kind": "correction",
+      "before": "klávesnive",
+      "after": " next.",
+      "accepted": [
+        "klávesnice"
+      ]
+    },
+    {
+      "id": "cs-completion-93",
+      "language": "cs",
+      "kind": "completion",
+      "before": "dobrý d",
+      "accepted": [
+        "den"
+      ]
+    },
+    {
+      "id": "cs-prediction-94",
+      "language": "cs",
+      "kind": "prediction",
+      "before": "moc ",
+      "accepted": [
+        "děkuji"
+      ]
+    },
+    {
+      "id": "hi-correction-95",
+      "language": "hi",
+      "kind": "correction",
+      "before": "धन्यवद",
+      "after": " next.",
+      "accepted": [
+        "धन्यवाद"
+      ]
+    },
+    {
+      "id": "hi-completion-96",
+      "language": "hi",
+      "kind": "completion",
+      "before": "बहुत ध",
+      "accepted": [
+        "धन्यवाद"
+      ]
+    },
+    {
+      "id": "hi-prediction-97",
+      "language": "hi",
+      "kind": "prediction",
+      "before": "बहुत ",
+      "accepted": [
+        "धन्यवाद"
+      ]
+    },
+    {
+      "id": "uk-protected-98",
+      "language": "uk",
+      "kind": "protected",
+      "before": "привіт",
+      "accepted": [
+        "привіт"
+      ]
+    },
+    {
+      "id": "uk-protected-99",
+      "language": "uk",
+      "kind": "protected",
+      "before": "перепрошую",
+      "accepted": [
+        "перепрошую"
+      ]
+    },
+    {
+      "id": "uk-protected-100",
+      "language": "uk",
+      "kind": "protected",
+      "before": "налаштування",
+      "accepted": [
+        "налаштування"
+      ]
+    },
+    {
+      "id": "uk-protected-101",
+      "language": "uk",
+      "kind": "protected",
+      "before": "п’ятниця",
+      "accepted": [
+        "п’ятниця"
+      ]
+    },
+    {
+      "id": "uk-protected-102",
+      "language": "uk",
+      "kind": "protected",
+      "before": "пʼятниця",
+      "accepted": [
+        "пʼятниця"
+      ]
+    },
+    {
+      "id": "en-protected-103",
+      "language": "en",
+      "kind": "protected",
+      "before": "hello",
+      "accepted": [
+        "hello"
+      ]
+    },
+    {
+      "id": "en-protected-104",
+      "language": "en",
+      "kind": "protected",
+      "before": "world",
+      "accepted": [
+        "world"
+      ]
+    },
+    {
+      "id": "en-protected-105",
+      "language": "en",
+      "kind": "protected",
+      "before": "keyboard",
+      "accepted": [
+        "keyboard"
+      ]
+    },
+    {
+      "id": "en-protected-106",
+      "language": "en",
+      "kind": "protected",
+      "before": "don't",
+      "accepted": [
+        "don't"
+      ]
+    },
+    {
+      "id": "en-protected-107",
+      "language": "en",
+      "kind": "protected",
+      "before": "don’t",
+      "accepted": [
+        "don’t"
+      ]
+    }
+  ]
+}

@@ -804,6 +804,9 @@ final class KeyboardController: UIInputViewController {
                 button.isEnabled = title != nil
                 button.isAccessibilityElement = title != nil
             }
+            // Empty slots yield their width to visible words before their font needs to shrink.
+            // Порожні місця віддають ширину видимим словам до зменшення їхнього шрифту.
+            if button.isHidden != (title == nil) { button.isHidden = title == nil }
             suggestionDividers[index].isHidden = index >= choices.count - 1
         }
         updateSuggestionVisibility()
@@ -1256,7 +1259,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     @objc private func keyFeedback() {
-        impact(intensity: 0.55)
+        impact(intensity: 0.66)
     }
 
     private func impact(intensity: CGFloat) {

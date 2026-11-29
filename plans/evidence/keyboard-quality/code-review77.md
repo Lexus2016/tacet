@@ -1,0 +1,12 @@
+# Final keyboard quality review77 / Фінальна перевірка якості клавіатури77
+
+VERDICT77: PASS. No confirmed blocker in latest actual supplementary/casing/strip/haptic changes; reviewed independently after76.
+
+- `ios/Shared/KeyboardSuggestionEngine.swift:68-79`: normalized input==output entries are dictionary words (case/apostrophe variants included), not high-priority shortcuts. Genuine differing shortcuts retain systemReplacements/systemKeys expansion path.
+- `KeyboardSuggestionEngine.swift:136-140,153-170,201-202`: ordinary local completions enter contextual/global ranking at stored frequency rather than ahead of it; manual entries and genuine shortcuts retain priority. Known-word/local/learned protection still gates correction. Proper-name display casing is restored only after normalized distinct completion selection; typed uppercase is reapplied. No new candidate-collapse path: restored names retain same normalized keys.
+- `ios/Tests/KeyboardLexiconTests.swift:197-212`: regression test covers m/M not becoming explicit replacement, good m→morning first, Madera proper-case completion and brb→Be right back explicit shortcut. Root verified the log:71total,68passed,3skipped,0failures; reviewer did not rerun. / Кореневий агент звірив журнал:71загалом,68успішних,3пропущені,0помилок.
+- `ios/Keyboard/KeyboardController.swift:604-640,788-811`: only unused trailing arranged buttons are hidden, all3 remain in arrangedSubviews with stable tags/handlers0,1,2. fillEqually gives remaining visible buttons equal widths. Divider for index i is visible only when i<count-1, so1choice none/2choices onlyfirst/3choices firsttwo. Hidden subtree dividers cannot intercept touches.
+- `KeyboardController.swift:830-849`: touch-down captures index+suggestions; cancel clears capture; applying still checks selected index, valid bounds and current document/word context. Hiding trailing slots does not renumber buttons or invalidate captured-index semantics.
+- `KeyboardController.swift:561-602,1261-1269`: vertical strip constraints remain unchanged. Haptic input intensity changes0.55→0.66=+20%; same generator and preparation remain. This is numeric intensity scaling, not a claim of measured20%perceived strength.
+
+Read-only actual source/test review; no repo edits, heavytools, UI/device actions or installs. Scope does not assert new physical-device behavior or rerun performance/quality measurement.

@@ -1,0 +1,14 @@
+{
+  "source_sha256": {
+    "KeyboardTyping.swift": "1eea85759a6397a43cf5f73b518da4dc458a962beba3a44b3e90fc5c861af646",
+    "KeyboardLayout.swift": "7d17b2656a6e54be8d31833eac3565a8820c7b36a2121f273c88a148a490069b",
+    "KeyboardLexiconIndex.swift": "c7750bd369d186bf19812cc6278ae4773351041e3c748d5e8efaa2395d2c3381",
+    "KeyboardPersonalDictionary.swift": "8cae555e2438e618497d05ac62d3f322acce4b13e5697ee1d7fd91899ccf23cc",
+    "KeyboardSuggestionEngine.swift": "622ae16281c5163910925d50969b319a57d74bd959181b6bbd0b3cef093d724f"
+  },
+  "fixture_sha256": {
+    "Main.swift": "4084c3b51dbf26cd64d139006517e128be869cf2ad6af218286b358ccc2c9c4e",
+    "fixture.json": "02434cbe8a1703cbc5c9d397501353d4a7a61467f1fb54d2dd5771d74f4f16f1",
+    "queries.json": "016a70a5f3d3fcbe3a0dc625bd0df3e36ca511db1755f251a88ad7cd31252296"
+  }
+}

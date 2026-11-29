@@ -147,15 +147,15 @@ struct KeyboardWord: Equatable, Sendable {
                   normalized.allSatisfy(Self.isWordCharacter) else { return nil }
             return matchingCase(text + candidate.dropFirst(length))
         }
-        return options(Array(matches.prefix(6)))
+        return options(matches)
     }
 
-    func options(_ candidates: [String]) -> [String] {
+    func options<Candidates: Sequence>(_ candidates: Candidates) -> [String] where Candidates.Element == String {
         var seen = Set<String>()
         var result: [String] = []
         for candidate in candidates {
             let word = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !word.isEmpty, word != text, seen.insert(word.lowercased()).inserted else { continue }
+            guard !word.isEmpty, word != text, seen.insert(Self.completionKey(word)).inserted else { continue }
             result.append(word)
             if result.count == 3 { break }
         }
@@ -172,6 +172,12 @@ struct KeyboardWord: Equatable, Sendable {
                 && Self.isNearby(original, letters, limit: limit)
         }
         return options(Array(nearby))
+    }
+
+    func correctionDistance(to candidate: String) -> Int? {
+        let original = Array(completionPrefix)
+        guard original.count >= 3 else { return nil }
+        return Self.distance(original, Array(Self.completionKey(candidate)), limit: original.count >= 5 ? 2 : 1)
     }
 
     /// Vocabulary words one typo away from the typed word (two for words of five letters or more):
@@ -311,6 +317,43 @@ enum KeyboardCursor {
     private static func startOfLine(in text: Substring) -> String.Index {
         guard let lineBreak = text.lastIndex(where: \.isNewline) else { return text.startIndex }
         return text.index(after: lineBreak)
+    }
+}
+
+/// A small layout-based tie-breaker, not a measured touch model or an autocorrect rule.
+/// Невелика поправка за розкладкою, а не виміряна модель дотику чи правило автоматичної заміни.
+struct KeyboardTypoModel: Sendable {
+    private let neighbors: [Character: Set<Character>]
+
+    init(layout: KeyboardLayout) {
+        guard layout != .hindi, !layout.usesPinyin else { neighbors = [:]; return }
+        let rows = layout.letters.map(Array.init)
+        let width = rows.map(\.count).max() ?? 0
+        var points: [Character: (x: Double, y: Double)] = [:]
+        for (row, letters) in rows.enumerated() {
+            let offset = Double(width - letters.count) / 2
+            for (column, letter) in letters.enumerated() {
+                points[letter] = (Double(column) + offset, Double(row))
+            }
+        }
+        neighbors = points.mapValues { point in
+            Set(points.compactMap { letter, other in
+                let dx = point.x - other.x, dy = point.y - other.y
+                return dx * dx + dy * dy <= 1.7 ? letter : nil
+            })
+        }
+    }
+
+    func bonus(for typed: String, candidate: String) -> Int {
+        let original = Array(typed), corrected = Array(candidate)
+        guard original.count == corrected.count else { return 0 }
+        var mismatch: Int?
+        for index in original.indices where original[index] != corrected[index] {
+            guard mismatch == nil else { return 0 }
+            mismatch = index
+        }
+        guard let index = mismatch, neighbors[original[index]]?.contains(corrected[index]) == true else { return 0 }
+        return 500
     }
 }
 

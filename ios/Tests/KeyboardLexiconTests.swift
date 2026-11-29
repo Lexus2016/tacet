@@ -20,6 +20,9 @@ final class KeyboardLexiconTests: XCTestCase {
 
     func testIndexedCorrectionHandlesTranspositionApostrophesAndCase() throws {
         let english = try index(.english)
+        XCTAssertEqual(english.candidate(for: "WORLD")?.word, "world")
+        XCTAssertGreaterThan(try XCTUnwrap(english.candidate(for: "world")?.frequency), 0)
+        XCTAssertNil(english.candidate(for: "tacetunlistedfixture"))
         XCTAssertEqual(english.corrections(for: "teh").first?.word, "the")
         XCTAssertTrue(english.corrections(for: "accomodation").prefix(2).contains { $0.word == "accommodation" })
         let ukrainian = try index(.ukrainian)
@@ -167,6 +170,66 @@ final class KeyboardLexiconTests: XCTestCase {
         let next = KeyboardCompletionLexicon.Match(known: false, completions: [], corrections: [],
                                                   predictions: ["hello", "hi", "hey", "goodbye"])
         XCTAssertEqual(next.choices(for: boundary), ["hello", "hi", "hey"])
+    }
+
+    func testContextCompletionKeepsThePredictedWordAfterTypingItsFirstLetter() async throws {
+        let engine = KeyboardCompletionLexicon()
+        for (layout, previous, expected) in [
+            (KeyboardLayout.english, "good", "morning"), (.english, "best", "regards"),
+            (.ukrainian, "доброго", "ранку"), (.ukrainian, "будь", "ласка"),
+            (.german, "guten", "morgen"), (.spanish, "buenos", "días"),
+            (.french, "merci", "beaucoup"), (.italian, "grazie", "mille"),
+            (.polish, "dzień", "dobry"), (.portuguese, "bom", "dia"),
+            (.russian, "доброе", "утро"), (.czech, "dobrý", "den"),
+            (.hindi, "बहुत", "धन्यवाद")
+        ] {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: previous + " " + expected.prefix(1), after: "", selection: nil))
+            let match = await engine.match(for: word, layout: layout)
+            XCTAssertEqual(match.choices(for: word).dropFirst().first, expected, layout.rawValue)
+        }
+        await engine.prepare(.english)
+        let word = try XCTUnwrap(KeyboardWord(before: "workd", after: " next.", selection: nil))
+        let corrected = await engine.match(for: word, layout: .english)
+        XCTAssertEqual(corrected.corrections.first, "world")
+    }
+
+    func testSystemWordsCompeteWithContextWhileRealShortcutsKeepPriority() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.english)
+        await engine.setSupplementary([.init(input: "m", output: "M"),
+                                       .init(input: "Madera", output: "Madera"),
+                                       .init(input: "brb", output: "Be right back")])
+        let contextual = try XCTUnwrap(KeyboardWord(before: "good m", after: "", selection: nil))
+        let match = await engine.match(for: contextual, layout: .english)
+        XCTAssertTrue(match.preferred.isEmpty)
+        XCTAssertEqual(match.completions.first, "morning")
+        let proper = try XCTUnwrap(KeyboardWord(before: "mad", after: "", selection: nil))
+        let name = await engine.match(for: proper, layout: .english)
+        XCTAssertTrue(name.completions.contains("Madera"))
+        let shortcut = try XCTUnwrap(KeyboardWord(before: "brb", after: "", selection: nil))
+        let replacement = await engine.match(for: shortcut, layout: .english)
+        XCTAssertEqual(replacement.preferred.first, "Be right back")
+    }
+
+    func testRepeatedCandidatesDoNotHideDistinctCompletions() throws {
+        let word = try XCTUnwrap(KeyboardWord(before: "keyb", after: "", selection: nil))
+        XCTAssertEqual(word.completions(Array(repeating: "keyboard", count: 12) + ["keyboards", "keyboarding"]),
+                       ["keyboard", "keyboards", "keyboarding"])
+        let apostrophe = try XCTUnwrap(KeyboardWord(before: "п", after: "", selection: nil))
+        XCTAssertEqual(apostrophe.options(["п'ять", "п’ять", "пʼять", "привіт", "потім"]),
+                       ["п'ять", "привіт", "потім"])
+        XCTAssertEqual(word.options(["iPhone", "iphone"]), ["iPhone"])
+    }
+
+    func testTypoProximityUsesTheActiveLanguageAndDoesNotGuessForHindi() {
+        let english = KeyboardTypoModel(layout: .english)
+        XCTAssertGreaterThan(english.bonus(for: "workd", candidate: "world"), 0)
+        XCTAssertEqual(english.bonus(for: "workd", candidate: "work"), 0)
+        XCTAssertEqual(english.bonus(for: "z", candidate: "t"), 0)
+        XCTAssertGreaterThan(KeyboardTypoModel(layout: .german).bonus(for: "z", candidate: "t"), 0)
+        XCTAssertGreaterThan(KeyboardTypoModel(layout: .ukrainian).bonus(for: "і", candidate: "ф"), 0)
+        XCTAssertEqual(KeyboardTypoModel(layout: .hindi).bonus(for: "न", candidate: "म"), 0)
     }
 
     func testSharedDictionaryPersistsExpandsAndClearsOnlyLearning() async throws {

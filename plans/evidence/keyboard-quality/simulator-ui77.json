@@ -1,0 +1,246 @@
+[
+  {
+    "before": "counterrevolutionaries",
+    "cursor_utf16": null,
+    "labels": [
+      "“counterrevolutionaries”"
+    ],
+    "widths": [
+      345
+    ],
+    "after": "counterrevolutionaries ",
+    "key_geometry": {
+      "q": {
+        "x": 6,
+        "y": 588,
+        "width": 33,
+        "height": 54
+      },
+      "Пробіл": {
+        "x": 54,
+        "y": 750,
+        "width": 244,
+        "height": 53
+      },
+      "Видалити": {
+        "x": 344,
+        "y": 696,
+        "width": 51,
+        "height": 54
+      }
+    },
+    "pass": true
+  },
+  {
+    "before": "tommorow",
+    "cursor_utf16": null,
+    "labels": [
+      "“tommorow”",
+      "tomorrow"
+    ],
+    "widths": [
+      172,
+      172
+    ],
+    "after": "tomorrow ",
+    "key_geometry": {
+      "q": {
+        "x": 6,
+        "y": 588,
+        "width": 33,
+        "height": 54
+      },
+      "Пробіл": {
+        "x": 54,
+        "y": 750,
+        "width": 244,
+        "height": 53
+      },
+      "Видалити": {
+        "x": 344,
+        "y": 696,
+        "width": 51,
+        "height": 54
+      }
+    },
+    "pass": true
+  },
+  {
+    "before": "good m",
+    "cursor_utf16": null,
+    "labels": [
+      "“m”",
+      "morning",
+      "my"
+    ],
+    "widths": [
+      115,
+      114,
+      115
+    ],
+    "after": "good morning ",
+    "key_geometry": {
+      "q": {
+        "x": 6,
+        "y": 588,
+        "width": 33,
+        "height": 54
+      },
+      "Пробіл": {
+        "x": 54,
+        "y": 750,
+        "width": 244,
+        "height": 53
+      },
+      "Видалити": {
+        "x": 344,
+        "y": 696,
+        "width": 51,
+        "height": 54
+      }
+    },
+    "pass": true
+  },
+  {
+    "before": "The workd is beautiful.",
+    "cursor_utf16": 6,
+    "labels": [
+      "“workd”",
+      "world",
+      "work"
+    ],
+    "widths": [
+      115,
+      114,
+      115
+    ],
+    "after": "The world is beautiful.",
+    "key_geometry": {
+      "q": {
+        "x": 6,
+        "y": 588,
+        "width": 33,
+        "height": 54
+      },
+      "Пробіл": {
+        "x": 54,
+        "y": 750,
+        "width": 244,
+        "height": 53
+      },
+      "Видалити": {
+        "x": 344,
+        "y": 696,
+        "width": 51,
+        "height": 54
+      }
+    },
+    "pass": true
+  },
+  {
+    "before": "доброго р",
+    "cursor_utf16": null,
+    "labels": [
+      "«р»",
+      "ранку",
+      "року"
+    ],
+    "widths": [
+      115,
+      114,
+      115
+    ],
+    "after": "доброго ранку ",
+    "key_geometry": {
+      "й": {
+        "x": 6,
+        "y": 588,
+        "width": 26,
+        "height": 54
+      },
+      "Пробіл": {
+        "x": 54,
+        "y": 750,
+        "width": 244,
+        "height": 53
+      },
+      "Видалити": {
+        "x": 368,
+        "y": 696,
+        "width": 27,
+        "height": 54
+      }
+    },
+    "pass": true
+  },
+  {
+    "before": "дякую ",
+    "cursor_utf16": null,
+    "labels": [
+      "вам",
+      "за"
+    ],
+    "widths": [
+      172,
+      172
+    ],
+    "after": "дякую вам ",
+    "key_geometry": {
+      "й": {
+        "x": 6,
+        "y": 588,
+        "width": 26,
+        "height": 54
+      },
+      "Пробіл": {
+        "x": 54,
+        "y": 750,
+        "width": 244,
+        "height": 53
+      },
+      "Видалити": {
+        "x": 368,
+        "y": 696,
+        "width": 27,
+        "height": 54
+      }
+    },
+    "pass": true
+  },
+  {
+    "before": "Моя клпвіатура працює добре.",
+    "cursor_utf16": 7,
+    "labels": [
+      "«клпвіатура»",
+      "клавіатура",
+      "клавіатури"
+    ],
+    "widths": [
+      115,
+      114,
+      115
+    ],
+    "after": "Моя клавіатура працює добре.",
+    "key_geometry": {
+      "й": {
+        "x": 6,
+        "y": 588,
+        "width": 26,
+        "height": 54
+      },
+      "Пробіл": {
+        "x": 54,
+        "y": 750,
+        "width": 244,
+        "height": 53
+      },
+      "Видалити": {
+        "x": 368,
+        "y": 696,
+        "width": 27,
+        "height": 54
+      }
+    },
+    "pass": true
+  }
+]

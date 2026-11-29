@@ -121,6 +121,14 @@ struct KeyboardLexiconIndex: Sendable {
         }
     }
 
+    func candidate(for text: String) -> Candidate? {
+        data.withUnsafeBytes { bytes in
+            let view = view(bytes)
+            guard let node = view.find(KeyboardWord.completionKey(text)) else { return nil }
+            return view.term(view.field(node, 12))
+        }
+    }
+
     func completions(for prefix: String, limit: Int = 8) -> [Candidate] {
         guard limit > 0 else { return [] }
         return data.withUnsafeBytes { bytes in
