@@ -48,3 +48,9 @@ If rollback is necessary, copy the current nginx file to a new timestamped backu
 Final archive in this session: `/tmp/tacet-payments81-ship.xcarchive`; export: `/tmp/tacet-payments81-ship-export/Tacet.ipa`. Temporary paths are local artifacts, not durable distribution. Tracked receipts and source fingerprints: `evidence/keyboard81/`. Actual iPhone physical UI/purchase behavior is separate from installation proof. StoreKit remains in the host app; keyboard targets do not link it.
 
 Архів і пакет тимчасові; збережені квитанції й контрольні суми є в репозиторії. Встановлення не замінює фізичну перевірку покупки чи відчуття натискань.
+
+## CI compatibility / Сумісність автоматичної перевірки
+
+Build81 source release is commit `bffeaf4581de7748c617552cc378f01cefa1e4b2`. Subsequent maintenance selects stable Xcode26.6 on macOS26 for GitHub and makes the existing `self.evaluated` member reference explicit in `CloudAvailability.blocked()`. The latter avoids a Swift26.6 diagnostic failure caused by the local binding sharing its name; it preserves the same lock and runtime behavior. Those maintenance edits are not a new iPhone upload. Verify the latest GitHub run before calling CI green.
+
+Джерело завантаженої81 — зміна `bffeaf45`. Наступні правки стосуються середовища GitHub і явного звернення до поля перевірки мережі без зміни поведінки. Це не нове завантаження iPhone. Результат останнього запуску GitHub перевіряється окремо.
