@@ -1,0 +1,10 @@
+{
+  "build": "80",
+  "distribution_exported": true,
+  "apple_identifier_rule_local_check_passed": true,
+  "testflight_uploaded": false,
+  "testflight_group_available": false,
+  "upload_attempts": 0,
+  "status_en": "Validated distribution package ready. Apple upload pending. Current group/submission state cannot be read through prohibited browser URL.",
+  "status_uk": "Перевірений пакет готовий. Завантаження Apple очікує запуску. Поточну групу й подання неможливо прочитати через заборону адреси браузером."
+}

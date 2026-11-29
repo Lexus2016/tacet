@@ -9,6 +9,10 @@
   "testflight_group_available": false,
   "distribution_exported": true,
   "xcode_warning_did_not_prevent_export": true,
-  "status_en": "Distribution export verified; upload and group availability pending. Browser read access prohibited by environment URL policy.",
-  "status_uk": "Експорт пакета підтверджений; завантаження й доступність групі очікують перевірки. Доступ браузером заборонений правилом середовища."
+  "status_en": "Apple rejected bundle identifiers with nested extension suffixes. Build80 flattens non-English suffixes.",
+  "status_uk": "Apple відхилила зайвий рівень крапок ідентифікаторів розширень. Збірка80 виправляє суфікси інших мов.",
+  "upload_attempts": 1,
+  "upload_failed": true,
+  "terminal_exit_code": 70,
+  "new_package_check_rejects_bad_suffix": true
 }

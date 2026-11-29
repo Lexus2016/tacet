@@ -1,0 +1,57 @@
+{
+  "bundles": [
+    {
+      "bundle": "ua.rawira.tacet.ios",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-cs",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-de",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-es",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-fr",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-hi",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-it",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-pl",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-pt",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-ru",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-uk",
+      "shared_keychain_group_preserved": true
+    },
+    {
+      "bundle": "ua.rawira.tacet.ios.keyboard-zh",
+      "shared_keychain_group_preserved": true
+    }
+  ],
+  "shared_group_verified": true
+}

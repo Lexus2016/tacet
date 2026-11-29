@@ -13,7 +13,7 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
 
     // Retain the already-enabled English entry; all other languages get their own system identity.
     // Зберігаємо вже доданий англійський запис; решта мов отримують окремий системний ідентифікатор.
-    var extensionIdentifier: String { Self.extensionPrefix + (self == .english ? "" : "." + rawValue) }
+    var extensionIdentifier: String { Self.extensionPrefix + (self == .english ? "" : "-" + rawValue) }
     var extensionName: String { self == .english ? "TacetKeyboard" : "TacetKeyboard" + rawValue.uppercased() }
 
     static func extensionLayout(in info: [String: Any]?) -> Self {

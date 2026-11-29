@@ -1,0 +1,49 @@
+{
+  "available_non_english": [
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-ru",
+      "name": "Русский"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-uk",
+      "name": "Українська"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-cs",
+      "name": "Čeština"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-de",
+      "name": "Deutsch"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-es",
+      "name": "Español"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-fr",
+      "name": "Français"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-it",
+      "name": "Italiano"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-pl",
+      "name": "Polski"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-pt",
+      "name": "Português"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-hi",
+      "name": "हिन्दी"
+    },
+    {
+      "id": "ua.rawira.tacet.ios.keyboard-zh",
+      "name": "简体中文 · 拼音"
+    }
+  ],
+  "english_preserved": true
+}

@@ -27,8 +27,14 @@ for extension in extensions:
     assert language in languages and language not in seen
     seen.add(language)
     expected_name = 'TacetKeyboard' + ('' if language == 'en' else language.upper())
-    expected_id = 'ua.rawira.tacet.ios.keyboard' + ('' if language == 'en' else '.' + language)
+    expected_id = 'ua.rawira.tacet.ios.keyboard' + ('' if language == 'en' else '-' + language)
     assert extension.name == expected_name + '.appex'
+    # Apple permits exactly one bundle component after the parent application's identifier.
+    # Apple дозволяє лише один компонент після ідентифікатора батьківського застосунку.
+    parent_prefix = info['CFBundleIdentifier'] + '.'
+    assert item['CFBundleIdentifier'].startswith(parent_prefix)
+    suffix = item['CFBundleIdentifier'][len(parent_prefix):]
+    assert suffix and '.' not in suffix, 'Invalid extension bundle suffix / Хибний суфікс розширення'
     assert item['CFBundleIdentifier'] == expected_id
     assert item['CFBundleDisplayName'].strip() and 'Tacet' not in item['CFBundleDisplayName']
     assert item['CFBundleVersion'] == info['CFBundleVersion']

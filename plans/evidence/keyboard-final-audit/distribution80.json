@@ -1,0 +1,13 @@
+{
+  "build": "80",
+  "version": "1.0",
+  "distribution_signature": true,
+  "app_store_profile": true,
+  "debugging_disabled": true,
+  "device_family": [
+    1
+  ],
+  "ipa_sha256": "a6cf837bb4c65e1f7d38ee8da4a0fd6ce0d61c9087d20ba81c1b67fa3e67138a",
+  "archive_export_succeeded": true,
+  "shared_group_verified_bundles": 13
+}

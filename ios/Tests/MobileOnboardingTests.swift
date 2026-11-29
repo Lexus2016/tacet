@@ -177,7 +177,12 @@ final class MobileOnboardingTests: XCTestCase {
         XCTAssertTrue(field.isFirstResponder)
         controller.rootView = PracticeTextView(text: .constant("Приввіт"), selectAll: 0, focus: false,
                                                dismissal: 1, allowsSuggestions: true)
-        try await Task.sleep(for: .milliseconds(100))
+        // SwiftUI and keyboard notifications settle asynchronously; await the state with a finite deadline.
+        // SwiftUI й повідомлення клавіатури обробляються асинхронно; очікуємо стан лише до визначеної межі.
+        for _ in 0..<40 {
+            if !field.isFirstResponder { break }
+            try await Task.sleep(for: .milliseconds(25))
+        }
         XCTAssertFalse(field.isFirstResponder)
     }
 }

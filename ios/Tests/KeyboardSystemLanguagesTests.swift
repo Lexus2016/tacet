@@ -8,6 +8,9 @@ final class KeyboardSystemLanguagesTests: XCTestCase {
         XCTAssertEqual(Set(KeyboardLayout.allCases.map(\.extensionName)).count, 12)
         XCTAssertEqual(KeyboardLayout.english.extensionIdentifier, "ua.rawira.tacet.ios.keyboard")
         for layout in KeyboardLayout.allCases {
+            let suffix = layout.extensionIdentifier.dropFirst("ua.rawira.tacet.ios.".count)
+            XCTAssertFalse(suffix.isEmpty)
+            XCTAssertFalse(suffix.contains("."), "Apple requires one extension component: \(layout.extensionIdentifier)")
             let info: [String: Any] = ["NSExtension": ["NSExtensionAttributes": ["PrimaryLanguage": layout.speechLocale]]]
             XCTAssertEqual(KeyboardLayout.extensionLayout(in: info), layout)
         }
@@ -15,10 +18,10 @@ final class KeyboardSystemLanguagesTests: XCTestCase {
     }
 
     func testSystemListMatchesRegisteredIdentitiesWithoutPrefixFalsePositives() {
-        let system = ["en_US@sw=QWERTY", "ua.rawira.tacet.ios.keyboard.uk", "ua.rawira.tacet.ios.keyboard.pl"]
+        let system = ["en_US@sw=QWERTY", "ua.rawira.tacet.ios.keyboard-uk", "ua.rawira.tacet.ios.keyboard-pl"]
         XCTAssertEqual(KeyboardLayout.systemEnabled(in: system), [.ukrainian, .polish])
         XCTAssertEqual(KeyboardLayout.guidanceLayouts(system: system, fallback: [.english]), [.ukrainian, .polish])
-        XCTAssertEqual(KeyboardLayout.systemEnabled(in: ["ua.rawira.tacet.ios.keyboard.uk.other", "ua.rawira.tacet.ios.keyboardevil"]), [])
+        XCTAssertEqual(KeyboardLayout.systemEnabled(in: ["ua.rawira.tacet.ios.keyboard-uk.other", "ua.rawira.tacet.ios.keyboardevil", "ua.rawira.tacet.ios.keyboard.uk"]), [])
         XCTAssertEqual(KeyboardLayout.systemEnabled(in: ["ua.rawira.tacet.ios.keyboard"]), [.english])
         XCTAssertEqual(KeyboardLayout.guidanceLayouts(system: nil, fallback: [.russian]), [.russian])
     }

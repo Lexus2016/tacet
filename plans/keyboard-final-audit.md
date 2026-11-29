@@ -1,6 +1,6 @@
 # Остаточна перевірка клавіатури / Final keyboard audit
 
-Дата / Date: 2026-11-29. Кандидат / Candidate: **1.0 (79)**. База / Baseline: `53988e826005ca1166e81c6b26388eb0ad57e774` (78).
+Дата / Date: 2026-11-29. Кандидат / Candidate: **1.0 (80)**. База / Baseline: `53988e826005ca1166e81c6b26388eb0ad57e774` (78).
 
 Вимоги: перевірити якість і швидкість, виправити підтверджені недоліки, зберегти й відправити код, установити на iPhone та розгорнути в TestFlight. Публічне подання App Store не замовлялося.
 
@@ -33,6 +33,28 @@ One revisiting slot can now hold a real, already ranked prefix completion suppor
 
 Paired 78 → 79: standard 2080-query p95 **1.146 → 1.107 ms**; separate 900-query parse/match/choices caret p95 **0.931 → 0.890 ms**. Zero warm synthetic storage reads/writes. No material slowdown observed. Single optimized Mac runs do not prove a statistical speedup or physical iPhone touch latency. [Повні виміри / Full measurements](evidence/keyboard-final-audit/performance79.json).
 
+## Додаткова перевірка Apple: 80 / Additional Apple validation:80
+
+Завантаження79 завершилося `EXPORT FAILED` (код70): Apple забороняє більше однієї крапки після ідентифікатора батьківського застосунку в ідентифікаторі розширення. Початкові локальні перевірки підпису цього правила не покривали. У80 англійський `.ios.keyboard` збережений,11інших ідентифікаторів виправлені на `.ios.keyboard-xx`. Оновлені точні відповідності в початковому налаштуванні й перевірка фактичного пакета. Нова перевірка відхиляє старий79 та приймає80.
+
+Upload79 terminated with `EXPORT FAILED` (exit70): Apple permits only one dot after the containing app identifier. Initial local signature checks missed this contract. Build80 retains English `.ios.keyboard`, flattens eleven other IDs to `.ios.keyboard-xx`, updates exact setup mappings and validates the actual package. The new check rejects old79 and accepts80.
+
+Повний підписаний набір80: **75перевірок,72успішні,3пропущені,0помилок**. Перший прогін мав одну помилку очікування SwiftUI з фіксованими100мс під паралельним складанням; той самий тест окремо пройшов. Фіксовану паузу замінено очікуванням фактичного стану до1секунди; поведінку застосунку не змінено. [Перевірки80 / Checks80](evidence/keyboard-final-audit/checks80.json). Повторні72приклади редагування80 успішні, без погіршень від79: [результат / result](evidence/keyboard-final-audit/after80.json). Рушій підказок має той самий контрольний відбиток, що й у вимірі79; зміни `KeyboardLayout` стосуються лише системної ідентичності.
+
+Full signed80suite: **75total,72passed,3skipped,0failed**. The first run had one fixed100ms SwiftUI wait failure under parallel build load; the unchanged isolated test passed. The test now waits for actual state up to1second; production behavior is unchanged. All72editing probes also pass on80 with zero regression from79. Suggestion engine hash equals the benchmarked79 engine; `KeyboardLayout` only changes system identity.
+
+У підписаному пакеті80 всі12розширень мають правильні ідентифікатори. У застосунку та12розширеннях окремо перевірено ту саму групу захищеного сховища; словник і мовні ключі навчання не перенесені й не очищені. Пакет App Store експортований із підписом Apple Distribution та вимкненим налагодженням. [Пакет / Package](evidence/keyboard-final-audit/package80.json), [експорт / distribution](evidence/keyboard-final-audit/distribution80.json), [група сховища / shared group](evidence/keyboard-final-audit/entitlements80.json).
+
+All twelve signed80extensions have compatible identifiers. The shared Keychain group was separately verified in the app plus twelve extensions; dictionary/learning keys remain unchanged and no reset/migration was added. App Store distribution export has Apple Distribution signing and debugging disabled.
+
+Нове російське розширення80 вибране через стандартний список iOS; повторені **5/5** справжніх натискань із збереженням тексту праворуч. У списку додавання прочитані11нових мовних ідентифікаторів. Налаштування й навчання симулятора відновлені, тимчасовий застосунок прибраний. [Натискання80 / Taps80](evidence/keyboard-final-audit/simulator80.json), [мови80 / languages80](evidence/keyboard-final-audit/system-list80.json), [прибирання80 / cleanup80](evidence/keyboard-final-audit/cleanup80.json).
+
+The new80RU extension was selected through the standard iOS keyboard picker. All **5/5** actual taps repeated successfully with following text preserved. Eleven new language identifiers were read from Add Keyboard. Simulator settings/learning restored and temporary host removed.
+
+Наслідок зміни ідентифікаторів: неанглійські клавіатури, які вже додавали з локальних78/79, потрібно додати заново; для диктування повторно дозволити повний доступ. Англійська зберігає старий ідентифікатор. Історичні результати79 вище збережені як первинні докази, а не підтвердження приймання Apple.
+
+Migration consequence: locally enabled non-English78/79 keyboards need to be re-added, with Full Access enabled again for dictation. English retains its identity. Earlier79results remain primary evidence, not evidence of Apple acceptance.
+
 ## Оцінка й межі / Assessment and limits
 
 Підтверджений дефект редагування усунутий; усі його нові перевірки успішні. Загальна оцінка функціональності, зручності й підтримуваності — **9/10**, швидкості за локальним виміром — **9/10**. Це інженерна оцінка, не відсоток точності. Після початкової оцінки знайдений істотний недолік допрацьовано; непідтверджених 10/10 не присвоюємо.
@@ -45,12 +67,12 @@ Arbitrary-sentence quality still needs broader conversational data and independe
 
 ## Розгортання / Deployment
 
-iPhone: установлення **1.0 (79)** підтверджене. Архів `/tmp/tacet-final79.xcarchive` створений, містить 12 розширень, сімейство пристроїв `[1]`.
+iPhone: установлення **1.0 (80)** окремо підтверджене. Архів `/tmp/tacet-final80.xcarchive` та пакет `/tmp/tacet-final80-export/Tacet.ipa` готові. Завантаження80 очікує кінцевого підтвердження; доступність групі TestFlight ще не перевірена. Доступ браузером до App Store Connect заборонений правилом середовища. [Пристрій80 / Device80](evidence/keyboard-final-audit/installed80.json), [стан80 / status80](evidence/keyboard-final-audit/testflight80.json), [відхилення79 / rejection79](evidence/keyboard-final-audit/testflight79.json).
 
-iPhone: **1.0 (79)** installation verified. Archive `/tmp/tacet-final79.xcarchive` created with twelve extensions and device family `[1]`.
+iPhone **1.0 (80)** installation independently verified. Archive and distribution IPA prepared; upload80 still requires terminal receipt and group availability is unverified. App Store Connect browser access is prohibited by environment URL policy.
 
-Пакет для TestFlight успішно експортований і перевірений: підпис Apple Distribution, профіль App Store, вимкнене налагодження, незмінний номер 79, 12 розширень. Попередження про недійсний вхід одного облікового запису Xcode не стало помилкою експорту; первісний висновок про блокування був передчасним, повідомлення користувачу виправлене. Завантаження й доступність групі ще очікують підтвердження. Доступ браузером до App Store Connect заборонений правилом середовища. Не повторювати неоднозначне завантаження без перевірки стану.
+Додатковий запит про модерацію App Store опрацьований окремо: [оцінка готовності / submission assessment](app-store-build80-assessment.md). Рекомендовано подавати виправлену збірку після приймання пакета й перевірки чинного доступу рецензента, з ручним випуском. Живу картку та фактичне подання не підтверджено.
 
-The TestFlight package was successfully exported and checked: Apple Distribution signature, App Store profile, debugging disabled, preserved build79 and twelve extensions. A stale-account warning did not prevent export; the initial authentication-blocker interpretation was premature and corrected in user communication. Upload and group availability still require confirmation. Browser App Store Connect access is prohibited by environment policy. Do not repeat an ambiguous upload without checking state. [Пакет / Distribution](evidence/keyboard-final-audit/distribution79.json), [стан / status](evidence/keyboard-final-audit/testflight79.json).
+The added App Store moderation request has a separate assessment: submit the corrected build after package acceptance and working reviewer access are verified; retain manual release. Live metadata and actual submission are not verified.
 
-Локальні журнали / Local logs: `/tmp/tacet-final79-tests.log`, `/tmp/tacet-final79-device.log`, `/tmp/tacet-final79-archive.log`, `/tmp/tacet-final79-export.log`, `/tmp/tacet-final79-review.md`. Вони не включені в публічний код / not included in public source.
+Локальні журнали / Local logs: `/tmp/tacet-final79-tests.log`, `/tmp/tacet-final79-device.log`, `/tmp/tacet-final79-archive.log`, `/tmp/tacet-final79-export.log`, `/tmp/tacet-final79-review.md`, `/tmp/tacet-final80-tests-final.log`, `/tmp/tacet-final80-archive.log`, `/tmp/tacet-final80-export.log`, `/tmp/tacet-final80-review.md`. Вони не включені в публічний код / not included in public source.

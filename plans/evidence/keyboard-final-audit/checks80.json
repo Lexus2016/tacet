@@ -1,0 +1,16 @@
+{
+  "build": "80",
+  "signed_ios_tests": {
+    "total": 75,
+    "passed": 72,
+    "skipped": 3,
+    "failed": 0,
+    "succeeded": true
+  },
+  "prior_run": {
+    "failure": "100ms dismissal state assertion under parallel build load",
+    "isolated_same_test_passed": true,
+    "fix": "Bounded polling of actual first responder state, no production change"
+  },
+  "engine_unchanged_from79": true
+}

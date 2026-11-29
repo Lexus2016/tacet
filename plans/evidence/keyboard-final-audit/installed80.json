@@ -1,0 +1,6 @@
+{
+  "bundle_identifier": "ua.rawira.tacet.ios",
+  "version": "1.0",
+  "build": "80",
+  "independently_reread": true
+}
