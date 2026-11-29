@@ -1,0 +1,15 @@
+[
+  {
+    "case": "cold-launch-and-return",
+    "own_sign_in_seen": true,
+    "host_returned_by_system_arrow": true,
+    "same_field_auto_resume": false,
+    "synthetic_ready_bridge": true
+  },
+  {
+    "case": "edit-cancels-resume",
+    "auto_resume": false,
+    "host_retained": true,
+    "synthetic_ready_bridge": true
+  }
+]

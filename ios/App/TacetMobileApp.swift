@@ -33,6 +33,8 @@ private struct SessionView: View {
         NavigationStack(path: $settingsPath) {
             Form {
                 Section("Dictation session") {
+                    MobileSessionDurationPicker { session.refreshDuration() }
+                        .disabled(session.working)
                     if let deadline = session.deadline {
                         Label("Ready in the Tacet keyboard", systemImage: "mic.fill")
                             .foregroundStyle(.green)
@@ -48,12 +50,14 @@ private struct SessionView: View {
                         if !openedFromKeyboard {
                             Text("Open a text field and tap the microphone on the Tacet keyboard.")
                         }
+                        Text("Changing the duration restarts the countdown.")
+                            .font(.footnote).foregroundStyle(.secondary)
                         Button("End session", role: .destructive) { session.end() }
                     } else {
                         if !openedFromKeyboard {
                             activationButton
                         }
-                        Text("A session lasts 15 minutes. Tacet keeps audio only while you dictate.")
+                        Text("The microphone stays ready for the selected time. Audio is kept only while you dictate.")
                     }
                     if !openedFromKeyboard, let message = session.message {
                         Text(message).foregroundStyle(.red)
@@ -135,6 +139,9 @@ private struct SessionView: View {
             guard !Task.isCancelled else { return }
             hasAccess = accepted
             checkingAccess = false
+            // A keyboard URL can arrive before the cold-launch access check completes.
+            // Адреса з клавіатури може надійти до завершення перевірки входу при холодному запуску.
+            if accepted, openedFromKeyboard { await session.enableConfigured() }
         }
         .onChange(of: session.needsSignIn) { _, required in
             // The same cover returns to sign-in; the saved tour step is left intact.
@@ -223,5 +230,23 @@ private struct SessionView: View {
         .padding(.vertical, 12)
         .background(.regularMaterial)
         .accessibilityIdentifier("keyboard-activation-panel")
+    }
+}
+
+struct MobileSessionDurationPicker: View {
+    @AppStorage(MobilePreferences.sessionDurationMinutes) private var minutes = MobileSessionDuration.defaultMinutes
+    var onChange: () -> Void
+
+    var body: some View {
+        Picker("Session duration", selection: Binding(
+            get: { MobileSessionDuration.validated(minutes) }, set: { minutes = $0 }
+        )) {
+            ForEach(MobileSessionDuration.choices, id: \.self) { value in
+                Text("\(value) minutes").tag(value)
+            }
+        }
+        .pickerStyle(.menu)
+        .accessibilityIdentifier("session-duration")
+        .onChange(of: minutes) { _, _ in onChange() }
     }
 }

@@ -33,7 +33,7 @@ struct KeyboardLanguagesView: View {
                 Text("Open a message. Hold the globe key and choose a Tacet language.")
             }
             Section("Use your voice") {
-                Text("In Tacet, tap Enable dictation. Return to your message and tap the keyboard microphone.")
+                Text("Tap the microphone on the Tacet keyboard. If needed, Tacet opens to enable dictation. Return to your message to continue.")
             }
             Section {
                 DisclosureGroup("More help") {

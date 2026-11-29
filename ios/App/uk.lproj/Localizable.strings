@@ -8,6 +8,11 @@
 "Preparing session…" = "Готуємо сесію…";
 "Enable dictation" = "Увімкнути диктування";
 "A session lasts 15 minutes. Tacet keeps audio only while you dictate." = "Сесія триває 15 хвилин. Tacet зберігає аудіо лише під час диктування.";
+"Session duration" = "Тривалість сеансу";
+"Changing the duration restarts the countdown." = "Зміна тривалості починає відлік заново.";
+"%lld minutes" = "%lld хвилин";
+"The microphone stays ready for the selected time. Audio is kept only while you dictate." = "Мікрофон готовий протягом вибраного часу. Аудіо зберігається лише під час диктування.";
+"Choose 15, 30 or 60 minutes on the main screen. The default is 60 minutes. Tacet keeps the microphone ready so voice starts when you tap it in any app." = "На головному екрані виберіть 15, 30 або 60 хвилин. За замовчуванням — 60 хвилин. Tacet тримає мікрофон готовим, щоб голос запускався одразу з клавіатури.";
 "Recognition" = "Розпізнавання";
 "Provider" = "Провайдер";
 "Apple · on this iPhone" = "Apple · на цьому iPhone";
@@ -349,6 +354,7 @@
 "Open a message. Hold the globe key and choose a Tacet language." = "Відкрийте повідомлення. Затисніть 🌐 і виберіть мову Tacet.";
 "Use your voice" = "Як диктувати";
 "In Tacet, tap Enable dictation. Return to your message and tap the keyboard microphone." = "У Tacet натисніть «Увімкнути диктування». Поверніться до повідомлення й натисніть мікрофон на клавіатурі.";
+"Tap the microphone on the Tacet keyboard. If needed, Tacet opens to enable dictation. Return to your message to continue." = "Натисніть мікрофон на клавіатурі Tacet. За потреби відкриється Tacet для ввімкнення диктування. Поверніться до повідомлення, щоб продовжити.";
 "More help" = "Докладніше";
 "If you cannot find Keyboards: open Settings → General → Keyboard → Keyboards → Add New Keyboard. Choose Tacet, then a language." = "Якщо не бачите «Клавіатури»: відкрийте Налаштування → Загальні → Клавіатура → Клавіатури → Додати клавіатуру. Виберіть Tacet, потім мову.";
 "Open each Tacet language and turn on Allow Full Access for voice typing." = "Відкрийте кожну мову Tacet й увімкніть «Повний доступ» для диктування.";

@@ -5,6 +5,7 @@ enum MobilePreferences {
     static let defaultLocale = "en-US"
     static let translateToLayout = "ios.translateToLayout"
     static let lastDictationOnDevice = "ios.lastDictationOnDevice"
+    static let sessionDurationMinutes = "ios.sessionDurationMinutes"
 }
 
 struct EnableTacetDictation: AppIntent {

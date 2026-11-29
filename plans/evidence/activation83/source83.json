@@ -1,0 +1,12 @@
+{
+  "ios/App/DictationShortcut.swift": "3f9da3b4588bd96adc84537875d70432212c122a33d454a57f2b0d8a790e407d",
+  "ios/App/KeyboardLanguagesView.swift": "05482b6774c5d0f8b63c7f255680cb6b4ba79db10a6f1ebccd09b916a3d32312",
+  "ios/App/MobileDictationSession.swift": "fa1f087f2f3589e02df16ca921931fbf6cadd0642290578f5c6f3b7da817df7b",
+  "ios/App/MobileOnboardingView.swift": "576b3017280fa1b2b0c1a1d52166210e7c95b9f0a88647433887e49060e30b35",
+  "ios/App/TacetMobileApp.swift": "c8ed9136b028c155dc1bf25a5a1ea2727a95b743ac476e1f4a720e986a69177d",
+  "ios/App/uk.lproj/Localizable.strings": "31628883881596df0f4c12abdcdf1426cd1cd52970c89134c4577d5d64687654",
+  "ios/Keyboard/KeyboardController.swift": "61ef2c6ed825675ea5885844cb64d3678a2d9c6f13cdbbf958f4ab248c302b77",
+  "ios/Keyboard/uk.lproj/Localizable.strings": "48108dd6b023cc38e97cf9534b26b229cd435c7c401764607a1b57ab96d33250",
+  "ios/project.yml": "29184084e834770738468929a7dcf4bd15de8196c74a7a5f080474f92fccf938",
+  "ios/Tests/MobileSessionDurationTests.swift": "2ad3d35e3f26d3cc49e9987912029e3e6bdd0579effa51efd1888962ca64d9b1"
+}

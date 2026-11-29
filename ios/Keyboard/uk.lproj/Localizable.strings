@@ -11,6 +11,7 @@
 "Allow Full Access in Settings for dictation." = "Дозвольте повний доступ у Налаштуваннях.";
 "The previous dictation is finishing." = "Завершується попередній диктант.";
 "Open Tacet or use the Action Button to start dictation." = "Відкрийте Tacet або скористайтеся кнопкою дії для запуску.";
+"Opens Tacet to enable dictation." = "Відкриває Tacet для ввімкнення диктування.";
 "The text field changed. Dictate again here." = "Поле змінилося. Продиктуйте ще раз.";
 "The session ended. Start a new session to dictate." = "Сесія завершилась. Увімкніть нову в Tacet.";
 "Dictation failed. Try again." = "Не вдалося розпізнати мовлення. Спробуйте ще раз.";

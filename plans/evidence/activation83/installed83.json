@@ -1,0 +1,11 @@
+{
+  "app": {
+    "bundleIdentifier": "ua.rawira.tacet.ios",
+    "version": "1.0",
+    "bundleVersion": "83",
+    "name": "Tacet"
+  },
+  "installation": "succeeded",
+  "readback": "independent devicectl app list",
+  "scope": "installation and version only; signed-in dictation test pending"
+}

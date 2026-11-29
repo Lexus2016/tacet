@@ -1,10 +1,25 @@
 import AVFoundation
 import SwiftUI
 
+/// Keep the setting bounded even if an old or malformed preference is present.
+/// Обмежуємо налаштування дозволеними значеннями навіть за хибно збережених даних.
+enum MobileSessionDuration {
+    static let choices = [15, 30, 60]
+    static let defaultMinutes = 60
+
+    static func validated(_ minutes: Int) -> Int {
+        choices.contains(minutes) ? minutes : defaultMinutes
+    }
+
+    static func minutes(in defaults: UserDefaults = .standard) -> Int {
+        validated(defaults.integer(forKey: MobilePreferences.sessionDurationMinutes))
+    }
+}
+
 @MainActor
 final class MobileDictationSession: ObservableObject {
     static let shared = MobileDictationSession()
-    static let duration = 15 * 60
+    static var duration: Int { MobileSessionDuration.minutes() * 60 }
 
     @Published private(set) var deadline: Date?
     @Published private(set) var working = false
@@ -28,6 +43,14 @@ final class MobileDictationSession: ObservableObject {
     private var lastPublish = Date.distantPast
     private var timer: Task<Void, Never>?
     private var recognition: Task<Void, Never>?
+
+    /// A deliberate duration change restarts an active countdown without arming an idle microphone.
+    /// Явна зміна тривалості оновлює активний відлік, але не вмикає неактивний мікрофон.
+    func refreshDuration() {
+        guard session != nil, deadline != nil else { return }
+        deadline = Date().addingTimeInterval(TimeInterval(Self.duration))
+        do { try publish() } catch { end(message: error.localizedDescription) }
+    }
 
     @discardableResult
     func enableConfigured() async -> Bool {

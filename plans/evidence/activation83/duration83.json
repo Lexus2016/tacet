@@ -1,0 +1,12 @@
+{
+  "stored_minutes": 30,
+  "change_callbacks": 4,
+  "initial_default": 60,
+  "choices_tapped": [
+    15,
+    30,
+    60,
+    30
+  ],
+  "idle_microphone_remained_off": true
+}

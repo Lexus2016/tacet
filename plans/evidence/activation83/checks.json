@@ -1,0 +1,10 @@
+{
+  "ios": {
+    "total": 81,
+    "passed": 78,
+    "skipped": 3,
+    "failed": 0
+  },
+  "native_duration_preview": "passed",
+  "peer_review": "unavailable: Claude monthly limit; not counted as PASS"
+}

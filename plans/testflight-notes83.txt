@@ -1,0 +1,5 @@
+Test the inactive keyboard microphone: it should open Tacet to enable dictation. Return with the system back arrow or bottom-edge gesture. Tap the microphone again if recording has not started.
+A ready session should start dictation immediately without opening Tacet again.
+Session duration now offers 15, 30 or 60 minutes, with 60 as the default. Changing it restarts an active countdown; End session stops it immediately.
+Check full plan descriptions and the Restore purchases result message. TestFlight purchases use Apple Sandbox; no production payment is required.
+Terms and privacy pages are English-only.

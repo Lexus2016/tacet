@@ -219,6 +219,13 @@ final class KeyboardController: UIInputViewController {
         var expires = Date().addingTimeInterval(4)
     }
 
+    private struct WakeRequest {
+        let id = UUID()
+        let field: Field
+        let layout: KeyboardLayout
+        let expires: Date
+    }
+
     private struct SuggestionContext: Equatable {
         let field: Field
         let layout: KeyboardLayout
@@ -247,6 +254,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     private var spaceShortcut = KeyboardSpaceShortcut()
+    private static var wakeRequest: WakeRequest?
 
     private enum KeyPage { case letters, numbers, extended }
 
@@ -1154,6 +1162,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func insertLetter(_ text: String) {
+        Self.wakeRequest = nil
         spaceShortcut.reset()
         if !appendPinyin(text) { edit { $0.insertText(text) } }
         guard page == .letters else { return }
@@ -1200,6 +1209,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func deleteLetter() {
+        Self.wakeRequest = nil
         spaceShortcut.reset()
         if deletePinyinLetter() { return }
         let proxy = textDocumentProxy
@@ -1400,6 +1410,7 @@ final class KeyboardController: UIInputViewController {
             cancelPending()
             spaceShortcut.reset()
             trackpad = Trackpad(document: textDocumentProxy.documentID, anchor: point)
+            Self.wakeRequest = nil
             keys.alpha = 0.35
             clearPreview()
             cancelSuggestionRefresh()
@@ -1538,6 +1549,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func edit(keepingSpaceShortcut: Bool = false, _ action: (UITextDocumentProxy) -> Void) {
+        Self.wakeRequest = nil
         if !keepingSpaceShortcut { spaceShortcut.reset() }
         cancelPending()
         lastEdit = .now
@@ -1552,6 +1564,7 @@ final class KeyboardController: UIInputViewController {
         clearPreview()
         verticalCursorMove?.cancel()
         guard hasFullAccess else {
+            Self.wakeRequest = nil
             showError(String(localized: "Allow Full Access in Settings for dictation."))
             return
         }
@@ -1565,9 +1578,10 @@ final class KeyboardController: UIInputViewController {
                 request.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: request.field.selection))
                 pending = request
             } else if pending == nil, let status, status.phase == .ready, status.expires > Date() {
+                Self.wakeRequest = nil
                 try beginDictation(status, layout: layout)
             } else if pending == nil, status == nil {
-                showError(String(localized: "Open Tacet or use the Action Button to start dictation."))
+                try openTacet()
             } else if pending == nil {
                 showError(String(localized: "The previous dictation is finishing."))
             }
@@ -1591,6 +1605,25 @@ final class KeyboardController: UIInputViewController {
         errorMessage = nil
     }
 
+    private func openTacet() throws {
+        if let wake = Self.wakeRequest, wake.expires > Date() { return }
+        guard let scene = view.window?.windowScene else {
+            showError(String(localized: "Open Tacet or use the Action Button to start dictation."))
+            return
+        }
+        let url = try DictationBridge.wakeURL()
+        let wake = WakeRequest(field: Field(textDocumentProxy), layout: layout,
+                               expires: Date().addingTimeInterval(DictationBridge.wakeTimeout))
+        Self.wakeRequest = wake
+        // Open only our nonce-protected activation URL through the public scene API.
+        // Відкриваємо лише власну адресу активації з одноразовим ключем через відкритий інтерфейс сцени.
+        scene.open(url, options: nil) { [weak self] opened in
+            guard !opened, Self.wakeRequest?.id == wake.id else { return }
+            Self.wakeRequest = nil
+            self?.showError(String(localized: "Open Tacet or use the Action Button to start dictation."))
+        }
+    }
+
     private func poll() async {
         guard visible else { return }
         // Not every host reports a caret move (a tap on a word) to the keyboard, so also notice here
@@ -1601,11 +1634,12 @@ final class KeyboardController: UIInputViewController {
            suggestionContext(in: textDocumentProxy) != suggestions?.context {
             scheduleSuggestions()
         }
-        if pending == nil,
+        if pending == nil, Self.wakeRequest == nil,
            (!touchedKeys.isEmpty || trackpad != nil || deleteRepeat != nil || .now - lastEdit < .milliseconds(280)) {
             return
         }
         guard hasFullAccess else {
+            Self.wakeRequest = nil
             if pending != nil { cancelPending() }
             status = nil
             renderState()
@@ -1615,6 +1649,14 @@ final class KeyboardController: UIInputViewController {
             let updated = try await Task.detached(priority: .utility) { try DictationBridge.status() }.value
             guard visible, !Task.isCancelled else { return }
             status = updated.flatMap { $0.expires > Date() ? $0 : nil }
+            if let wake = Self.wakeRequest {
+                if wake.expires <= Date() || wake.field != Field(textDocumentProxy) {
+                    Self.wakeRequest = nil
+                } else if pending == nil, let status, status.phase == .ready {
+                    Self.wakeRequest = nil
+                    try beginDictation(status, layout: wake.layout)
+                }
+            }
             if let request = pending {
                 if request.field != Field(textDocumentProxy) {
                     cancelPending()
@@ -1628,7 +1670,8 @@ final class KeyboardController: UIInputViewController {
             }
         } catch {
             guard visible, !Task.isCancelled else { return }
-            let requestedDictation = pending != nil
+            let requestedDictation = pending != nil || Self.wakeRequest != nil
+            Self.wakeRequest = nil
             cancelPending()
             status = nil
             if requestedDictation {
@@ -1746,6 +1789,6 @@ final class KeyboardController: UIInputViewController {
         dictationButton.accessibilityValue = state.local ? String(localized: "Tacet Solo") : nil
         dictationButton.accessibilityLabel = title
         dictationButton.accessibilityHint = !state.hasSession
-            ? String(localized: "Open Tacet or use the Action Button to start dictation.") : nil
+            ? String(localized: "Opens Tacet to enable dictation.") : nil
     }
 }

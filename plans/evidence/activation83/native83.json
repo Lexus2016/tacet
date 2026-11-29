@@ -1,0 +1,29 @@
+[
+  {
+    "case": "no-full-access",
+    "host_retained": true,
+    "permission_hint": true
+  },
+  {
+    "case": "cold-own-app-launch",
+    "public_api": "UIScene.open",
+    "own_sign_in_seen": true,
+    "audio_ready_not_checked_without_account": true
+  },
+  {
+    "case": "warm-own-app-launch",
+    "own_sign_in_seen": true
+  },
+  {
+    "case": "ready-session-start",
+    "host_retained": true,
+    "selection_delivered": true,
+    "synthetic_bridge_only": true
+  },
+  {
+    "case": "ready-session-result",
+    "actual": "hi",
+    "host_retained": true,
+    "synthetic_bridge_only": true
+  }
+]

@@ -214,7 +214,7 @@ struct MobileOnboardingView: View {
             card { KeyboardSetupSteps() }
         case .session:
             card {
-                Text("Tacet keeps the microphone ready for 15 minutes at a time, so voice works the moment you tap it in any app.")
+                Text("Choose 15, 30 or 60 minutes on the main screen. The default is 60 minutes. Tacet keeps the microphone ready so voice starts when you tap it in any app.")
                     .font(.system(size: 16.5))
             }
             Button {

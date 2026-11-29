@@ -1,0 +1,8 @@
+{
+  "version": "1.0",
+  "build": "83",
+  "archive": "succeeded",
+  "export": "succeeded",
+  "archive_binary_sha256": "43225fe73b907773e2d76802bc11f68701d1fe366c9c22cff40979fa1c6d3683",
+  "ipa_sha256": "c3ca359835b643bd8e62fea6da2723fbcf5bd28fd12aec457334535197d41d67"
+}

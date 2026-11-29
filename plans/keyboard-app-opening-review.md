@@ -21,3 +21,7 @@ The earlier categorical statement that opening Tacet necessarily violates4.4.1 w
 Build82 changes purchase UI and legal pages only; it does not silently restore the former responder-chain UIApplication launch. A user-initiated own-app activation flow remains a legitimate candidate for a separate checked implementation. Use published APIs and a fixed own-app URL; test cold/warm activation and manual return on real iPhone. Do not infer App Review approval from the availability of an API. Do not promise automatic return by discovering another app’s identity through implementation details.
 
 Версія82змінює екран покупок і правові сторінки. Старий запуск UIApplication через ланцюжок відповідачів не повертається непомітно. Явний запуск власного Tacet за натисканням користувача є кандидатом для окремо перевіреної реалізації: відкритий спосіб, фіксована адреса власного застосунку, перевірка холодного й повторного запуску та ручного повернення на iPhone. Не видавати технічну доступність за гарантію схвалення й не визначати чужий застосунок через внутрішні деталі системи.
+
+## User-authorized83 implementation / Реалізація83за дорученням
+
+The owner explicitly requested restoring own-app activation.83uses public UIScene.open and the existing nonce-protected own URL; actual simulator cold/warm launch succeeded. See keyboard-activation83-validation.md for scope and limits. Власник прямо доручив повернути активацію;83використовує відкритий UIScene.open. Холодний і повторний запуск симулятора перевірені, межі описано у звіті.

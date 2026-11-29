@@ -19,7 +19,7 @@ Description:
 Tacet brings voice typing and a full keyboard to your iPhone.
 
 SPEAK, THEN KEEP WRITING
-Open Tacet and tap Enable dictation. Return to your message, email or note and tap the keyboard microphone. You can also start a session with the iPhone Action Button using the Enable Tacet dictation shortcut.
+Tap the microphone on the Tacet keyboard. If a dictation session is already ready, you can speak immediately. Otherwise, the microphone opens Tacet to enable voice typing. Once Tacet is ready, return to your message, email or note using the system back arrow or the bottom-edge swipe. If recording has not started, tap the keyboard microphone again. You can also enable a session in Tacet or use the iPhone Action Button with the Enable Tacet dictation shortcut. Sessions stay ready for 60 minutes by default. Choose 15, 30 or 60 minutes in Tacet, or end the session whenever you like. The microphone stays active while ready; audio is kept only while you dictate.
 
 TACET ENSEMBLE
 Cloud dictation adds punctuation, corrects obvious mistakes and removes repeated words. Translate when you choose: translation is off by default. Select text and give a spoken instruction to shorten it, correct it or translate it.
@@ -56,3 +56,7 @@ Add English (U.S.) localization in the version page and App Information, save th
 Додати English (U.S.) у картці версії й App Information, зберегти ці поля та завантажити справжні англійські знімки такого самого розміру, як українські. У редагованому стані версії вибрати English (U.S.) в App Information → Primary Language, якщо Apple дозволяє. Чинна інструкція Apple вимагає попереднього схвалення локалізації та знімків; якщо саме це блокує зміну, спочатку подати англійські матеріали, а основну мову змінити в наступному оновленні. Ручний випуск зберегти.
 
 Source / Джерело: https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-information
+
+## Build83 activation clarification / Уточнення активації83
+
+The microphone opens only the containing Tacet app when activation is needed. Return uses standard iOS navigation; no automatic return to another app is advertised. Use the corrected description above with build83. Мікрофон відкриває власний Tacetдля активації, повернення — через звичайну навігацію iOS. Автоматичного переходу до чужого застосунку не обіцяємо.
