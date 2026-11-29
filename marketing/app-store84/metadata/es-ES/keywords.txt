@@ -1,0 +1,1 @@
+dictado,teclado,voz,texto,traducir,notas,sin conexión,corrección,palabras

@@ -1,0 +1,1 @@
+dictation,keyboard,voice,typing,speech,transcribe,translate,notes,offline,writing,correction

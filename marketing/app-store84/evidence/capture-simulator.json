@@ -1,0 +1,31 @@
+{
+  "simulator": "641A0F38-A5DA-4CD2-B5FF-BBAD5351D9F7",
+  "model": "iPhone17 Pro Max",
+  "expected_pixels": [
+    1320,
+    2868
+  ],
+  "task_owned": true,
+  "build": "84",
+  "keyboard_ids": [
+    "ua.rawira.tacet.ios.keyboard",
+    "ua.rawira.tacet.ios.keyboard-cs",
+    "ua.rawira.tacet.ios.keyboard-de",
+    "ua.rawira.tacet.ios.keyboard-es",
+    "ua.rawira.tacet.ios.keyboard-fr",
+    "ua.rawira.tacet.ios.keyboard-hi",
+    "ua.rawira.tacet.ios.keyboard-it",
+    "ua.rawira.tacet.ios.keyboard-pl",
+    "ua.rawira.tacet.ios.keyboard-pt",
+    "ua.rawira.tacet.ios.keyboard-ru",
+    "ua.rawira.tacet.ios.keyboard-uk",
+    "ua.rawira.tacet.ios.keyboard-zh",
+    "emoji@sw=Emoji"
+  ],
+  "source": "actual compiled Debug simulator extension; production84 source unchanged",
+  "fixture": "neutral unbranded UITextView for screenshot capture only; no synthetic dictation bridge",
+  "all12_enabled_through_native_settings": true,
+  "full_access_requested": false,
+  "native_control_note": "Add keyboard page label buttons did not toggle switches; native switch controls used and each observed value1 before Done.",
+  "zh_selection_note": "Programmatic zh textInputMode opened stock Pinyin; native globe menu selection used for actual Tacet Chinese. No keyboard crash report observed. Not treated as product failure."
+}

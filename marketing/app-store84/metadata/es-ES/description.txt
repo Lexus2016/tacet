@@ -1,0 +1,19 @@
+Tacet reúne dictado y un teclado completo en tu iPhone.
+
+HABLA Y SIGUE ESCRIBIENDO
+Tacet Ensemble añade puntuación, corrige errores evidentes y elimina repeticiones del dictado. Selecciona texto y pide por voz que lo acorte, corrija o traduzca. La traducción está desactivada inicialmente. La voz requiere una cuenta Tacet y acceso total. Sin una sesión activa, el micrófono abre Tacet; vuelve mediante la navegación de iOS y pulsa de nuevo el micrófono si es necesario.
+
+ESCRIBE EN TU IDIOMA
+Añade los idiomas de Tacet en Ajustes del iPhone y cambia con el globo. La escritura, las sugerencias y las correcciones funcionan localmente, sin iniciar sesión, acceso total ni internet. La interfaz de la app principal está en inglés y ucraniano.
+
+SIN CONEXIÓN CON TACET SOLO
+Solo transcribe voz en tu iPhone sin internet y no consume minutos de Ensemble. Completa la configuración, inicia sesión, activa el acceso total y descarga los recursos de idioma por Wi-Fi antes de desconectarte. Los modelos locales dependen del idioma: el chino necesita un modelo adicional; el hindi, iOS 26 o posterior y los recursos de idioma del sistema. La limpieza del dictado, la traducción y la edición por voz requieren Ensemble.
+
+DURACIÓN DE LA SESIÓN
+Elige 15, 30 o 60 minutos de disponibilidad; el valor inicial es 60. Puedes finalizar cuando quieras. El micrófono permanece activo durante la disponibilidad; el audio solo se graba al dictar. La espera no consume minutos de dictado. El audio recibido en espera, sin dictar, se descarta y no se guarda ni transmite.
+
+PLANES
+Empieza con una asignación única de 100 minutos gratuitos de Ensemble. Ni una cuenta ni un dispositivo pueden recibirla más de una vez. Basic incluye 600 minutos al mes en hasta 3 dispositivos; Pro, 2000 en hasta 8. Hay suscripciones mensuales y anuales. Las anuales se cobran una vez al año. En ambas opciones, los minutos se renuevan cada mes y no se acumulan. Apple muestra el precio local antes de comprar. La suscripción se renueva hasta cancelarla en los ajustes de Apple. Puedes restaurar compras y gestionar la suscripción en la app.
+
+Privacidad: https://lexus2016.github.io/tacet/privacy.html
+Condiciones: https://lexus2016.github.io/tacet/terms.html

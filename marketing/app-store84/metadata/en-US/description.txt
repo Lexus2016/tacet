@@ -1,0 +1,19 @@
+Tacet brings voice typing and a full keyboard to your iPhone.
+
+SPEAK AND KEEP WRITING
+Tacet Ensemble adds punctuation, corrects obvious mistakes and removes repeated words from dictation. Select text and give a spoken instruction to shorten, correct or translate it. Translation is off by default. Voice features require a Tacet account and Full Access. If a session is inactive, the keyboard microphone opens Tacet; return with the standard iOS navigation and tap the microphone again if needed.
+
+TYPE IN YOUR LANGUAGE
+Add Tacet languages in iPhone Settings and switch with the globe key. Typing, word suggestions and spelling corrections work locally without sign-in, Full Access or internet. The main iPhone app interface is available in English and Ukrainian.
+
+OFFLINE WITH TACET SOLO
+Solo transcribes speech on your iPhone without internet and does not use Ensemble minutes. Complete setup and sign-in, enable Full Access and download the required language resources over Wi-Fi before going offline. Solo uses language-specific on-device models; Chinese needs an additional model, and Hindi needs iOS 26 or later and the system language assets. Dictation cleanup, translation and voice edits require Ensemble.
+
+YOUR SESSION, YOUR CHOICE
+Choose 15, 30 or 60 minutes of readiness, with 60 as the default, or end the session whenever you like. The microphone stays active while ready; audio is recorded only while you dictate. Ready time does not use dictation minutes. Audio received while ready but not dictating is discarded, not stored or transmitted.
+
+PLANS
+Start with a one-time grant of 100 free Ensemble minutes. Neither an account nor a device can receive this grant more than once. Basic includes 600 minutes each month on up to 3 devices; Pro includes 2,000 on up to 8 devices. Monthly and annual subscriptions are available. Annual subscriptions are billed once a year. Minute allowances refresh each month on both billing options; unused monthly minutes do not roll over. Apple shows the local price before purchase. Subscriptions renew automatically until cancelled in Apple settings. Restore purchases and manage your subscription in the app.
+
+Privacy: https://lexus2016.github.io/tacet/privacy.html
+Terms: https://lexus2016.github.io/tacet/terms.html

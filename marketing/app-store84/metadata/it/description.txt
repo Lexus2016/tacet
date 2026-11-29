@@ -1,0 +1,19 @@
+Tacet unisce dettatura e tastiera completa sul tuo iPhone.
+
+PARLA E CONTINUA A SCRIVERE
+Tacet Ensemble aggiunge punteggiatura, corregge errori evidenti e rimuove ripetizioni. Seleziona il testo e chiedi a voce di accorciarlo, correggerlo o tradurlo. La traduzione è disattivata all’inizio. La voce richiede un account Tacet e accesso completo. Senza una sessione attiva, il microfono apre Tacet; torna con la navigazione iOS e tocca di nuovo il microfono, se necessario.
+
+SCRIVI NELLA TUA LINGUA
+Aggiungi le lingue Tacet in Impostazioni e cambia con il globo. Scrittura, suggerimenti e correzioni funzionano localmente, senza account, accesso completo o internet. L’app principale ha un’interfaccia in inglese e ucraino.
+
+OFFLINE CON TACET SOLO
+Solo trascrive la voce sul tuo iPhone senza internet e senza consumare minuti Ensemble. Completa la configurazione, accedi, attiva l’accesso completo e scarica le risorse linguistiche tramite Wi-Fi prima dell’uso offline. I modelli locali dipendono dalla lingua: il cinese richiede un modello aggiuntivo; l’hindi, iOS 26 o successivo e le risorse linguistiche del sistema. La pulizia della dettatura, la traduzione e le modifiche vocali richiedono Ensemble.
+
+DURATA DELLA SESSIONE
+Scegli 15, 30 o 60 minuti di disponibilità; il valore iniziale è 60. Puoi terminare in qualsiasi momento. Il microfono resta attivo durante la disponibilità; l’audio viene registrato solo durante la dettatura. L’attesa non consuma minuti. L’audio ricevuto durante l’attesa, senza dettatura, viene scartato e non salvato né trasmesso.
+
+PIANI
+Inizia con un bonus unico di 100 minuti Ensemble gratuiti. Né un account né un dispositivo possono riceverlo più di una volta. Basic comprende 600 minuti al mese su un massimo di 3 dispositivi; Pro, 2000 su 8. Sono disponibili abbonamenti mensili e annuali. Gli annuali vengono addebitati una volta all’anno. In entrambi i casi, i minuti si rinnovano ogni mese e non si accumulano. Apple mostra il prezzo locale prima dell’acquisto. Il rinnovo è automatico fino alla disdetta nelle impostazioni Apple. Puoi ripristinare gli acquisti e gestire l’abbonamento nell’app.
+
+Privacy: https://lexus2016.github.io/tacet/privacy.html
+Condizioni: https://lexus2016.github.io/tacet/terms.html

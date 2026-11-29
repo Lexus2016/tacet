@@ -1,0 +1,19 @@
+Tacet spojuje diktování a plnohodnotnou klávesnici na iPhonu.
+
+MLUVTE A PIŠTE DÁL
+Tacet Ensemble doplňuje interpunkci, opravuje zjevné chyby a odstraňuje opakování. Vyberte text a hlasem požádejte o zkrácení, opravu nebo překlad. Překlad je zpočátku vypnutý. Hlas vyžaduje účet Tacet a plný přístup. Bez aktivní relace mikrofon otevře Tacet; vraťte se běžnou navigací iOS a případně mikrofon znovu stiskněte.
+
+PIŠTE SVÝM JAZYKEM
+Přidejte jazyky Tacet v Nastavení a přepínejte glóbem. Psaní, návrhy a opravy fungují místně bez přihlášení, plného přístupu a internetu. Hlavní aplikace má rozhraní v angličtině a ukrajinštině.
+
+OFFLINE S TACET SOLO
+Solo přepisuje řeč na iPhonu bez internetu a nespotřebovává minuty Ensemble. Před použitím offline nastavte Solo, přihlaste se, povolte plný přístup a stáhněte jazykové prostředky přes Wi-Fi. Modely v zařízení závisí na jazyce: čínština potřebuje další model; hindština — iOS 26 nebo novější a jazykové prostředky systému. Úprava diktátu, překlad a hlasové úpravy vyžadují Ensemble.
+
+DÉLKA RELACE
+Zvolte 15, 30 nebo 60 minut připravenosti; výchozí hodnota je 60. Relaci můžete kdykoli ukončit. Mikrofon zůstává při připravenosti aktivní; zvuk se nahrává jen při diktování. Čekání nespotřebovává minuty. Zvuk v režimu připravenosti mimo diktování se zahazuje, neukládá ani neodesílá.
+
+TARIFY
+Začněte jednorázovým přídělem 100 bezplatných minut Ensemble. Účet ani zařízení nemohou tento příděl získat opakovaně. Basic obsahuje 600 minut měsíčně až na 3 zařízeních; Pro 2000 na 8. Dostupná jsou měsíční i roční předplatná. Roční se účtuje jednou ročně. U obou možností se minuty obnovují každý měsíc a nevyužité se nepřevádějí. Apple před nákupem zobrazí místní cenu. Předplatné se automaticky obnovuje do zrušení v nastavení Apple. Nákupy lze obnovit a předplatné spravovat v aplikaci.
+
+Soukromí: https://lexus2016.github.io/tacet/privacy.html
+Podmínky: https://lexus2016.github.io/tacet/terms.html

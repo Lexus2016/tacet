@@ -1,0 +1,19 @@
+Tacet łączy dyktowanie z pełną klawiaturą na iPhonie.
+
+MÓW I PISZ DALEJ
+Tacet Ensemble dodaje interpunkcję, poprawia oczywiste błędy i usuwa powtórzenia. Zaznacz tekst i poproś głosem o skrócenie, poprawienie lub przetłumaczenie. Tłumaczenie jest domyślnie wyłączone. Funkcje głosowe wymagają konta Tacet i pełnego dostępu. Bez aktywnej sesji mikrofon otwiera Tacet; wróć standardową nawigacją iOS i w razie potrzeby dotknij mikrofonu ponownie.
+
+PISZ W SWOIM JĘZYKU
+Dodaj języki Tacet w Ustawieniach i przełączaj je globusem. Pisanie, podpowiedzi i korekta działają lokalnie, bez logowania, pełnego dostępu i internetu. Interfejs głównej aplikacji jest dostępny po angielsku i ukraińsku.
+
+OFFLINE Z TACET SOLO
+Solo rozpoznaje mowę na iPhonie bez internetu i nie zużywa minut Ensemble. Przed użyciem offline skonfiguruj Solo, zaloguj się, włącz pełny dostęp i pobierz zasoby językowe przez Wi-Fi. Modele na urządzeniu zależą od języka: chiński wymaga dodatkowego modelu; hindi — iOS 26 lub nowszego i zasobów językowych systemu. Porządkowanie dyktowania, tłumaczenie i edycja głosem wymagają Ensemble.
+
+CZAS SESJI
+Wybierz 15, 30 lub 60 minut gotowości; domyślnie 60. Sesję można zakończyć w dowolnej chwili. Mikrofon pozostaje aktywny podczas gotowości; dźwięk jest nagrywany tylko podczas dyktowania. Gotowość nie zużywa minut. Dźwięk w trybie gotowości bez dyktowania jest odrzucany, bez zapisywania ani przesyłania.
+
+PLANY
+Zacznij od jednorazowych 100 bezpłatnych minut Ensemble. Ani konto, ani urządzenie nie mogą otrzymać tego pakietu ponownie. Basic zawiera 600 minut miesięcznie na maksymalnie 3 urządzeniach; Pro — 2000 na 8. Dostępne są subskrypcje miesięczne i roczne. Roczna jest rozliczana raz w roku. W obu opcjach minuty odnawiają się co miesiąc, a niewykorzystane nie przechodzą dalej. Apple pokazuje lokalną cenę przed zakupem. Subskrypcja odnawia się do anulowania w ustawieniach Apple. Zakupy można odtworzyć, a subskrypcją zarządzać w aplikacji.
+
+Prywatność: https://lexus2016.github.io/tacet/privacy.html
+Warunki: https://lexus2016.github.io/tacet/terms.html

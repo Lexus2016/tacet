@@ -1,0 +1,134 @@
+[
+  {
+    "language": "en",
+    "store_locale": "en-US",
+    "lengths": {
+      "subtitle": 23,
+      "keywords": 92,
+      "promo": 131,
+      "description": 2268
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "uk",
+    "store_locale": "uk",
+    "lengths": {
+      "subtitle": 29,
+      "keywords": 75,
+      "promo": 138,
+      "description": 2095
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "de",
+    "store_locale": "de-DE",
+    "lengths": {
+      "subtitle": 17,
+      "keywords": 75,
+      "promo": 128,
+      "description": 2368
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "es",
+    "store_locale": "es-ES",
+    "lengths": {
+      "subtitle": 28,
+      "keywords": 73,
+      "promo": 131,
+      "description": 2217
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "fr",
+    "store_locale": "fr-FR",
+    "lengths": {
+      "subtitle": 28,
+      "keywords": 69,
+      "promo": 139,
+      "description": 2311
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "it",
+    "store_locale": "it",
+    "lengths": {
+      "subtitle": 24,
+      "keywords": 71,
+      "promo": 137,
+      "description": 2247
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "pl",
+    "store_locale": "pl",
+    "lengths": {
+      "subtitle": 24,
+      "keywords": 74,
+      "promo": 119,
+      "description": 2077
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "pt",
+    "store_locale": "pt-PT",
+    "lengths": {
+      "subtitle": 24,
+      "keywords": 65,
+      "promo": 122,
+      "description": 2154
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "ru",
+    "store_locale": "ru",
+    "lengths": {
+      "subtitle": 24,
+      "keywords": 72,
+      "promo": 141,
+      "description": 2114
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "cs",
+    "store_locale": "cs",
+    "lengths": {
+      "subtitle": 26,
+      "keywords": 68,
+      "promo": 124,
+      "description": 1942
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "hi",
+    "store_locale": "hi",
+    "lengths": {
+      "subtitle": 21,
+      "keywords": 62,
+      "promo": 117,
+      "description": 2128
+    },
+    "limits_passed": true
+  },
+  {
+    "language": "zh",
+    "store_locale": "zh-Hans",
+    "lengths": {
+      "subtitle": 14,
+      "keywords": 32,
+      "promo": 43,
+      "description": 896
+    },
+    "limits_passed": true
+  }
+]

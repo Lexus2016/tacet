@@ -1,0 +1,19 @@
+Tacet associe dictée vocale et clavier complet sur iPhone.
+
+PARLEZ, PUIS CONTINUEZ À ÉCRIRE
+Tacet Ensemble ajoute la ponctuation, corrige les erreurs évidentes et retire les répétitions. Sélectionnez du texte et demandez à la voix de le raccourcir, le corriger ou le traduire. La traduction est désactivée au départ. La voix nécessite un compte Tacet et l’accès complet. Sans session active, le micro ouvre Tacet ; revenez avec la navigation iOS et touchez de nouveau le micro si nécessaire.
+
+ÉCRIVEZ DANS VOTRE LANGUE
+Ajoutez les langues Tacet dans Réglages et changez avec le globe. Saisie, suggestions et corrections fonctionnent localement, sans compte, accès complet ni internet. L’interface de l’app principale est en anglais et en ukrainien.
+
+HORS LIGNE AVEC TACET SOLO
+Solo transcrit la voix sur votre iPhone sans internet et sans utiliser de minutes Ensemble. Configurez Solo, connectez-vous, activez l’accès complet et téléchargez les ressources linguistiques en Wi-Fi avant de passer hors ligne. Les modèles dépendent de la langue : le chinois nécessite un modèle supplémentaire ; le hindi, iOS 26 ou ultérieur et les ressources linguistiques du système. Le nettoyage de la dictée, la traduction et la modification vocale nécessitent Ensemble.
+
+DURÉE DE SESSION
+Choisissez 15, 30 ou 60 minutes de disponibilité, avec 60 par défaut. Vous pouvez terminer à tout moment. Le micro reste actif pendant la disponibilité ; l’audio n’est enregistré que pendant la dictée. L’attente ne consomme pas de minutes. L’audio reçu en attente, hors dictée, est supprimé sans être conservé ni transmis.
+
+FORFAITS
+Commencez avec un crédit unique de 100 minutes Ensemble gratuites. Ni un compte ni un appareil ne peuvent recevoir ce crédit plus d’une fois. Basic comprend 600 minutes par mois sur 3 appareils au maximum ; Pro, 2 000 sur 8. Des abonnements mensuels et annuels sont disponibles. L’abonnement annuel est facturé une fois par an. Dans les deux cas, les minutes sont renouvelées chaque mois, sans report. Apple affiche le prix local avant l’achat. Les abonnements se renouvellent jusqu’à leur résiliation dans les réglages Apple. Restaurez les achats et gérez l’abonnement dans l’app.
+
+Confidentialité : https://lexus2016.github.io/tacet/privacy.html
+Conditions : https://lexus2016.github.io/tacet/terms.html

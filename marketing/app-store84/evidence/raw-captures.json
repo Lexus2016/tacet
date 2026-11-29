@@ -1,0 +1,1658 @@
+[
+  {
+    "language": "en",
+    "scene": "voice",
+    "file": "raw/en/01-voice.png",
+    "sha256": "3ad9e87ebebc8441f801f8130ba015616342fe6e25c0ddcf0213c5bc40c664fa",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "en",
+    "scene": "words",
+    "file": "raw/en/02-words.png",
+    "sha256": "262b7ef1c4f427b1e85bf5d5c04073e7e4035dde94ff93c878111807890057da",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "en",
+    "scene": "edit",
+    "file": "raw/en/03-edit.png",
+    "sha256": "3627c4dc1990a6f7d8cf1592a4d6485a04625d761ef1a0900f95406caa31db22",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "en",
+    "scene": "translate",
+    "file": "raw/en/04-translate.png",
+    "sha256": "a34ed5e72b9ae7be7e4ce6b93d167a98586c72b76b3115b1fbaac462e25610bd",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "en",
+    "scene": "languages",
+    "file": "raw/en/05-languages.png",
+    "sha256": "52663adc1a7e630cc514727277af73a38d154793cac6c8fc45072f742e4c2d8d",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "en",
+    "scene": "offline",
+    "file": "raw/en/06-offline.png",
+    "sha256": "e0ba5b9d7565692d07b0f31fbe76891697207b2500853e96940a89464dd1ee50",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "uk",
+    "scene": "voice",
+    "file": "raw/uk/01-voice.png",
+    "sha256": "3b7ce490b138ac91d39ef564b48d3ade0ca0809971e8e1ba598fa0b014e60cb5",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "uk",
+    "scene": "words",
+    "file": "raw/uk/02-words.png",
+    "sha256": "595956e456ffe24fc9510a2b543bba854bcb12efe3ec2b2f4e75a826c8fe1d92",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "uk",
+    "scene": "edit",
+    "file": "raw/uk/03-edit.png",
+    "sha256": "df832652f7dbe9094c1d4d8d66b668fdfe55fff893f293213d8292b6fcd384d6",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "uk",
+    "scene": "translate",
+    "file": "raw/uk/04-translate.png",
+    "sha256": "54868a2f1d4551b7df7c1c0212cf59da12f545095230a190a9bfae8cf62157ae",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "uk",
+    "scene": "languages",
+    "file": "raw/uk/05-languages.png",
+    "sha256": "532b44e227ffbd35d9619355418431ec246caccf589b6ae9a842afbf97d07f16",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "uk",
+    "scene": "offline",
+    "file": "raw/uk/06-offline.png",
+    "sha256": "05ec0b35705f0c4b56fd07e63744bc7bdf61a0229714c6bd1973216bb4fc55fb",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "de",
+    "scene": "voice",
+    "file": "raw/de/01-voice.png",
+    "sha256": "dd17d7235a351de71d3ee8c2dc0487db4f2e3566c30ce2847e48afba73fc46a5",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "de",
+    "scene": "words",
+    "file": "raw/de/02-words.png",
+    "sha256": "777f9abbc987ac697c8e7666042e7fea40a60fb872b31ddf8a87ec73c414072e",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "de",
+    "scene": "edit",
+    "file": "raw/de/03-edit.png",
+    "sha256": "b2495283192887c00955d133891db1446208bcf2d52540f38abeea6cb71d8613",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "de",
+    "scene": "translate",
+    "file": "raw/de/04-translate.png",
+    "sha256": "59db136785071999d2432869d0d965a756197262ab73bbd7264577e26edf2b40",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "de",
+    "scene": "languages",
+    "file": "raw/de/05-languages.png",
+    "sha256": "e438a5278e90e47b6c061e5cf1cda4046631624afe723d6d17bd9cbd70f1011c",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "de",
+    "scene": "offline",
+    "file": "raw/de/06-offline.png",
+    "sha256": "5d52b83f54c65e7c5d68ad3a514df0c421d35f90929de652adaf9fd54b365be0",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "es",
+    "scene": "voice",
+    "file": "raw/es/01-voice.png",
+    "sha256": "741b1a63f391201cbaaa16fcfef089496f4cda2ac3abc92281ad1dc3574a0e0a",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "es",
+    "scene": "words",
+    "file": "raw/es/02-words.png",
+    "sha256": "086eb62f92e4289d9d7e63fef897496e6ca705e1d2868a872ec1e3098dd13b63",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "es",
+    "scene": "edit",
+    "file": "raw/es/03-edit.png",
+    "sha256": "f608dcf1780625faa72e793f398012a99505fc904c0f54173070ec702206f433",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "es",
+    "scene": "translate",
+    "file": "raw/es/04-translate.png",
+    "sha256": "e826cd69d7e4c3171e14b76327e7fcdd97770ffc9fae29d8501bf62e660da546",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "es",
+    "scene": "languages",
+    "file": "raw/es/05-languages.png",
+    "sha256": "166787d2e7aa9e90540b76bf00b4caf0fe3a5d8aea0fb180a5694f5de8556925",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "es",
+    "scene": "offline",
+    "file": "raw/es/06-offline.png",
+    "sha256": "5b971e91f82cc877c3e779040bd63d5fb67d8cafe6cb529e926f98911a04e04a",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "fr",
+    "scene": "voice",
+    "file": "raw/fr/01-voice.png",
+    "sha256": "b6447e7d43b97012d70dece69c6210e1c82afdc0c7c0394c9e9007fa7eaf9328",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "fr",
+    "scene": "words",
+    "file": "raw/fr/02-words.png",
+    "sha256": "3ed1b96f7bca790a155d98b9ee1d8660a4476d143a94fa3cb0fc16c3a52d7dbe",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "fr",
+    "scene": "edit",
+    "file": "raw/fr/03-edit.png",
+    "sha256": "491aabc47097c22a90d31da05fc18c656adb06ca88090f9b3a2c26e892adff35",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "fr",
+    "scene": "translate",
+    "file": "raw/fr/04-translate.png",
+    "sha256": "05be303517c8e876e567934720457931be4d45842fd50a072b554f36eb975586",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "fr",
+    "scene": "languages",
+    "file": "raw/fr/05-languages.png",
+    "sha256": "c230bc90ee113ef7e62d4a294ac8b101a5c6c4208abf509e0fcb0dd0a398b571",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "fr",
+    "scene": "offline",
+    "file": "raw/fr/06-offline.png",
+    "sha256": "878ca1ab452233553438ccc8d38541574360b59af204f38128a8a7951fea42f4",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "it",
+    "scene": "voice",
+    "file": "raw/it/01-voice.png",
+    "sha256": "cfd55efbcb241ff99db5072b6f38135b9f01ea81f7b59e12f13786d923ebf55d",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "it",
+    "scene": "words",
+    "file": "raw/it/02-words.png",
+    "sha256": "837e4f3351c9d6744d9c532ce1029ca4248d5836c15a5f1be199541e861177b5",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "it",
+    "scene": "edit",
+    "file": "raw/it/03-edit.png",
+    "sha256": "3d78e8d292c5f5f6a6d49751f2c5eb639bcf693d84a9c563b74acfa795f93404",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "it",
+    "scene": "translate",
+    "file": "raw/it/04-translate.png",
+    "sha256": "d96ee66d8336f6d2abfe4714e9fde28bde749dd2a3ce226d5d881bf84e533a39",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "it",
+    "scene": "languages",
+    "file": "raw/it/05-languages.png",
+    "sha256": "e060fe805ead7fb2a45aa7f248fffd3b4fbfb56edbbb19054adb44f23fdbe06e",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "it",
+    "scene": "offline",
+    "file": "raw/it/06-offline.png",
+    "sha256": "e421f509d565ebfc1e65efbf8ef4aedb29daa4599527a0829a7f3bfae40b94bf",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pl",
+    "scene": "voice",
+    "file": "raw/pl/01-voice.png",
+    "sha256": "d040187464911f4769f7f858f63ff3fe7542ab655e11d05865fc36f0cadbb3b6",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pl",
+    "scene": "words",
+    "file": "raw/pl/02-words.png",
+    "sha256": "480b18632a9a0057354cd360e3454d117ed389fbb2192d4bdb3eb7d5d4184960",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pl",
+    "scene": "edit",
+    "file": "raw/pl/03-edit.png",
+    "sha256": "0a8942f825582185853e4847e1fed7ec837b5eef9ac01d9de6851b9874dc3907",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pl",
+    "scene": "translate",
+    "file": "raw/pl/04-translate.png",
+    "sha256": "211544defa675a843b24922cffed9e6b3ed62d812a814a9e43e6ea107963b0ab",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pl",
+    "scene": "languages",
+    "file": "raw/pl/05-languages.png",
+    "sha256": "2deb34d3088519037eee6cc24e4f3bd87ba0a4bd7c4b4bb6164be2f0998992e0",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pl",
+    "scene": "offline",
+    "file": "raw/pl/06-offline.png",
+    "sha256": "f2b2379ebde4b091a68e4895facc9c98c49c93b9f79fafbd39aae1731ffcae86",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pt",
+    "scene": "voice",
+    "file": "raw/pt/01-voice.png",
+    "sha256": "af4114db6ef9d9ccabbf9419aad6d12c0c395201c26888703430ef3ca139e3e7",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pt",
+    "scene": "words",
+    "file": "raw/pt/02-words.png",
+    "sha256": "726a28b7827e15add1a2bef72fdd30f194c48fcf1a0d93e8f4a5b133424ed247",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pt",
+    "scene": "edit",
+    "file": "raw/pt/03-edit.png",
+    "sha256": "59923d53ee9a4fe49fa0c0a195c02351f019c72bf3d12782ba86838dc0b2dacf",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pt",
+    "scene": "translate",
+    "file": "raw/pt/04-translate.png",
+    "sha256": "520b7523e5c15bf4ddb55fa43121c307b26e75e54cc692e6d176acba5ce5b70b",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pt",
+    "scene": "languages",
+    "file": "raw/pt/05-languages.png",
+    "sha256": "a6b7812ba290b1247db4ce81ffea2b2cf2876646e98496da3724688480379177",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "pt",
+    "scene": "offline",
+    "file": "raw/pt/06-offline.png",
+    "sha256": "c676790bab887d17f1c395ebf3f0630bcdb8d54a17a126e628265175c917113b",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "ru",
+    "scene": "voice",
+    "file": "raw/ru/01-voice.png",
+    "sha256": "3c69af30bbdf9b29120049ef8338d2134f99d40474265ec7b21d6d191129ef39",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "ru",
+    "scene": "words",
+    "file": "raw/ru/02-words.png",
+    "sha256": "c85f7dac5a6b31588bd3d51292148316d8367027c37ac5b6c4fdfdd75ad4fc4d",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "ru",
+    "scene": "edit",
+    "file": "raw/ru/03-edit.png",
+    "sha256": "dfbae03777652c6c07c665bcbf8add9b1d1356be78c4e9a20b73e22140f65962",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "ru",
+    "scene": "translate",
+    "file": "raw/ru/04-translate.png",
+    "sha256": "65fa3fa757159615f49532241d9af07a7c8cf241d2934e6d4a9f3e2a92bfd86e",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "ru",
+    "scene": "languages",
+    "file": "raw/ru/05-languages.png",
+    "sha256": "c538e79c705e0955b54046ecc62bb0441096d8f6f0ff64f5839ea471dce04dd9",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "ru",
+    "scene": "offline",
+    "file": "raw/ru/06-offline.png",
+    "sha256": "e71942b9658cf417c60977d1eefc30f6d8d3c92adbbed054cbf7996d78d516a3",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "cs",
+    "scene": "voice",
+    "file": "raw/cs/01-voice.png",
+    "sha256": "aaa79ea9baf706d5fb929939dcc03a69298df4b564f9453c1fda13cb0495d539",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "cs",
+    "scene": "words",
+    "file": "raw/cs/02-words.png",
+    "sha256": "107d1757af87f98e2d1fadfd86158e376afba0d57e66f2381838ff465820b04f",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "cs",
+    "scene": "edit",
+    "file": "raw/cs/03-edit.png",
+    "sha256": "11587618a5dd1db6ba285d813b33073711e47c2e72908f4f526ae0a5831d9906",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "cs",
+    "scene": "translate",
+    "file": "raw/cs/04-translate.png",
+    "sha256": "c43442040bdaa2894e5dbaa48f7981d9287af7222b280c0d648c0e5fec831201",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "cs",
+    "scene": "languages",
+    "file": "raw/cs/05-languages.png",
+    "sha256": "f67adf647130d6ddb867a2f1936539fdba19cbdcdd7a6a817cad828baeefa8f6",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "cs",
+    "scene": "offline",
+    "file": "raw/cs/06-offline.png",
+    "sha256": "249bd9e28e3dec6197f56ec00c6f9ba74f18519a3b79fc3b9bd9c2d4483ce24a",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "hi",
+    "scene": "voice",
+    "file": "raw/hi/01-voice.png",
+    "sha256": "3e64d473f90c7eb9af88b27a108cb65a2b791e7d52a6a518a6dd32ff4464ffde",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "hi",
+    "scene": "words",
+    "file": "raw/hi/02-words.png",
+    "sha256": "ff9c820db0f0bf9a214d468deccdc3910f01d2e0d63a640a3994000e9bf438dd",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "hi",
+    "scene": "edit",
+    "file": "raw/hi/03-edit.png",
+    "sha256": "38ac2410d5c8e5746156910a96b2e3b06a7a702c6d5f80ee98c1c540ea51613b",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "hi",
+    "scene": "translate",
+    "file": "raw/hi/04-translate.png",
+    "sha256": "e47eab717a25df839fba2054c54d396b4ed20434f2d35cf8a52dba5cd12dd575",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "hi",
+    "scene": "languages",
+    "file": "raw/hi/05-languages.png",
+    "sha256": "20af7b775c706469f66984ac1f8702a3c7a565580b8a3fa69d48767ae438a522",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "hi",
+    "scene": "offline",
+    "file": "raw/hi/06-offline.png",
+    "sha256": "54154a96373e785a550a473d302b95f3cebc79e0a993d6f950ba5e81af00b3b2",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "zh",
+    "scene": "voice",
+    "file": "raw/zh/01-voice.png",
+    "sha256": "b7d83eb49242f5be60eeb9f5c1ee2ad2c4cc2774bde0922e73022522febdffc9",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "zh",
+    "scene": "words",
+    "file": "raw/zh/02-words.png",
+    "sha256": "bec06b8e6ec9c41b86534bf2835cfff5838ee50d264f8a208a3946fe23f9d4bf",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "zh",
+    "scene": "edit",
+    "file": "raw/zh/03-edit.png",
+    "sha256": "cb903a5720702044b7d63e4f9abf13c87c8b8b666a174567fd63a1974084e858",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "zh",
+    "scene": "translate",
+    "file": "raw/zh/04-translate.png",
+    "sha256": "99d16b1f7ad7afc9a136c9297f1e3ee210ac25b9d46be6a5e5c694c9e078ef9f",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "zh",
+    "scene": "languages",
+    "file": "raw/zh/05-languages.png",
+    "sha256": "b16234f62fe2851ad7618fd51c6f6bea850bf857ef5ddd1f8367c428632c5cd3",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  },
+  {
+    "language": "zh",
+    "scene": "offline",
+    "file": "raw/zh/06-offline.png",
+    "sha256": "506e17cb85d690dbfb511f5debec9cbab9db195b4803b288299f425f138677df",
+    "build": "84",
+    "actual_extension_seen": true,
+    "native_mic": [
+      {
+        "label": "Dictate",
+        "id": "tacet-dictation",
+        "rect": {
+          "x": 6,
+          "y": 626,
+          "width": 44,
+          "height": 47
+        }
+      }
+    ],
+    "source": "actual compiled extension inside neutral UITextView capture canvas",
+    "example": "fictional text; no synthetic recognition or bridge response",
+    "screenshot_only_host": true
+  }
+]

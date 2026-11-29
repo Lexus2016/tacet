@@ -1,0 +1,19 @@
+O Tacet junta ditado e um teclado completo no seu iPhone.
+
+FALE E CONTINUE A ESCREVER
+O Tacet Ensemble acrescenta pontuação, corrige erros evidentes e remove repetições. Selecione texto e peça por voz para o encurtar, corrigir ou traduzir. A tradução está inicialmente desativada. A voz requer uma conta Tacet e acesso completo. Sem sessão ativa, o microfone abre o Tacet; regresse pela navegação iOS e toque novamente no microfone, se necessário.
+
+ESCREVA NO SEU IDIOMA
+Adicione os idiomas Tacet nas Definições e alterne com o globo. A escrita, as sugestões e as correções funcionam localmente, sem conta, acesso completo ou internet. A interface da aplicação principal está disponível em inglês e ucraniano.
+
+SEM INTERNET COM TACET SOLO
+O Solo transcreve voz no iPhone sem internet e não utiliza minutos Ensemble. Configure o Solo, inicie sessão, ative o acesso completo e descarregue os recursos de idioma por Wi-Fi antes do uso sem internet. Os modelos locais dependem do idioma: o chinês requer um modelo adicional; o hindi, iOS 26 ou posterior e os recursos de idioma do sistema. A limpeza do ditado, a tradução e a edição por voz requerem Ensemble.
+
+DURAÇÃO DA SESSÃO
+Escolha 15, 30 ou 60 minutos de disponibilidade; o valor inicial é 60. Pode terminar a qualquer momento. O microfone permanece ativo durante a disponibilidade; o áudio só é gravado durante o ditado. A espera não utiliza minutos. O áudio recebido durante a espera, sem ditado, é descartado, não é guardado nem transmitido.
+
+PLANOS
+Comece com uma oferta única de 100 minutos Ensemble gratuitos. Nem uma conta nem um dispositivo podem receber esta oferta mais de uma vez. O Basic inclui 600 minutos mensais em até 3 dispositivos; o Pro, 2000 em até 8. Existem subscrições mensais e anuais. A anual é cobrada uma vez por ano. Em ambas as opções, os minutos renovam-se mensalmente e não transitam. A Apple apresenta o preço local antes da compra. A subscrição renova-se até ser cancelada nas definições Apple. Pode restaurar compras e gerir a subscrição na aplicação.
+
+Privacidade: https://lexus2016.github.io/tacet/privacy.html
+Condições: https://lexus2016.github.io/tacet/terms.html

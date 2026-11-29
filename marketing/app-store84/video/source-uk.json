@@ -1,0 +1,38 @@
+{
+  "language": "uk",
+  "source": "assets/practice-uk.mov",
+  "shipping_view": "MobileOnboardingView.typing",
+  "source_build": "a359abe1 / 1.0(84)",
+  "simulator": "641A0F38-A5DA-4CD2-B5FF-BBAD5351D9F7",
+  "actions": [
+    {
+      "seconds": 3.005,
+      "action": "Choose actual spelling suggestion"
+    },
+    {
+      "seconds": 6.005,
+      "action": "Open corrected practice text"
+    },
+    {
+      "seconds": 8.004,
+      "action": "Double-tap corrected word"
+    },
+    {
+      "seconds": 11.005,
+      "action": "Dismiss selection menu"
+    },
+    {
+      "seconds": 12.005,
+      "action": "Open system language menu"
+    },
+    {
+      "seconds": 15.003,
+      "action": "Choose another Tacet language"
+    },
+    {
+      "seconds": 21.005,
+      "action": "End capture"
+    }
+  ],
+  "no_synthetic_recognition": true
+}

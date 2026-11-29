@@ -1,0 +1,18 @@
+{
+  "app_icon": "Actual Tacet app icon; same bitmap as screenshot assets/app-icon.png",
+  "font": "Manrope, bundled local woff2; OFL license beside font",
+  "animation": "GSAP3.15.0, local minified file with original license header",
+  "recordings": "Actual shipping MobileOnboardingView presented by temporary isolated test window; actual Tacet extension84; fictional typo examples; native actions in source manifests",
+  "audio": "None, deliberate muted autoplay design",
+  "source_edit_ranges_seconds": [
+    [
+      0,
+      4
+    ],
+    [
+      6,
+      20
+    ]
+  ],
+  "normalization": "H.264 yuv420p,30fps,886x1920; social pad97px each side, no stretch"
+}

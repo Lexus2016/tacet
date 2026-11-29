@@ -1,0 +1,21 @@
+Tacet 1.0 (84) — review instructions
+
+Tacet includes a full iPhone keyboard and voice typing. The main app UI is English/Ukrainian. Twelve keyboard language extensions are available in Settings > General > Keyboard > Keyboards > Add New Keyboard > Tacet. Use the system globe key to switch languages.
+
+Ordinary typing, suggestions and spelling correction work locally without account sign-in, internet or Full Access. Chinese uses Pinyin composition/candidates; spelling-correction availability varies by language.
+
+Voice features require sign-in, microphone permission, Full Access and the in-app data-processing consent. Ensemble requires internet and uses plan minutes. Solo uses on-device language resources downloaded before offline use; Chinese requires an additional model and Hindi requires iOS26+ and system language resources. Solo does not use Ensemble minutes.
+
+If no voice session is ready, tapping the keyboard microphone opens the containing Tacet app to enable the session. Return to the original app with standard iOS navigation; tap the keyboard microphone again if recording did not start. There is no automatic return to another app. The keyboard opens no unrelated app or website. Please evaluate this containing-app activation flow under guideline4.4.1. An alternative is the in-app Enable action or the Enable Tacet dictation shortcut assigned to the Action Button.
+
+Session readiness defaults to60minutes;15/30/60 can be chosen. The microphone stays active during readiness; audio received while idle is discarded, not stored/transmitted. Audio is recorded only while explicitly dictating. A visible session can be ended at any time.
+
+Subscriptions: Basic600 Ensemble minutes/month on up to3devices; Pro2000/month on up to8. Annual subscriptions are billed annually with monthly minute refreshes. Use the in-app plan chooser for Apple's localized prices, purchase and Restore Purchases. The introductory100minutes is a one-time grant: neither account nor device may claim again. Restore does not create an active subscription if none was purchased.
+
+Reviewer account details must be entered in the dedicated App Review sign-in fields using the existing secured reviewer account. Do not put credentials in public metadata or this file. Verify a fresh reviewer sign-in and adequate free device slots before submission. The reviewer account can skip the tour.
+
+The store screenshots use fictional text with the actual compiled84keyboard extension. App previews show real interactions in the shipping typing-practice screen: Helo→Hello / Приввіт→Привіт and native language switching. Voice recognition results are not simulated.
+
+Privacy: https://lexus2016.github.io/tacet/privacy.html
+Terms: https://lexus2016.github.io/tacet/terms.html
+Support: https://lexus2016.github.io/tacet/support.html

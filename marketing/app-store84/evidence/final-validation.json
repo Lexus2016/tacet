@@ -1,0 +1,16 @@
+{
+  "locales": 12,
+  "metadata_fields": 60,
+  "raw_captures": 72,
+  "screenshots": 144,
+  "videos": 4,
+  "metadata_exact_match": true,
+  "raw_hashes_match": true,
+  "png_dimensions_match": true,
+  "text_fit_passed": true,
+  "video_specs_passed": true,
+  "apple_fields_applied": false,
+  "app_review_submitted84": false,
+  "sandbox_purchase_verified": false,
+  "reviewer_fresh_login_verified": false
+}

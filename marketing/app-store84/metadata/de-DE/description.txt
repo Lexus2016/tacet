@@ -1,0 +1,19 @@
+Tacet verbindet Spracheingabe mit einer vollständigen iPhone-Tastatur.
+
+SPRECHEN UND WEITERSCHREIBEN
+Tacet Ensemble ergänzt Satzzeichen, korrigiert offensichtliche Fehler und entfernt Wiederholungen. Wähle Text aus und bitte per Sprache darum, ihn zu kürzen, zu korrigieren oder zu übersetzen. Übersetzung ist standardmäßig aus. Sprachfunktionen benötigen ein Tacet-Konto und vollen Zugriff. Ohne aktive Sitzung öffnet das Tastaturmikrofon Tacet; kehre über die iOS-Navigation zurück und tippe bei Bedarf erneut auf das Mikrofon.
+
+IN DEINER SPRACHE TIPPEN
+Füge Tacet-Sprachen in den iPhone-Einstellungen hinzu und wechsle mit der Globustaste. Tippen, Wortvorschläge und Rechtschreibkorrekturen funktionieren lokal, ohne Anmeldung, vollen Zugriff oder Internet. Die Haupt-App ist auf Englisch und Ukrainisch verfügbar.
+
+OFFLINE MIT TACET SOLO
+Solo transkribiert Sprache auf deinem iPhone ohne Internet und verbraucht keine Ensemble-Minuten. Richte Solo vorher ein, melde dich an, aktiviere vollen Zugriff und lade die benötigten Sprachressourcen über WLAN herunter. Die Gerätemodelle hängen von der Sprache ab: Chinesisch benötigt ein zusätzliches Modell; Hindi benötigt iOS 26 oder neuer und die Sprachressourcen des Systems. Diktatbereinigung, Übersetzung und Sprachbearbeitung benötigen Ensemble.
+
+SITZUNGSDAUER
+Wähle 15, 30 oder 60 Minuten Bereitschaft; Standard sind 60. Du kannst jederzeit beenden. Das Mikrofon bleibt während der Bereitschaft aktiv; Audio wird nur während des Diktierens aufgenommen. Bereitschaft verbraucht keine Diktierminuten. Audio während der Bereitschaft ohne Diktat wird verworfen, weder gespeichert noch übertragen.
+
+TARIFE
+Starte mit einmalig 100 kostenlosen Ensemble-Minuten. Weder ein Konto noch ein Gerät kann diese Gutschrift mehr als einmal erhalten. Basic bietet monatlich 600 Minuten auf bis zu 3 Geräten, Pro 2.000 auf bis zu 8. Monatliche und jährliche Abos sind verfügbar. Jahresabos werden einmal jährlich berechnet. Bei beiden Zahlungsweisen erneuern sich die Minuten monatlich; ungenutzte Minuten verfallen. Apple zeigt vor dem Kauf den lokalen Preis. Abos verlängern sich automatisch bis zur Kündigung in den Apple-Einstellungen. Käufe lassen sich in der App wiederherstellen und Abos verwalten.
+
+Datenschutz: https://lexus2016.github.io/tacet/privacy.html
+Nutzungsbedingungen: https://lexus2016.github.io/tacet/terms.html

@@ -1,0 +1,1 @@
+ditado,teclado,voz,texto,tradução,notas,offline,correção,palavras
