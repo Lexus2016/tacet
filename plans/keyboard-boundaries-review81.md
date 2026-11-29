@@ -19,9 +19,9 @@ Implementation → local tests → actual taps and screens → server with backu
 
 ## Перевірка зауваження / Review claim check
 
-[Apple 4.4.1](https://developer.apple.com/app-store/review/guidelines/#keyboard-extensions) прочитано: клавіатури не можуть запускати інші застосунки, крім Settings. Старий openTacet порушував цю вимогу; видалений разом із WakeRequest у клавіатурі. Готовий сеанс працює через наявний міст. Ідентифікатори 80 не змінені в 81. Мови з локальних 78/79 потрібно було додати заново після переходу на 80; повторна міграція в 81 не потрібна.
+[Apple 4.4.1](https://developer.apple.com/app-store/review/guidelines/#keyboard-extensions) прочитано: клавіатури не можуть запускати інші застосунки, крім Settings. За консервативним трактуванням рецензента старий openTacet видалено разом із WakeRequest. Подальша перевірка показала, що категоричне твердження про заборону відкриття власного застосунку не доведене: див. keyboard-app-opening-review.md. Готовий сеанс працює через наявний міст. Ідентифікатори 80 не змінені в 81. Мови з локальних 78/79 потрібно було додати заново після переходу на 80; повторна міграція в 81 не потрібна.
 
-Apple 4.4.1 was read live: keyboards must not launch apps besides Settings. The old openTacet fallback violated that rule; removed with keyboard WakeRequest. Ready sessions retain the existing bridge. Build 80 identities remain unchanged in 81. Local non-English 78/79 keyboards needed re-adding for 80; 81 adds no further identity migration.
+Apple 4.4.1 was read live: keyboards must not launch apps besides Settings. The old openTacet fallback was removed under a conservative interpretation. Later research does not establish a blanket prohibition on opening the containing app; see keyboard-app-opening-review.md. Ready sessions retain the existing bridge. Build 80 identities remain unchanged in 81. Local non-English 78/79 keyboards needed re-adding for 80; 81 adds no further identity migration.
 
 Твердження про непідтверджене подання 80 застаріле: [квитанція](evidence/keyboard-final-audit/appstore80.json) підтверджує Waiting for Review. The no-submission claim is stale: the receipt confirms build 80 Waiting for Review.
 

@@ -1,0 +1,10 @@
+{
+  "baseRevision": "dcb27fd34ea4f34da2e3ff5c80040c618a9a2110",
+  "sources": {
+    "Sources/Tacet/Providers/AccountPlan.swift": "ede0fc81ef87ddb3dd15bd772f7e596c9cede6792049ac58abd91b19495cc629",
+    "ios/App/MobilePurchases.swift": "b1bd24e0a7336b6ca3882f38aec093f906ad00e2f73f147f8e6cf01ee1d924d6",
+    "ios/project.yml": "e46d7e43a8f2327c9fa15807f144a2e26de27193ccd219c67a725febfcd836ca",
+    "docs/terms.html": "c1631a1408e3bf2865a2c0cc4452f56916aeb99332053a215fcaaec933e57682",
+    "docs/privacy.html": "50a15336ce12f5efda14db555d31eafe460021778b0ab820630a1e04a348a105"
+  }
+}

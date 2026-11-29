@@ -144,7 +144,7 @@ struct AccountPlanView: View {
             if info == nil && !pending { Button("Check now") { select(nil) } }
             #if os(iOS)
             NavigationLink("Choose a plan") {
-                Form { Section { MobilePurchasesView { Task { await load(showProgress: true) } } } }
+                MobilePurchasesView { Task { await load(showProgress: true) } }
                     .navigationTitle("Tacet plans")
             }
             #endif

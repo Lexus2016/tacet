@@ -166,55 +166,104 @@ struct MobilePurchasesView: View {
     @ObservedObject private var store = MobilePurchases.shared
     @State private var yearly = false
     @State private var showsManagement = false
+    @State private var restorationResult: String?
     var onPlanChanged: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Divider()
-            Text("Choose a plan").font(.headline)
-            Picker("Billing period", selection: $yearly) {
-                Text("Monthly").tag(false)
-                Text("Yearly").tag(true)
-            }
-            .pickerStyle(.segmented)
-            ForEach(store.products.filter { $0.id.hasSuffix(yearly ? ".yearly" : ".monthly") }) { product in
-                VStack(alignment: .leading, spacing: 5) {
-                    Text(product.id.contains(".basic.") ? "Tacet Basic" : "Tacet Pro").font(.headline)
-                    if product.id.contains(".basic.") { Text("600 Ensemble minutes each month · 3 devices") }
-                    else { Text("2,000 Ensemble minutes each month · 8 devices") }
-                    Button {
-                        Task { await store.buy(product) }
-                    } label: {
-                        Text(yearly ? "Subscribe for \(product.displayPrice) / year" : "Subscribe for \(product.displayPrice) / month")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier(product.id)
+        Form {
+            Section("Choose a plan") {
+                Picker("Billing period", selection: $yearly) {
+                    Text("Monthly").tag(false)
+                    Text("Yearly").tag(true)
                 }
-                .padding(.vertical, 4)
+                .pickerStyle(.segmented)
             }
-            if store.busy { ProgressView() }
-            if let error = store.error {
-                Text(error).font(.footnote).foregroundStyle(.red)
-                Button("Try again") { Task { await store.load() } }
+            ForEach(store.products.filter { $0.id.hasSuffix(yearly ? ".yearly" : ".monthly") }) { product in
+                Section {
+                    MobilePurchaseOption(
+                        name: product.id.contains(".basic.") ? "Tacet Basic" : "Tacet Pro",
+                        details: product.id.contains(".basic.")
+                            ? "600 Ensemble minutes each month · 3 devices" : "2,000 Ensemble minutes each month · 8 devices",
+                        subscription: yearly ? "Subscribe for \(product.displayPrice) / year" : "Subscribe for \(product.displayPrice) / month",
+                        productID: product.id
+                    ) {
+                        Task { await store.buy(product) }
+                    }
+                }
             }
-            if let notice = store.notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }
-            Button("Restore purchases") { Task { await store.restore() } }
-            Button("Manage Apple subscription") { showsManagement = true }
-            Text("Subscriptions renew automatically until cancelled in your Apple settings. The price and period are confirmed by Apple before you pay. Annual plans include a new allowance every month. Unused monthly minutes do not roll over.")
-                .font(.footnote).foregroundStyle(.secondary)
-            Text("When Ensemble minutes run out, dictation continues with Tacet Solo. Your first paid month also includes your remaining free minutes.")
-                .font(.footnote).foregroundStyle(.secondary)
-            HStack {
+            Section {
+                if store.busy { ProgressView() }
+                if let error = store.error {
+                    Text(error).font(.footnote).foregroundStyle(.red)
+                    Button("Try again") { Task { await store.load() } }
+                }
+                if let notice = store.notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }
+                Button("Restore purchases") {
+                    Task {
+                        await store.restore()
+                        restorationResult = store.error ?? store.notice
+                    }
+                }
+                .accessibilityIdentifier("restore-purchases")
+                Button("Manage Apple subscription") { showsManagement = true }
+                    .accessibilityIdentifier("manage-subscription")
+            }
+            Section {
+                Text("Subscriptions renew automatically until cancelled in your Apple settings. The price and period are confirmed by Apple before you pay. Annual plans include a new allowance every month. Unused monthly minutes do not roll over.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                Text("When Ensemble minutes run out, dictation continues with Tacet Solo. Your first paid month also includes your remaining free minutes.")
+                    .font(.footnote).foregroundStyle(.secondary)
                 Link("Terms of use", destination: URL(string: "https://lexus2016.github.io/tacet/terms.html")!)
-                Spacer()
+                    .accessibilityIdentifier("purchase-terms")
                 Link("Privacy policy", destination: URL(string: "https://lexus2016.github.io/tacet/privacy.html")!)
+                    .accessibilityIdentifier("purchase-privacy")
             }
-            .font(.footnote)
         }
+        // Each action has its own row; a restore tap must never activate a legal link.
+        // Кожна дія має окремий рядок; відновлення не повинно відкривати правові посилання.
+        .buttonStyle(.borderless)
         .disabled(store.busy)
         .task { await store.load() }
         .onChange(of: store.revision) { _, _ in onPlanChanged() }
         .manageSubscriptionsSheet(isPresented: $showsManagement)
+        .alert("Restore purchases", isPresented: Binding(
+            get: { restorationResult != nil }, set: { if !$0 { restorationResult = nil } }
+        )) {
+            Button("OK", role: .cancel) { restorationResult = nil }
+        } message: {
+            Text(restorationResult ?? "")
+        }
+    }
+}
+
+/// Let localized plan text grow vertically, including at accessibility text sizes.
+/// Даємо перекладеному опису тарифу рости по висоті, зокрема зі збільшеним шрифтом.
+struct MobilePurchaseOption: View {
+    let name: String
+    let details: LocalizedStringKey
+    let subscription: LocalizedStringKey
+    let productID: String
+    var purchase: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(name).font(.headline)
+            Text(details)
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(action: purchase) {
+                Text(subscription)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 24)
+            }
+            .controlSize(.large)
+            .buttonStyle(.borderedProminent)
+            .accessibilityIdentifier(productID)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.vertical, 4)
     }
 }

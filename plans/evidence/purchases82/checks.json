@@ -1,0 +1,20 @@
+{
+  "privacy": {
+    "language": "en",
+    "englishContentPreserved": true,
+    "ukrainianRemoved": true
+  },
+  "terms": {
+    "language": "en",
+    "englishContentPreserved": true,
+    "ukrainianRemoved": true
+  },
+  "ios": {
+    "total": 79,
+    "passed": 76,
+    "skipped": 3,
+    "failed": 0
+  },
+  "build": "82",
+  "binarySHA256": "e5bb29264a224ce3ca7b7fc5157ce4847caee44ec1a3877eb5e49f8433b16ef9"
+}
