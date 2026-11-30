@@ -50,7 +50,7 @@
   "feeAnswer": "Tacet is free to download. The Free plan includes 100 minutes of Tacet Ensemble once and unlimited Tacet Solo on your Mac. Paid plans with more minutes are coming soon.",
   "source": "Source code",
   "releases": "Releases",
-  "iphoneLead": "Dictate a reply, shorten a sentence or translate a message, right from the Tacet keyboard.",
+  "iphoneLead": "Dictate a reply in your own language. Tacet can write it in the language of the keyboard you choose.",
   "iphoneTitle": "Reply by voice from your iPhone keyboard.",
   "iphoneSetup": "Set up the keyboard",
   "iphoneOffline": "Dictate offline",
@@ -196,5 +196,12 @@
   "phoneExample": "Illustrative example · Actual Tacet keyboard",
   "dailyFree": "Once set up, on-device dictation is free every day, with no minute limit.",
   "cloudOffer": "You get 100 cloud minutes once to try voice editing and translation. A subscription adds more cloud minutes.",
-  "alreadyInstalled": "Already installed? Set up the keyboard"
+  "alreadyInstalled": "Already installed? Set up the keyboard",
+  "layoutTitle": "Speak one language. Type in another.",
+  "layoutSteps": "In Tacet’s keyboard settings, turn on “Translate to the keyboard language”. Use the globe key to choose a language, then tap the microphone and speak. Translation uses cloud minutes and needs an internet connection.",
+  "layoutChoice": "Keyboard language in this example",
+  "arrival": "I’ll be there in ten minutes.",
+  "targetEn": "English",
+  "targetEs": "Spanish",
+  "targetDe": "German"
 }

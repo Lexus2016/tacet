@@ -50,7 +50,7 @@
   "feeAnswer": "Tacet je zdarma ke stažení. Plán Free zahrnuje 100 minut Tacet Ensemble jednou a neomezené Tacet Solo na vašem Mac. Placené plány s více minutami budou brzy k dispozici.",
   "source": "Zdrojový kód",
   "releases": "Vydání",
-  "iphoneLead": "Nadiktujte odpověď, zkraťte větu nebo přeložte zprávu přímo z klávesnice Tacet.",
+  "iphoneLead": "Nadiktujte odpověď ve svém jazyce. Tacet ji může napsat v jazyce zvolené klávesnice.",
   "iphoneTitle": "Odpovídejte hlasem z klávesnice iPhonu.",
   "iphoneSetup": "Nastavte klávesnici",
   "iphoneOffline": "Diktovat offline",
@@ -196,5 +196,12 @@
   "phoneExample": "Ilustrační příklad · Klávesnice Tacet",
   "dailyFree": "Po nastavení můžete na zařízení každý den diktovat zdarma, bez omezení počtu minut.",
   "cloudOffer": "Na vyzkoušení hlasových úprav a překladu získáte jednorázově 100 minut v cloudu. Předplatné přidá další cloudové minuty.",
-  "alreadyInstalled": "Už máte Tacet? Zapněte klávesnici"
+  "alreadyInstalled": "Už máte Tacet? Zapněte klávesnici",
+  "layoutTitle": "Mluvte jedním jazykem, pište jiným.",
+  "layoutSteps": "V nastavení klávesnice Tacet zapněte překlad do jazyka klávesnice. Klávesou s glóbem vyberte jazyk, klepněte na mikrofon a mluvte. Překlad vyžaduje internet a čerpá minuty v cloudu.",
+  "layoutChoice": "Jazyk klávesnice v této ukázce",
+  "arrival": "Budu tam za deset minut.",
+  "targetEn": "Angličtina",
+  "targetEs": "Španělština",
+  "targetDe": "Němčina"
 }

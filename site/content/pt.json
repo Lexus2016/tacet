@@ -50,7 +50,7 @@
   "feeAnswer": "Pode descarregar o Tacet gratuitamente. O plano Free inclui 100 minutos do Tacet Ensemble uma só vez e o Tacet Solo sem limite no seu Mac. Os planos pagos com mais minutos chegam em breve.",
   "source": "Código-fonte",
   "releases": "Versões",
-  "iphoneLead": "Dite uma resposta, encurte uma frase ou traduza uma mensagem diretamente do teclado Tacet.",
+  "iphoneLead": "Dite a resposta na sua língua. O Tacet pode escrevê-la na língua do teclado que escolher.",
   "iphoneTitle": "Responda por voz com o teclado do iPhone.",
   "iphoneSetup": "Configure o teclado",
   "iphoneOffline": "Ditar off-line",
@@ -196,5 +196,12 @@
   "phoneExample": "Exemplo ilustrativo · Teclado Tacet real",
   "dailyFree": "Após a configuração, pode ditar no dispositivo gratuitamente todos os dias, sem limite de minutos.",
   "cloudOffer": "Recebe uma única vez 100 minutos na nuvem para experimentar a edição por voz e a tradução. Uma subscrição dá-lhe mais minutos na nuvem.",
-  "alreadyInstalled": "Já instalou? Ative o teclado"
+  "alreadyInstalled": "Já instalou? Ative o teclado",
+  "layoutTitle": "Fale numa língua e escreva noutra.",
+  "layoutSteps": "Nas definições do teclado do Tacet, ative a tradução para a língua do teclado. Escolha a língua com a tecla do globo, toque no microfone e fale. A tradução requer internet e utiliza minutos na nuvem.",
+  "layoutChoice": "Língua do teclado neste exemplo",
+  "arrival": "Chego lá daqui a dez minutos.",
+  "targetEn": "Inglês",
+  "targetEs": "Espanhol",
+  "targetDe": "Alemão"
 }

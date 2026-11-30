@@ -37,6 +37,18 @@
     }
     document.addEventListener('click', event => { if (!picker.contains(event.target)) picker.open = false; });
     document.addEventListener('keydown', event => { if(event.key === 'Escape' && picker.open){ picker.open=false;picker.querySelector('summary').focus(); } });
+    const layout = document.querySelector('#layout-choice');
+    if (layout) {
+      const result = document.querySelector('[data-layout-result]');
+      const updateResult = () => {
+        result.lang = layout.value;
+        result.textContent = layout.selectedOptions[0].dataset.result;
+      };
+      layout.hidden = false;
+      document.querySelector('[data-layout-static]').hidden = true;
+      layout.addEventListener('change', updateResult);
+      updateResult();
+    }
     const playFilm = document.querySelector('[data-play-film]');
     if (playFilm) playFilm.addEventListener('click', () => {
       const film = document.querySelector('#film video');

@@ -50,7 +50,7 @@
   "feeAnswer": "Tacet możesz pobrać bezpłatnie. Plan Free zawiera jednorazowo 100 minut Tacet Ensemble i nieograniczony Tacet Solo na Macu. Płatne plany z większą liczbą minut pojawią się wkrótce.",
   "source": "Kod źródłowy",
   "releases": "Wydania",
-  "iphoneLead": "Podyktuj odpowiedź, skróć zdanie lub przetłumacz wiadomość bezpośrednio z klawiatury Tacet.",
+  "iphoneLead": "Podyktuj odpowiedź w swoim języku. Tacet może ją wpisać w języku wybranej klawiatury.",
   "iphoneTitle": "Odpowiadaj głosowo z klawiatury iPhone’a.",
   "iphoneSetup": "Skonfiguruj klawiaturę",
   "iphoneOffline": "Dyktuj w trybie offline",
@@ -196,5 +196,12 @@
   "phoneExample": "Przykład ilustracyjny · Klawiatura Tacet",
   "dailyFree": "Po skonfigurowaniu możesz codziennie dyktować na urządzeniu bezpłatnie, bez limitu minut.",
   "cloudOffer": "Na początek otrzymujesz jednorazowo 100 minut w chmurze na wypróbowanie edycji głosem i tłumaczenia. Subskrypcja daje więcej minut w chmurze.",
-  "alreadyInstalled": "Masz już Tacet? Włącz klawiaturę"
+  "alreadyInstalled": "Masz już Tacet? Włącz klawiaturę",
+  "layoutTitle": "Mów w jednym języku, pisz w innym.",
+  "layoutSteps": "W ustawieniach klawiatury Tacet włącz tłumaczenie na język klawiatury. Wybierz język klawiszem z globusem, dotknij mikrofonu i mów. Tłumaczenie wymaga internetu i zużywa minuty w chmurze.",
+  "layoutChoice": "Język klawiatury w tym przykładzie",
+  "arrival": "Będę tam za dziesięć minut.",
+  "targetEn": "Angielski",
+  "targetEs": "Hiszpański",
+  "targetDe": "Niemiecki"
 }

@@ -25,7 +25,7 @@ def page_html(lang, page, neutral=False):
         value = re.sub(r'\s+([.,。])', r'\1', data[key])
         return escape(value)
     assets = '' if neutral else '../'
-    asset_version = '?v=daily1' if page in ('index','iphone') else ''
+    asset_version = {'iphone':'?v=layout1','index':'?v=daily1'}.get(page,'')
     def url(key):
         return (lang+'/' if neutral else './') + file_for(key)
     def link(key, label=None):
@@ -78,9 +78,18 @@ def page_html(lang, page, neutral=False):
 <section id="install" class="band"><div class="shell section split"><div><h2>{t('installTitle')}</h2>{downloads}<p>{t('filesAnswer')}</p><a href="{RELEASE}">{t('releases')}</a></div><ol class="steps">{steps}</ol></div></section>'''
     elif page=='iphone':
         topics=[('iphoneCloud','iphoneCloudBody'),('iphoneOffline','iphoneOfflineBody'),('iphoneTyping','iphoneTypingBody')]
+        choices = [('en','targetEn'), ('es','targetEs'), ('de','targetDe')]
+        choices.sort(key=lambda item: item[0] == lang)
+        options = []
+        for code, label in choices:
+            translated = json.loads((ROOT/'site/content'/f'{code}.json').read_text())['arrival']
+            options.append(f'<option value="{code}" data-result="{escape(translated)}">{t(label)}</option>')
+        initial_lang, initial_label = choices[0]
+        initial_result = json.loads((ROOT/'site/content'/f'{initial_lang}.json').read_text())['arrival']
         media = f'{assets}media/iphone-narrated-{lang}'
         body=f'''<section class="dark phone-hero"><div class="shell film-grid"><div class="intro"><p class="platform">Tacet / iPhone</p><h1>{t('iphoneTitle')}</h1><p class="dek">{t('iphoneLead')}</p>{offer}<div class="film-actions"><a class="action" href="#film" data-play-film><span aria-hidden="true">▶</span> {t('watch')}</a><a href="#setup">{t('alreadyInstalled')}</a></div></div>
 <figure class="film" id="film"><video controls playsinline preload="none" poster="{media}.webp" aria-label="{t('iphonePreview')}" src="{media}.mp4"><track kind="captions" srclang="{lang}" label="{LOCALES[lang]}" src="{media}.vtt"></video></figure></div></section>
+<section id="keyboard-translation" class="shell section split phone-story"><div><h2>{t('layoutTitle')}</h2><p class="deck">{t('layoutSteps')}</p></div><div class="layout-sample"><dl class="message-example"><dt>{t('said')}</dt><dd>{t('arrival')}</dd><dt><label for="layout-choice">{t('layoutChoice')}</label></dt><dd><span data-layout-static>{t(initial_label)}</span><select id="layout-choice" hidden>{''.join(options)}</select></dd><dt class="example-result">{t('inserted')}</dt><dd aria-live="polite"><span data-layout-result lang="{initial_lang}">{escape(initial_result)}</span></dd></dl></div></section>
 <section class="shell section split phone-story"><div><p class="platform">{t('sampleRewrite')}</p><h2>{t('phoneStory')}</h2><p class="deck">{t('phoneExample')}</p></div><dl class="message-example"><dt>{t('selectedText')}</dt><dd>{t('phoneBefore')}</dd><dt>{t('said')}</dt><dd>{t('phoneCommand')}</dd><dt class="example-result">{t('result')}</dt><dd>{t('phoneAfter')}</dd></dl></section>
 <section class="band"><div class="shell section"><div class="columns">{''.join(f'<article><h2>{t(h)}</h2><p>{t(b)}</p></article>' for h,b in topics)}</div></div></section>
 <section id="setup" class="shell section split setup"><h2>{t('support2')}</h2><div><p>{t('support3')}</p>{action(url('support')+'#iphone','support')}</div></section>'''

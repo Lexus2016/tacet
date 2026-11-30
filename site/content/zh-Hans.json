@@ -50,7 +50,7 @@
   "feeAnswer": "Tacet可免费下载。 Free 套餐包括一次 100 分钟的 Tacet Ensemble 和 Mac 上的无限 Tacet Solo。具有更多分钟数的付费计划即将推出。",
   "source": "源代码",
   "releases": "发布",
-  "iphoneLead": "直接通过 Tacet 键盘听写回复、缩短句子或翻译消息。",
+  "iphoneLead": "用你熟悉的语言口述回复，Tacet 可以直接用所选键盘的语言写出来。",
   "iphoneTitle": "用 iPhone 键盘说出你的回复。",
   "iphoneSetup": "设置键盘",
   "iphoneOffline": "离线听写",
@@ -196,5 +196,12 @@
   "phoneExample": "功能示例 · 真实 Tacet 键盘",
   "dailyFree": "设置完成后，每天都可以在设备上免费听写，不限时长。",
   "cloudOffer": "你可以一次性领取 100 分钟云端处理时长，体验语音改写和翻译。订阅可获得更多云端处理时长。",
-  "alreadyInstalled": "已安装？启用键盘"
+  "alreadyInstalled": "已安装？启用键盘",
+  "layoutTitle": "用一种语言说，用另一种语言写。",
+  "layoutSteps": "在 Tacet 的键盘设置中开启翻译为键盘语言的选项。用地球键选择语言，然后轻点麦克风开始说话。翻译需要联网，并会使用云端处理时长。",
+  "layoutChoice": "示例中的键盘语言",
+  "arrival": "我十分钟后到。",
+  "targetEn": "英语",
+  "targetEs": "西班牙语",
+  "targetDe": "德语"
 }

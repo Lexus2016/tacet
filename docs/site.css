@@ -149,3 +149,5 @@ td,th{padding:.65rem .4rem;border-bottom:1px solid var(--line);text-align:left;v
 .hero-example figcaption{font-size:.8rem;color:#c4d9e2}
 .hero-example blockquote{font-size:clamp(1.1rem,1.65vw,1.6rem);letter-spacing:-.025em;margin-top:.2rem}
 @media(max-width:760px){.hero-example{position:static;max-width:none;margin:0 0 1.5rem}.hero-inner .intro{padding-bottom:1.25rem}}
+#layout-choice{min-height:44px;max-width:100%;padding:.4rem .8rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;font:inherit}
+#keyboard-translation+.phone-story{border-top:1px solid var(--line)}

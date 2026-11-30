@@ -50,7 +50,7 @@
   "feeAnswer": "Tacet kannst du kostenlos herunterladen. Der Tarif Free enthält einmalig 100 Minuten Tacet Ensemble und unbegrenzt Tacet Solo auf deinem Mac. Bezahlte Tarife mit mehr Minuten folgen bald.",
   "source": "Quellcode",
   "releases": "Versionen",
-  "iphoneLead": "Diktieren Sie eine Antwort, kürzen Sie einen Satz oder übersetzen Sie eine Nachricht – direkt über die Tacet-Tastatur.",
+  "iphoneLead": "Diktiere eine Antwort in deiner Sprache. Tacet schreibt sie auf Wunsch in der Sprache der gewählten Tastatur.",
   "iphoneTitle": "Mit der iPhone-Tastatur per Sprache antworten.",
   "iphoneSetup": "Richten Sie die Tastatur ein",
   "iphoneOffline": "Offline diktieren",
@@ -196,5 +196,12 @@
   "phoneExample": "Illustratives Beispiel · Echte Tacet-Tastatur",
   "dailyFree": "Nach der Einrichtung kannst du auf dem Gerät jeden Tag kostenlos und zeitlich unbegrenzt diktieren.",
   "cloudOffer": "Zum Ausprobieren von Sprachbearbeitung und Übersetzung erhältst du einmalig 100 Cloud-Minuten. Ein Abo bietet zusätzliche Cloud-Minuten.",
-  "alreadyInstalled": "Schon installiert? Tastatur einrichten"
+  "alreadyInstalled": "Schon installiert? Tastatur einrichten",
+  "layoutTitle": "Eine Sprache sprechen, in einer anderen schreiben.",
+  "layoutSteps": "Aktiviere in den Tastatureinstellungen von Tacet die Übersetzung in die Tastatursprache. Wähle mit der Globustaste die Sprache, tippe auf das Mikrofon und sprich. Die Übersetzung benötigt Internet und verbraucht Cloud-Minuten.",
+  "layoutChoice": "Tastatursprache im Beispiel",
+  "arrival": "Ich bin in zehn Minuten da.",
+  "targetEn": "Englisch",
+  "targetEs": "Spanisch",
+  "targetDe": "Deutsch"
 }
