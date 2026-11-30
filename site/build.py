@@ -8,7 +8,7 @@ from itertools import groupby
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 SITE = 'https://lexus2016.github.io/tacet/'
-MAC_VERSION = '2.0.0'
+MAC_VERSION = '2.0.1'
 RELEASE = 'https://github.com/Lexus2016/tacet/releases/latest'
 LOCALES = {'en':'English','uk':'Українська','de':'Deutsch','es':'Español','fr':'Français','it':'Italiano','pl':'Polski','pt':'Português','ru':'Русский','cs':'Čeština','hi':'हिन्दी','zh-Hans':'简体中文'}
 PAGES = ('index','iphone','support','billing','privacy','terms')
