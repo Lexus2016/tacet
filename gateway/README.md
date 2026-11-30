@@ -147,3 +147,18 @@ Proposed for a future public rollout. The private pilot limits above are the act
 | $9.99 | 1 000 | 2 000 000 | 2 + 2 | $3.06 |
 
 Estimates assume use of the entire plan allowance at $0.000031 per audio second and $0.60 per million text tokens. Costs for routing fees, payments, infrastructure and failed upstream attempts are excluded. Leave $49.99 as a private pilot option until actual heavy usage or a team feature set supports a public price. / Розрахунок припускає повне використання пакета за ставками $0,000031 за секунду аудіо та $0,60 за мільйон текстових токенів. Націнка маршрутизації, комісії оплати, інфраструктура та невдалі спроби провайдерів не враховані. $49,99 варто залишити в пілоті, доки використання найактивніших клієнтів або командні можливості не обґрунтують публічну ціну.
+
+## Mac subscriptions / Передплати на Mac
+
+Set the following variables together on the email-login gateway with a persistent usage database. The Mac client reads availability from its authenticated plan. Use separate databases for live and test credentials. / Задайте всі змінні на шлюзі з входом через пошту й постійною базою. Mac отримує доступність оплати разом зі станом тарифу. Для тестових і справжніх ключів потрібні окремі бази.
+
+| Setting / Змінна | Value / Значення |
+|---|---|
+| TACET_STRIPE_KEY | Server-side Stripe key for the Tacet merchant / Серверний ключ продавця Tacet |
+| TACET_STRIPE_WEBHOOK_SECRET | Signing secret for this destination / Секрет підпису цієї адреси |
+| TACET_STRIPE_BASIC_MONTH, TACET_STRIPE_BASIC_YEAR | Recurring USD prices 499 and 3999 cents / Регулярні ціни у центах США |
+| TACET_STRIPE_PRO_MONTH, TACET_STRIPE_PRO_YEAR | Recurring USD prices 999 and 7999 cents / Регулярні ціни у центах США |
+
+Register the public HTTPS route ending in `/v1/billing/stripe/webhook` for Checkout session completion, invoice paid/payment failed/voided, customer subscription created/updated/deleted, charge refunded, charge dispute created/closed and credit note events. Activate the customer portal for payment-method changes and cancellation at period end. Configure receipts, merchant details, taxes for the sales territories and retry policy in the merchant account before live activation. The portal return page is `https://lexus2016.github.io/tacet/billing.html`.
+
+Зареєструйте відкриту HTTPS-адресу з кінцівкою `/v1/billing/stripe/webhook` для повідомлень про завершення оформлення, оплату чи невдалу оплату та анулювання рахунка, створення, зміни й завершення передплати, повернення, спори та коригування. У порталі продавця увімкніть зміну способу оплати й скасування наприкінці оплаченого періоду. Перед запуском перевірте квитанції, дані продавця, податки в країнах продажу й повторні спроби списання. Увійдіть одним акаунтом Tacet на двох платформах та звірте хвилини після платежу й повернення.

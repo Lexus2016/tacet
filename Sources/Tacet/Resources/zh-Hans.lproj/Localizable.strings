@@ -201,3 +201,10 @@
 "This permanently deletes your account, plan, usage and device list, and signs out every device. Type the account email to confirm. This cannot be undone." = "这将永久删除您的账户、套餐、用量和设备列表，并让所有设备退出登录。请输入账户邮箱以确认。此操作无法撤销。";
 "Deleting account…" = "正在删除账户…";
 "The email does not match this account. Nothing was deleted." = "邮箱与此账户不匹配。未删除任何内容。";
+"Choose a subscription" = "选择订阅";
+"Manage subscription" = "管理订阅";
+"Unable to open billing. Refresh your plan and try again." = "无法打开账单页面。请刷新套餐后重试。";
+"Basic · $4.99/month" = "Basic · 4.99 USD/月";
+"Basic · $39.99/year" = "Basic · 39.99 USD/年";
+"Pro · $9.99/month" = "Pro · 9.99 USD/月";
+"Pro · $79.99/year" = "Pro · 79.99 USD/年";

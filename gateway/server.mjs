@@ -1,3 +1,4 @@
+import { openStripeBilling } from './stripe-billing.mjs';
 import { openAppleBilling } from './apple-billing.mjs';
 import { timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -180,7 +181,7 @@ function send(res, status, data) {
 
 export function createGateway({ configPath, registryPath, usagePath, pilotAccounts, emailLogin, adminToken, clientToken,
   apiKey, groqKey, ollamaKey, fetchUpstream, now, cooldown, timeouts,
-  appleServices, maxInFlight = 8, maxAudioBytesInFlight = 24 * 1024 * 1024, localAdmin = false }) {
+  appleServices, stripeSettings, maxInFlight = 8, maxAudioBytesInFlight = 24 * 1024 * 1024, localAdmin = false }) {
   const credentials = { openrouter: apiKey?.trim(), groq: groqKey?.trim(), ollama: ollamaKey?.trim() };
   const connections = Object.fromEntries(Object.entries(credentials).map(([name, key]) => [name, Boolean(key)]));
   const configured = Object.values(connections).some(Boolean);
@@ -192,15 +193,16 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
   const store = openRouteStore(configPath);
   const managed = Boolean(emailLogin);
   const usage = openClientUsage({ registryPath, databasePath: usagePath, clientToken, adminToken, managed, now });
-  let appleBilling;
-  const accountPlans = openAccountPlans({ path: usagePath, pilotAccounts, managed, now, subscriptionPeriod: account => appleBilling?.period(account) });
+  let appleBilling, stripeBilling;
+  const accountPlans = openAccountPlans({ path: usagePath, pilotAccounts, managed, now, subscriptionPeriod: account => (appleBilling ?? stripeBilling)?.period(account) });
   let accounts;
   const login = emailLogin && openAccountLogin({ ...emailLogin, path: usagePath, now,
     isBlocked: account => Boolean(accounts?.isBlocked(account)) });
   // The user console needs the account tables, so it exists only where email sign-in does.
   // Адмінці користувачів потрібні таблиці акаунтів, тож вона є лише там, де є вхід за поштою.
-  accounts = login && accountPlans ? openAccountAdmin({ path: usagePath, now }) : undefined;
+  accounts = login && accountPlans ? openAccountAdmin({ path: usagePath, now, refreshPaid: account => (appleBilling ?? stripeBilling)?.refresh(account) }) : undefined;
   appleBilling = accounts && openAppleBilling({ path: usagePath, services: appleServices, now });
+  stripeBilling = accounts && openStripeBilling({ path: usagePath, settings: stripeSettings, now });
   const trustedLoginProxies = new Set(emailLogin?.trustedProxies);
   const identify = req => {
     const client = login?.identify(req.headers.authorization) ?? usage.identify(req.headers.authorization);
@@ -261,7 +263,7 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
         // A blocked account has to go through support, so a block cannot be shed by deleting.
         // Заблокований акаунт звертається до підтримки, щоб блокування не можна було зняти видаленням.
         accounts.guard(client.account);
-        return send(res, 200, accounts.removeOwn(client.account, await readJson(req, 1024)));
+        return send(res, 200, await accounts.removeOwn(client.account, await readJson(req, 1024), stripeBilling?.removeAccount));
       }
       if (login && ((req.method === 'GET' && path === '/v1/account/devices') ||
           (req.method === 'DELETE' && path?.startsWith('/v1/account/devices/')))) {
@@ -271,6 +273,18 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
         return send(res, 200, req.method === 'GET' ? login.devices(client) : login.revoke(client, path.split('/').at(-1)));
       }
 
+      if (path === '/v1/billing/stripe/webhook' && req.method === 'POST' && stripeBilling) {
+        await stripeBilling.notification(await readBody(req, 512 * 1024), req.headers['stripe-signature']);
+        return send(res, 200, { received: true });
+      }
+      if (req.method === 'POST' && ['/v1/billing/stripe/checkout', '/v1/billing/stripe/portal'].includes(path) && stripeBilling) {
+        const client = login.identify(req.headers.authorization);
+        if (!client) throw new GatewayError(401, 'unauthorized', 'Device sign-in is required');
+        accounts.guard(client.account);
+        const input = await readJson(req, 1024);
+        const session = await stripeBilling.session(client, input?.term, path.endsWith('/portal'));
+        return send(res, 200, { url: session.url });
+      }
       if (path === '/v1/billing/apple/notifications' && req.method === 'POST') {
         if (!appleBilling) throw new GatewayError(503, 'apple_unavailable', 'Apple purchases are not configured');
         const input = await readJson(req, 64 * 1024);
@@ -299,7 +313,7 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
       if (path === '/v1/account/plan' && accountPlans && ['GET', 'PUT'].includes(req.method)) {
         const client = identify(req);
         if (!client) throw new GatewayError(401, 'unauthorized', 'Client token required');
-        if (req.method === 'GET') return send(res, 200, accountPlans.get(client));
+        if (req.method === 'GET') return send(res, 200, { ...accountPlans.get(client), webBilling: stripeBilling?.options(client) });
         const input = await readJson(req, 1024);
         return send(res, 200, accountPlans.select(client, input?.plan));
       }
@@ -359,7 +373,7 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
           if (req.method === 'POST' && action === 'unblock' && !item) return send(res, 200, accounts.unblock(account, input));
           if (req.method === 'POST' && action === 'payments' && !item) return send(res, 200, accounts.recordPayment(account, input));
           if (req.method === 'POST' && action === 'devices' && item) return send(res, 200, accounts.revokeDevice(account, item, input));
-          if (req.method === 'POST' && action === 'delete' && !item) return send(res, 200, accounts.remove(account, input));
+          if (req.method === 'POST' && action === 'delete' && !item) return send(res, 200, await accounts.remove(account, input, stripeBilling?.removeAccount));
         }
         throw new GatewayError(404, 'not_found', 'Not found');
       }
@@ -412,6 +426,7 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
   if (accountPlans) server.once('close', accountPlans.close);
   if (login) server.once('close', login.close);
   if (accounts) server.once('close', accounts.close);
+  if (stripeBilling) server.once('close', () => stripeBilling.close());
   if (appleBilling) server.once('close', () => appleBilling.close());
   return server;
 }

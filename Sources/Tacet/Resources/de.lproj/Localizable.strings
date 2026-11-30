@@ -201,3 +201,10 @@
 "This permanently deletes your account, plan, usage and device list, and signs out every device. Type the account email to confirm. This cannot be undone." = "Dadurch werden Konto, Tarif, Nutzung und Geräteliste endgültig gelöscht und alle Geräte abgemeldet. Geben Sie zur Bestätigung die E-Mail-Adresse des Kontos ein. Das lässt sich nicht rückgängig machen.";
 "Deleting account…" = "Konto wird gelöscht …";
 "The email does not match this account. Nothing was deleted." = "Die E-Mail-Adresse passt nicht zu diesem Konto. Es wurde nichts gelöscht.";
+"Choose a subscription" = "Abonnement auswählen";
+"Manage subscription" = "Abonnement verwalten";
+"Unable to open billing. Refresh your plan and try again." = "Die Abrechnung konnte nicht geöffnet werden. Aktualisiere deinen Tarif und versuche es erneut.";
+"Basic · $4.99/month" = "Basic · 4.99 USD/Monat";
+"Basic · $39.99/year" = "Basic · 39.99 USD/Jahr";
+"Pro · $9.99/month" = "Pro · 9.99 USD/Monat";
+"Pro · $79.99/year" = "Pro · 79.99 USD/Jahr";

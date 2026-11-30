@@ -77,6 +77,7 @@ footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);f
       <tr><td>Amazon Web Services (SES)</td><td>Sending sign-in code emails</td></tr>
       <tr><td>GitHub</td><td>Delivering Mac updates and hosting this site</td></tr>
     </table>
+    <p>For Mac subscriptions, Stripe processes checkout and the billing portal. Tacet shares an internal account reference and the selected subscription with Stripe and stores billing identifiers, the subscription status and payment records. Card details are entered on Stripe’s hosted page.</p>
     <p>Apple (App Store) processes subscriptions purchased on iPhone; we never see your card details. The subscription is linked to your Tacet account and also applies on Mac.</p>
     <p>Requests go to providers in an order we configure; some go directly rather than through OpenRouter. Our OpenRouter account uses zero data retention (a request is carried out only on endpoints that do not retain data) and has training on requests turned off. Under Groq’s terms the content of requests is not retained by default, but inputs and outputs may be logged temporarily for up to 30 days to troubleshoot failures or investigate abuse unless zero data retention is enabled. Ollama Cloud states that it processes requests transiently and does not train on them. We therefore cannot promise that no provider keeps a request anywhere beyond what is stated above; each provider’s own terms also apply. We do not sell data and show no ads.</p>
 
