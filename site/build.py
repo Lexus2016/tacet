@@ -46,8 +46,24 @@ def page_html(lang, page, neutral=False):
         topics=[('languageProblem','languageBody'),('localTitle','localBody'),('clipboardTitle','clipboardBody')]
         stories=''.join(f'<article><h3>{t(h)}</h3><p>{t(b)}</p></article>' for h,b in topics)
         steps=''.join(f'<li><h3>{t(h)}</h3><p>{t(b)}</p></li>' for h,b in [('downloadStep','downloadBody'),('setupStep','setupBody'),('talkStep','talkBody')])
-        samples=[('sampleDictate','said','phrase','inserted','phrase'),('sampleRewrite','selectedText','longPhrase','said','shortCommand'),('sampleTranslate','selectedText','phrase','said','translatedCommand'),('sampleSwitch','said','dualSample','result','dualResult')]
-        examples=''.join(f'<details class="example" name="examples"'+(' open' if i==0 else '')+f'><summary>{t(h)}</summary><dl><dt>{t(a)}</dt><dd>{t(b)}</dd><dt>{t(c)}</dt><dd>{t(d)}</dd></dl></details>' for i,(h,a,b,c,d) in enumerate(samples))
+        target = 'en' if lang == 'es' else 'es'
+        target_copy = json.loads((ROOT/'site/content'/f'{target}.json').read_text())
+        samples = [
+            ('sampleDictate', [('said','phrase'), ('inserted','phrase')]),
+            ('sampleRewrite', [('selectedText','longPhrase'), ('said','shortCommand'), ('result','phrase')]),
+            ('sampleTranslate', [('selectedText','phrase'), ('said','translatedCommand'), ('result','translation')]),
+            ('sampleSwitch', [('said','dualSample'), ('result','dualResult')]),
+        ]
+        panels = []
+        for index, (heading, rows) in enumerate(samples):
+            entries = []
+            for label, key in rows:
+                value = t(key) if key != 'translation' else f'<span lang="{target}">{escape(target_copy["phrase"])}</span>'
+                result_class = ' class="example-result"' if label in ('result','inserted') else ''
+                entries.append(f'<dt{result_class}>{t(label)}</dt><dd>{value}</dd>')
+            opened = ' open' if index == 0 else ''
+            panels.append(f'<details class="example" name="examples"{opened}><summary>{t(heading)}</summary><dl>{"".join(entries)}</dl></details>')
+        examples = ''.join(panels)
         demo=f'''<section id="demo" class="shell section split demo"><div><h2>{t('demoTitle')}</h2><p>{t('demoLead')}</p></div><video controls playsinline preload="none" poster="{assets}media/{'tacet-demo-'+movie+'-poster.webp' if lang in ['es','en'] else 'command-key.webp'}" aria-label="{t('macDemoAlt')}"><source src="{assets}media/tacet-demo-{movie}.mp4" type="video/mp4"></video></section>''' if lang in ('en','es') else f'''<section id="demo" class="shell section split demo"><div><h2>{t('dictateProblem')}</h2><p>{t('dictateSolution')}</p></div><figure class="transcript"><kbd>⌘</kbd><figcaption>{t('inserted')}</figcaption><blockquote>{t('phrase')}</blockquote></figure></section>'''
         body=f'''<section class="hero dark"><img class="hero-photo" src="{assets}media/command-key.webp" alt="" fetchpriority="high"><div class="shell hero-inner"><div class="intro"><p class="platform">Tacet / macOS</p><h1>{t('headline')}</h1><p class="dek">{t('lead')}</p>{action(RELEASE,'download')}<small>macOS 14+ · Apple Silicon / Intel</small></div></div></section>
 <section id="features" class="shell section split"><div><h2>{t('featureTitle')}</h2><p class="deck">{t('editBody')}</p></div><div class="examples">{examples}</div></section>

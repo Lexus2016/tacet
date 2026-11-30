@@ -118,3 +118,5 @@ td,th{padding:.65rem .4rem;border-bottom:1px solid var(--line);text-align:left;v
 .phone-movie{margin-top:1rem}
 .phone-movie summary{padding:.5rem 0;color:#d5e5eb}
 .phone-movie video{margin-top:1rem;width:min(100%,300px);aspect-ratio:9/16;background:#111619}
+.example-result{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--line);color:var(--accent)}
+.example-result+dd{font-weight:600}
