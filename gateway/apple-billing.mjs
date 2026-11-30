@@ -54,6 +54,7 @@ export function openAppleBilling({ path, services, now = Date.now }) {
   const readOwner = db.prepare('SELECT account FROM apple_accounts WHERE token = ?');
   const accountExists = db.prepare('SELECT 1 FROM login_accounts WHERE id = ?');
   const { apply, period, refresh } = paidEntitlements(db, now);
+  const webSubscription = db.prepare('SELECT 1 FROM stripe_subscriptions WHERE account=? AND active=1 AND expires>? LIMIT 1');
   const subscription = db.prepare('SELECT * FROM apple_subscriptions WHERE environment = ? AND original = ?');
   const locks = new Map();
   async function locked(account, action) {
@@ -122,7 +123,10 @@ export function openAppleBilling({ path, services, now = Date.now }) {
   }
   return {
     period, refresh,
-    catalog(client) { return { appAccountToken: token(client.account), products: Object.keys(appleProducts) }; },
+    catalog(client) {
+      const products = webSubscription.get(client.account, now()) ? [] : Object.keys(appleProducts);
+      return { appAccountToken: token(client.account), products };
+    },
     async purchase(client, signed) {
       const { environment, value } = await verified('verifyAndDecodeTransaction', signed);
       if (!appleProducts[value.productId] || value.appAccountToken?.toLowerCase() !== token(client.account)

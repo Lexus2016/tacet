@@ -136,3 +136,12 @@ test('real Apple signature verifier rejects unsigned and untrusted transaction c
     await assert.rejects(service.verifier.verifyAndDecodeNotification('forged-notification'));
   }
 });
+
+test('iPhone cannot start a duplicate purchase while this account has an active Mac subscription', async t => {
+  const f = await fixture(t);
+  f.db.prepare('INSERT INTO stripe_subscriptions VALUES (?,?,?,?,?,?,?,?)')
+    .run('sub_web', f.client.account, 'basic', 'Production', f.time(), f.time() + 60000, 1, 'invoice_web');
+  assert.deepEqual(f.billing.catalog(f.client).products, []);
+  f.advance(60001);
+  assert.equal(f.billing.catalog(f.client).products.length, 4);
+});
