@@ -51,7 +51,7 @@
   "source": "Quellcode",
   "releases": "Versionen",
   "iphoneLead": "Diktieren Sie eine Antwort, kürzen Sie einen Satz oder übersetzen Sie eine Nachricht – direkt über die Tacet-Tastatur.",
-  "iphoneTitle": "Direkt über die Tastatur diktieren.",
+  "iphoneTitle": "Nachrichten sprechen statt tippen.",
   "iphoneSetup": "Richten Sie die Tastatur ein",
   "iphoneOffline": "Offline diktieren",
   "iphoneCloud": "Bearbeiten und übersetzen",
@@ -188,5 +188,10 @@
   "support11": "Ensemble ist Cloud-Verarbeitung mit Korrektur, Übersetzung und Sprachbearbeitung. Solo ist eine On-Device-Erkennung ohne diese; Es funktioniert offline und wenn Ihre Ensemble-Minuten aufgebraucht sind. Bereiten Sie auf iPhone Ihre Sprachressourcen über WLAN vor, bevor Sie offline gehen. Chinesen brauchen ein zusätzliches Modell. Hindi erfordert iOS 26 oder höher und die Sprachressourcen auf dem Gerät von Apple.",
   "support12": "Abonnements und Zahlungen",
   "support13": "iPhone-Abonnements werden auf dem Planbildschirm angezeigt, wenn Apple sie zum Kauf bereitstellt. Abbrechen in Ihren Apple-Einstellungen. Wenn Sie bereits bezahlt haben, wählen Sie „Käufe wiederherstellen“ in Tacet. Das Löschen eines Kontos führt nicht zur Kündigung eines Abonnements. Kontaktieren Sie Apple bezüglich Rückerstattungen und uns bezüglich des Zugangs zu Ihrem Plan.",
-  "support14": "Datenschutzbestimmungen und Bedingungen"
+  "support14": "Datenschutzbestimmungen und Bedingungen",
+  "phoneCommand": "Mikrofon → „Kürzer und höflicher“",
+  "phoneBefore": "Hallo zusammen, ich komme zehn Minuten später. Können wir um 15:10 anfangen? Danke!",
+  "phoneAfter": "Entschuldigung, ich komme 10 Minuten später. Können wir um 15:10 starten?",
+  "phoneStory": "Text markieren. Mikrofon antippen. Änderung sagen.",
+  "phoneExample": "Illustratives Beispiel · Echte Tacet-Tastatur"
 }

@@ -51,7 +51,7 @@
   "source": "Source code",
   "releases": "Releases",
   "iphoneLead": "Dictate a reply, shorten a sentence or translate a message, right from the Tacet keyboard.",
-  "iphoneTitle": "Dictate from your keyboard.",
+  "iphoneTitle": "Dictate your next message.",
   "iphoneSetup": "Set up the keyboard",
   "iphoneOffline": "Dictate offline",
   "iphoneCloud": "Edit and translate",
@@ -188,5 +188,10 @@
   "support11": "Ensemble is cloud processing with correction, translation and voice edits. Solo is on-device recognition without those; it works offline and when your Ensemble minutes run out. On iPhone, prepare your language resources over Wi-Fi before going offline. Chinese needs an additional model. Hindi requires iOS 26 or later and Apple’s on-device language resources.",
   "support12": "Subscriptions and payments",
   "support13": "iPhone subscriptions appear on the plan screen when Apple makes them available for purchase. Cancel in your Apple settings. If you already paid, choose Restore purchases in Tacet. Deleting an account does not cancel a subscription. Contact Apple about refunds and us about access to your plan.",
-  "support14": "Privacy policy and terms"
+  "support14": "Privacy policy and terms",
+  "phoneCommand": "Mic → “Shorter, and more polite”",
+  "phoneBefore": "Hi team, I’ll be ten minutes late. Can we start at 3:10? Thanks!",
+  "phoneAfter": "Sorry, 10 minutes late. Could we start at 3:10?",
+  "phoneStory": "Select text. Tap the mic. Say your edit.",
+  "phoneExample": "Illustrative example · Actual Tacet keyboard"
 }

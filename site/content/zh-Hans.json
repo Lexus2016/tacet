@@ -51,7 +51,7 @@
   "source": "源代码",
   "releases": "发布",
   "iphoneLead": "直接通过 Tacet 键盘听写回复、缩短句子或翻译消息。",
-  "iphoneTitle": "在键盘上直接听写。",
+  "iphoneTitle": "用语音写下你的下一条消息。",
   "iphoneSetup": "设置键盘",
   "iphoneOffline": "离线听写",
   "iphoneCloud": "编辑和翻译",
@@ -188,5 +188,10 @@
   "support11": "Ensemble是云处理，具有校正、翻译和语音编辑功能。 Solo 是设备上识别，无需这些；当您的 Ensemble 分钟用完时，它可以离线工作。在iPhone上，离线前请通过Wi-Fi准备好语言资源。中国需要一个额外的模型。印地语需要 iOS 26 或更高版本以及 Apple 的设备上语言资源。",
   "support12": "订阅和付款",
   "support13": "当 Apple 可供购买时，iPhone 订阅会显示在计划屏幕上。在您的 Apple 设置中取消。如果您已经付款，请选择在 Tacet 中恢复购买。删除帐户不会取消订阅。请联系 Apple 了解退款事宜，并联系我们了解您的计划的访问权限。",
-  "support14": "隐私政策和条款"
+  "support14": "隐私政策和条款",
+  "phoneCommand": "麦克风 →「简短、礼貌」",
+  "phoneBefore": "各位，我会晚到十分钟。我们能在15:10开始吗？谢谢！",
+  "phoneAfter": "不好意思，我会晚到10分钟。我们15:10开始可以吗？",
+  "phoneStory": "选中文字，点麦克风，说出修改要求。",
+  "phoneExample": "功能示例 · 真实 Tacet 键盘"
 }

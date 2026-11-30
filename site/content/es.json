@@ -51,7 +51,7 @@
   "source": "Código fuente",
   "releases": "Versiones",
   "iphoneLead": "Dicte una respuesta, acorte una oración o traduzca un mensaje, directamente desde el teclado Tacet.",
-  "iphoneTitle": "Dicta desde el teclado.",
+  "iphoneTitle": "Dicta tu próximo mensaje.",
   "iphoneSetup": "Configurar el teclado",
   "iphoneOffline": "Dictar sin conexión",
   "iphoneCloud": "Editar y traducir",
@@ -188,5 +188,10 @@
   "support11": "Ensemble es procesamiento en la nube con corrección, traducción y edición de voz. Solo es reconocimiento en el dispositivo sin ellos; Funciona sin conexión y cuando se agotan los minutos de tu Ensemble. En iPhone, prepare sus recursos lingüísticos a través de Wi-Fi antes de desconectarse. Los chinos necesitan un modelo adicional. El hindi requiere iOS 26 o posterior y los recursos de idioma del dispositivo Apple.",
   "support12": "Suscripciones y pagos",
   "support13": "Las suscripciones iPhone aparecen en la pantalla del plan cuando Apple las pone a la venta. Cancele en la configuración de su Apple. Si ya pagó, elija Restaurar compras en Tacet. Eliminar una cuenta no cancela una suscripción. Comuníquese con Apple sobre reembolsos y con nosotros sobre el acceso a su plan.",
-  "support14": "Política de privacidad y términos"
+  "support14": "Política de privacidad y términos",
+  "phoneCommand": "Micro → «Más breve y amable»",
+  "phoneBefore": "Hola, equipo. Llegaré diez minutos tarde. ¿Podemos empezar a las 15:10? ¡Gracias!",
+  "phoneAfter": "Disculpad, llegaré 10 minutos tarde. ¿Podemos empezar a las 15:10?",
+  "phoneStory": "Selecciona el texto. Toca el micro. Di qué cambiar.",
+  "phoneExample": "Ejemplo ilustrativo · Teclado Tacet real"
 }

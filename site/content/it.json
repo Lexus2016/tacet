@@ -51,7 +51,7 @@
   "source": "Codice sorgente",
   "releases": "Versioni",
   "iphoneLead": "Detta una risposta, accorcia una frase o traduci un messaggio, direttamente dalla tastiera Tacet.",
-  "iphoneTitle": "Detta dalla tastiera.",
+  "iphoneTitle": "Detta il tuo prossimo messaggio.",
   "iphoneSetup": "Configura la tastiera",
   "iphoneOffline": "Dettare offline",
   "iphoneCloud": "Modifica e traduci",
@@ -188,5 +188,10 @@
   "support11": "Ensemble è l'elaborazione cloud con correzione, traduzione e modifiche vocali. Solo è il riconoscimento sul dispositivo senza quelli; funziona offline e quando i tuoi minuti Ensemble finiscono. Su iPhone, prepara le tue risorse linguistiche tramite Wi-Fi prima di andare offline. I cinesi hanno bisogno di un modello aggiuntivo. L'hindi richiede iOS 26 o versione successiva e le risorse linguistiche integrate nel dispositivo Apple.",
   "support12": "Abbonamenti e pagamenti",
   "support13": "Gli abbonamenti iPhone vengono visualizzati nella schermata del piano quando Apple li rende disponibili per l'acquisto. Annulla nelle impostazioni Apple. Se hai già pagato, scegli Ripristina acquisti in Tacet. L'eliminazione di un account non annulla un abbonamento. Contatta Apple per i rimborsi e noi per l'accesso al tuo piano.",
-  "support14": "Informativa sulla privacy e termini"
+  "support14": "Informativa sulla privacy e termini",
+  "phoneCommand": "Microfono → «Più breve e cortese»",
+  "phoneBefore": "Ciao a tutti, arriverò con dieci minuti di ritardo. Possiamo iniziare alle 15:10? Grazie!",
+  "phoneAfter": "Scusate, sono in ritardo di 10 minuti. Possiamo iniziare alle 15:10?",
+  "phoneStory": "Seleziona il testo. Tocca il microfono. Di’ cosa cambiare.",
+  "phoneExample": "Esempio illustrativo · Tastiera Tacet reale"
 }

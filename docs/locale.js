@@ -37,6 +37,11 @@
     }
     document.addEventListener('click', event => { if (!picker.contains(event.target)) picker.open = false; });
     document.addEventListener('keydown', event => { if(event.key === 'Escape' && picker.open){ picker.open=false;picker.querySelector('summary').focus(); } });
+    const playFilm = document.querySelector('[data-play-film]');
+    if (playFilm) playFilm.addEventListener('click', () => {
+      const film = document.querySelector('#film video');
+      film.play().catch(() => film.focus());
+    });
     const theme = document.querySelector('.theme');
     theme.hidden = false;
     theme.addEventListener('click', () => { html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; save('tacet-theme', html.dataset.theme); });

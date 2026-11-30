@@ -51,7 +51,7 @@
   "source": "Kod źródłowy",
   "releases": "Wydania",
   "iphoneLead": "Podyktuj odpowiedź, skróć zdanie lub przetłumacz wiadomość bezpośrednio z klawiatury Tacet.",
-  "iphoneTitle": "Dyktuj z klawiatury.",
+  "iphoneTitle": "Podyktuj następną wiadomość.",
   "iphoneSetup": "Skonfiguruj klawiaturę",
   "iphoneOffline": "Dyktuj w trybie offline",
   "iphoneCloud": "Edytuj i tłumacz",
@@ -188,5 +188,10 @@
   "support11": "Ensemble to przetwarzanie w chmurze z korektą, tłumaczeniem i edycją głosową. Solo to rozpoznawanie na urządzeniu bez nich; działa w trybie offline i po wyczerpaniu się minut Ensemble. Na iPhone przygotuj swoje zasoby językowe przez Wi-Fi, zanim przejdziesz w tryb offline. Chińczycy potrzebują dodatkowego modelu. Hindi wymaga systemu iOS 26 lub nowszego oraz zasobów językowych Apple na urządzeniu.",
   "support12": "Subskrypcje i płatności",
   "support13": "Subskrypcje iPhone pojawiają się na ekranie planu, gdy Apple udostępnia je do zakupu. Anuluj w ustawieniach Apple. Jeśli już zapłaciłeś, wybierz Przywróć zakupy w Tacet. Usunięcie konta nie powoduje anulowania subskrypcji. Skontaktuj się z Apple w sprawie zwrotów pieniędzy i z nami w sprawie dostępu do Twojego planu.",
-  "support14": "Polityka prywatności i warunki"
+  "support14": "Polityka prywatności i warunki",
+  "phoneCommand": "Mikrofon → „Krócej i uprzejmiej”",
+  "phoneBefore": "Cześć, spóźnię się dziesięć minut. Czy możemy zacząć o 15:10? Dziękuję!",
+  "phoneAfter": "Przepraszam za 10 minut spóźnienia. Możemy zacząć o 15:10?",
+  "phoneStory": "Zaznacz tekst. Dotknij mikrofonu. Powiedz, co zmienić.",
+  "phoneExample": "Przykład ilustracyjny · Klawiatura Tacet"
 }

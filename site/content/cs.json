@@ -51,7 +51,7 @@
   "source": "Zdrojový kód",
   "releases": "Vydání",
   "iphoneLead": "Nadiktujte odpověď, zkraťte větu nebo přeložte zprávu přímo z klávesnice Tacet.",
-  "iphoneTitle": "Diktujte přímo z klávesnice.",
+  "iphoneTitle": "Nadiktujte další zprávu.",
   "iphoneSetup": "Nastavte klávesnici",
   "iphoneOffline": "Diktovat offline",
   "iphoneCloud": "Upravit a přeložit",
@@ -188,5 +188,10 @@
   "support11": "Ensemble je cloudové zpracování s opravami, překlady a hlasovými úpravami. Solo je rozpoznávání na zařízení bez těchto; funguje offline a když vám dojdou minuty Ensemble. Na iPhone si před přechodem do režimu offline připravte jazykové prostředky přes Wi-Fi. Číňané potřebují další model. Hindština vyžaduje iOS 26 nebo novější a jazykové prostředky Apple na zařízení.",
   "support12": "Předplatné a platby",
   "support13": "Předplatné iPhone se objeví na obrazovce plánu, když je Apple zpřístupní k nákupu. Zrušte v nastavení Apple. Pokud jste již zaplatili, zvolte Obnovit nákupy v Tacet. Smazáním účtu se nezruší předplatné. Kontaktujte Apple ohledně vrácení peněz a nás ohledně přístupu k vašemu plánu.",
-  "support14": "Zásady ochrany osobních údajů a podmínky"
+  "support14": "Zásady ochrany osobních údajů a podmínky",
+  "phoneCommand": "Mikrofon → „Kratší a zdvořilejší“",
+  "phoneBefore": "Ahoj, přijdu o deset minut později. Můžeme začít v 15:10? Děkuji!",
+  "phoneAfter": "Omlouvám se za 10 minut zpoždění. Můžeme začít v 15:10?",
+  "phoneStory": "Označte text. Klepněte na mikrofon. Řekněte, co změnit.",
+  "phoneExample": "Ilustrační příklad · Klávesnice Tacet"
 }

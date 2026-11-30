@@ -24,6 +24,7 @@ def page_html(lang, page, neutral=False):
         value = re.sub(r'\s+([.,。])', r'\1', data[key])
         return escape(value)
     assets = '' if neutral else '../'
+    asset_version = '?v=narrated85' if page == 'iphone' else ''
     def url(key):
         return (lang+'/' if neutral else './') + file_for(key)
     def link(key, label=None):
@@ -73,8 +74,12 @@ def page_html(lang, page, neutral=False):
 <section class="shell section faq">{''.join(f'<details><summary>{t(k)}</summary><p>{t(v)}</p></details>' for k,v in [('filesQuestion','filesAnswer'),('feeQuestion','feeAnswer')])}</section>'''
     elif page=='iphone':
         topics=[('iphoneCloud','iphoneCloudBody'),('iphoneOffline','iphoneOfflineBody'),('iphoneTyping','iphoneTypingBody')]
-        body=f'''<section class="dark phone-hero"><div class="shell phone-grid"><div class="intro"><p class="platform">Tacet / iOS</p><h1>{t('iphoneTitle')}</h1><p class="dek">{t('iphoneLead')}</p>{action(url('support')+'#iphone','iphoneSetup')}<details class="phone-movie"><summary>{t('watch')}</summary><video controls playsinline preload="none" aria-label="{t('iphonePreview')}" src="{assets}media/iphone-{lang}.mp4"></video></details></div><figure class="phone"><img src="{assets}media/keyboard-{lang}.webp" width="460" height="999" alt="{t('deviceLabel')}" fetchpriority="high"></figure></div></section>
-<section class="shell section"><div class="columns">{''.join(f'<article><h2>{t(h)}</h2><p>{t(b)}</p></article>' for h,b in topics)}</div></section>'''
+        media = f'{assets}media/iphone-narrated-{lang}'
+        body=f'''<section class="dark phone-hero"><div class="shell film-grid"><div class="intro"><p class="platform">Tacet / iPhone</p><h1>{t('iphoneTitle')}</h1><p class="dek">{t('iphoneLead')}</p><div class="film-actions"><a class="action" href="#film" data-play-film><span aria-hidden="true">▶</span> {t('watch')}</a><a href="#setup">{t('iphoneSetup')}</a></div></div>
+<figure class="film" id="film"><video controls playsinline preload="none" poster="{media}.webp" aria-label="{t('iphonePreview')}" src="{media}.mp4"><track kind="captions" srclang="{lang}" label="{LOCALES[lang]}" src="{media}.vtt"></video></figure></div></section>
+<section class="shell section split phone-story"><div><p class="platform">{t('sampleRewrite')}</p><h2>{t('phoneStory')}</h2><p class="deck">{t('phoneExample')}</p></div><dl class="message-example"><dt>{t('selectedText')}</dt><dd>{t('phoneBefore')}</dd><dt>{t('said')}</dt><dd>{t('phoneCommand')}</dd><dt class="example-result">{t('result')}</dt><dd>{t('phoneAfter')}</dd></dl></section>
+<section class="band"><div class="shell section"><div class="columns">{''.join(f'<article><h2>{t(h)}</h2><p>{t(b)}</p></article>' for h,b in topics)}</div></div></section>
+<section id="setup" class="shell section split setup"><h2>{t('support2')}</h2><div><p>{t('support3')}</p>{action(url('support')+'#iphone','support')}</div></section>'''
     elif page=='billing':
         body=f'''<div class="shell service-wrap"><section class="service"><div><p class="platform">Tacet / Mac</p><h1>{t('billingTitle')}</h1><p class="deck">{t('billingBody')}</p>{action(url('support'),'contact')}</div><img src="{assets}media/command-key.webp" alt="" width="720" height="480"></section></div>'''
     else:
@@ -118,7 +123,7 @@ def page_html(lang, page, neutral=False):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js"></script><link rel="stylesheet" href="{assets}site.css"></head>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js{asset_version}"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"></head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{nav}<main id="main">{body}</main>{footer}</body></html>
 '''
 

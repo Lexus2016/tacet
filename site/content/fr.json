@@ -51,7 +51,7 @@
   "source": "Code source",
   "releases": "Versions",
   "iphoneLead": "Dictez une réponse, raccourcissez une phrase ou traduisez un message, directement depuis le clavier Tacet.",
-  "iphoneTitle": "Dictez depuis votre clavier.",
+  "iphoneTitle": "Dictez votre prochain message.",
   "iphoneSetup": "Configurer le clavier",
   "iphoneOffline": "Dicter hors ligne",
   "iphoneCloud": "Modifier et traduire",
@@ -188,5 +188,10 @@
   "support11": "Ensemble est un traitement cloud avec correction, traduction et édition vocale. Solo est une reconnaissance sur l'appareil sans ceux-ci ; cela fonctionne hors ligne et lorsque vos minutes Ensemble sont épuisées. Sur iPhone, préparez vos ressources linguistiques via Wi-Fi avant de vous déconnecter. Les Chinois ont besoin d'un modèle supplémentaire. L'hindi nécessite iOS 26 ou version ultérieure et les ressources linguistiques de l'appareil Apple.",
   "support12": "Abonnements et paiements",
   "support13": "Les abonnements iPhone apparaissent sur l'écran du forfait lorsque Apple les rend disponibles à l'achat. Annulez dans vos paramètres Apple. Si vous avez déjà payé, choisissez Restaurer les achats dans Tacet. La suppression d'un compte n'annule pas un abonnement. Contactez Apple pour les remboursements et nous pour l'accès à votre forfait.",
-  "support14": "Politique de confidentialité et conditions"
+  "support14": "Politique de confidentialité et conditions",
+  "phoneCommand": "Micro → « Plus court et poli »",
+  "phoneBefore": "Bonjour à tous, j’aurai dix minutes de retard. Pouvons-nous commencer à 15 h 10 ? Merci !",
+  "phoneAfter": "Désolé pour les 10 minutes de retard. Pouvons-nous commencer à 15 h 10 ?",
+  "phoneStory": "Sélectionnez le texte. Touchez le micro. Dictez la modification.",
+  "phoneExample": "Exemple illustratif · Clavier Tacet réel"
 }
