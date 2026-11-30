@@ -1,111 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy — Tacet</title>
-<meta name="description" content="What data Tacet processes, who receives it, how long it is kept and how to delete your account.">
-<link rel="canonical" href="https://lexus2016.github.io/tacet/privacy.html">
-<link rel="icon" href="media/app-icon.png" type="image/png">
-<style>
-@font-face{font-family:Literata;font-style:normal;font-weight:400;font-display:swap;src:url("fonts/literata-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:Literata;font-style:normal;font-weight:600;font-display:swap;src:url("fonts/literata-latin-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{--paper:#fff4e8;--ink:#1c140e;--muted:#5c4d3e;--rule:#1c140e;--lemon:#ffe14a;--surface:#fff}
-@media (prefers-color-scheme:dark){:root{--paper:#1b1510;--ink:#fff1de;--muted:#cdb99f;--rule:#fff1de;--surface:#241c16}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Literata,"Iowan Old Style",Palatino,serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:3px}
-header{border-bottom:2px solid var(--rule)}
-.wrap{width:min(780px,calc(100% - 32px));margin-inline:auto}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;min-height:68px;padding:8px 0}
-.brand{font-weight:600;font-size:20px;text-decoration:none;margin-right:auto}
-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-left:14px}
-main{padding:28px 0 60px}
-h1{font-size:34px;line-height:1.15;margin:.2em 0 .1em}
-h2{font-size:23px;line-height:1.25;margin:1.7em 0 .4em}
-p,li{margin:.5em 0}
-ul{padding-left:1.2em}
-.meta{color:var(--muted);font-size:16px}
-nav a:focus-visible,a:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
-table{width:100%;border-collapse:collapse;margin:.8em 0;font-size:16px}
-th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:8px 8px 8px 0}
-footer{border-top:2px solid var(--rule);padding:20px 0 40px;color:var(--muted);font-size:16px}
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="./">Tacet</a>
-    <nav aria-label="Tacet">
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="support.html">Support</a>
-    </nav>
-  </div>
-</header>
-<main class="wrap">
-    <h1>Privacy policy</h1>
-    <p class="meta">Updated 29 November 2026</p>
-
-    <p>Tacet is an app for dictating and editing text by voice on Mac and iPhone. This page explains what data we process, why, who receives it and how you can control it.</p>
-    <h2>1. Who is responsible for your data</h2>
-    <p>Ievgenii Muran, an individual in Ukraine. Questions about data and privacy: <a href="mailto:support@murable.ai">support@murable.ai</a>.</p>
-
-    <h2>2. What we process</h2>
-    <ul>
-      <li><strong>Account.</strong> Your email address (for the sign-in code), registration and last sign-in dates, your plan, payment dates and amounts, Apple subscription product, subscription status and transaction identifiers to verify purchases and restore access.</li>
-      <li><strong>Devices.</strong> A random device identifier, its name, its platform (Mac or iPhone) and the sign-in time. On iPhone the identifier is kept in the Keychain; on Mac it is derived from a hardware identifier, and we never receive that identifier itself.</li>
-      <li><strong>Usage.</strong> Seconds of dictation and processed tokens per day, platform and model, to apply limits and your plan. A one-time free allowance is counted for the account and for the device.</li>
-      <li><strong>Voice and text in the cloud.</strong> When you use the cloud features (Tacet Ensemble), your dictation audio reaches our server and, for correction, translation or voice edits, so does text, including the selected passage. Our server does not store audio or text: they stay in memory only while they are processed. For the providers that receive them next, see section 4.</li>
-      <li><strong>Server logs.</strong> IP address, time, request path and response code, access logs are kept up to 14 days for security and troubleshooting. The gateway’s service log holds no email addresses: for sign-in emails it records only the domain and the delivery result.</li>
-    </ul>
-    <p><strong>What stays on your device.</strong> Dictation history on Mac (text and recordings), settings and the Tacet Solo model are stored locally and never reach us. Normal typing on the iPhone keyboard, word suggestions and typo correction run on the device. The keyboard asks for “Allow Full Access” only for voice features; typing works without it.</p>
-
-    <h2>3. Tacet Solo stays on the device</h2>
-    <p>Recognition with Tacet Solo runs on your device and no audio is sent anywhere. For some languages (for example Hindi) the system’s built-in on-device recognition from Apple is used. Solo has no correction, translation or voice edits.</p>
-
-    <h2>4. Who receives data</h2>
-    <p>For the cloud features we use third-party providers acting as our processors:</p>
-    <table>
-      <tr><th>Provider</th><th>Purpose</th></tr>
-      <tr><td>OpenRouter</td><td>Routing requests to models</td></tr>
-      <tr><td>Groq</td><td>Speech recognition (Whisper) and text processing, directly and through OpenRouter</td></tr>
-      <tr><td>Together</td><td>Fallback speech recognition</td></tr>
-      <tr><td>Amazon Web Services (Bedrock)</td><td>Text processing</td></tr>
-      <tr><td>Cerebras</td><td>Text processing</td></tr>
-      <tr><td>Ollama (Ollama Cloud)</td><td>Text processing</td></tr>
-      <tr><td>Amazon Web Services (SES)</td><td>Sending sign-in code emails</td></tr>
-      <tr><td>GitHub</td><td>Delivering Mac updates and hosting this site</td></tr>
-    </table>
-    <p>Apple (App Store) processes subscriptions purchased on iPhone; we never see your card details. The subscription is linked to your Tacet account and also applies on Mac.</p>
-    <p>Requests go to providers in an order we configure; some go directly rather than through OpenRouter. Our OpenRouter account uses zero data retention (a request is carried out only on endpoints that do not retain data) and has training on requests turned off. Under Groq’s terms the content of requests is not retained by default, but inputs and outputs may be logged temporarily for up to 30 days to troubleshoot failures or investigate abuse unless zero data retention is enabled. Ollama Cloud states that it processes requests transiently and does not train on them. We therefore cannot promise that no provider keeps a request anywhere beyond what is stated above; each provider’s own terms also apply. We do not sell data and show no ads.</p>
-
-    <h2>5. Consent to cloud processing</h2>
-    <p>The cloud features require sending audio and text to the providers listed above. By using them you agree to this. You can decline by using Tacet Solo only, or by not using voice features at all.</p>
-
-    <h2>6. Retention and deletion</h2>
-    <ul>
-      <li>Account data is kept while the account exists.</li>
-      <li><strong>Deleting your account:</strong> in the app, where it says “Signed in to Tacet” (next to the “Sign out” button), choose “Delete account…”, or write to <a href="mailto:support@murable.ai">support@murable.ai</a>. The account, plan, usage and device list are deleted and every device is signed out.</li>
-      <li>What remains: payment and subscription records (amounts, dates, references and status) for accounting and to prevent reuse of a purchase; anonymous device records, so that deleting an account does not grant a new free allowance; a log of administrative actions without free text.</li>
-      <li>Server access logs: up to 14 days.</li>
-    </ul>
-
-    <h2>7. Your rights</h2>
-    <p>You can ask for access to your data and for its correction, deletion or portability, object to processing or withdraw consent. Write to <a href="mailto:support@murable.ai">support@murable.ai</a> and we will answer within 30 days. You may also complain to the data protection authority in your country.</p>
-
-    <h2>8. Children</h2>
-    <p>Tacet is not intended for children under 13 and we do not knowingly collect their data.</p>
-
-    <h2>9. Security</h2>
-    <p>Traffic to our server uses HTTPS, device credentials are kept in the Keychain and access to the administrative console is restricted.</p>
-
-    <h2>10. Changes</h2>
-    <p>If we change this page, the new date appears at the top, and we will tell you about material changes in the app.</p>
-
-</main>
-<footer>
-  <div class="wrap">Tacet · <a href="mailto:support@murable.ai">support@murable.ai</a> · <a href="https://github.com/Lexus2016/tacet/blob/lite/LICENSE">GPL-3.0</a></div>
-</footer>
-</body>
-</html>
+<html lang="en" data-page="privacy" data-entry="auto"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy · Tacet</title>
+<meta name="description" content="Tacet is an app for dictating and editing text by voice on Mac and iPhone. This page explains what data we process, why, who receives it and how you can control it."><link rel="canonical" href="https://lexus2016.github.io/tacet/en/privacy.html">
+<link rel="alternate" hreflang="en" href="https://lexus2016.github.io/tacet/en/privacy.html">
+<link rel="alternate" hreflang="uk" href="https://lexus2016.github.io/tacet/uk/privacy.html">
+<link rel="alternate" hreflang="de" href="https://lexus2016.github.io/tacet/de/privacy.html">
+<link rel="alternate" hreflang="es" href="https://lexus2016.github.io/tacet/es/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://lexus2016.github.io/tacet/fr/privacy.html">
+<link rel="alternate" hreflang="it" href="https://lexus2016.github.io/tacet/it/privacy.html">
+<link rel="alternate" hreflang="pl" href="https://lexus2016.github.io/tacet/pl/privacy.html">
+<link rel="alternate" hreflang="pt" href="https://lexus2016.github.io/tacet/pt/privacy.html">
+<link rel="alternate" hreflang="ru" href="https://lexus2016.github.io/tacet/ru/privacy.html">
+<link rel="alternate" hreflang="cs" href="https://lexus2016.github.io/tacet/cs/privacy.html">
+<link rel="alternate" hreflang="hi" href="https://lexus2016.github.io/tacet/hi/privacy.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://lexus2016.github.io/tacet/zh-Hans/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://lexus2016.github.io/tacet/privacy.html">
+<meta property="og:title" content="Privacy policy · Tacet"><meta property="og:description" content="Tacet is an app for dictating and editing text by voice on Mac and iPhone. This page explains what data we process, why, who receives it and how you can control it."><meta property="og:type" content="website"><meta property="og:url" content="https://lexus2016.github.io/tacet/en/privacy.html"><meta property="og:image" content="https://lexus2016.github.io/tacet/media/command-key.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy policy", "inLanguage": "en", "url": "https://lexus2016.github.io/tacet/en/privacy.html"}</script><link rel="icon" href="media/app-icon.png"><script src="locale.js"></script><link rel="stylesheet" href="site.css"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell nav"><a class="brand" href="en/" aria-label="Tacet"><img src="media/app-icon.png" alt="" width="32" height="32">Tacet</a><nav aria-label="Page navigation"><a href="en/">Mac</a><a href="en/iphone.html">iPhone</a><a href="en/support.html">Support</a></nav><div class="prefs"><button type="button" class="theme" aria-label="Change appearance" title="Change appearance" hidden>◐</button><details class="lang"><summary aria-label="Language · English">English <span aria-hidden="true">⌄</span></summary><div><a data-choice="en" href="en/privacy.html" lang="en" hreflang="en" aria-current="true">English</a><a data-choice="uk" href="uk/privacy.html" lang="uk" hreflang="uk">Українська</a><a data-choice="de" href="de/privacy.html" lang="de" hreflang="de">Deutsch</a><a data-choice="es" href="es/privacy.html" lang="es" hreflang="es">Español</a><a data-choice="fr" href="fr/privacy.html" lang="fr" hreflang="fr">Français</a><a data-choice="it" href="it/privacy.html" lang="it" hreflang="it">Italiano</a><a data-choice="pl" href="pl/privacy.html" lang="pl" hreflang="pl">Polski</a><a data-choice="pt" href="pt/privacy.html" lang="pt" hreflang="pt">Português</a><a data-choice="ru" href="ru/privacy.html" lang="ru" hreflang="ru">Русский</a><a data-choice="cs" href="cs/privacy.html" lang="cs" hreflang="cs">Čeština</a><a data-choice="hi" href="hi/privacy.html" lang="hi" hreflang="hi">हिन्दी</a><a data-choice="zh-Hans" href="zh-Hans/privacy.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></div></details></div></div></header><main id="main"><section class="paper-title"><div class="shell"><p class="platform">Tacet</p><h1>Privacy policy</h1><p class="date">Updated 29 November 2026</p></div></section>
+<div class="shell article-grid"><aside><details open><summary>On this page</summary><nav><a href="#s1">1. Who is responsible for your data</a><a href="#s2">2. What we process</a><a href="#s3">3. Tacet Solo stays on the device</a><a href="#s4">4. Who receives data</a><a href="#s5">5. Consent to cloud processing</a><a href="#s6">6. Retention and deletion</a><a href="#s7">7. Your rights</a><a href="#s8">8. Children</a><a href="#s9">9. Security</a><a href="#s10">10. Changes</a></nav></details></aside><article class="prose"><div class="opening"><p>Tacet is an app for dictating and editing text by voice on Mac and iPhone. This page explains what data we process, why, who receives it and how you can control it.</p></div><section id="s1"><h2>1. Who is responsible for your data</h2><p>Ievgenii Muran, an individual in Ukraine. Questions about data and privacy: <a href="mailto:support@murable.ai">support@murable.ai</a>.</p></section><section id="s2"><h2>2. What we process</h2><ul><li>Account. Your email address (for the sign-in code), registration and last sign-in dates, your plan, payment dates and amounts, Apple subscription product, subscription status and transaction identifiers to verify purchases and restore access.</li><li>Devices. A random device identifier, its name, its platform (Mac or iPhone) and the sign-in time. On iPhone the identifier is kept in the Keychain; on Mac it is derived from a hardware identifier, and we never receive that identifier itself.</li><li>Usage. Seconds of dictation and processed tokens per day, platform and model, to apply limits and your plan. A one-time free allowance is counted for the account and for the device.</li><li>Voice and text in the cloud. When you use the cloud features (Tacet Ensemble), your dictation audio reaches our server and, for correction, translation or voice edits, so does text, including the selected passage. Our server does not store audio or text: they stay in memory only while they are processed. For the providers that receive them next, see section 4.</li><li>Server logs. IP address, time, request path and response code, access logs are kept up to 14 days for security and troubleshooting. The gateway’s service log holds no email addresses: for sign-in emails it records only the domain and the delivery result.</li></ul><p>What stays on your device. Dictation history on Mac (text and recordings), settings and the Tacet Solo model are stored locally and never reach us. Normal typing on the iPhone keyboard, word suggestions and typo correction run on the device. The keyboard asks for “Allow Full Access” only for voice features; typing works without it.</p></section><section id="s3"><h2>3. Tacet Solo stays on the device</h2><p>Recognition with Tacet Solo runs on your device and no audio is sent anywhere. For some languages (for example Hindi) the system’s built-in on-device recognition from Apple is used. Solo has no correction, translation or voice edits.</p></section><section id="s4"><h2>4. Who receives data</h2><p>For the cloud features we use third-party providers acting as our processors:</p><table><tr><th>Provider</th><th>Purpose</th></tr><tr><td>OpenRouter</td><td>Routing requests to models</td></tr><tr><td>Groq</td><td>Speech recognition (Whisper) and text processing, directly and through OpenRouter</td></tr><tr><td>Together</td><td>Fallback speech recognition</td></tr><tr><td>Amazon Web Services (Bedrock)</td><td>Text processing</td></tr><tr><td>Cerebras</td><td>Text processing</td></tr><tr><td>Ollama (Ollama Cloud)</td><td>Text processing</td></tr><tr><td>Amazon Web Services (SES)</td><td>Sending sign-in code emails</td></tr><tr><td>GitHub</td><td>Delivering Mac updates and hosting this site</td></tr></table><p>For Mac subscriptions, Stripe processes checkout and the billing portal. Tacet shares an internal account reference and the selected subscription with Stripe and stores billing identifiers, the subscription status and payment records. Card details are entered on Stripe’s hosted page.</p><p>Apple (App Store) processes subscriptions purchased on iPhone; we never see your card details. The subscription is linked to your Tacet account and also applies on Mac.</p><p>Requests go to providers in an order we configure; some go directly rather than through OpenRouter. Our OpenRouter account uses zero data retention (a request is carried out only on endpoints that do not retain data) and has training on requests turned off. Under Groq’s terms the content of requests is not retained by default, but inputs and outputs may be logged temporarily for up to 30 days to troubleshoot failures or investigate abuse unless zero data retention is enabled. Ollama Cloud states that it processes requests transiently and does not train on them. We therefore cannot promise that no provider keeps a request anywhere beyond what is stated above; each provider’s own terms also apply. We do not sell data and show no ads.</p></section><section id="s5"><h2>5. Consent to cloud processing</h2><p>The cloud features require sending audio and text to the providers listed above. By using them you agree to this. You can decline by using Tacet Solo only, or by not using voice features at all.</p></section><section id="s6"><h2>6. Retention and deletion</h2><ul><li>Account data is kept while the account exists.</li><li>Deleting your account: in the app, where it says “Signed in to Tacet” (next to the “Sign out” button), choose “Delete account…”, or write to <a href="mailto:support@murable.ai">support@murable.ai</a>. The account, plan, usage and device list are deleted and every device is signed out.</li><li>What remains: payment and subscription records (amounts, dates, references and status) for accounting and to prevent reuse of a purchase; anonymous device records, so that deleting an account does not grant a new free allowance; a log of administrative actions without free text.</li><li>Server access logs: up to 14 days.</li></ul></section><section id="s7"><h2>7. Your rights</h2><p>You can ask for access to your data and for its correction, deletion or portability, object to processing or withdraw consent. Write to <a href="mailto:support@murable.ai">support@murable.ai</a> and we will answer within 30 days. You may also complain to the data protection authority in your country.</p></section><section id="s8"><h2>8. Children</h2><p>Tacet is not intended for children under 13 and we do not knowingly collect their data.</p></section><section id="s9"><h2>9. Security</h2><p>Traffic to our server uses HTTPS, device credentials are kept in the Keychain and access to the administrative console is restricted.</p></section><section id="s10"><h2>10. Changes</h2><p>If we change this page, the new date appears at the top, and we will tell you about material changes in the app.</p></section></article></div></main><footer><div class="shell foot"><a class="brand" href="en/" aria-label="Tacet"><img src="media/app-icon.png" alt="" width="32" height="32">Tacet</a><nav><a href="en/iphone.html">Voice typing for iPhone</a><a href="en/support.html">Support</a><a href="en/billing.html">Subscription</a><a href="en/privacy.html" aria-current="page">Privacy policy</a><a href="en/terms.html">Terms of use</a><a href="https://github.com/Lexus2016/tacet">Source code</a></nav></div></footer></body></html>
