@@ -8,6 +8,7 @@ from itertools import groupby
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 SITE = 'https://lexus2016.github.io/tacet/'
+APP_STORE = 'https://apps.apple.com/app/id6839115501'
 MAC_VERSION = '2.0.1'
 RELEASE = 'https://github.com/Lexus2016/tacet/releases/latest'
 LOCALES = {'en':'English','uk':'Українська','de':'Deutsch','es':'Español','fr':'Français','it':'Italiano','pl':'Polski','pt':'Português','ru':'Русский','cs':'Čeština','hi':'हिन्दी','zh-Hans':'简体中文'}
@@ -41,7 +42,7 @@ def page_html(lang, page, neutral=False):
     current_phone = ' aria-current="page"' if page == 'iphone' else ''
     brand = f'<a class="brand" href="{home}" aria-label="Tacet"><img src="{assets}media/app-icon.png" alt="" width="32" height="32">Tacet</a>'
     nav = f'<header class="top"><div class="shell nav">{brand}<nav aria-label="{t("sectionNav")}"><a href="{home}"{current_mac}>Mac</a><a href="{url("iphone")}"{current_phone}>iPhone</a>{link("support")}</nav><div class="prefs"><button type="button" class="theme" aria-label="{t("theme")}" title="{t("theme")}" hidden>◐</button><details class="lang"><summary aria-label="{t("language")} · {LOCALES[lang]}">{LOCALES[lang]} <span aria-hidden="true">⌄</span></summary><div>{lang_links}</div></details></div></div></header>'
-    footer = f'<footer><div class="shell foot">{brand}<nav>{link("iphone","phoneTitle")}{link("support")}{link("billing")}{link("privacy")}{link("terms")}<a href="https://github.com/Lexus2016/tacet">{t("source")}</a></nav></div></footer>'
+    footer = f'<footer><div class="shell foot">{brand}<nav>{link("iphone","phoneTitle")}<a href="{APP_STORE}">iPhone · App Store</a>{link("support")}{link("billing")}{link("privacy")}{link("terms")}<a href="https://github.com/Lexus2016/tacet">{t("source")}</a></nav></div></footer>'
 
     offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page in ('index','iphone') else ''
     if page=='index':
@@ -87,7 +88,7 @@ def page_html(lang, page, neutral=False):
         initial_lang, initial_label = choices[0]
         initial_result = json.loads((ROOT/'site/content'/f'{initial_lang}.json').read_text())['arrival']
         media = f'{assets}media/iphone-narrated-{lang}'
-        body=f'''<section class="dark phone-hero"><div class="shell film-grid"><div class="intro"><p class="platform">Tacet / iPhone</p><h1>{t('iphoneTitle')}</h1><p class="dek">{t('iphoneLead')}</p>{offer}<div class="film-actions"><a class="action" href="#film" data-play-film><span aria-hidden="true">▶</span> {t('watch')}</a><a href="#setup">{t('alreadyInstalled')}</a></div></div>
+        body=f'''<section class="dark phone-hero"><div class="shell film-grid"><div class="intro"><p class="platform">Tacet / iPhone</p><h1>{t('iphoneTitle')}</h1><p class="dek">{t('iphoneLead')}</p>{offer}<div class="film-actions">{action(APP_STORE,"appStoreDownload")}<a href="#film" data-play-film><span aria-hidden="true">▶</span> {t('watch')}</a><a href="#setup">{t('alreadyInstalled')}</a></div></div>
 <figure class="film" id="film"><video controls playsinline preload="none" poster="{media}.webp" aria-label="{t('iphonePreview')}" src="{media}.mp4"><track kind="captions" srclang="{lang}" label="{LOCALES[lang]}" src="{media}.vtt"></video></figure></div></section>
 <section id="keyboard-translation" class="shell section split phone-story"><div><h2>{t('layoutTitle')}</h2><p class="deck">{t('layoutSteps')}</p></div><div class="layout-sample"><dl class="message-example"><dt>{t('said')}</dt><dd>{t('arrival')}</dd><dt><label for="layout-choice">{t('layoutChoice')}</label></dt><dd><span data-layout-static>{t(initial_label)}</span><select id="layout-choice" hidden>{''.join(options)}</select></dd><dt class="example-result">{t('inserted')}</dt><dd aria-live="polite"><span data-layout-result lang="{initial_lang}">{escape(initial_result)}</span></dd></dl></div></section>
 <section class="shell section split phone-story"><div><p class="platform">{t('sampleRewrite')}</p><h2>{t('phoneStory')}</h2><p class="deck">{t('phoneExample')}</p></div><dl class="message-example"><dt>{t('selectedText')}</dt><dd>{t('phoneBefore')}</dd><dt>{t('said')}</dt><dd>{t('phoneCommand')}</dd><dt class="example-result">{t('result')}</dt><dd>{t('phoneAfter')}</dd></dl></section>
@@ -128,6 +129,8 @@ def page_html(lang, page, neutral=False):
     schema = {'@context':'https://schema.org','@type':'WebPage','name':data[TITLES[page]],'inLanguage':lang,'url':SITE+lang+'/'+file_for(page)}
     if page in ('index','iphone'):
         schema['mainEntity'] = {'@type':'SoftwareApplication','name':'Tacet','operatingSystem':'macOS' if page=='index' else 'iOS','applicationCategory':'ProductivityApplication','description':data[DESCRIPTIONS[page]]}
+    if page == 'iphone':
+        schema['mainEntity']['downloadUrl'] = APP_STORE
     metadata = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     return f'''<!doctype html>
 <html lang="{lang}" data-page="{page}" data-entry="{'auto' if neutral else 'localized'}"><head>
