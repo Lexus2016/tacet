@@ -1,4 +1,3 @@
-// Resolve neutral entry points only. / Визначаємо мову лише на нейтральних адресах.
 (() => {
   const html = document.documentElement;
   const locales = ['en','uk','de','es','fr','it','pl','pt','ru','cs','hi','zh-Hans'];
@@ -12,15 +11,22 @@
   const address = new URL(location.href);
   const requested = match(address.searchParams.get('lang'));
   const legacy = /^#(uk|en)$/.test(address.hash) && html.dataset.entry === 'auto' ? address.hash.slice(1) : null;
-  if (html.dataset.entry === 'auto' || requested) {
-    const locale = requested || legacy || match(pref('tacet-language')) ||
-      [...(navigator.languages || []), navigator.language].map(match).find(Boolean) || 'en';
+  const browserLocale = [...(navigator.languages || []), navigator.language].map(match).find(Boolean) || 'en';
+  const choiceKey = 'tacet-site-language-v2';
+  const [savedBrowser, savedChoice] = (pref(choiceKey) || '').split(':');
+  if (savedBrowser && savedBrowser !== browserLocale) save(choiceKey, '');
+  const explicit = requested || legacy;
+  if (explicit) save(choiceKey, browserLocale + ':' + explicit);
+  const locale = explicit || (savedBrowser === browserLocale && match(savedChoice)) || browserLocale;
+  const neutral = html.dataset.entry === 'auto';
+  const needsLanguageParam = explicit && pref(choiceKey) !== browserLocale + ':' + explicit;
+  if (neutral || html.lang !== locale || (requested && !needsLanguageParam) || legacy) {
     const page = html.dataset.page === 'index' ? '' : html.dataset.page + '.html';
-    const target = new URL((html.dataset.entry === 'auto' ? './' : '../') + locale + '/' + page, address);
+    const target = new URL((neutral ? './' : '../') + locale + '/' + page, address);
     target.search = address.search;
-    target.searchParams.delete('lang');
+    if (needsLanguageParam) target.searchParams.set('lang', locale);
+    else target.searchParams.delete('lang');
     target.hash = legacy ? '' : address.hash;
-    if (requested || legacy) save('tacet-language', locale);
     if (target.href !== location.href) { location.replace(target); return; }
   }
   if (['light','dark'].includes(pref('tacet-theme'))) html.dataset.theme = pref('tacet-theme');
@@ -31,9 +37,18 @@
     for (const link of picker.querySelectorAll('[data-choice]')) {
       const target = new URL(link.href);
       target.search = address.search;
+      target.searchParams.set('lang', link.dataset.choice);
       target.hash = address.hash;
       link.href = target;
-      link.addEventListener('click', () => save('tacet-language', link.dataset.choice));
+    }
+    if (needsLanguageParam) {
+      for (const link of document.querySelectorAll('a[href]:not([data-choice])')) {
+        const url = new URL(link.href);
+        if (url.origin === address.origin && url.pathname.startsWith(new URL('./', address).pathname)) {
+          url.searchParams.set('lang', locale);
+          link.href = url;
+        }
+      }
     }
     document.addEventListener('click', event => { if (!picker.contains(event.target)) picker.open = false; });
     document.addEventListener('keydown', event => { if(event.key === 'Escape' && picker.open){ picker.open=false;picker.querySelector('summary').focus(); } });

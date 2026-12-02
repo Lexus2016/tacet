@@ -139,7 +139,7 @@ def page_html(lang, page, neutral=False):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js{asset_version}"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"></head>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=browser2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"></head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{nav}<main id="main">{body}</main>{footer}</body></html>
 '''
 
