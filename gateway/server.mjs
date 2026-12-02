@@ -1,3 +1,4 @@
+import { upgradeCleanup } from './cleanup-prompt.mjs';
 import { openAppleBilling } from './apple-billing.mjs';
 import { timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -117,6 +118,7 @@ async function textInput(req, expanded) {
     messages: value.messages.map(({ role, content }) => ({ role, content })),
     max_tokens: maxTokens,
   };
+  if (!expanded) upgradeCleanup(input.messages);
   if (typeof value.temperature === 'number' && value.temperature >= 0 && value.temperature <= 2) {
     input.temperature = value.temperature;
   }
