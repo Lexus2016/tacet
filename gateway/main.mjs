@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
+import { stripeSettings } from './stripe-billing.mjs';
 import { appleServices } from './apple-billing.mjs';
 import { createGateway } from './server.mjs';
+import { metaSettings } from './measurement.mjs';
 
 try {
   process.loadEnvFile(fileURLToPath(new URL('./.env', import.meta.url)));
@@ -87,6 +89,8 @@ const gateway = createGateway({
   registryPath: registryPath ? resolve(registryPath) : undefined,
   usagePath: usagePath ? resolve(usagePath) : undefined,
   emailLogin,
+  measurementSettings: metaSettings(process.env),
+  stripeSettings: stripeSettings(process.env),
   appleServices: appleServices({ keyPath: process.env.TACET_APPLE_KEY_PATH, keyId: process.env.TACET_APPLE_KEY_ID, issuerId: process.env.TACET_APPLE_ISSUER_ID }),
   pilotAccounts: process.env.TACET_GATEWAY_PILOT_ACCOUNTS?.split(',').map(value => value.trim()).filter(Boolean),
   apiKey, groqKey, ollamaKey, localAdmin,

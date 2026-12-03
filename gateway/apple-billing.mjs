@@ -2,7 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { AppStoreServerAPIClient, SignedDataVerifier, Environment } from '@apple/app-store-server-library';
-import { plans } from './account-plans.mjs';
+import { paidEntitlements } from './paid-entitlements.mjs';
+export { allowancePeriod as appleAllowancePeriod } from './paid-entitlements.mjs';
 import { GatewayError } from './routing.mjs';
 
 export const appleProducts = Object.freeze({
@@ -40,43 +41,21 @@ export function appleServices({ keyPath, keyId, issuerId }) {
   }]));
 }
 
-// Annual purchases still grant a monthly allowance, anchored to the purchase day (clamped in February).
-// Річні покупки теж надають місячний пакет від дня покупки (з урахуванням короткого лютого).
-export function appleAllowancePeriod(purchased, expires, now) {
-  const anchor = new Date(purchased);
-  const date = new Date(now);
-  const at = offset => {
-    const year = anchor.getUTCFullYear(), month = anchor.getUTCMonth() + offset;
-    const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-    return Date.UTC(year, month, Math.min(anchor.getUTCDate(), last), anchor.getUTCHours(), anchor.getUTCMinutes(), anchor.getUTCSeconds(), anchor.getUTCMilliseconds());
-  };
-  let offset = Math.max(0, (date.getUTCFullYear() - anchor.getUTCFullYear()) * 12 + date.getUTCMonth() - anchor.getUTCMonth());
-  if (at(offset) > now) offset = Math.max(0, offset - 1);
-  return { start: at(offset), end: Math.min(expires, at(offset + 1)) };
-}
-
 export function openAppleBilling({ path, services, now = Date.now }) {
   if (!services) return undefined;
   const db = new DatabaseSync(path);
   db.exec(`PRAGMA busy_timeout = 3000;
     CREATE TABLE IF NOT EXISTS apple_accounts (account TEXT PRIMARY KEY, token TEXT NOT NULL UNIQUE) STRICT;
-    CREATE TABLE IF NOT EXISTS apple_subscriptions (
-      environment TEXT NOT NULL, original TEXT NOT NULL, account TEXT NOT NULL, product TEXT NOT NULL,
-      purchased INTEGER NOT NULL, expires INTEGER NOT NULL, active INTEGER NOT NULL, checked INTEGER NOT NULL,
-      PRIMARY KEY (environment, original)) STRICT;
     CREATE TABLE IF NOT EXISTS apple_transactions (
       environment TEXT NOT NULL, id TEXT NOT NULL, original TEXT NOT NULL, account TEXT NOT NULL,
       PRIMARY KEY (environment, id)) STRICT;
-    CREATE TABLE IF NOT EXISTS apple_first_payment (
-      account TEXT PRIMARY KEY, period TEXT NOT NULL, bonus INTEGER NOT NULL) STRICT;
   `);
   const readToken = db.prepare('SELECT token FROM apple_accounts WHERE account = ?');
   const readOwner = db.prepare('SELECT account FROM apple_accounts WHERE token = ?');
   const accountExists = db.prepare('SELECT 1 FROM login_accounts WHERE id = ?');
-  const subscriptions = db.prepare('SELECT * FROM apple_subscriptions WHERE account = ?');
+  const { apply, period, refresh } = paidEntitlements(db, now);
+  const webSubscription = db.prepare('SELECT 1 FROM stripe_subscriptions WHERE account=? AND active=1 AND expires>? LIMIT 1');
   const subscription = db.prepare('SELECT * FROM apple_subscriptions WHERE environment = ? AND original = ?');
-  const state = db.prepare('SELECT plan_source FROM account_state WHERE account = ?');
-  const first = db.prepare('SELECT period, bonus FROM apple_first_payment WHERE account = ?');
   const locks = new Map();
   async function locked(account, action) {
     if (locks.size >= 64 && !locks.has(account)) throw unavailable();
@@ -106,42 +85,6 @@ export function openAppleBilling({ path, services, now = Date.now }) {
       catch { /* Try the other Apple environment. / Перевіряємо інше середовище Apple. */ }
     }
     throw invalid();
-  }
-  function activeRows(account) {
-    return subscriptions.all(account).filter(row => row.active && row.expires > now())
-      .sort((a, b) => (a.environment === 'Production' ? 0 : 1) - (b.environment === 'Production' ? 0 : 1)
-        || (appleProducts[a.product].plan === 'pro' ? 0 : 1) - (appleProducts[b.product].plan === 'pro' ? 0 : 1));
-  }
-  function period(account) {
-    if (state.get(account)?.plan_source !== 'apple') return undefined;
-    const row = activeRows(account)[0];
-    if (!row) return undefined;
-    const value = appleAllowancePeriod(row.purchased, row.expires, now());
-    const id = `apple:${row.environment}:${row.original}:${value.start}`;
-    const initial = first.get(account);
-    return { id, resetsAt: new Date(value.end).toISOString(), bonus: initial?.period === id ? initial.bonus : 0 };
-  }
-  function apply(account, device) {
-    const row = activeRows(account)[0];
-    const priorSource = state.get(account)?.plan_source;
-    if (!row && priorSource !== 'apple') return;
-    const plan = row ? appleProducts[row.product].plan : 'free';
-    if (row && !first.get(account)) {
-      const read = db.prepare('SELECT audio, bonus_audio AS bonus FROM free_allowance WHERE scope = ? AND id = ?');
-      const free = read.get('account', account);
-      const used = Math.max(free?.audio ?? 0, device ? read.get('device', device)?.audio ?? 0 : 0);
-      const allowance = plans.free.audioSeconds + (free?.bonus ?? 0);
-      const p = appleAllowancePeriod(row.purchased, row.expires, now());
-      db.prepare('INSERT INTO apple_first_payment VALUES (?, ?, ?)').run(account,
-        `apple:${row.environment}:${row.original}:${p.start}`, Math.max(0, allowance - used));
-      const closeFree = db.prepare(`INSERT INTO free_allowance (scope, id, audio) VALUES (?, ?, ?)
-        ON CONFLICT(scope, id) DO UPDATE SET audio = MAX(audio, excluded.audio)`);
-      closeFree.run('account', account, allowance);
-      if (device) closeFree.run('device', device, plans.free.audioSeconds);
-    }
-    db.prepare(`INSERT INTO pilot_account_plan VALUES (?, ?) ON CONFLICT(account) DO UPDATE SET plan = excluded.plan`).run(account, plan);
-    db.prepare(`INSERT OR IGNORE INTO account_state (account, created, last_active) VALUES (?, ?, ?)`).run(account, now(), now());
-    db.prepare('UPDATE account_state SET plan_source = ?, plan_until = ? WHERE account = ?').run(row ? 'apple' : 'default', row?.expires ?? null, account);
   }
   async function reconcile(environment, original, account, device) {
     const service = services[environment];
@@ -179,8 +122,11 @@ export function openAppleBilling({ path, services, now = Date.now }) {
     return { accepted: true, active, product: payload.productId };
   }
   return {
-    period,
-    catalog(client) { return { appAccountToken: token(client.account), products: Object.keys(appleProducts) }; },
+    period, refresh,
+    catalog(client) {
+      const products = webSubscription.get(client.account, now()) ? [] : Object.keys(appleProducts);
+      return { appAccountToken: token(client.account), products };
+    },
     async purchase(client, signed) {
       const { environment, value } = await verified('verifyAndDecodeTransaction', signed);
       if (!appleProducts[value.productId] || value.appAccountToken?.toLowerCase() !== token(client.account)

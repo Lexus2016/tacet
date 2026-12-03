@@ -201,3 +201,22 @@
 "This permanently deletes your account, plan, usage and device list, and signs out every device. Type the account email to confirm. This cannot be undone." = "Dadurch werden Konto, Tarif, Nutzung und Geräteliste endgültig gelöscht und alle Geräte abgemeldet. Geben Sie zur Bestätigung die E-Mail-Adresse des Kontos ein. Das lässt sich nicht rückgängig machen.";
 "Deleting account…" = "Konto wird gelöscht …";
 "The email does not match this account. Nothing was deleted." = "Die E-Mail-Adresse passt nicht zu diesem Konto. Es wurde nichts gelöscht.";
+"Choose a subscription" = "Abonnement auswählen";
+"Manage subscription" = "Abonnement verwalten";
+"Unable to open billing. Refresh your plan and try again." = "Die Abrechnung konnte nicht geöffnet werden. Aktualisiere deinen Tarif und versuche es erneut.";
+"Basic · $4.99/month" = "Basic · 4.99 USD/Monat";
+"Basic · $39.99/year" = "Basic · 39.99 USD/Jahr";
+"Pro · $9.99/month" = "Pro · 9.99 USD/Monat";
+"Pro · $79.99/year" = "Pro · 79.99 USD/Jahr";
+
+/* Advertising measurement / Рекламне вимірювання */
+"Advertising measurement" = "Werbemessung";
+"Help us measure Tacet advertising?" = "Möchten Sie Tacets Werbemessung unterstützen?";
+"With your permission, Meta receives this installation’s first opening, new registration and confirmed subscription payments with amount and currency. No recordings, text, email or card details. Allowing opens your browser for an optional campaign connection. Tacet works the same if you decline. You can change this in Settings." = "Mit Ihrer Erlaubnis erhält Meta das erste Öffnen dieser Installation, eine neue Registrierung und bestätigte Abonnementzahlungen mit Betrag und Währung. Keine Aufnahmen, Texte, E-Mail- oder Kartendaten. Bei Zustimmung öffnet sich der Browser zur freiwilligen Kampagnenverknüpfung. Eine Ablehnung ändert Tacet nicht. Sie können dies in den Einstellungen ändern.";
+"Allow measurement" = "Messung erlauben";
+"Not now" = "Nicht jetzt";
+"Help measure advertising with Meta" = "Werbemessung mit Meta unterstützen";
+"Optional. Share this installation’s first opening, new registration and confirmed subscription payments with Meta. Never recordings, text, email or card details. The first opening may be just before your permission. Change this choice at any time." = "Freiwillig: Erstes Öffnen dieser Installation, neue Registrierung und bestätigte Abonnementzahlungen mit Meta teilen. Niemals Aufnahmen, Texte, E-Mail- oder Kartendaten. Das erste Öffnen kann unmittelbar vor der Erlaubnis liegen. Jederzeit änderbar.";
+"Reconnect campaign visit" = "Kampagnenbesuch erneut verbinden";
+"Connect campaign visit" = "Kampagnenbesuch verbinden";
+"Waiting for a connection. Your privacy choice is saved and will be sent again." = "Warten auf eine Verbindung. Ihre Datenschutzauswahl ist gespeichert und wird erneut gesendet.";

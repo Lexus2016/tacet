@@ -28,6 +28,10 @@ export const catalog = Object.freeze({
     route({ id: 'audio-whisper', label: 'Groq', connection: 'openrouter', provider: 'groq' }, [whisperV3, whisperTurbo]),
     route({ id: 'audio-whisper-together', label: 'Together', connection: 'openrouter', provider: 'together', allowMissingOnUpgrade: true }, [whisperV3]),
     route({ id: 'audio-turbo', label: 'OpenRouter, будь-який провайдер', connection: 'openrouter', defaultEnabled: false }, [whisperTurbo, whisperV3]),
+    route({ id: 'audio-mai', label: 'Microsoft MAI', connection: 'openrouter', defaultEnabled: false },
+      [model('microsoft/mai-transcribe-2', 'MAI-Transcribe-2')]),
+    route({ id: 'audio-nemotron', label: 'NVIDIA Nemotron', connection: 'openrouter', defaultEnabled: false },
+      [model('nvidia/nemotron-3.5-transcribe', 'Nemotron 3.5 Transcribe')]),
     route({ id: 'audio-groq-direct', label: 'Groq напряму', connection: 'groq', defaultEnabled: false }, [groqV3, groqTurbo]),
   ]),
 });

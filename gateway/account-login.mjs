@@ -49,6 +49,9 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
   db.exec(`
     PRAGMA busy_timeout = 3000;
     CREATE TABLE IF NOT EXISTS login_accounts (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE) STRICT;
+    CREATE TABLE IF NOT EXISTS login_registrations (
+      account TEXT PRIMARY KEY, device TEXT NOT NULL, created INTEGER NOT NULL, review INTEGER NOT NULL
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS login_devices (
       account TEXT NOT NULL, id TEXT NOT NULL, name TEXT NOT NULL, platform TEXT NOT NULL,
       token TEXT NOT NULL UNIQUE, last_login INTEGER NOT NULL, PRIMARY KEY (account, id)
@@ -183,6 +186,7 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
         if (!account) {
           account = `acct_${randomUUID()}`;
           addAccount.run(account, challenge.email);
+          db.prepare('INSERT INTO login_registrations VALUES (?,?,?,?)').run(account,device.id,time,Number(challenge.email === review?.email));
         }
         // A blocked account gets no new device keys. / Заблокований акаунт не отримує нових ключів пристроїв.
         if (isBlocked(account)) throw blockedAccount();

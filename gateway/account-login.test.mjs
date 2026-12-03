@@ -65,6 +65,28 @@ async function fixture(t, extra = {}, gatewayOptions = {}) {
     get origin() { return base.slice(0, -3); } };
 }
 
+test('measurement HTTP boundary restricts origin, authentication and payload; login registration is once only', async t => {
+  const f = await fixture(t, {}, { measurementSettings: { dataset: '123456789', token: 'synthetic-only' } });
+  const target=f.device(); const result=await f.connect('measurement@example.invalid',target);
+  assert.equal(result.status,200); const token=result.body.token;
+  const input={installationID:randomUUID(),consent:false,version:'2026-12-03',firstOpen:f.time(),isNew:true};
+  const send=(route,headers={},data=input,method='POST')=>fetch(f.origin+'/v1/measurement/'+route,{method,
+    headers:{'content-type':'application/json',...headers},...(method==='POST'&&{body:JSON.stringify(data)})});
+  assert.equal((await send('mac')).status,401);
+  assert.equal((await send('mac',{authorization:'Bearer '+token})).status,200);
+  assert.equal((await send('mac',{authorization:'Bearer '+token,origin:'https://evil.invalid'})).status,403);
+  assert.equal((await send('site')).status,403);
+  const preflight=await send('site',{origin:'https://lexus2016.github.io'},null,'OPTIONS');
+  assert.equal(preflight.status,204);assert.equal(preflight.headers.get('access-control-allow-origin'),'https://lexus2016.github.io');
+  assert.equal((await send('site',{origin:'https://evil.invalid'},null,'OPTIONS')).status,403);
+  assert.equal((await send('site',{origin:'https://lexus2016.github.io'},{padding:'x'.repeat(5000)})).status,413);
+  const db=new DatabaseSync(f.usagePath);
+  assert.equal(db.prepare('SELECT count(*) n FROM login_registrations').get().n,1);
+  await f.connect('measurement@example.invalid',target);
+  assert.equal(db.prepare('SELECT count(*) n FROM login_registrations').get().n,1);
+  db.close();
+});
+
 test('email login joins platforms, shares quota, rejects reuse and restores sessions after a restart', async t => {
   const f = await fixture(t);
   assert.deepEqual(await f.request('/auth/status'), { status: 200, body: { enabled: true } });

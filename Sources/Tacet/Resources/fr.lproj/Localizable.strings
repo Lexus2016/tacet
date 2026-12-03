@@ -201,3 +201,22 @@
 "This permanently deletes your account, plan, usage and device list, and signs out every device. Type the account email to confirm. This cannot be undone." = "Cela supprime définitivement votre compte, votre forfait, votre consommation et la liste de vos appareils, et déconnecte tous les appareils. Saisissez l’e-mail du compte pour confirmer. Cette action est irréversible.";
 "Deleting account…" = "Suppression du compte…";
 "The email does not match this account. Nothing was deleted." = "L’e-mail ne correspond pas à ce compte. Rien n’a été supprimé.";
+"Choose a subscription" = "Choisir un abonnement";
+"Manage subscription" = "Gérer l’abonnement";
+"Unable to open billing. Refresh your plan and try again." = "Impossible d’ouvrir la page de paiement. Actualisez votre forfait et réessayez.";
+"Basic · $4.99/month" = "Basic · 4.99 USD/mois";
+"Basic · $39.99/year" = "Basic · 39.99 USD/an";
+"Pro · $9.99/month" = "Pro · 9.99 USD/mois";
+"Pro · $79.99/year" = "Pro · 79.99 USD/an";
+
+/* Advertising measurement / Рекламне вимірювання */
+"Advertising measurement" = "Mesure publicitaire";
+"Help us measure Tacet advertising?" = "Aider à mesurer la publicité de Tacet ?";
+"With your permission, Meta receives this installation’s first opening, new registration and confirmed subscription payments with amount and currency. No recordings, text, email or card details. Allowing opens your browser for an optional campaign connection. Tacet works the same if you decline. You can change this in Settings." = "Avec votre permission, Meta reçoit la première ouverture de cette installation, une nouvelle inscription et les paiements confirmés avec montant et devise. Aucun enregistrement, texte, email ni carte. Le navigateur s’ouvrira pour une liaison facultative avec la campagne. Tacet fonctionne aussi sans accord. Modifiable dans les réglages.";
+"Allow measurement" = "Autoriser la mesure";
+"Not now" = "Pas maintenant";
+"Help measure advertising with Meta" = "Aider à mesurer la publicité avec Meta";
+"Optional. Share this installation’s first opening, new registration and confirmed subscription payments with Meta. Never recordings, text, email or card details. The first opening may be just before your permission. Change this choice at any time." = "Facultatif : partager la première ouverture de cette installation, une nouvelle inscription et les paiements confirmés avec Meta. Aucun enregistrement, texte, email ni carte. La première ouverture peut précéder immédiatement l’accord. Modifiable à tout moment.";
+"Reconnect campaign visit" = "Relier de nouveau la visite";
+"Connect campaign visit" = "Relier la visite de campagne";
+"Waiting for a connection. Your privacy choice is saved and will be sent again." = "En attente de connexion. Votre choix est enregistré et sera envoyé de nouveau.";

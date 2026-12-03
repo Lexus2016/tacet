@@ -13,10 +13,33 @@ const reload = document.querySelector('#reload');
 const status = document.querySelector('#status');
 
 const labels = {
-  audio: ['Розпізнавання аудіо', 'Виберіть прямий Groq або одну з моделей з автоматичним вибором провайдера OpenRouter.'],
-  text: ['Обробка тексту', 'Кожен маршрут використовує вказане підключення й модель.'],
+  audio: ['Розпізнавання аудіо', 'Увімкніть модель, перемістіть її на перше місце та збережіть зміни. Ціна за годину аудіо. Діапазон залежить від провайдера.'],
+  text: ['Обробка тексту', 'Ціни в доларах за мільйон токенів (частин тексту): спочатку вхідний текст, потім відповідь.'],
 };
 const connectionNames = { openrouter: 'OpenRouter', groq: 'Groq API', ollama: 'Ollama API' };
+// Published route rates as of 2026-12-02. / Тарифи маршрутів станом на 02.12.2026.
+function modelPrice(route, id) {
+  const name = id.split('/').at(-1);
+  if (name === 'mai-transcribe-2') return '$0,100/год';
+  if (name === 'nemotron-3.5-transcribe') return '$0,060–0,120/год';
+  if (name.startsWith('whisper-large-v3')) {
+    const turbo = name.endsWith('-turbo');
+    if (route.connection === 'groq' || route.provider === 'groq') return turbo ? '$0,040/год' : '$0,111/год';
+    if (route.provider === 'together') return '$0,090/год';
+    return turbo ? '$0,012–0,040/год' : '$0,027–0,111/год';
+  }
+  if (route.connection === 'ollama') return 'За планом Ollama';
+  const large = name === 'gpt-oss-120b';
+  if (!large && name !== 'gpt-oss-20b') return '';
+  const provider = route.provider ?? route.connection;
+  const rates = {
+    groq: large ? '$0,33 / $0,71' : '$0,17 / $0,36',
+    'amazon-bedrock': large ? '$0,15 / $0,60' : '$0,07 / $0,15',
+    cerebras: '$0,35 / $0,75',
+  };
+  return rates[provider] ?? '';
+}
+const pricedLabel = (route, model) => [model.label, modelPrice(route, model.id)].filter(Boolean).join(' · ');
 const descriptions = {
   upstream_401: 'Провайдер відхилив ключ', upstream_402: 'Потрібно поповнити баланс',
   upstream_403: 'Провайдер відмовив у доступі', upstream_404: 'Модель або маршрут недоступні',
@@ -115,14 +138,14 @@ function render() {
       row.querySelector('strong').textContent = route.label;
       const modelText = row.querySelector('.model');
       const choice = row.querySelector('.model-choice');
-      modelText.textContent = `${connectionNames[route.connection]} · ${route.model}`;
+      modelText.textContent = `${connectionNames[route.connection]} · ${route.model} · ${modelPrice(route, route.model)}`;
       if (route.models.length > 1) {
         // A route with a single known model shows it as text; with several, the model can be chosen.
         // Маршрут з однією відомою моделлю показує її текстом; з кількома — модель можна обрати.
         modelText.textContent = connectionNames[route.connection];
         choice.hidden = false;
         choice.setAttribute('aria-label', `Модель для ${route.label}`);
-        choice.replaceChildren(...route.models.map(model => new Option(model.label, model.id, false, model.id === route.model)));
+        choice.replaceChildren(...route.models.map(model => new Option(pricedLabel(route, model), model.id, false, model.id === route.model)));
         choice.addEventListener('change', () => {
           const base = route.custom ? draft[kind].find(item => item.id === route.base) : route;
           route.model = choice.value;
@@ -184,7 +207,7 @@ function addRouteForm(kind) {
   const modelSelect = form.querySelector('.add-model');
   const fill = () => {
     const base = bases.find(route => route.id === baseSelect.value);
-    modelSelect.replaceChildren(...(base?.models ?? []).map(model => new Option(model.label, model.id)));
+    modelSelect.replaceChildren(...(base?.models ?? []).map(model => new Option(pricedLabel(base, model), model.id)));
   };
   baseSelect.replaceChildren(...bases.map(route => new Option(`${route.label} · ${connectionNames[route.connection]}`, route.id)));
   baseSelect.addEventListener('change', fill);

@@ -12,6 +12,7 @@ final class SoloDownload: ObservableObject {
     static let shared = SoloDownload()
 
     @Published private(set) var phase: Phase = .absent
+    @Published private(set) var preparingLanguage = false
     @Published private(set) var error: String?
 
     /// The languages this user dictates in. Chinese needs a second model of about 230 MB, fetched
@@ -31,7 +32,22 @@ final class SoloDownload: ObservableObject {
             && systemLanguages.allSatisfy(AppleDictationEngine.isReady)
     }
 
-    private init() { phase = isComplete ? .ready : .absent }
+    private static let primaryInstalledKey = "solo.primaryInstalled"
+
+    private var needsExplicitRepair: Bool {
+        defaults.bool(forKey: Self.primaryInstalledKey) && !ParakeetRecognizer.shared.isConfigured()
+    }
+
+    private func recordPrimaryIfInstalled() {
+        if !defaults.bool(forKey: Self.primaryInstalledKey), ParakeetRecognizer.shared.isConfigured() {
+            defaults.set(true, forKey: Self.primaryInstalledKey)
+        }
+    }
+
+    private init() {
+        recordPrimaryIfInstalled()
+        phase = isComplete ? .ready : .absent
+    }
 
     private let defaults = UserDefaults.standard
     private static let removedKey = "solo.removedByUser"
@@ -50,7 +66,7 @@ final class SoloDownload: ObservableObject {
     /// Starts the download when appropriate; returns true when the user must be asked first.
     /// Запускає завантаження, коли це доречно; повертає true, якщо спершу треба спитати користувача.
     func startIfAppropriate(connected: Bool, canAsk: Bool) async -> Bool {
-        guard phase == .absent else { return false }
+        guard phase == .absent, !needsExplicitRepair else { return false }
         let network = CloudAvailability.shared
         // Give the system a moment to evaluate the network path after launch.
         // Даємо системі мить оцінити мережевий шлях після запуску.
@@ -63,7 +79,7 @@ final class SoloDownload: ObservableObject {
         case .none: return false
         case .ask: return true
         case .download:
-            download()
+            if !needsExplicitRepair { download() }
             return false
         }
     }
@@ -73,7 +89,7 @@ final class SoloDownload: ObservableObject {
     /// Ліміт вичерпано, а Solo ще немає на пристрої: завантажуємо зараз за тими самими правилами,
     /// що й у фоні. Повертає текст для показу, якщо завантаження триває.
     func startAfterLimit() -> String? {
-        if phase == .absent {
+        if phase == .absent, !needsExplicitRepair {
             let network = CloudAvailability.shared
             let action = Self.action(ready: isComplete, connected: true,
                                      removedByUser: defaults.bool(forKey: Self.removedKey), metered: network.isMetered,
@@ -87,20 +103,25 @@ final class SoloDownload: ObservableObject {
     /// Запам'ятовує відповідь на питання про лімітоване з'єднання й діє відповідно.
     func answerMetered(allow: Bool) {
         defaults.set(allow, forKey: Self.meteredKey)
-        if allow { download() }
+        if allow && !needsExplicitRepair { download() }
     }
 
     func download() {
         guard phase != .downloading else { return }
+        recordPrimaryIfInstalled()
+        if isComplete { phase = .ready; return }
         defaults.set(false, forKey: Self.removedKey)
+        preparingLanguage = ParakeetRecognizer.shared.isConfigured()
         phase = .downloading
         error = nil
         Task {
             do {
                 if !ParakeetRecognizer.shared.isConfigured() {
                     try await ParakeetRecognizer.shared.downloadIfNeeded()
+                    recordPrimaryIfInstalled()
                     await ParakeetRecognizer.shared.unload()
                 }
+                preparingLanguage = true
                 if needsChinese, !SenseVoiceEngine.shared.isReady() { try await SenseVoiceEngine.shared.download() }
                 for language in systemLanguages where !AppleDictationEngine.isReady(language) {
                     try await AppleDictationEngine.download(language)

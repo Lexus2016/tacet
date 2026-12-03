@@ -124,6 +124,14 @@ test('anniversary periods clamp short months without drifting and stop at expira
   assert.equal(appleAllowancePeriod(jan, mar, feb - 1).start, jan);
 });
 
+test('November 30 purchase still has the same allowance on December 1 and ends at the signed expiry', () => {
+  const purchased = Date.UTC(2026, 10, 30, 15, 35);
+  const nextDay = Date.UTC(2026, 11, 1, 15, 35);
+  const productionEnd = Date.UTC(2026, 11, 30, 15, 35);
+  assert.deepEqual(appleAllowancePeriod(purchased, productionEnd, nextDay), { start: purchased, end: productionEnd });
+  assert.deepEqual(appleAllowancePeriod(purchased, nextDay, nextDay - 1), { start: purchased, end: nextDay });
+});
+
 test('real Apple signature verifier rejects unsigned and untrusted transaction chains', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'tacet-apple-signature-'));
   const keyPath = join(dir, 'test-key.txt');
@@ -135,4 +143,13 @@ test('real Apple signature verifier rejects unsigned and untrusted transaction c
     await assert.rejects(service.verifier.verifyAndDecodeTransaction('eyJhbGciOiJub25lIn0.eyJidW5kbGVJZCI6InVhLnJhd2lyYS50YWNldC5pb3MifQ.'));
     await assert.rejects(service.verifier.verifyAndDecodeNotification('forged-notification'));
   }
+});
+
+test('iPhone cannot start a duplicate purchase while this account has an active Mac subscription', async t => {
+  const f = await fixture(t);
+  f.db.prepare('INSERT INTO stripe_subscriptions VALUES (?,?,?,?,?,?,?,?)')
+    .run('sub_web', f.client.account, 'basic', 'Production', f.time(), f.time() + 60000, 1, 'invoice_web');
+  assert.deepEqual(f.billing.catalog(f.client).products, []);
+  f.advance(60001);
+  assert.equal(f.billing.catalog(f.client).products.length, 4);
 });

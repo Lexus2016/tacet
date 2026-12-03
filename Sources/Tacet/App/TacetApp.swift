@@ -4,7 +4,12 @@ import SwiftUI
 @main
 struct TacetApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var controller = DictationController.shared
+    @StateObject private var controller: DictationController
+
+    init() {
+        MacMeasurement.bootstrap()
+        _controller = StateObject(wrappedValue: DictationController.shared)
+    }
 
     var body: some Scene {
         MenuBarExtra {
@@ -30,6 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 #endif
 
         dictation = DictationController.shared
+        MacMeasurement.shared.start()
         dictation?.recoverAtLaunch()
         #if os(macOS)
         EarlierUse.recordOnce(hadActivity: HistoryStore.shared.count() > 0 || ProviderCatalog.all.contains {

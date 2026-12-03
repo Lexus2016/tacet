@@ -103,6 +103,16 @@ struct EmailAccountClient: Sendable {
         let error: Details
     }
 
+    #if os(macOS)
+    func measurement(_ route: String, payload: Data, token: String) async throws -> Data {
+        guard ["mac", "bridge", "status"].contains(route) else { throw Failure.malformed }
+        let (data, status) = try await request("measurement/" + route, method: "POST", body: payload, token: token)
+        if status == 409 { throw Failure.deviceLimit }
+        try check(status, data: data)
+        return data
+    }
+    #endif
+
     func isEnabled() async throws -> Bool {
         let (data, status) = try await request("auth/status")
         if status == 404 { return false }
@@ -524,6 +534,7 @@ struct EmailAccountConnection<Legacy: View>: View {
         onCredentialChanged(true)
         #if os(macOS)
         AppWindows.shared.showOnboarding()
+        MacMeasurement.shared.offerConsent()
         #endif
     }
 

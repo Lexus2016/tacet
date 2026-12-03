@@ -147,3 +147,33 @@ Proposed for a future public rollout. The private pilot limits above are the act
 | $9.99 | 1 000 | 2 000 000 | 2 + 2 | $3.06 |
 
 Estimates assume use of the entire plan allowance at $0.000031 per audio second and $0.60 per million text tokens. Costs for routing fees, payments, infrastructure and failed upstream attempts are excluded. Leave $49.99 as a private pilot option until actual heavy usage or a team feature set supports a public price. / Розрахунок припускає повне використання пакета за ставками $0,000031 за секунду аудіо та $0,60 за мільйон текстових токенів. Націнка маршрутизації, комісії оплати, інфраструктура та невдалі спроби провайдерів не враховані. $49,99 варто залишити в пілоті, доки використання найактивніших клієнтів або командні можливості не обґрунтують публічну ціну.
+
+## Mac subscriptions / Передплати на Mac
+
+Set the following variables together on the email-login gateway with a persistent usage database. The Mac client reads availability from its authenticated plan. Use separate databases for live and test credentials. / Задайте всі змінні на шлюзі з входом через пошту й постійною базою. Mac отримує доступність оплати разом зі станом тарифу. Для тестових і справжніх ключів потрібні окремі бази.
+
+| Setting / Змінна | Value / Значення |
+|---|---|
+| TACET_STRIPE_KEY | Server-side Stripe key for the Tacet merchant / Серверний ключ продавця Tacet |
+| TACET_STRIPE_PORTAL_CONFIGURATION | Dedicated Tacet customer portal ID on the shared live merchant / Ідентифікатор окремого кабінету Tacet на спільному робочому рахунку |
+| TACET_STRIPE_WEBHOOK_SECRET | Signing secret for this destination / Секрет підпису цієї адреси |
+| TACET_STRIPE_BASIC_MONTH, TACET_STRIPE_BASIC_YEAR | Recurring USD prices 499 and 3999 cents / Регулярні ціни у центах США |
+| TACET_STRIPE_PRO_MONTH, TACET_STRIPE_PRO_YEAR | Recurring USD prices 999 and 7999 cents / Регулярні ціни у центах США |
+
+Register the public HTTPS route ending in `/v1/billing/stripe/webhook` for Checkout session completion, invoice paid/payment failed/voided, customer subscription created/updated/deleted, charge refunded, charge dispute created/closed and credit note events. Activate the customer portal for payment-method changes and cancellation at period end. Configure receipts, merchant details, taxes for the sales territories and retry policy in the merchant account before live activation. The portal return page is `https://lexus2016.github.io/tacet/billing.html`.
+
+Зареєструйте відкриту HTTPS-адресу з кінцівкою `/v1/billing/stripe/webhook` для повідомлень про завершення оформлення, оплату чи невдалу оплату та анулювання рахунка, створення, зміни й завершення передплати, повернення, спори та коригування. У порталі продавця увімкніть зміну способу оплати й скасування наприкінці оплаченого періоду. Перед запуском перевірте квитанції, дані продавця, податки в країнах продажу й повторні спроби списання. Увійдіть одним акаунтом Tacet на двох платформах та звірте хвилини після платежу й повернення.
+
+For the owner-approved Hrok.Bot merchant, run `node stripe-catalog.mjs <expected-account-id>` with the live deployment credential in `TACET_STRIPE_KEY`. The command verifies the merchant and checks the two existing Tacet products and four live prices, then creates or verifies a dedicated customer portal. Its output contains only the configuration IDs. The requested product statement descriptor is TACET. Display on the final bank statement depends on the payment method and bank.
+
+Для погодженого рахунку Hrok.Bot команда `node stripe-catalog.mjs <expected-account-id>` перевіряє продавця, звіряє два наявні продукти Tacet та чотири ціни, а потім створює або перевіряє окремий кабінет. Робочий ключ передається через `TACET_STRIPE_KEY`. На виході лише ідентифікатори конфігурації. Для банківської виписки вказуємо TACET. Остаточне відображення залежить від способу оплати й банку.
+
+### Optional Meta measurement / Добровільне вимірювання Meta
+
+Set `TACET_META_CAPI_TOKEN` and `TACET_META_DATASET_ID` in the server's private environment. Without them the measurement routes are disabled. The token must never be copied into an app, static website, log or Git. Production requests never contain `test_event_code`.
+
+Задайте `TACET_META_CAPI_TOKEN` і `TACET_META_DATASET_ID` лише у приватному середовищі сервера. Без них адреси вимірювання вимкнені. Не копіюйте ключ у застосунки, сайт, журнали чи Git. Виробничі запити не містять `test_event_code`.
+
+The site sends consented page views and download clicks through `/v1/measurement/site`; these are not installs. Signed-in Macs use `mac`, `bridge` and `status` beneath that prefix. An explicit, ten-minute, single-use browser confirmation links allowed campaign data. Revocation uses `revoke`; a persisted withdrawn-grant hash prevents an old offline Mac from reviving permission. Account deletion removes these hashes too. Native consent is renewed by the app's six-hour check-in; payment capture requires a check-in within 24 hours. Renewals while the app remains inactive longer than this are intentionally not captured. Delayed events expire after seven days; attribution and delivery records expire after 30 days. CAPI faults retry without affecting Stripe entitlement updates.
+
+Сайт передає дозволені перегляди й кліки через `/v1/measurement/site`; це не встановлення. Авторизований Mac використовує `mac`, `bridge` і `status` за цим самим шляхом. Явне одноразове підтвердження в браузері діє десять хвилин і пов'язує дозволені рекламні мітки. Відкликання використовує `revoke`; позначка відкликаного дозволу не дає старому Mac увімкнути згоду знову. Видалення акаунта видаляє ці позначки. Застосунок підтверджує чинну згоду раз на шість годин; для запису оплати потрібне підключення протягом останніх 24 годин. Поновлення підписки після довшої неактивності навмисно не передаються. Затримані події видаляються через сім днів, рекламні мітки й записи доставки — через 30 днів. Збої Meta не впливають на доступ за підпискою Stripe.

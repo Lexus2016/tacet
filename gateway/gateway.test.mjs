@@ -505,7 +505,7 @@ test('migrates existing priorities and disabled routes while adding new connecti
   ]);
   assert.deepEqual(snapshot.routes.audio.map(({ id, enabled }) => [id, enabled]), [
     ['audio-turbo', true], ['audio-whisper', true],
-    ['audio-whisper-together', false], ['audio-groq-direct', false],
+    ['audio-whisper-together', false], ['audio-mai', false], ['audio-nemotron', false], ['audio-groq-direct', false],
   ]);
   assert.ok(![apiKey, groqKey, ollamaKey].some(key => JSON.stringify(snapshot).includes(key)));
 });
@@ -681,6 +681,22 @@ test('lets the owner choose a model per route and add a backup route with anothe
   const after = (await restarted.admin()).routes.audio;
   assert.equal(after.some(route => route.custom), false);
   assert.equal(after.find(route => route.id === 'audio-whisper').model, 'openai/whisper-large-v3');
+});
+
+test('saves each optional transcription model first and uses it on the next audio request', async t => {
+  const gateway = await fixture(t, () => Response.json({ text: 'Привіт' }));
+  for (const [id, model] of [['audio-mai', 'microsoft/mai-transcribe-2'], ['audio-nemotron', 'nvidia/nemotron-3.5-transcribe']]) {
+    const next = await gateway.admin();
+    const selected = next.routes.audio.find(item => item.id === id);
+    assert.equal(selected.enabled, false);
+    selected.enabled = true;
+    next.routes.audio = [selected, ...next.routes.audio.filter(item => item !== selected)];
+    assert.equal((await gateway.save(next)).status, 200);
+    const response = await gateway.request('/v1/audio/transcriptions', { method: 'POST', token: clientToken,
+      json: { input_audio: { data: 'AAAA', format: 'wav' }, response_format: 'verbose_json' } });
+    assert.equal(response.status, 200);
+    assert.equal(gateway.calls.at(-1).input.model, model);
+  }
 });
 
 test('ignores forged route metadata and refuses a duplicate route without changing the active policy', async t => {

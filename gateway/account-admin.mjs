@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { eraseMeasurement } from './measurement.mjs';
 import { catalog } from './account-plans.mjs';
 import { GatewayError } from './routing.mjs';
 
@@ -21,7 +22,7 @@ function text(value, name, max, required = true) {
 // decisions about them. Every change is written to an append-only action log.
 // Інструменти оператора над базою акаунтів: хто користувачі, що вони використовують, і ручні
 // рішення щодо них. Кожна зміна потрапляє в журнал дій, який лише доповнюється.
-export function openAccountAdmin({ path, now = Date.now }) {
+export function openAccountAdmin({ path, now = Date.now, refreshPaid }) {
   const db = new DatabaseSync(path);
   db.exec(`
     PRAGMA busy_timeout = 3000;
@@ -64,7 +65,7 @@ export function openAccountAdmin({ path, now = Date.now }) {
   const lists = Object.fromEntries(Object.entries(sorts).map(([name, order]) => [name,
     db.prepare(`WITH ${known} SELECT ${columns} ${joins} ${filter} ORDER BY ${order}, k.account`)]));
   const one = db.prepare(`WITH ${known} SELECT ${columns} ${joins} WHERE k.account = ?`);
-  const readState = db.prepare('SELECT blocked, plan_until FROM account_state WHERE account = ?');
+  const readState = db.prepare('SELECT blocked, plan_source, plan_until FROM account_state WHERE account = ?');
   // A row created by an operator action has no known dates (0) until the account is next seen.
   // Рядок, створений дією оператора, не має відомих дат (0), доки акаунт не з'явиться знову.
   const touch = db.prepare(`INSERT INTO account_state (account, created, last_active) VALUES (?, ?, ?)
@@ -118,6 +119,10 @@ export function openAccountAdmin({ path, now = Date.now }) {
   function erase(account, reason) {
     const time = now();
     transaction(() => {
+      eraseMeasurement(db, account);
+      if (db.prepare("SELECT 1 FROM sqlite_master WHERE name='login_registrations'").get()) {
+        db.prepare('DELETE FROM login_registrations WHERE account=?').run(account);
+      }
       for (const statement of removals) statement.run(account);
       // Free text typed by the operator may name the person; amounts, dates and references stay.
       // Вільний текст оператора може називати людину; суми, дати й номери платежів лишаються.
@@ -210,7 +215,11 @@ export function openAccountAdmin({ path, now = Date.now }) {
     // прострочений тариф і фіксує активність (не частіше ніж раз на хвилину на акаунт).
     guard(account) {
       const time = now();
-      const state = readState.get(account);
+      let state = readState.get(account);
+      if (refreshPaid && state?.plan_until && state.plan_until <= time && ['stripe', 'apple'].includes(state.plan_source)) {
+        refreshPaid(account);
+        state = readState.get(account);
+      }
       if (state?.plan_until && state.plan_until <= time) {
         transaction(() => {
           savePlan.run(account, 'free');
@@ -393,22 +402,25 @@ export function openAccountAdmin({ path, now = Date.now }) {
     // linked only to the opaque account identifier, with earlier notes and reasons cleared.
     // Видаляє акаунт і його використання. Оплати й журнал дій лишаються як облікові записи,
     // пов'язані лише з непрозорим ідентифікатором акаунта.
-    remove(account, input) {
+    remove(account, input, beforeErase) {
       const row = find(account);
       if (!row.email) throw new GatewayError(400, 'invalid_admin_input', 'Only email accounts can be deleted here');
       if (input?.confirm !== row.email) throw new GatewayError(400, 'confirmation_required', 'Type the account email to confirm');
-      return erase(account, text(input?.reason, 'reason', 200));
+      const reason = text(input?.reason, 'reason', 200);
+      const remove = () => erase(account, reason);
+      return beforeErase ? beforeErase(account, remove) : remove();
     },
 
     // Deletion requested by the account owner from the app. The email typed back must match.
     // Видалення за запитом власника акаунта із застосунку. Введена пошта має збігатися.
-    removeOwn(account, input) {
+    removeOwn(account, input, beforeErase) {
       const row = find(account);
       const typed = typeof input?.confirm === 'string' ? input.confirm.trim().toLowerCase() : '';
       if (!row.email || typed !== row.email) {
         throw new GatewayError(400, 'confirmation_required', 'Type the account email to confirm');
       }
-      return erase(account, 'Requested by the user in the app');
+      const remove = () => erase(account, 'Requested by the user in the app');
+      return beforeErase ? beforeErase(account, remove) : remove();
     },
 
     close: () => db.close(),

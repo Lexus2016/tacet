@@ -29,9 +29,11 @@
     target.hash = legacy ? '' : address.hash;
     if (target.href !== location.href) { location.replace(target); return; }
   }
-  const privacyKey = 'tacet-site-privacy-theme-v1';
+  const privacyKey = 'tacet-site-privacy-v2';
   const themeKey = 'tacet-theme';
-  const themeAllowed = () => pref(privacyKey) === 'allow';
+  const privacy = () => { try { return JSON.parse(pref(privacyKey)) || {}; } catch { return {}; } };
+  const themeAllowed = () => privacy().theme === true;
+  window.tacetPrivacy = () => privacy().version === '2026-12-03' && privacy().ads === true;
   const savedTheme = themeAllowed() && pref(themeKey);
   if (['light', 'dark'].includes(savedTheme)) html.dataset.theme = savedTheme;
   document.addEventListener('DOMContentLoaded', () => {
@@ -68,11 +70,13 @@
       if (themeAllowed()) save(themeKey, html.dataset.theme);
     });
     const panel = document.querySelector('#privacy-choice');
-    const reopen = document.querySelector('.privacy-open');
+    const reopen = document.querySelector('footer .privacy-open');
     if (!panel || !reopen) return;
     let openedFromFooter = false;
     function show(manual) {
       openedFromFooter = manual;
+      panel.querySelector('[data-privacy-theme]').checked = themeAllowed();
+      panel.querySelector('[data-privacy-ads]').checked = privacy().ads === true;
       panel.hidden = false;
       if (manual) panel.querySelector('h2').focus({preventScroll: true});
     }
@@ -84,18 +88,25 @@
     }
     reopen.hidden = false;
     reopen.addEventListener('click', () => show(true));
-    for (const button of panel.querySelectorAll('[data-choice-theme]')) {
+    document.querySelector('.connection-privacy')?.addEventListener('click', () => show(true));
+    for (const button of panel.querySelectorAll('[data-choice-privacy]')) {
       button.addEventListener('click', () => {
-        const decision = button.dataset.choiceTheme;
-        save(privacyKey, decision);
-        if (decision === 'allow') save(themeKey, html.dataset.theme || 'light');
+        const selected = button.dataset.choicePrivacy === 'save';
+        const decision = { version: '2026-12-03', theme: selected && panel.querySelector('[data-privacy-theme]').checked,
+          ads: selected && panel.querySelector('[data-privacy-ads]').checked };
+        save(privacyKey, JSON.stringify(decision));
+        if (decision.theme) save(themeKey, html.dataset.theme || 'light');
         else { try { localStorage.removeItem(themeKey); } catch {} }
+        window.dispatchEvent(new CustomEvent('tacet:privacy', { detail: decision }));
         close();
       });
     }
-    if (!['allow', 'necessary'].includes(pref(privacyKey))) show(false);
+    if (privacy().version !== '2026-12-03') show(false);
     window.addEventListener('storage', event => {
-      if (event.key === privacyKey && ['allow', 'necessary'].includes(event.newValue)) close();
+      if (event.key === privacyKey) {
+        window.dispatchEvent(new CustomEvent('tacet:privacy', { detail: privacy() }));
+        close();
+      }
     });
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => {

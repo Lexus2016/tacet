@@ -9,7 +9,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VERSION=${1:?usage: scripts/release.sh <major.minor.patch>}
+VERSION=${1:?usage: scripts/release.sh <major.minor.patch> [--prepare-only]}
+MODE=${2:-publish}
+if [[ "$MODE" != "publish" && "$MODE" != "--prepare-only" ]]; then exit 2; fi
 if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)$ ]]; then
   echo "Expected major.minor.patch, with minor and patch below 100." >&2
   exit 1
@@ -49,7 +51,7 @@ fi
 
 HEAD_SHA=$(git rev-parse HEAD)
 REMOTE_HEAD=$(git ls-remote --exit-code origin refs/heads/lite | cut -f1)
-if [ "$HEAD_SHA" != "$REMOTE_HEAD" ]; then
+if [ "$MODE" = publish ] && [ "$HEAD_SHA" != "$REMOTE_HEAD" ]; then
   echo "Push the candidate to origin/lite before releasing." >&2
   exit 1
 fi
@@ -240,6 +242,10 @@ if [ "$(git rev-parse HEAD)" != "$HEAD_SHA" ] || [ -n "$(git status --porcelain)
   exit 1
 fi
 
+if [ "$MODE" = "--prepare-only" ]; then
+  echo "Prepared and verified / Підготовлено й перевірено: $DIST"
+  exit 0
+fi
 echo "Tagging ${TAG}…"
 git tag -a "$TAG" "$HEAD_SHA" -m "Tacet $VERSION"
 git push origin "refs/tags/$TAG"

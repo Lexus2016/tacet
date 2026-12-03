@@ -201,3 +201,22 @@
 "This permanently deletes your account, plan, usage and device list, and signs out every device. Type the account email to confirm. This cannot be undone." = "这将永久删除您的账户、套餐、用量和设备列表，并让所有设备退出登录。请输入账户邮箱以确认。此操作无法撤销。";
 "Deleting account…" = "正在删除账户…";
 "The email does not match this account. Nothing was deleted." = "邮箱与此账户不匹配。未删除任何内容。";
+"Choose a subscription" = "选择订阅";
+"Manage subscription" = "管理订阅";
+"Unable to open billing. Refresh your plan and try again." = "无法打开账单页面。请刷新套餐后重试。";
+"Basic · $4.99/month" = "Basic · 4.99 USD/月";
+"Basic · $39.99/year" = "Basic · 39.99 USD/年";
+"Pro · $9.99/month" = "Pro · 9.99 USD/月";
+"Pro · $79.99/year" = "Pro · 79.99 USD/年";
+
+/* Advertising measurement / Рекламне вимірювання */
+"Advertising measurement" = "广告效果衡量";
+"Help us measure Tacet advertising?" = "帮助衡量 Tacet 广告效果？";
+"With your permission, Meta receives this installation’s first opening, new registration and confirmed subscription payments with amount and currency. No recordings, text, email or card details. Allowing opens your browser for an optional campaign connection. Tacet works the same if you decline. You can change this in Settings." = "经您许可，Meta 会收到本次安装的首次打开、新注册和已确认的订阅付款，含金额及币种。不含录音、文字、邮箱或银行卡信息。允许后将打开浏览器，供您自愿关联广告访问。拒绝不影响 Tacet，可在设置中更改。";
+"Allow measurement" = "允许衡量";
+"Not now" = "暂不";
+"Help measure advertising with Meta" = "帮助通过 Meta 衡量广告效果";
+"Optional. Share this installation’s first opening, new registration and confirmed subscription payments with Meta. Never recordings, text, email or card details. The first opening may be just before your permission. Change this choice at any time." = "自愿选择：向 Meta 分享本次安装的首次打开、新注册和已确认的订阅付款。绝不分享录音、文字、邮箱或银行卡信息。首次打开可能刚刚发生于授权之前。可随时更改。";
+"Reconnect campaign visit" = "重新关联广告访问";
+"Connect campaign visit" = "关联广告访问";
+"Waiting for a connection. Your privacy choice is saved and will be sent again." = "等待联网。您的隐私选择已保存，将再次发送。";

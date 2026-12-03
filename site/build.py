@@ -15,16 +15,21 @@ SITE = 'https://lexus2016.github.io/tacet/'
 APP_STORE = 'https://apps.apple.com/app/id6839115501'
 MAC_VERSION = '2.0.1'
 LOCALES = {'en':'English','uk':'Українська','de':'Deutsch','es':'Español','fr':'Français','it':'Italiano','pl':'Polski','pt':'Português','ru':'Русский','cs':'Čeština','hi':'हिन्दी','zh-Hans':'简体中文'}
-PAGES = ('index','iphone','support','billing','privacy','terms')
-TITLES = dict(zip(PAGES, ('macTitle','phoneTitle','support','billing','privacy','terms')))
-DESCRIPTIONS = dict(zip(PAGES, ('lead','iphoneLead','supportLead','billingBody','privacy1','terms1')))
+PAGES = ('index','iphone','support','billing','privacy','terms','connect')
+TITLES = dict(zip(PAGES, ('macTitle','phoneTitle','support','billing','privacy','terms','connectTitle')))
+DESCRIPTIONS = dict(zip(PAGES, ('lead','iphoneLead','supportLead','billingBody','privacy1','terms1','connectBody')))
 structure = json.loads((ROOT/'site/structure.json').read_text())
+measurement_copy = json.loads((ROOT/'site/measurement-copy.json').read_text())
 
 def file_for(page):
     return '' if page == 'index' else page + '.html'
 
 def page_html(lang, page, neutral=False):
     data = json.loads((ROOT/'site/content'/f'{lang}.json').read_text())
+    data.update({k: measurement_copy[lang][k] for k in ('connectTitle','connectBody')})
+    data['privacyWebsite'] = measurement_copy[lang]['privacy']
+    def m(key):
+        return escape(measurement_copy[lang][key])
     def t(key):
         value = re.sub(r'\s+([.,。])', r'\1', data[key])
         return escape(value)
@@ -48,8 +53,11 @@ def page_html(lang, page, neutral=False):
     footer = f'<footer><div class="shell foot">{brand}<nav>{link("iphone","phoneTitle")}<a href="{APP_STORE}">iPhone · App Store</a>{link("support")}{link("billing")}{link("privacy")}<button class="privacy-open" type="button" aria-controls="privacy-choice" hidden>{t("sitePrivacy")}</button>{link("terms")}<a href="https://github.com/Lexus2016/tacet">{t("source")}</a></nav></div></footer>'
 
     privacy_choice = f'''<section class="privacy-choice" id="privacy-choice" aria-labelledby="privacy-title" hidden>
-<h2 id="privacy-title" tabindex="-1">{t('themeQuestion')}</h2><p>{t('themeNotice')} {link('privacy')}</p>
-<div class="privacy-actions"><button type="button" data-choice-theme="allow">{t('rememberTheme')}</button><button type="button" data-choice-theme="necessary">{t('necessaryOnly')}</button></div></section>'''
+<h2 id="privacy-title" tabindex="-1">{m('title')}</h2><p>{m('notice')}</p>
+<label class="privacy-option"><input type="checkbox" data-privacy-theme> <span>{m('theme')}</span></label>
+<label class="privacy-option"><input type="checkbox" data-privacy-ads> <span>{m('ads')}</span></label>
+<p>{m('detail')} {link('privacy')}</p>
+<div class="privacy-actions"><button type="button" data-choice-privacy="save">{m('save')}</button><button type="button" data-choice-privacy="necessary">{m('reject')}</button></div></section>'''
     offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page == 'iphone' else ''
     if page=='index':
         def installer(arch):
@@ -76,6 +84,8 @@ def page_html(lang, page, neutral=False):
 <section id="setup" class="shell section split setup"><h2>{t('support2')}</h2><div><p>{t('support3')}</p>{action(url('support')+'#iphone','support')}</div></section>'''
     elif page=='billing':
         body=f'''<div class="shell service-wrap"><section class="service"><div><p class="platform">Tacet / Mac</p><h1>{t('billingTitle')}</h1><p class="deck">{t('billingBody')}</p>{action(url('support'),'contact')}</div><img src="{assets}media/command-key.webp" alt="" width="720" height="480"></section></div>'''
+    elif page=='connect':
+        body=f'''<section class="shell section connection"><p class="platform">Tacet / Mac</p><h1>{m('connectTitle')}</h1><p class="deck">{m('connectBody')}</p><p>{m('detail')}</p><button class="privacy-open connection-privacy" type="button">{t('sitePrivacy')}</button><div class="privacy-actions"><button type="button" data-connect-confirm>{m('connect')}</button><button type="button" data-connect-skip>{m('skip')}</button></div><p role="status" data-connect-status data-success="{m('success')}" data-failure="{m('failure')}"></p></section>'''
     else:
         outline=[]; sections=[]; parts=[]; intro=[]; heading=None
         def prose(key):
@@ -124,7 +134,8 @@ def page_html(lang, page, neutral=False):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy1"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css">{styles}{scripts}</head>
+<meta name="referrer" content="no-referrer">{'<meta name="robots" content="noindex,nofollow"><script src="'+assets+'bridge-start.js"></script>' if page=='connect' else ''}
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy2"></script><script defer src="{assets}measurement.js?v=1"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=2">{styles}{scripts}</head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{privacy_choice}{nav}<main id="main" tabindex="-1">{body}</main>{footer}</body></html>
 '''
 
@@ -135,4 +146,4 @@ for locale in LOCALES:
         (directory/(page+'.html')).write_text(page_html(locale,page))
 for page in PAGES:
     (DOCS/(page+'.html')).write_text(page_html('en',page,neutral=True))
-(DOCS/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{l}/{file_for(p)}</loc></url>' for l in LOCALES for p in PAGES)+'</urlset>\n')
+(DOCS/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{l}/{file_for(p)}</loc></url>' for l in LOCALES for p in PAGES if p!='connect')+'</urlset>\n')

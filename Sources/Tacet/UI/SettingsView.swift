@@ -320,6 +320,8 @@ struct GeneralSettingsView: View {
                 }
             }
 
+            MacMeasurementSettings()
+
             SoftCard(title: "Permissions", systemImage: "lock.shield") {
                 SoftRow("Microphone", icon: nil) {
                     HStack(spacing: 10) {

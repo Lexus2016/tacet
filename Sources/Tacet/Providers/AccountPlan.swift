@@ -35,6 +35,12 @@ struct AccountPlan: Decodable, Equatable {
     /// Set for the App Review account only: it may skip the first-run tour. / Лише для акаунта рецензента: він може пропустити знайомство.
     var review: Bool? = nil
 
+    struct WebBilling: Decodable, Equatable {
+        let checkout: Bool
+        let portal: Bool
+    }
+    var webBilling: WebBilling? = nil
+
     var paidOptions: [Option] { available.filter { $0.priceCents > 0 && $0.audioSeconds != nil } }
     var audioRemaining: Int? { limits.audioSeconds.map { max(0, $0 - used.audioSeconds) } }
     // Minutes are the only allowance the user sees; the text figure is an internal abuse guard.
@@ -70,6 +76,29 @@ enum AccountPlansClient {
         return try JSONDecoder().decode(AccountPlan.self, from: data)
     }
 
+    #if os(macOS)
+    static func billingURL(term: String?) async throws -> URL {
+        let action = term == nil ? "portal" : "checkout"
+        guard let spec = ProviderCatalog.spec(EngineID.hostedGateway),
+              let url = spec.endpoint("billing/stripe/\(action)"), let key = ProviderCatalog.key(for: spec) else {
+            throw PlanError(message: String(localized: "Connect to Tacet to view your plan."))
+        }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        spec.setHeaders(on: &request, key: key)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(term.map { ["term": $0] } ?? [:])
+        let (data, response) = try await SharedSession.cloud.data(for: request)
+        struct Link: Decodable { let url: URL }
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
+              let link = try? JSONDecoder().decode(Link.self, from: data).url, link.scheme == "https",
+              ["checkout.stripe.com", "billing.stripe.com"].contains(link.host ?? "") else {
+            throw PlanError(message: String(localized: "Unable to open billing. Refresh your plan and try again."))
+        }
+        return link
+    }
+    #endif
+
     private struct PlanError: LocalizedError {
         let message: String
         var errorDescription: String? { message }
@@ -80,6 +109,10 @@ struct AccountPlanView: View {
     @Environment(\.locale) private var locale
     @State private var info: AccountPlan?
     @State private var pending = false
+    #if os(macOS)
+    @Environment(\.openURL) private var openURL
+    @State private var openingBilling = false
+    #endif
     @State private var quietInProgress = false
     @State private var refreshGeneration = 0
     @State private var error: String?
@@ -114,7 +147,7 @@ struct AccountPlanView: View {
                         LabeledContent("Gift for moving to the new Tacet") { Text(end, format: .dateTime.day().month().year()) }
                     }
                     if let reset = info.renewalDate {
-                        LabeledContent("Renews") { Text(reset, format: .dateTime.day().month().year().hour().minute()) }
+                        LabeledContent("Minute allowance period ends") { Text(reset, format: .dateTime.day().month().year().hour().minute()) }
                     }
                 }
                 if let devices = info.limits.devices {
@@ -123,6 +156,21 @@ struct AccountPlanView: View {
                 if !info.deviceAllowed {
                     Text("This device exceeds the plan device limit.").foregroundStyle(.red)
                 }
+                #if os(macOS)
+                if let billing = info.webBilling {
+                    if billing.checkout {
+                        Menu("Choose a subscription") {
+                            Button("Basic · $4.99/month") { openBilling("basic_month") }
+                            Button("Basic · $39.99/year") { openBilling("basic_year") }
+                            Button("Pro · $9.99/month") { openBilling("pro_month") }
+                            Button("Pro · $79.99/year") { openBilling("pro_year") }
+                        }.disabled(openingBilling)
+                    }
+                    if billing.portal {
+                        Button("Manage subscription") { openBilling(nil) }.disabled(openingBilling)
+                    }
+                }
+                #endif
                 if info.canSwitch {
                     Divider()
                     if !info.hasExhaustedAllowance {
@@ -143,8 +191,8 @@ struct AccountPlanView: View {
             if pending { ProgressView().controlSize(.small) }
             if info == nil && !pending { Button("Check now") { select(nil) } }
             #if os(iOS)
-            NavigationLink("Choose a plan") {
-                MobilePurchasesView { Task { await load(showProgress: true) } }
+            NavigationLink("Tacet plans") {
+                MobilePurchasesView { Task { await load() } }
                     .navigationTitle("Tacet plans")
             }
             #endif
@@ -159,6 +207,18 @@ struct AccountPlanView: View {
             }
         }
     }
+
+    #if os(macOS)
+    private func openBilling(_ term: String?) {
+        guard !openingBilling else { return }
+        openingBilling = true
+        Task {
+            defer { openingBilling = false }
+            do { openURL(try await AccountPlansClient.billingURL(term: term)) }
+            catch { self.error = error.localizedDescription }
+        }
+    }
+    #endif
 
     private func paidPlanMenu(_ info: AccountPlan) -> some View {
         Menu("Try a paid plan") {
@@ -222,9 +282,11 @@ struct AccountPlanView: View {
             try Task.checkCancellation()
             guard generation == refreshGeneration else { return }
             if incoming != info { info = incoming }
+            #if os(macOS)
             // A connected account is the moment Tacet Solo may start downloading, also right after sign-in.
             // Підключений акаунт — момент, коли Tacet Solo може почати завантажуватися, зокрема одразу після входу.
             _ = await SoloDownload.shared.startIfAppropriate(connected: true, canAsk: false)
+            #endif
         } catch is CancellationError {
         } catch {
             if visible { self.error = error.localizedDescription }
@@ -249,6 +311,7 @@ struct AccountPlanView: View {
 /// вичерпаного ліміту чи недосяжного сервісу. Без цього явного кроку модель не завантажується.
 struct OnDeviceDictationView: View {
     @ObservedObject private var solo = SoloDownload.shared
+    @State private var confirmRemoval = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -262,13 +325,18 @@ struct OnDeviceDictationView: View {
             case .downloading:
                 HStack(spacing: 8) {
                     ProgressView().controlSize(.small)
-                    Text("Downloading Tacet Solo…").font(.footnote)
+                    Text(solo.preparingLanguage ? "Preparing language support…" : "Downloading Tacet Solo…").font(.footnote)
                 }
             case .ready:
                 HStack {
                     Label("Tacet Solo is ready", systemImage: "checkmark.circle")
                     Spacer()
-                    Button("Remove Tacet Solo", role: .destructive) { solo.remove() }
+                    Button("Remove Tacet Solo", role: .destructive) { confirmRemoval = true }
+                        .buttonStyle(.borderless)
+                        .confirmationDialog("Remove Tacet Solo", isPresented: $confirmRemoval, titleVisibility: .visible) {
+                            Button("Remove Tacet Solo", role: .destructive) { solo.remove() }
+                            Button("Cancel", role: .cancel) {}
+                        }
                 }
             }
             if let error = solo.error { Text(error).font(.caption).foregroundStyle(.red) }
