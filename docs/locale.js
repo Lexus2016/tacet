@@ -34,7 +34,36 @@
   let sessionPrivacy;
   const privacy = () => { try { return sessionPrivacy || JSON.parse(pref(privacyKey)) || {}; } catch { return {}; } };
   const themeAllowed = () => privacy().version === '2026-12-03' && privacy().theme === true;
-  window.tacetPrivacy = () => privacy().version === '2026-12-03' && privacy().ads === true;
+  const adsKey = 'tacet-site-advertising-v1';
+  let sessionAds;
+  function advertisingChoice() {
+    if (sessionAds) return sessionAds;
+    const stored = pref(adsKey);
+    if (stored === null) return null;
+    try { return JSON.parse(stored) || {}; } catch { return {}; }
+  }
+  window.tacetPrivacy = () => {
+    const choice = advertisingChoice();
+    return choice === null ? privacy().version === '2026-12-03' && privacy().ads === true :
+      choice.version === '2026-12-03' && choice.allowed === true;
+  };
+  window.tacetSetAdvertising = allowed => {
+    if (typeof allowed !== 'boolean') return false;
+    const choice = {version:'2026-12-03',allowed};
+    const persisted = save(adsKey, JSON.stringify(choice));
+    sessionAds = persisted ? undefined : {...choice,allowed:false};
+    if (!persisted) {
+      try { localStorage.removeItem(adsKey); } catch {}
+      if (!allowed) {
+        // Prevent a legacy grant from returning after a failed withdrawal write.
+        // Старий дозвіл не повинен повернутися після збою запису відкликання.
+        try { localStorage.removeItem(privacyKey); } catch {}
+        sessionPrivacy = {...privacy(),version:'2026-12-03',ads:false};
+      }
+    }
+    window.dispatchEvent(new CustomEvent('tacet:privacy', {detail:privacy()}));
+    return persisted;
+  };
   const savedTheme = themeAllowed() && pref(themeKey);
   if (['light', 'dark'].includes(savedTheme)) html.dataset.theme = savedTheme;
   document.addEventListener('DOMContentLoaded', () => {
@@ -107,6 +136,10 @@
     }
     if (privacy().version !== '2026-12-03') show(false);
     window.addEventListener('storage', event => {
+      if (event.key === adsKey || event.key === null) {
+        sessionAds = undefined;
+        window.dispatchEvent(new CustomEvent('tacet:privacy', {detail:privacy()}));
+      }
       if (event.key === privacyKey || event.key === null) {
         sessionPrivacy = undefined;
         window.dispatchEvent(new CustomEvent('tacet:privacy', { detail: privacy() }));

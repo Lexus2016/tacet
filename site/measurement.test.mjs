@@ -6,12 +6,18 @@ import { randomUUID } from 'node:crypto';
 
 const source=readFileSync(new URL('../docs/measurement.js',import.meta.url),'utf8');
 const bootstrap=readFileSync(new URL('../docs/bridge-start.js',import.meta.url),'utf8');
-function fixture({allowed=false,privacyReady=true,connection=false,storage=new Map(),transport,href='https://lexus2016.github.io/tacet/uk/?fbclid=observedClick&utm_campaign=123'}={}) {
+function fixture({allowed=false,privacyReady=true,connection=false,campaignChoice=false,storage=new Map(),transport,href='https://lexus2016.github.io/tacet/uk/?fbclid=observedClick&utm_campaign=123'}={}) {
   const requests=[], listeners=new Map(), clicks=new Map();
-  const status={dataset:{success:'finished',failure:'failed',unavailable:'not permitted'}};
+  const add=(name,fn)=>{const previous=listeners.get(name);listeners.set(name,previous?event=>{previous(event);fn(event);}:fn);};
+  const campaignStatus={dataset:{enabled:'enabled',disabled:'disabled',failure:'save failed'}};
+  const campaignAllow={dataset:{choiceAdvertising:'allow'},addEventListener:(name,fn)=>clicks.set('campaignAllow',fn)};
+  const campaignDeny={dataset:{choiceAdvertising:'deny'},addEventListener:(name,fn)=>clicks.set('campaignDeny',fn)};
+  const campaign={querySelector:()=>campaignStatus,querySelectorAll:()=>[campaignAllow,campaignDeny]};
+  const status={dataset:{success:'finished',failure:'failed',unavailable:'not permitted',unknown:'unknown source'}};
   const confirm={addEventListener:(name,fn)=>clicks.set('confirm',fn)},skip={addEventListener:(name,fn)=>clicks.set('skip',fn)};
   const location=new URL(href);
-  const window={tacetPrivacy:()=>allowed,addEventListener:(name,fn)=>listeners.set(name,fn)};
+  const window={tacetPrivacy:()=>allowed,addEventListener:add};
+  window.tacetSetAdvertising=value=>{if(!writable)return false;allowed=value;listeners.get('tacet:privacy')?.();return true;};
   if(!privacyReady)delete window.tacetPrivacy;
   const session=new Map();
   let writable=true;
@@ -21,15 +27,15 @@ function fixture({allowed=false,privacyReady=true,connection=false,storage=new M
   const context={window,location,localStorage,sessionStorage:{getItem:k=>session.get(k),setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)},
     history:{replaceState:(_,__,url)=>{location.href=new URL(url,location).href;}},
     document:{documentElement:{dataset:{page:connection?'connect':'index'}},
-      querySelector:s=>s==='link[rel=canonical]'?{href:'https://lexus2016.github.io/tacet/uk/'}:s==='[data-connect-confirm]'?confirm:s==='[data-connect-skip]'?skip:s==='[data-connect-status]'?status:{click:()=>{}},
+      querySelector:s=>s==='link[rel=canonical]'?{href:'https://lexus2016.github.io/tacet/uk/'}:s==='[data-connect-confirm]'?confirm:s==='[data-connect-skip]'?skip:s==='[data-connect-status]'?status:s==='[data-campaign-choice]'&&campaignChoice?campaign:null,
       addEventListener:(name,fn)=>listeners.set('document:'+name,fn)},
     crypto:{randomUUID},URL,Date,JSON,Math,AbortSignal,
     setTimeout:fn=>{timers.set(++timerID,fn);return timerID;},clearTimeout:id=>timers.delete(id),
     fetch:async(url,request)=>{const entry={url,...JSON.parse(request.body)};requests.push(entry);
-      return transport ? transport(entry) : {ok:true,json:async()=>({ok:true})};}};
+      return transport ? transport(entry) : {ok:true,json:async()=>({ok:true,...(entry.url.endsWith('/claim')&&{connected:true,attributed:true})})};}};
   vm.createContext(context);
   vm.runInContext(source,context);
-  return {requests,storage,context,status,confirm,skip,clicks,listeners,timers,setWritable:value=>{writable=value;},
+  return {requests,storage,context,status,confirm,skip,clicks,listeners,timers,campaignStatus,campaignAllow,campaignDeny,setWritable:value=>{writable=value;},
     choice:value=>{allowed=value;listeners.get('tacet:privacy')();},
     clickDownload:()=>listeners.get('document:click')({target:{closest:()=>({href:'https://github.com/Lexus2016/tacet/releases/download/v2.0.1/Tacet-2.0.1-arm64.dmg'})}})};
 }
@@ -52,7 +58,8 @@ test('campaign without fbclid does not manufacture a Meta click identifier',()=>
   assert.equal(f.requests[0].attribution.fbc,undefined);
 });
 test('bridge strips fragment before other scripts and requires an explicit confirmation',async()=>{
-  const f=fixture({allowed:true,connection:true,href:'https://lexus2016.github.io/tacet/uk/connect.html#'+'a'.repeat(43)});
+  const saved=fixture({allowed:true}).storage;
+  const f=fixture({allowed:true,connection:true,storage:saved,href:'https://lexus2016.github.io/tacet/uk/connect.html#'+'a'.repeat(43)});
   vm.runInContext(bootstrap,f.context);
   assert.equal(f.context.location.hash,'');assert.equal(f.requests.length,0);
   await f.clicks.get('confirm')();
@@ -154,9 +161,34 @@ test('bridge without advertising permission offers skip without reopening the ba
   f.clicks.get('skip')();assert.equal(f.status.textContent,'finished');assert.equal(f.requests.length,0);
 });
 test('bridge rejects confirmation after permission is withdrawn on the loaded page',async()=>{
-  const f=fixture({connection:true,allowed:true});assert.notEqual(f.confirm.disabled,true);
+  const saved=fixture({allowed:true}).storage;
+  const f=fixture({connection:true,allowed:true,storage:saved});assert.notEqual(f.confirm.disabled,true);
   f.choice(false);await tick();await f.clicks.get('confirm')();
   assert.equal(f.confirm.disabled,true);assert.equal(f.status.textContent,'not permitted');
   assert.equal(f.requests.filter(x=>x.url.endsWith('/claim')).length,0);
   assert.notEqual(f.skip.disabled,true);
+});
+
+test('separate advertising card grants capture on the original landing URL; downloads stay direct',async()=>{
+  const f=fixture({campaignChoice:true});assert.equal(f.requests.length,0);assert.equal(f.storage.size,0);
+  f.clicks.get('campaignAllow')();assert.equal(f.campaignStatus.textContent,'enabled');
+  assert.equal(f.requests[0].name,'PageView');assert.match(f.requests[0].attribution.fbc,/observedClick$/);
+  f.clickDownload();assert.equal(f.requests.at(-1).name,'MacDownloadClick');
+  f.clicks.get('campaignDeny')();await tick();assert.equal(f.campaignStatus.textContent,'disabled');
+  assert.equal(f.storage.has('tacet-ad-visit-v1'),false);
+});
+test('later campaign replaces attribution atomically rather than mixing an older Meta click',()=>{
+  const a=fixture({allowed:true});
+  const b=fixture({allowed:true,storage:a.storage,href:'https://lexus2016.github.io/tacet/uk/?utm_source=newsletter'});
+  assert.equal(b.requests[0].attribution.fbc,undefined);assert.equal(b.requests[0].attribution.utm_campaign,undefined);
+});
+test('connect cannot create a visitor or capture query tags without an existing permitted visit',()=>{
+  const f=fixture({allowed:true,connection:true});
+  assert.equal(f.storage.size,0);assert.equal(f.requests.length,0);assert.equal(f.confirm.disabled,true);
+});
+test('failed or expired server handoff is never reported as a successful connection',async()=>{
+  const saved=fixture({allowed:true}).storage;
+  const f=fixture({allowed:true,connection:true,storage:saved,transport:async()=>({ok:true,json:async()=>({ok:true,connected:false})})});
+  f.context.window.tacetConnectionNonce='a'.repeat(43);await f.clicks.get('confirm')();
+  assert.equal(f.status.textContent,'failed');assert.equal(f.context.window.tacetConnectionNonce,null);
 });

@@ -55,11 +55,14 @@ def page_html(lang, page, neutral=False):
     privacy_choice = f'''<section class="privacy-choice" id="privacy-choice" aria-labelledby="privacy-title" hidden>
 <h2 id="privacy-title" tabindex="-1">{m('title')}</h2><p>{m('short')}</p>
 <div class="privacy-actions"><button type="button" data-choice-privacy="allow">{m('allow')}</button><button type="button" data-choice-privacy="necessary">{m('reject')}</button></div></section>'''
+    def campaign_choice():
+        heading = 'h3' if page == 'index' else 'h2'
+        return f'''<section class="campaign-choice" data-campaign-choice aria-labelledby="campaign-title"><{heading} id="campaign-title">{m('campaignTitle')}</{heading}><p>{m('detail')}</p><p>{m('campaignNote')} {link('privacy')}</p><div class="campaign-actions"><button type="button" data-choice-advertising="allow">{m('campaignAllow')}</button><button type="button" data-choice-advertising="deny">{m('campaignDeny')}</button></div><p role="status" data-campaign-status data-enabled="{m('campaignEnabled')}" data-disabled="{m('campaignDisabled')}" data-failure="{m('campaignFailure')}"></p></section>'''
     offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page == 'iphone' else ''
     if page=='index':
         def installer(arch):
             return f'https://github.com/Lexus2016/tacet/releases/download/v{MAC_VERSION}/Tacet-{MAC_VERSION}-{arch}.dmg'
-        downloads = f'<div class="downloads"><a class="action" href="{installer("arm64")}">Apple Silicon ↓</a><a class="action" href="{installer("x86_64")}">Intel ↓</a></div>'
+        downloads = f'<div class="downloads"><a class="action" href="{installer("arm64")}">Apple Silicon ↓</a><a class="action" href="{installer("x86_64")}">Intel ↓</a></div>'+campaign_choice()
         topics=[('languageProblem','languageBody'),('localTitle','localBody'),('clipboardTitle','clipboardBody')]
         stories=''.join(f'<article><h3>{t(h)}</h3><p>{t(b)}</p></article>' for h,b in topics)
         steps=''.join(f'<li><h3>{t(h)}</h3><p>{t(b)}</p></li>' for h,b in [('downloadStep','downloadBody'),('setupStep','setupBody'),('talkStep','talkBody')])
@@ -82,7 +85,7 @@ def page_html(lang, page, neutral=False):
     elif page=='billing':
         body=f'''<div class="shell service-wrap"><section class="service"><div><p class="platform">Tacet / Mac</p><h1>{t('billingTitle')}</h1><p class="deck">{t('billingBody')}</p>{action(url('support'),'contact')}</div><img src="{assets}media/command-key.webp" alt="" width="720" height="480"></section></div>'''
     elif page=='connect':
-        body=f'''<section class="shell section connection"><p class="platform">Tacet / Mac</p><h1>{m('connectTitle')}</h1><p class="deck">{m('connectBody')}</p><p>{m('detail')}</p><button class="privacy-open connection-privacy" type="button">{t('sitePrivacy')}</button><div class="privacy-actions"><button type="button" data-connect-confirm>{m('connect')}</button><button type="button" data-connect-skip>{m('skip')}</button></div><p role="status" data-connect-status data-unavailable="{m('unavailable')}" data-success="{m('success')}" data-failure="{m('failure')}"></p></section>'''
+        body=f'''<section class="shell section connection"><p class="platform">Tacet / Mac</p><h1>{m('connectTitle')}</h1><p class="deck">{m('connectBody')}</p><p>{m('detail')}</p><a href="{url('index')}#install">{t('download')}</a><div class="privacy-actions"><button type="button" data-connect-confirm>{m('connect')}</button><button type="button" data-connect-skip>{m('skip')}</button></div><p role="status" data-connect-status data-unavailable="{m('unavailable')}" data-unknown="{m('unknown')}" data-success="{m('success')}" data-failure="{m('failure')}"></p></section>'''
     else:
         outline=[]; sections=[]; parts=[]; intro=[]; heading=None
         def prose(key):
@@ -113,6 +116,8 @@ def page_html(lang, page, neutral=False):
         jump=''.join(f'<a href="#{a}">{t(k)}</a>' for a,k in outline)
         body=f'''<section class="paper-title"><div class="shell"><p class="platform">Tacet</p><h1>{t(page)}</h1><p class="date">{t(intro[0])}</p></div></section>
 <div class="shell article-grid"><aside><details open><summary>{t('contents')}</summary><nav>{jump}</nav></details></aside><article class="prose"><div class="opening">{textintro}</div>{''.join(sections)}</article></div>'''
+    if page == 'privacy':
+        body += '<div class="shell">'+campaign_choice()+'</div>'
     if page in ('index', 'iphone'):
         body += f'''<section id="pricing-faq" class="shell section split pricing-faq"><h2>{t('faqTitle')}</h2><details open><summary>{t('feeQuestion')}</summary><p>{t('feeAnswer')}</p></details></section>'''
     schema = {'@context':'https://schema.org','@type':'WebPage','name':data[TITLES[page]],'inLanguage':lang,'url':SITE+lang+'/'+file_for(page)}
@@ -122,6 +127,7 @@ def page_html(lang, page, neutral=False):
         schema['mainEntity']['downloadUrl'] = APP_STORE
     components = {'index': ('mac-motion',), 'iphone': ('phone-motion', 'typing-motion')}.get(page, ())
     styles = ''.join(f'<link rel="stylesheet" href="{assets}{name}.css">' for name in (*components, 'quality-story')) if components else ''
+    if page in ('index','privacy'): styles += f'<link rel="stylesheet" href="{assets}campaign-choice.css">'
     scripts = ''.join(f'<script defer src="{assets}{name}.js"></script>' for name in components)
     metadata = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     return f'''<!doctype html>
@@ -132,7 +138,7 @@ def page_html(lang, page, neutral=False):
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
 <meta name="referrer" content="no-referrer">{'<meta name="robots" content="noindex,nofollow"><script src="'+assets+'bridge-start.js"></script>' if page=='connect' else ''}
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy6"></script><script defer src="{assets}measurement.js?v=3"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=5">{styles}{scripts}</head>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy7"></script><script defer src="{assets}measurement.js?v=4"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=5">{styles}{scripts}</head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{privacy_choice}{nav}<main id="main" tabindex="-1">{body}</main>{footer}</body></html>
 '''
 

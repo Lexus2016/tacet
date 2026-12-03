@@ -62,9 +62,9 @@ test('bridge requires native consent, is bound and single-use; poll exposes no a
   const visitorID=randomUUID();
   const data={nonce,visitorID,consent:true,version:consentVersion,attribution:{fbc:'fb.1.'+f.now()+'.realClick',utm_campaign:'123'}};
   assert.throws(()=>f.m.bridge({...f.client,account:'acct-other'},{installationID:f.input.installationID}));
-  assert.deepEqual(f.m.claim(data,'Synthetic browser'),{ok:true});
+  assert.deepEqual(f.m.claim(data,'Synthetic browser'),{ok:true,connected:true,attributed:true});
   assert.deepEqual(f.m.status(f.client,f.input),{connected:true});
-  assert.deepEqual(f.m.claim({...data,visitorID:randomUUID()}),{ok:true});
+  assert.deepEqual(f.m.claim({...data,visitorID:randomUUID()}),{ok:true,connected:false});
   f.advance(1000); await f.m.drain();
   assert(f.sent.every(x=>x.body.data[0].user_data.fbc===data.attribution.fbc));
   assert.equal(f.db.prepare('SELECT count(*) n FROM measurement_nonces').get().n,0);
@@ -73,10 +73,10 @@ test('bridge requires native consent, is bound and single-use; poll exposes no a
 test('refused/expired handoff cannot link attribution or leak account data',async t=>{
   const f=fixture(t); f.m.install(f.client,f.input);
   let url=f.m.bridge(f.client,{installationID:f.input.installationID}).url;
-  assert.deepEqual(f.m.claim({nonce:url.split('#')[1],visitorID:randomUUID(),consent:false,version:consentVersion}),{ok:true});
+  assert.deepEqual(f.m.claim({nonce:url.split('#')[1],visitorID:randomUUID(),consent:false,version:consentVersion}),{ok:true,connected:false});
   assert.deepEqual(f.m.status(f.client,f.input),{connected:false});
   url=f.m.bridge(f.client,{installationID:f.input.installationID}).url; f.advance(600001);
-  assert.deepEqual(f.m.claim({nonce:url.split('#')[1],visitorID:randomUUID(),consent:true,version:consentVersion}),{ok:true});
+  assert.deepEqual(f.m.claim({nonce:url.split('#')[1],visitorID:randomUUID(),consent:true,version:consentVersion}),{ok:true,connected:false});
   assert.deepEqual(f.m.status(f.client,f.input),{connected:false});
 });
 test('retries preserve event IDs; configuration faults pause and old events expire',async t=>{
@@ -175,4 +175,24 @@ test('superseded grants cannot revoke or replace the current explicit choice',t=
   assert.equal(f.m.install(f.client,next).consent,true);
   f.m.install(f.client,{...next,consent:false,grantID:null});
   assert.equal(f.m.install(f.client,next).consent,false);
+});
+
+test('withdrawal wins against a late first website event and a late browser claim',async t=>{
+  const f=fixture(t),visitorID=randomUUID();
+  f.m.revoke({visitorID});
+  f.m.website({visitorID,eventID:randomUUID(),consent:true,version:consentVersion,name:'PageView',page:'https://lexus2016.github.io/tacet/uk/'},'Synthetic');
+  assert.equal(f.db.prepare('SELECT count(*) n FROM measurement_outbox').get().n,0);
+  f.m.install(f.client,f.input);
+  const nonce=f.m.bridge(f.client,{installationID:f.input.installationID}).url.split('#')[1];
+  assert.deepEqual(f.m.claim({nonce,visitorID,consent:true,version:consentVersion}),{ok:true,connected:false});
+  assert.equal(f.m.status(f.client,f.input).connected,false);
+});
+test('an empty reconnect does not erase the existing campaign',async t=>{
+  const f=fixture(t),visitorID=randomUUID();f.m.install(f.client,f.input);
+  const nonce=()=>f.m.bridge(f.client,{installationID:f.input.installationID}).url.split('#')[1];
+  const campaign={fbc:'fb.1.'+f.now()+'.sourceClick',utm_campaign:'123'};
+  assert.equal(f.m.claim({nonce:nonce(),visitorID,consent:true,version:consentVersion,attribution:campaign}).connected,true);
+  assert.deepEqual(f.m.claim({nonce:nonce(),visitorID,consent:true,version:consentVersion,attribution:{}}),{ok:true,connected:true,attributed:true});
+  assert.deepEqual(f.m.claim({nonce:nonce(),visitorID:randomUUID(),consent:true,version:consentVersion,attribution:{}}),{ok:true,connected:false});
+  assert.equal(JSON.parse(f.db.prepare('SELECT attribution FROM measurement_installations').get().attribution).fbc,campaign.fbc);
 });

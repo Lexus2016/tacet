@@ -65,3 +65,15 @@ test('technical acceptance preserves an existing separately granted advertising 
   const f=fixture({version:'2026-12-03',theme:false,ads:true});f.reopen.click();f.accept.click();
   assert.equal(f.window.tacetPrivacy(),true);assert.equal(f.decision().theme,true);
 });
+
+test('separate advertising permission does not change appearance consent or its banner',()=>{
+  const f=fixture();assert.equal(f.window.tacetSetAdvertising(true),true);
+  assert.equal(f.window.tacetPrivacy(),true);assert.equal(f.decision(),undefined);assert.equal(f.panel.hidden,false);
+  f.reject.click();assert.equal(f.window.tacetPrivacy(),true);assert.equal(f.decision().theme,false);
+  f.window.tacetSetAdvertising(false);assert.equal(f.window.tacetPrivacy(),false);
+});
+test('failed separate withdrawal cannot restore a legacy grant after reload',()=>{
+  const f=fixture({version:'2026-12-03',theme:true,ads:true});f.setWritable(false);
+  assert.equal(f.window.tacetSetAdvertising(false),false);assert.equal(f.window.tacetPrivacy(),false);
+  assert.equal(f.storage.has(privacyKey),false);
+});

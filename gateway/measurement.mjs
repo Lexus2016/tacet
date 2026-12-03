@@ -200,8 +200,15 @@ export function openMeasurement({ path, settings, now = Date.now, fetchMeta = fe
       const pending = db.prepare('DELETE FROM measurement_nonces WHERE hash=? AND expires>? RETURNING installation')
         .get(hash(input.nonce), now());
       const record = pending && byID.get(pending.installation);
-      if (record?.consent && input.consent && record.updated > now() - day && owner.get(record.account)) {
-        db.prepare(`INSERT INTO measurement_visitors VALUES (?,1,?) ON CONFLICT(id) DO UPDATE SET consent=1,updated=excluded.updated`).run(visitor, now());
+      const campaign = value => Object.keys(value || {}).some(key => key === 'fbc' || key.startsWith('utm_'));
+      if (record?.consent && input.consent && record.updated > now() - day && owner.get(record.account) &&
+          db.prepare('SELECT consent FROM measurement_visitors WHERE id=?').get(visitor)?.consent !== 0) {
+        // A tagless reconnect can confirm the same visit, but cannot replace another campaign.
+        // Повтор без міток підтверджує те саме відвідування, але не замінює чужу кампанію.
+        if (campaign(JSON.parse(record.attribution || '{}')) && !campaign(data)) {
+          return { ok: true, connected: record.visitor === visitor, ...(record.visitor === visitor && { attributed: true }) };
+        }
+        db.prepare(`INSERT INTO measurement_visitors VALUES (?,1,?) ON CONFLICT(id) DO UPDATE SET updated=excluded.updated`).run(visitor, now());
         db.prepare('UPDATE measurement_installations SET visitor=?,attribution=? WHERE id=?')
           .run(visitor, JSON.stringify({ ...data, ...(ua && { ua: ua.slice(0, 512) }) }), record.id);
         const updated = byID.get(record.id);
@@ -210,8 +217,9 @@ export function openMeasurement({ path, settings, now = Date.now, fetchMeta = fe
           event.user_data = userData(updated);
           db.prepare('UPDATE measurement_outbox SET visitor=?,payload=?,next=? WHERE id=?').run(visitor, JSON.stringify(event), now(), row.id);
         }
+        return { ok: true, connected: true, attributed: campaign(data) };
       }
-      return { ok: true };
+      return { ok: true, connected: false };
     });
   }
   function website(input, ua) {
@@ -221,7 +229,8 @@ export function openMeasurement({ path, settings, now = Date.now, fetchMeta = fe
     const data = attribution(input.attribution), time = now();
     const visitor = hash('tacet-visitor:' + input.visitorID.toLowerCase());
     return transaction(() => {
-      db.prepare('INSERT INTO measurement_visitors VALUES (?,1,?) ON CONFLICT(id) DO UPDATE SET consent=1,updated=excluded.updated').run(visitor,time);
+      if (db.prepare('SELECT consent FROM measurement_visitors WHERE id=?').get(visitor)?.consent === 0) return { ok: true };
+      db.prepare('INSERT INTO measurement_visitors VALUES (?,1,?) ON CONFLICT(id) DO UPDATE SET updated=excluded.updated').run(visitor,time);
       enqueue(db, { event_name: input.name, event_time: Math.floor(time/1000), event_id: 'tacet-site:' + input.eventID.toLowerCase(),
         action_source: 'website', event_source_url: input.page, user_data: eventUser(visitor,data,ua),
         custom_data: { platform: 'website' } }, { visitor }, time);
@@ -232,7 +241,7 @@ export function openMeasurement({ path, settings, now = Date.now, fetchMeta = fe
     if (!uuid(input?.visitorID)) throw bad();
     const visitor = hash('tacet-visitor:' + input.visitorID.toLowerCase());
     return transaction(() => {
-      db.prepare('UPDATE measurement_visitors SET consent=0,updated=? WHERE id=?').run(now(),visitor);
+      db.prepare('INSERT INTO measurement_visitors VALUES (?,0,?) ON CONFLICT(id) DO UPDATE SET consent=0,updated=excluded.updated').run(visitor,now());
       for (const row of db.prepare('SELECT id,grant_id,account FROM measurement_installations WHERE visitor=?').all(visitor)) {
         db.prepare('DELETE FROM measurement_nonces WHERE installation=?').run(row.id);
         if (row.grant_id) db.prepare('INSERT OR IGNORE INTO measurement_withdrawals VALUES (?,?)').run(hash(row.grant_id),row.account);

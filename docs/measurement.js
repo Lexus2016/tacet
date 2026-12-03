@@ -25,6 +25,8 @@
   function visit() {
     if (!allowed()) return null;
     let value = read(key);
+    if (connection) return value && !value.withdrawal && !unsaved.has(value.id) &&
+      value.expires > Date.now() && /^[a-f0-9-]{36}$/i.test(value.id) ? value : null;
     if (value?.withdrawal || unsaved.has(value?.id)) {
       if (!queueRevoke(value.id)) return null;
       remove(key); value = null;
@@ -34,13 +36,18 @@
       value = {id,expires:Date.now()+30*day,attribution:{}};
     }
     const query = new URL(location.href).searchParams;
+    const attribution = {};
     const click = query.get('fbclid');
-    if (click && /^[A-Za-z0-9_-]{1,500}$/.test(click) && value.click !== click) {
-      value.click = click; value.attribution = {fbc:'fb.1.'+Date.now()+'.'+click};
+    if (click && /^[A-Za-z0-9_-]{1,500}$/.test(click)) {
+      attribution.fbc = value.click === click && value.attribution?.fbc ? value.attribution.fbc : 'fb.1.'+Date.now()+'.'+click;
     }
     for (const name of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_id']) {
       const text = query.get(name);
-      if (text && /^[\p{L}\p{N}_.: -]{1,200}$/u.test(text)) value.attribution[name] = text;
+      if (text && /^[\p{L}\p{N}_.: -]{1,200}$/u.test(text)) attribution[name] = text;
+    }
+    if (Object.keys(attribution).length) {
+      value.attribution = attribution;
+      if (attribution.fbc) value.click = click; else delete value.click;
     }
     return write(key,value) ? value : null;
   }
@@ -96,6 +103,7 @@
     }
   }
   function event(name) {
+    if (connection) return;
     const value=visit(), eventID=uuid(); if(!value || !eventID || connection) return;
     post('site',{visitorID:value.id,eventID,consent:true,version,name,page:canonical,attribution:value.attribution}).catch(()=>{});
   }
@@ -122,17 +130,43 @@
   });
   if(connection) {
     const confirm=document.querySelector('[data-connect-confirm]'), skip=document.querySelector('[data-connect-skip]'), status=document.querySelector('[data-connect-status]');
-    if (!allowed()) { confirm.disabled=true; status.textContent=status.dataset.unavailable; }
+    const refresh = () => {
+      confirm.disabled = !visit();
+      if (confirm.disabled) status.textContent = status.dataset.unavailable;
+      else if (status.textContent === status.dataset.unavailable) status.textContent = '';
+    };
+    refresh();
+    window.addEventListener('tacet:privacy',refresh);
     const finish=()=>{try{sessionStorage.removeItem('tacet-connection-nonce-v1');}catch{} window.tacetConnectionNonce=null;};
     confirm.addEventListener('click',async()=>{
-      if(!allowed()) {confirm.disabled=true;status.textContent=status.dataset.unavailable;return;}
+      if(!visit()) {confirm.disabled=true;status.textContent=status.dataset.unavailable;return;}
       const value=visit(),nonce=window.tacetConnectionNonce;
       if(!value || !nonce) {status.textContent=status.dataset.failure;return;}
       confirm.disabled=true;skip.disabled=true;
-      try {await post('claim',{nonce,visitorID:value.id,consent:true,version,attribution:value.attribution});finish();status.textContent=status.dataset.success;}
+      try {
+        const receipt = await post('claim',{nonce,visitorID:value.id,consent:true,version,attribution:value.attribution});
+        if (receipt?.ok !== true || receipt.connected !== true) {finish();skip.disabled=false;status.textContent=status.dataset.failure;return;}
+        finish();status.textContent=receipt.attributed === false ? status.dataset.unknown : status.dataset.success;
+      }
       catch {status.textContent=status.dataset.failure;confirm.disabled=false;skip.disabled=false;}
     });
     skip.addEventListener('click',()=>{finish();confirm.disabled=true;skip.disabled=true;status.textContent=status.dataset.success;});
+  }
+  const campaign = document.querySelector('[data-campaign-choice]');
+  if (campaign) {
+    const status = campaign.querySelector('[data-campaign-status]');
+    const buttons = campaign.querySelectorAll('[data-choice-advertising]');
+    const refresh = () => {
+      status.textContent = allowed() ? status.dataset.enabled : status.dataset.disabled;
+      for (const button of buttons) button.disabled = button.dataset.choiceAdvertising === 'allow' && allowed();
+    };
+    for (const button of buttons) button.addEventListener('click', () => {
+      const saved = window.tacetSetAdvertising?.(button.dataset.choiceAdvertising === 'allow');
+      refresh();
+      if (!saved) status.textContent = status.dataset.failure;
+    });
+    window.addEventListener('tacet:privacy',refresh);
+    refresh();
   }
   flushRevoke();changed();
 })();
