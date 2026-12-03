@@ -54,11 +54,7 @@ def page_html(lang, page, neutral=False):
 
     privacy_choice = f'''<section class="privacy-choice" id="privacy-choice" aria-labelledby="privacy-title" hidden>
 <h2 id="privacy-title" tabindex="-1">{m('title')}</h2><p>{m('short')}</p>
-<details class="privacy-settings"><summary>{m('settings')}</summary>
-<label class="privacy-option"><input type="checkbox" data-privacy-theme> <span>{m('theme')}</span></label>
-<label class="privacy-option"><input type="checkbox" data-privacy-ads> <span>{m('ads')}</span></label>
-<p>{m('notice')} {m('detail')} {link('privacy')}</p></details>
-<div class="privacy-actions"><button type="button" data-choice-privacy="allow">{m('allow')}</button><button type="button" data-choice-privacy="save">{m('save')}</button><button type="button" data-choice-privacy="necessary">{m('reject')}</button></div></section>'''
+<div class="privacy-actions"><button type="button" data-choice-privacy="allow">{m('allow')}</button><button type="button" data-choice-privacy="necessary">{m('reject')}</button></div></section>'''
     offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page == 'iphone' else ''
     if page=='index':
         def installer(arch):
@@ -86,7 +82,7 @@ def page_html(lang, page, neutral=False):
     elif page=='billing':
         body=f'''<div class="shell service-wrap"><section class="service"><div><p class="platform">Tacet / Mac</p><h1>{t('billingTitle')}</h1><p class="deck">{t('billingBody')}</p>{action(url('support'),'contact')}</div><img src="{assets}media/command-key.webp" alt="" width="720" height="480"></section></div>'''
     elif page=='connect':
-        body=f'''<section class="shell section connection"><p class="platform">Tacet / Mac</p><h1>{m('connectTitle')}</h1><p class="deck">{m('connectBody')}</p><p>{m('detail')}</p><button class="privacy-open connection-privacy" type="button">{t('sitePrivacy')}</button><div class="privacy-actions"><button type="button" data-connect-confirm>{m('connect')}</button><button type="button" data-connect-skip>{m('skip')}</button></div><p role="status" data-connect-status data-success="{m('success')}" data-failure="{m('failure')}"></p></section>'''
+        body=f'''<section class="shell section connection"><p class="platform">Tacet / Mac</p><h1>{m('connectTitle')}</h1><p class="deck">{m('connectBody')}</p><p>{m('detail')}</p><button class="privacy-open connection-privacy" type="button">{t('sitePrivacy')}</button><div class="privacy-actions"><button type="button" data-connect-confirm>{m('connect')}</button><button type="button" data-connect-skip>{m('skip')}</button></div><p role="status" data-connect-status data-unavailable="{m('unavailable')}" data-success="{m('success')}" data-failure="{m('failure')}"></p></section>'''
     else:
         outline=[]; sections=[]; parts=[]; intro=[]; heading=None
         def prose(key):
@@ -136,7 +132,7 @@ def page_html(lang, page, neutral=False):
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
 <meta name="referrer" content="no-referrer">{'<meta name="robots" content="noindex,nofollow"><script src="'+assets+'bridge-start.js"></script>' if page=='connect' else ''}
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy5"></script><script defer src="{assets}measurement.js?v=2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=4">{styles}{scripts}</head>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy6"></script><script defer src="{assets}measurement.js?v=3"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=5">{styles}{scripts}</head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{privacy_choice}{nav}<main id="main" tabindex="-1">{body}</main>{footer}</body></html>
 '''
 

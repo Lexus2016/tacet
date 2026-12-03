@@ -8,7 +8,7 @@ const source=readFileSync(new URL('../docs/measurement.js',import.meta.url),'utf
 const bootstrap=readFileSync(new URL('../docs/bridge-start.js',import.meta.url),'utf8');
 function fixture({allowed=false,privacyReady=true,connection=false,storage=new Map(),transport,href='https://lexus2016.github.io/tacet/uk/?fbclid=observedClick&utm_campaign=123'}={}) {
   const requests=[], listeners=new Map(), clicks=new Map();
-  const status={dataset:{success:'finished',failure:'failed'}};
+  const status={dataset:{success:'finished',failure:'failed',unavailable:'not permitted'}};
   const confirm={addEventListener:(name,fn)=>clicks.set('confirm',fn)},skip={addEventListener:(name,fn)=>clicks.set('skip',fn)};
   const location=new URL(href);
   const window={tacetPrivacy:()=>allowed,addEventListener:(name,fn)=>listeners.set(name,fn)};
@@ -145,4 +145,18 @@ test('redirecting document without privacy initialization leaves existing consen
 test('acknowledged refusal removes stale active ID even if every storage write failed',async()=>{
   const f=fixture();f.choice(true);f.setWritable(false);f.choice(false);await tick();
   assert.equal(f.storage.has('tacet-ad-visit-v1'),false);
+});
+
+test('bridge without advertising permission offers skip without reopening the banner',async()=>{
+  const f=fixture({connection:true});
+  assert.equal(f.confirm.disabled,true);assert.equal(f.status.textContent,'not permitted');
+  await f.clicks.get('confirm')();assert.equal(f.requests.length,0);assert.equal(f.status.textContent,'not permitted');
+  f.clicks.get('skip')();assert.equal(f.status.textContent,'finished');assert.equal(f.requests.length,0);
+});
+test('bridge rejects confirmation after permission is withdrawn on the loaded page',async()=>{
+  const f=fixture({connection:true,allowed:true});assert.notEqual(f.confirm.disabled,true);
+  f.choice(false);await tick();await f.clicks.get('confirm')();
+  assert.equal(f.confirm.disabled,true);assert.equal(f.status.textContent,'not permitted');
+  assert.equal(f.requests.filter(x=>x.url.endsWith('/claim')).length,0);
+  assert.notEqual(f.skip.disabled,true);
 });

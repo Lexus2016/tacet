@@ -73,13 +73,9 @@
     const panel = document.querySelector('#privacy-choice');
     const reopen = document.querySelector('footer .privacy-open');
     if (!panel || !reopen) return;
-    const settings = panel.querySelector('.privacy-settings');
     let openedFromFooter = false;
     function show(manual) {
       openedFromFooter = manual;
-      panel.querySelector('[data-privacy-theme]').checked = themeAllowed();
-      panel.querySelector('[data-privacy-ads]').checked = window.tacetPrivacy();
-      if (settings) settings.open = manual;
       panel.hidden = false;
       if (manual) panel.querySelector('h2').focus({preventScroll: true});
     }
@@ -95,9 +91,7 @@
     for (const button of panel.querySelectorAll('[data-choice-privacy]')) {
       button.addEventListener('click', () => {
         const action = button.dataset.choicePrivacy;
-        const selected = action !== 'necessary';
-        const decision = { version: '2026-12-03', theme: selected && (action === 'allow' || panel.querySelector('[data-privacy-theme]').checked),
-          ads: action === 'save' && panel.querySelector('[data-privacy-ads]').checked };
+        const decision = { version: '2026-12-03', theme: action === 'allow', ads: action === 'allow' && window.tacetPrivacy() };
         const persisted = save(privacyKey, JSON.stringify(decision));
         sessionPrivacy = persisted ? undefined : {...decision,ads:false};
         if (!persisted) {

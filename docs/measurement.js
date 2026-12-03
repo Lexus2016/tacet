@@ -122,9 +122,10 @@
   });
   if(connection) {
     const confirm=document.querySelector('[data-connect-confirm]'), skip=document.querySelector('[data-connect-skip]'), status=document.querySelector('[data-connect-status]');
+    if (!allowed()) { confirm.disabled=true; status.textContent=status.dataset.unavailable; }
     const finish=()=>{try{sessionStorage.removeItem('tacet-connection-nonce-v1');}catch{} window.tacetConnectionNonce=null;};
     confirm.addEventListener('click',async()=>{
-      if(!allowed()) {document.querySelector('.connection-privacy').click();return;}
+      if(!allowed()) {confirm.disabled=true;status.textContent=status.dataset.unavailable;return;}
       const value=visit(),nonce=window.tacetConnectionNonce;
       if(!value || !nonce) {status.textContent=status.dataset.failure;return;}
       confirm.disabled=true;skip.disabled=true;
