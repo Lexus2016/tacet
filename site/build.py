@@ -26,7 +26,7 @@ def page_html(lang, page, neutral=False):
         value = re.sub(r'\s+([.,。])', r'\1', data[key])
         return escape(value)
     assets = '' if neutral else '../'
-    asset_version = {'iphone':'?v=layout1','index':'?v=daily1'}.get(page,'')
+    asset_version = {'iphone':'?v=layout1','index':'?v=mac-film1'}.get(page,'')
     def url(key):
         return (lang+'/' if neutral else './') + file_for(key)
     def link(key, label=None):
@@ -44,12 +44,12 @@ def page_html(lang, page, neutral=False):
     nav = f'<header class="top"><div class="shell nav">{brand}<nav aria-label="{t("sectionNav")}"><a href="{home}"{current_mac}>Mac</a><a href="{url("iphone")}"{current_phone}>iPhone</a>{link("support")}</nav><div class="prefs"><button type="button" class="theme" aria-label="{t("theme")}" title="{t("theme")}" hidden>◐</button><details class="lang"><summary aria-label="{t("language")} · {LOCALES[lang]}">{LOCALES[lang]} <span aria-hidden="true">⌄</span></summary><div>{lang_links}</div></details></div></div></header>'
     footer = f'<footer><div class="shell foot">{brand}<nav>{link("iphone","phoneTitle")}<a href="{APP_STORE}">iPhone · App Store</a>{link("support")}{link("billing")}{link("privacy")}{link("terms")}<a href="https://github.com/Lexus2016/tacet">{t("source")}</a></nav></div></footer>'
 
-    offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page in ('index','iphone') else ''
+    offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page == 'iphone' else ''
     if page=='index':
         def installer(arch):
             return f'https://github.com/Lexus2016/tacet/releases/download/v{MAC_VERSION}/Tacet-{MAC_VERSION}-{arch}.dmg'
         downloads = f'<div class="downloads"><a class="action" href="{installer("arm64")}">Apple Silicon ↓</a><a class="action" href="{installer("x86_64")}">Intel ↓</a></div>'
-        movie='es' if lang=='es' else 'en'
+        media = f'{assets}media/mac-demo-{lang}'
         topics=[('languageProblem','languageBody'),('localTitle','localBody'),('clipboardTitle','clipboardBody')]
         stories=''.join(f'<article><h3>{t(h)}</h3><p>{t(b)}</p></article>' for h,b in topics)
         steps=''.join(f'<li><h3>{t(h)}</h3><p>{t(b)}</p></li>' for h,b in [('downloadStep','downloadBody'),('setupStep','setupBody'),('talkStep','talkBody')])
@@ -71,12 +71,15 @@ def page_html(lang, page, neutral=False):
             opened = ' open' if heading == 'sampleRewrite' else ''
             panels.append(f'<details class="example" name="examples"{opened}><summary>{t(heading)}</summary><dl>{"".join(entries)}</dl></details>')
         examples = ''.join(panels)
-        demo=f'''<section id="demo" class="shell section split demo"><div><h2>{t('demoTitle')}</h2><p>{t('demoLead')}</p></div><video controls playsinline preload="none" poster="{assets}media/{'tacet-demo-'+movie+'-poster.webp' if lang in ['es','en'] else 'command-key.webp'}" aria-label="{t('macDemoAlt')}"><source src="{assets}media/tacet-demo-{movie}.mp4" type="video/mp4"></video></section>''' if lang in ('en','es') else f'''<section id="demo" class="shell section split demo"><div><h2>{t('dictateProblem')}</h2><p>{t('dictateSolution')}</p></div><figure class="transcript"><kbd>⌘</kbd><figcaption>{t('inserted')}</figcaption><blockquote>{t('phrase')}</blockquote></figure></section>'''
-        body=f'''<section class="hero dark"><img class="hero-photo" src="{assets}media/command-key.webp" alt="" fetchpriority="high"><div class="shell hero-inner"><div class="intro"><p class="platform">Tacet / macOS</p><h1>{t('headline')}</h1><p class="dek">{t('lead')}</p>{offer}<a class="action" href="#install">{t('download')} <span aria-hidden="true">↓</span></a><small>macOS 14+ · Apple Silicon / Intel</small></div><figure class="hero-example"><figcaption>{t('inserted')}</figcaption><blockquote>{t('phrase')}</blockquote></figure></div></section>
-<section id="features" class="shell section split"><div><h2>{t('featureTitle')}</h2><p class="deck">{t('editBody')}</p></div><div class="examples">{examples}</div></section>
-<section class="band"><div class="shell section"><div class="columns">{stories}</div></div></section>
-{demo}
-<section id="install" class="band"><div class="shell section split"><div><h2>{t('installTitle')}</h2>{downloads}<p>{t('filesAnswer')}</p><a href="{RELEASE}">{t('releases')}</a></div><ol class="steps">{steps}</ol></div></section>'''
+        body=f'''<section class="mac-hero"><div class="shell mac-grid">
+<div class="mac-intro"><p class="platform">Tacet / macOS</p><h1>{t('headline')}</h1><p class="deck">{t('lead')}</p>
+<div class="mac-actions"><a class="action" href="#install">{t('download')} <span aria-hidden="true">↓</span></a><a href="#demo" data-play-film><span aria-hidden="true">▶</span> {t('macWatch')}</a></div>
+<p class="mac-free">{t('dailyFree')}</p></div>
+<div class="mac-stage" id="demo"><figure class="mac-film" id="film"><video controls playsinline preload="none" poster="{media}.webp" aria-label="{t('macDemoAlt')}" src="{media}.mp4"><track kind="captions" srclang="{lang}" label="{LOCALES[lang]}" src="{media}.vtt"></video></figure></div>
+</div></section>
+<section id="features" class="shell section split mac-features"><div><h2>{t('featureTitle')}</h2><p class="deck">{t('editBody')}</p><p class="mac-allowance">{t('cloudOffer')}</p></div><div class="examples">{examples}</div></section>
+<div class="shell mac-stories"><div class="columns">{stories}</div></div>
+<section id="install" class="mac-install"><div class="shell section split"><div><h2>{t('installTitle')}</h2><p class="mac-compat">macOS 14+ · Apple Silicon / Intel</p>{downloads}<p>{t('filesAnswer')}</p><a href="{RELEASE}">{t('releases')}</a></div><ol class="steps">{steps}</ol></div></section>'''
     elif page=='iphone':
         topics=[('iphoneCloud','iphoneCloudBody'),('iphoneOffline','iphoneOfflineBody'),('iphoneTyping','iphoneTypingBody')]
         choices = [('en','targetEn'), ('es','targetEs'), ('de','targetDe')]

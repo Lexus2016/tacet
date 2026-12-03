@@ -151,3 +151,44 @@ td,th{padding:.65rem .4rem;border-bottom:1px solid var(--line);text-align:left;v
 @media(max-width:760px){.hero-example{position:static;max-width:none;margin:0 0 1.5rem}.hero-inner .intro{padding-bottom:1.25rem}}
 #layout-choice{min-height:44px;max-width:100%;padding:.4rem .8rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;font:inherit}
 #keyboard-translation+.phone-story{border-top:1px solid var(--line)}
+
+/* Mac landing page / Сторінка Tacet для Mac */
+.mac-hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.mac-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(2rem,4vw,4.5rem);align-items:center;padding-block:clamp(2.5rem,5.3vw,5.25rem)}
+.mac-intro .platform{display:flex;align-items:center;gap:.65rem;color:var(--accent);margin-bottom:1.1rem;letter-spacing:.065em}
+.mac-intro .platform::before{content:"";width:1.9rem;height:2px;background:currentColor}
+.mac-intro h1{font-size:clamp(2.65rem,4.6vw,4.65rem);line-height:1.065}
+.mac-intro .deck{font-size:clamp(1.05rem,1.45vw,1.25rem);max-width:42ch;margin-top:1.25rem}
+.mac-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.15rem;margin:1.55rem 0 1rem}
+.mac-actions a{min-height:44px;display:inline-flex;align-items:center;font-weight:650;font-size:.95rem}
+.mac-actions .action,.mac-install .action{margin:0;border-radius:8px;line-height:1.4;background:#225649;color:#fff;padding:.85rem 1.1rem}
+.mac-actions>a:not(.action){gap:.5rem;color:var(--ink);text-decoration-thickness:1px}
+.mac-actions>a:not(.action) span{font-size:.77rem}
+.mac-free{max-width:44ch;font-size:.91rem;line-height:1.5;color:var(--muted)}
+.mac-stage{min-width:0;scroll-margin-block:1rem}
+.mac-film{overflow:hidden;background:#171d23;border-radius:clamp(10px,1.2vw,18px);box-shadow:0 18px 38px -25px #0f191ce0,0 1px 5px #1a29211f}
+.mac-film video{aspect-ratio:16/9;width:100%;border-radius:0}
+.mac-allowance{margin-top:1.3rem;max-width:47ch;border-inline-start:2px solid var(--accent);padding-inline-start:1rem;font-size:.97rem;color:var(--muted)}
+.mac-features{align-items:start}
+.mac-features .examples{border-top:0}
+.mac-features .example{border-top:1px solid var(--line);border-bottom:0}
+.mac-features .example summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;padding:.85rem .1rem}
+.mac-features .example summary::-webkit-details-marker{display:none}
+.mac-features .example summary::after{content:"+";font:400 1.5rem/1 system-ui;color:var(--accent)}
+.mac-features .example[open] summary::after{content:"−"}
+.mac-features .example dl{border:0;border-radius:10px;padding:1.1rem 1.4rem}
+.mac-features dd{line-height:1.48}
+.mac-stories{padding-bottom:clamp(3rem,6vw,6rem)}
+.mac-install{background:#192b27;color:#f7faf6}
+.mac-install .mac-compat,.mac-install .steps p,.mac-install .downloads+p{color:#c1d0c9}
+.mac-install .mac-compat{margin:1rem 0}
+.mac-install .action{background:#e8f4eb;color:#16382d}
+.mac-install .steps li{border-color:#52665e}
+.mac-install a:not(.action){color:#e8f4eb}
+.mac-actions .action:hover,.mac-install .action:hover{filter:brightness(.93);text-decoration:none}
+@media(max-width:850px){
+ .mac-grid{grid-template-columns:minmax(0,1fr);gap:1.55rem}
+ .mac-intro h1{max-width:18ch;font-size:clamp(2.35rem,6.6vw,3.8rem)}
+ .mac-intro .deck{max-width:54ch}
+ .mac-actions{margin-top:1.15rem}
+}

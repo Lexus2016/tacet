@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><style>
+@font-face{font-family:Manrope;src:url('assets/manrope.woff2')}
+@font-face{font-family:Devanagari;src:url('assets/noto-devanagari.ttf')}
+@font-face{font-family:Chinese;src:url('assets/noto-sc.ttf')}
+*{box-sizing:border-box}body{margin:0;color:#f8f6f1;background:#151617;font-family:Manrope,Arial,Devanagari,Chinese,sans-serif}
+html:lang(hi) body{font-family:Devanagari,Manrope,sans-serif}html:lang(zh-Hans) body{font-family:Chinese,Manrope,sans-serif}
+main,section{width:1280px;height:720px;overflow:hidden;position:relative}section{position:absolute;inset:0;background:#151617}
+.kbd{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;object-position:72% center}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#151617 30%,rgba(21,22,23,.9) 42%,transparent 73%)}
+.inner{position:absolute;inset:0;padding:52px 63px}
+.brand{font-size:26px;font-weight:700;display:flex;align-items:center;gap:12px;letter-spacing:-.7px}.brand img{width:43px;height:43px}.brand i{font-style:normal;color:#a6a8a6;font-weight:400;border-left:1px solid #676b68;padding-left:13px;font-size:23px}
+h1,h2,p{margin:0}.hero-copy{position:absolute;left:63px;top:185px;width:610px}
+h1,.title{font-size:65px;line-height:1.13;letter-spacing:-2.3px;font-weight:680}
+.key{display:inline-block;margin-top:30px;font-size:31px;color:#ceeb8f;border-bottom:2px solid #94b05d;padding-bottom:7px}
+.paper{background:#e8e6e1;color:#1c2230}.paper .brand i{color:#555c68}.top{display:flex;justify-content:space-between;align-items:center}.step{font-size:24px;color:#58606b}
+.window{width:1020px;height:425px;position:absolute;left:130px;top:139px;background:#fffefa;border:1px solid #d5d4ce;border-radius:20px;box-shadow:0 12px 35px #181d2919}
+.bar{height:55px;display:flex;align-items:center;border-bottom:1px solid #e7e5df;padding:0 22px;gap:9px}
+.bar b{width:13px;height:13px;border-radius:50%;background:#fd5e57}.bar b:nth-child(2){background:#f9bd30}.bar b:nth-child(3){background:#2bc741}
+.message{position:absolute;left:57px;right:55px;top:106px;line-height:1.35;font-size:49px;letter-spacing:-1.4px}
+.selected .message span{background:#d7e9fd;box-shadow:4px 0 #d7e9fd,-4px 0 #d7e9fd;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hud{position:absolute;left:54px;bottom:32px;height:60px;display:flex;gap:13px;align-items:center;padding:0 24px 0 11px;background:#212a39;color:#fff;border-radius:40px;font-size:24px;letter-spacing:0}
+.mic{width:36px;height:36px;border-radius:50%;background-image:url('assets/recording.webp');background-repeat:no-repeat;background-size:250px 75px;background-position:-29px -18px}
+.draft .message::after{content:"";display:inline-block;width:3px;height:.95em;vertical-align:-.08em;background:#7a9346;margin-left:4px}.result .hud{background:#def1bd;color:#253013}
+.outro .hero-copy{width:760px;top:190px}.outro .title{font-size:58px}.outro .key{font-size:29px;max-width:750px;line-height:1.35;border:0}
+.icon{position:absolute;width:220px;height:220px;right:100px;top:235px;transform:rotate(-5deg)}
+html:lang(hi) h1,html:lang(hi) .title,html:lang(hi) .message,html:lang(zh-Hans) h1,html:lang(zh-Hans) .title,html:lang(zh-Hans) .message{letter-spacing:0}
+</style><main id="film" data-composition-id="mac-demo" data-width="1280" data-height="720" data-start="0" data-duration="DURATION">SCENES</main>
+<script src="assets/gsap.min.js"></script><script>
+const tl=gsap.timeline({paused:true});
+for(const scene of document.querySelectorAll('section')){
+ const start=Number(scene.dataset.start);
+ tl.set(scene,{opacity:1},start);
+ tl.fromTo(scene.querySelector('.motion'),{y:15,opacity:.22},{y:0,opacity:1,duration:.32,ease:'power2.out'},start);
+ if(scene.classList.contains('draft')){
+   tl.set(scene.querySelector('.message span'),{display:'none'},start);
+   tl.set(scene.querySelector('.message span'),{display:'inline'},start+2.16);
+   tl.set(scene.querySelector('.hud'),{opacity:0},start+2.16);
+ }
+ if(start)tl.set(scene,{opacity:0},0);
+}
+window.__timelines={'mac-demo':tl};
+</script></html>
