@@ -7,7 +7,7 @@
     return primary === 'zh' ? 'zh-Hans' : locales.includes(primary) ? primary : undefined;
   }
   const pref = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  const save = (key, value) => { try { localStorage.setItem(key, value); return true; } catch { return false; } };
   const address = new URL(location.href);
   const requested = match(address.searchParams.get('lang'));
   const legacy = /^#(uk|en)$/.test(address.hash) && html.dataset.entry === 'auto' ? address.hash.slice(1) : null;
@@ -31,8 +31,9 @@
   }
   const privacyKey = 'tacet-site-privacy-v2';
   const themeKey = 'tacet-theme';
-  const privacy = () => { try { return JSON.parse(pref(privacyKey)) || {}; } catch { return {}; } };
-  const themeAllowed = () => privacy().theme === true;
+  let sessionPrivacy;
+  const privacy = () => { try { return sessionPrivacy || JSON.parse(pref(privacyKey)) || {}; } catch { return {}; } };
+  const themeAllowed = () => privacy().version === '2026-12-03' && privacy().theme === true;
   window.tacetPrivacy = () => privacy().version === '2026-12-03' && privacy().ads === true;
   const savedTheme = themeAllowed() && pref(themeKey);
   if (['light', 'dark'].includes(savedTheme)) html.dataset.theme = savedTheme;
@@ -72,11 +73,13 @@
     const panel = document.querySelector('#privacy-choice');
     const reopen = document.querySelector('footer .privacy-open');
     if (!panel || !reopen) return;
+    const settings = panel.querySelector('.privacy-settings');
     let openedFromFooter = false;
     function show(manual) {
       openedFromFooter = manual;
       panel.querySelector('[data-privacy-theme]').checked = themeAllowed();
-      panel.querySelector('[data-privacy-ads]').checked = privacy().ads === true;
+      panel.querySelector('[data-privacy-ads]').checked = window.tacetPrivacy();
+      if (settings) settings.open = manual;
       panel.hidden = false;
       if (manual) panel.querySelector('h2').focus({preventScroll: true});
     }
@@ -91,21 +94,37 @@
     document.querySelector('.connection-privacy')?.addEventListener('click', () => show(true));
     for (const button of panel.querySelectorAll('[data-choice-privacy]')) {
       button.addEventListener('click', () => {
-        const selected = button.dataset.choicePrivacy === 'save';
+        const action = button.dataset.choicePrivacy;
+        const selected = action !== 'necessary';
         const decision = { version: '2026-12-03', theme: selected && panel.querySelector('[data-privacy-theme]').checked,
-          ads: selected && panel.querySelector('[data-privacy-ads]').checked };
-        save(privacyKey, JSON.stringify(decision));
+          ads: selected && (action === 'allow' || panel.querySelector('[data-privacy-ads]').checked) };
+        const persisted = save(privacyKey, JSON.stringify(decision));
+        sessionPrivacy = persisted ? undefined : {...decision,ads:false};
+        if (!persisted) {
+          // A failed write must never preserve an older advertising permission.
+          // Збій запису не повинен залишати чинним старий рекламний дозвіл.
+          try { localStorage.removeItem(privacyKey); } catch {}
+        }
         if (decision.theme) save(themeKey, html.dataset.theme || 'light');
         else { try { localStorage.removeItem(themeKey); } catch {} }
-        window.dispatchEvent(new CustomEvent('tacet:privacy', { detail: decision }));
+        window.dispatchEvent(new CustomEvent('tacet:privacy', { detail: privacy() }));
         close();
       });
     }
     if (privacy().version !== '2026-12-03') show(false);
     window.addEventListener('storage', event => {
-      if (event.key === privacyKey) {
+      if (event.key === privacyKey || event.key === null) {
+        sessionPrivacy = undefined;
         window.dispatchEvent(new CustomEvent('tacet:privacy', { detail: privacy() }));
-        close();
+        if (privacy().version !== '2026-12-03') show(false);
+        else close();
+      }
+    });
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) {
+        window.dispatchEvent(new CustomEvent('tacet:privacy', { detail: privacy() }));
+        if (privacy().version !== '2026-12-03') show(false);
+        else close();
       }
     });
     if ('ResizeObserver' in window) {

@@ -1,8 +1,10 @@
 // Advertising data is created only after optional consent. No third-party script.
 // Рекламні дані створюються лише після добровільної згоди. Сторонніх скриптів немає.
 (() => {
+  if (typeof window.tacetPrivacy !== 'function') return;
   const api = 'https://tacetapi.murable.ai/v1/measurement/';
   const key = 'tacet-ad-visit-v1', revokeKey = 'tacet-ad-revocation-v1';
+  const revokePrefix = 'tacet-ad-revocation-v2:';
   const version = '2026-12-03', day = 86400_000;
   const read = name => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } };
   const write = (name,value) => { try { localStorage.setItem(name,JSON.stringify(value)); return true; } catch { return false; } };
@@ -11,6 +13,8 @@
   const canonical = document.querySelector('link[rel=canonical]')?.href;
   const connection = document.documentElement.dataset.page === 'connect';
   let pageSent = false;
+  let flushing = false, retryTimer, retryDelay = 1000;
+  const unsaved = new Set();
   const uuid = () => globalThis.crypto?.randomUUID?.();
   async function post(path,body) {
     const response = await fetch(api+path,{method:'POST',headers:{'Content-Type':'application/json'},
@@ -21,6 +25,10 @@
   function visit() {
     if (!allowed()) return null;
     let value = read(key);
+    if (value?.withdrawal || unsaved.has(value?.id)) {
+      if (!queueRevoke(value.id)) return null;
+      remove(key); value = null;
+    }
     if (!value || value.expires < Date.now() || !/^[a-f0-9-]{36}$/i.test(value.id)) {
       const id = uuid(); if (!id) return null;
       value = {id,expires:Date.now()+30*day,attribution:{}};
@@ -36,10 +44,56 @@
     }
     return write(key,value) ? value : null;
   }
+  function queueRevoke(visitorID) {
+    unsaved.add(visitorID);
+    if (read(revokePrefix + visitorID)?.visitorID === visitorID) return true;
+    return write(revokePrefix + visitorID, {visitorID});
+  }
+  function pendingRevokes() {
+    const pending = new Set(unsaved), legacy = read(revokeKey), active = read(key);
+    if (typeof legacy === 'string') pending.add(legacy);
+    if (active?.withdrawal) pending.add(active.id);
+    try {
+      for (let i=0; i<localStorage.length; i++) {
+        const name = localStorage.key(i);
+        if (name?.startsWith(revokePrefix)) {
+          const value = read(name);
+          if (value?.visitorID && name === revokePrefix + value.visitorID) pending.add(value.visitorID);
+        }
+      }
+    } catch {}
+    return pending;
+  }
   async function flushRevoke() {
-    const visitorID = read(revokeKey);
-    if (!visitorID) return;
-    try { await post('revoke',{visitorID}); if(read(revokeKey)===visitorID) remove(revokeKey); } catch {}
+    if (flushing) return;
+    flushing = true;
+    clearTimeout(retryTimer);
+    const attempted = new Set();
+    try {
+      // Separate keys prevent tabs from overwriting one another's withdrawals.
+      // Окремі ключі захищають відкликання від перезапису іншими вкладками.
+      for (;;) {
+        const visitorID = [...pendingRevokes()].find(id => !attempted.has(id));
+        if (!visitorID) break;
+        attempted.add(visitorID);
+        queueRevoke(visitorID);
+        try {
+          const result = await post('revoke',{visitorID});
+          if (result?.ok !== true) continue;
+          if (read(revokePrefix + visitorID)?.visitorID === visitorID) remove(revokePrefix + visitorID);
+          if (read(revokeKey) === visitorID) remove(revokeKey);
+          const active = read(key);
+          if (active?.id === visitorID) remove(key);
+          unsaved.delete(visitorID);
+        } catch {}
+      }
+    } finally {
+      flushing = false;
+      if (pendingRevokes().size) {
+        retryTimer = setTimeout(flushRevoke, retryDelay);
+        retryDelay = Math.min(retryDelay * 2, 60000);
+      } else retryDelay = 1000;
+    }
   }
   function event(name) {
     const value=visit(), eventID=uuid(); if(!value || !eventID || connection) return;
@@ -50,12 +104,18 @@
       if(!pageSent) { pageSent=true; event('PageView'); }
     } else {
       const value=read(key);
-      if(value?.id) write(revokeKey,value.id);
-      remove(key); pageSent=false; flushRevoke();
+      if(value?.id) {
+        if (queueRevoke(value.id)) remove(key);
+        else write(key,{id:value.id,withdrawal:true});
+      }
+      pageSent=false; flushRevoke();
     }
   }
   window.addEventListener('tacet:privacy',changed);
   window.addEventListener('online',()=>{flushRevoke();changed();});
+  window.addEventListener('storage',eventObject=>{
+    if (eventObject.key === revokeKey || eventObject.key?.startsWith(revokePrefix)) flushRevoke();
+  });
   document.addEventListener('click',eventObject=>{
     const anchor=eventObject.target.closest('a[href]');
     if (anchor && /^https:\/\/github\.com\/Lexus2016\/tacet\/releases\/download\/[^/]+\/Tacet-[^/]+\.dmg$/.test(anchor.href)) event('MacDownloadClick');

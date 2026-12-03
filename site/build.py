@@ -53,11 +53,12 @@ def page_html(lang, page, neutral=False):
     footer = f'<footer><div class="shell foot">{brand}<nav>{link("iphone","phoneTitle")}<a href="{APP_STORE}">iPhone · App Store</a>{link("support")}{link("billing")}{link("privacy")}<button class="privacy-open" type="button" aria-controls="privacy-choice" hidden>{t("sitePrivacy")}</button>{link("terms")}<a href="https://github.com/Lexus2016/tacet">{t("source")}</a></nav></div></footer>'
 
     privacy_choice = f'''<section class="privacy-choice" id="privacy-choice" aria-labelledby="privacy-title" hidden>
-<h2 id="privacy-title" tabindex="-1">{m('title')}</h2><p>{m('notice')}</p>
+<h2 id="privacy-title" tabindex="-1">{m('title')}</h2><p>{m('short')}</p>
+<details class="privacy-settings"><summary>{m('settings')}</summary>
 <label class="privacy-option"><input type="checkbox" data-privacy-theme> <span>{m('theme')}</span></label>
 <label class="privacy-option"><input type="checkbox" data-privacy-ads> <span>{m('ads')}</span></label>
-<p>{m('detail')} {link('privacy')}</p>
-<div class="privacy-actions"><button type="button" data-choice-privacy="save">{m('save')}</button><button type="button" data-choice-privacy="necessary">{m('reject')}</button></div></section>'''
+<p>{m('notice')} {m('detail')} {link('privacy')}</p></details>
+<div class="privacy-actions"><button type="button" data-choice-privacy="allow">{m('allow')}</button><button type="button" data-choice-privacy="save">{m('save')}</button><button type="button" data-choice-privacy="necessary">{m('reject')}</button></div></section>'''
     offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page == 'iphone' else ''
     if page=='index':
         def installer(arch):
@@ -135,7 +136,7 @@ def page_html(lang, page, neutral=False):
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
 <meta name="referrer" content="no-referrer">{'<meta name="robots" content="noindex,nofollow"><script src="'+assets+'bridge-start.js"></script>' if page=='connect' else ''}
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy2"></script><script defer src="{assets}measurement.js?v=1"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=2">{styles}{scripts}</head>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy3"></script><script defer src="{assets}measurement.js?v=2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=3">{styles}{scripts}</head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{privacy_choice}{nav}<main id="main" tabindex="-1">{body}</main>{footer}</body></html>
 '''
 
