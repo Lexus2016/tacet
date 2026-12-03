@@ -126,7 +126,7 @@
   "terms26": "Podemos alterar o serviço e estes termos; alterações materiais serão mostradas no aplicativo. Você pode parar de usar Tacet a qualquer momento.",
   "terms27": "12. Lei aplicável",
   "terms28": "A lei ucraniana aplica-se a estes termos, sem privá-lo dos direitos de consumo obrigatórios do seu país de residência.",
-  "privacy0": "Atualizado em 29 de novembro de 2026",
+  "privacy0": "Atualizado em 3 de dezembro de 2026",
   "privacy1": "Tacet é um aplicativo para ditar e editar texto por voz no Mac e iPhone. Esta página explica quais dados processamos, por que, quem os recebe e como você pode controlá-los.",
   "privacy2": "1. Quem é o responsável pelos seus dados",
   "privacy3": "Ievgenii Muran, um indivíduo na Ucrânia. Perguntas sobre dados e privacidade: support@murable.ai.",
@@ -206,5 +206,12 @@
   "arrival": "Chego lá daqui a dez minutos.",
   "targetEn": "Inglês",
   "targetEs": "Espanhol",
-  "targetDe": "Alemão"
+  "targetDe": "Alemão",
+  "sitePrivacy": "Privacidade do site",
+  "themeQuestion": "Guardar o tema?",
+  "themeNotice": "O site pode guardar o tema claro ou escuro neste dispositivo. Usamos as suas preferências de idioma. O site não utiliza cookies publicitários.",
+  "rememberTheme": "Guardar o tema",
+  "necessaryOnly": "Apenas o necessário",
+  "privacyMeta": "Nas versões para iPhone com medição de publicidade, a Meta recebe um evento de ativação e informações técnicas sobre a aplicação e o dispositivo para medir instalações apenas depois de autorizar o seguimento no iOS. A extensão do teclado não envia estes eventos. O Tacet não envia à Meta áudio, texto ditado ou digitado, endereço de e-mail nem dados de compras. Pode alterar a autorização na secção de seguimento das definições de privacidade do iOS.",
+  "privacyWebsite": "Este site não utiliza o píxel da Meta nem cookies publicitários. O navegador guarda a sua escolha de idioma e a sua decisão de privacidade. Com a sua autorização, também memoriza o tema escolhido. Pode alterar a decisão no rodapé de qualquer página."
 }

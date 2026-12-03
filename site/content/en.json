@@ -126,7 +126,7 @@
   "terms26": "We may change the service and these terms; material changes will be shown in the app. You may stop using Tacet at any time.",
   "terms27": "12. Governing law",
   "terms28": "Ukrainian law applies to these terms, without depriving you of the mandatory consumer rights of your country of residence.",
-  "privacy0": "Updated 29 November 2026",
+  "privacy0": "Updated 3 December 2026",
   "privacy1": "Tacet is an app for dictating and editing text by voice on Mac and iPhone. This page explains what data we process, why, who receives it and how you can control it.",
   "privacy2": "1. Who is responsible for your data",
   "privacy3": "Ievgenii Muran, an individual in Ukraine. Questions about data and privacy: support@murable.ai .",
@@ -206,5 +206,12 @@
   "arrival": "I’ll be there in ten minutes.",
   "targetEn": "English",
   "targetEs": "Spanish",
-  "targetDe": "German"
+  "targetDe": "German",
+  "sitePrivacy": "Website privacy",
+  "themeQuestion": "Remember your theme?",
+  "themeNotice": "This site can remember your light or dark theme on this device. We use your language preferences. The site uses no advertising cookies.",
+  "rememberTheme": "Remember theme",
+  "necessaryOnly": "Necessary only",
+  "privacyMeta": "In iPhone versions that offer ad measurement, Meta receives an activation event and technical app and device information to measure installs only after you grant tracking permission in iOS. The keyboard extension does not send these events. Tacet sends Meta no audio, dictated or typed text, email address or purchase data. You can change permission in the Tracking section of your iOS privacy settings.",
+  "privacyWebsite": "This website has no Meta Pixel or advertising cookies. Your browser stores your language choice and privacy decision. With your permission it also remembers your chosen theme. You can change your decision in the footer of any page."
 }

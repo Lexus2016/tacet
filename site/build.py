@@ -45,8 +45,11 @@ def page_html(lang, page, neutral=False):
     current_phone = ' aria-current="page"' if page == 'iphone' else ''
     brand = f'<a class="brand" href="{home}" aria-label="Tacet"><img src="{assets}media/app-icon.png" alt="" width="32" height="32">Tacet</a>'
     nav = f'<header class="top"><div class="shell nav">{brand}<nav aria-label="{t("sectionNav")}"><a href="{home}"{current_mac}>Mac</a><a href="{url("iphone")}"{current_phone}>iPhone</a>{link("support")}</nav><div class="prefs"><button type="button" class="theme" aria-label="{t("theme")}" title="{t("theme")}" hidden>◐</button><details class="lang"><summary aria-label="{t("language")} · {LOCALES[lang]}">{LOCALES[lang]} <span aria-hidden="true">⌄</span></summary><div>{lang_links}</div></details></div></div></header>'
-    footer = f'<footer><div class="shell foot">{brand}<nav>{link("iphone","phoneTitle")}<a href="{APP_STORE}">iPhone · App Store</a>{link("support")}{link("billing")}{link("privacy")}{link("terms")}<a href="https://github.com/Lexus2016/tacet">{t("source")}</a></nav></div></footer>'
+    footer = f'<footer><div class="shell foot">{brand}<nav>{link("iphone","phoneTitle")}<a href="{APP_STORE}">iPhone · App Store</a>{link("support")}{link("billing")}{link("privacy")}<button class="privacy-open" type="button" aria-controls="privacy-choice" hidden>{t("sitePrivacy")}</button>{link("terms")}<a href="https://github.com/Lexus2016/tacet">{t("source")}</a></nav></div></footer>'
 
+    privacy_choice = f'''<section class="privacy-choice" id="privacy-choice" aria-labelledby="privacy-title" hidden>
+<h2 id="privacy-title" tabindex="-1">{t('themeQuestion')}</h2><p>{t('themeNotice')} {link('privacy')}</p>
+<div class="privacy-actions"><button type="button" data-choice-theme="allow">{t('rememberTheme')}</button><button type="button" data-choice-theme="necessary">{t('necessaryOnly')}</button></div></section>'''
     offer = f'<div class="free-offer"><strong>{t("dailyFree")}</strong><p>{t("cloudOffer")}</p></div>' if page == 'iphone' else ''
     if page=='index':
         def installer(arch):
@@ -121,8 +124,8 @@ def page_html(lang, page, neutral=False):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=browser2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}">{styles}{scripts}</head>
-<body id="top"><a class="skip" href="#main">{t('skip')}</a>{nav}<main id="main">{body}</main>{footer}</body></html>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy1"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css">{styles}{scripts}</head>
+<body id="top"><a class="skip" href="#main">{t('skip')}</a>{privacy_choice}{nav}<main id="main" tabindex="-1">{body}</main>{footer}</body></html>
 '''
 
 for locale in LOCALES:

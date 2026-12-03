@@ -29,7 +29,11 @@
     target.hash = legacy ? '' : address.hash;
     if (target.href !== location.href) { location.replace(target); return; }
   }
-  if (['light','dark'].includes(pref('tacet-theme'))) html.dataset.theme = pref('tacet-theme');
+  const privacyKey = 'tacet-site-privacy-theme-v1';
+  const themeKey = 'tacet-theme';
+  const themeAllowed = () => pref(privacyKey) === 'allow';
+  const savedTheme = themeAllowed() && pref(themeKey);
+  if (['light', 'dark'].includes(savedTheme)) html.dataset.theme = savedTheme;
   document.addEventListener('DOMContentLoaded', () => {
     const contents = document.querySelector('aside details');
     if (contents && matchMedia('(max-width: 760px)').matches) contents.open = false;
@@ -59,6 +63,44 @@
     });
     const theme = document.querySelector('.theme');
     theme.hidden = false;
-    theme.addEventListener('click', () => { html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark'; save('tacet-theme', html.dataset.theme); });
+    theme.addEventListener('click', () => {
+      html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+      if (themeAllowed()) save(themeKey, html.dataset.theme);
+    });
+    const panel = document.querySelector('#privacy-choice');
+    const reopen = document.querySelector('.privacy-open');
+    if (!panel || !reopen) return;
+    let openedFromFooter = false;
+    function show(manual) {
+      openedFromFooter = manual;
+      panel.hidden = false;
+      if (manual) panel.querySelector('h2').focus({preventScroll: true});
+    }
+    function close() {
+      if (panel.hidden) return;
+      const restoreFocus = openedFromFooter || panel.contains(document.activeElement);
+      panel.hidden = true;
+      if (restoreFocus) (openedFromFooter ? reopen : document.querySelector('main')).focus({preventScroll: true});
+    }
+    reopen.hidden = false;
+    reopen.addEventListener('click', () => show(true));
+    for (const button of panel.querySelectorAll('[data-choice-theme]')) {
+      button.addEventListener('click', () => {
+        const decision = button.dataset.choiceTheme;
+        save(privacyKey, decision);
+        if (decision === 'allow') save(themeKey, html.dataset.theme || 'light');
+        else { try { localStorage.removeItem(themeKey); } catch {} }
+        close();
+      });
+    }
+    if (!['allow', 'necessary'].includes(pref(privacyKey))) show(false);
+    window.addEventListener('storage', event => {
+      if (event.key === privacyKey && ['allow', 'necessary'].includes(event.newValue)) close();
+    });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        html.style.setProperty('--privacy-gap', panel.hidden ? '0px' : (panel.offsetHeight + 24) + 'px');
+      }).observe(panel);
+    }
   });
 })();

@@ -126,7 +126,7 @@
   "terms26": "Potremmo modificare il servizio e questi termini; le modifiche materiali verranno visualizzate nell'app. Puoi smettere di usare Tacet in qualsiasi momento.",
   "terms27": "12. Legge applicabile",
   "terms28": "La legge ucraina si applica a questi termini, senza privarti dei diritti obbligatori dei consumatori del tuo paese di residenza.",
-  "privacy0": "Aggiornato il 29 novembre 2026",
+  "privacy0": "Aggiornata il 3 dicembre 2026",
   "privacy1": "Tacet è un'app per dettare e modificare testo con la voce su Mac e iPhone. Questa pagina spiega quali dati trattiamo, perché, chi li riceve e come puoi controllarli.",
   "privacy2": "1. Chi è responsabile dei tuoi dati",
   "privacy3": "Ievgenii Muran, un individuo in Ucraina. Domande su dati e privacy: support@murable.ai .",
@@ -206,5 +206,12 @@
   "arrival": "Sarò lì tra dieci minuti.",
   "targetEn": "Inglese",
   "targetEs": "Spagnolo",
-  "targetDe": "Tedesco"
+  "targetDe": "Tedesco",
+  "sitePrivacy": "Privacy del sito",
+  "themeQuestion": "Ricordare il tema?",
+  "themeNotice": "Il sito può ricordare il tema chiaro o scuro su questo dispositivo. Usiamo le tue preferenze di lingua. Il sito non utilizza cookie pubblicitari.",
+  "rememberTheme": "Ricorda il tema",
+  "necessaryOnly": "Solo necessari",
+  "privacyMeta": "Nelle versioni per iPhone che offrono la misurazione pubblicitaria, Meta riceve un evento di attivazione e informazioni tecniche sull’app e sul dispositivo per misurare le installazioni solo dopo che hai autorizzato il tracciamento in iOS. L’estensione della tastiera non invia questi eventi. Tacet non trasmette a Meta audio, testo dettato o digitato, indirizzi email o dati sugli acquisti. Puoi cambiare il permesso nella sezione Tracciamento delle impostazioni di privacy di iOS.",
+  "privacyWebsite": "Questo sito non utilizza il pixel di Meta né cookie pubblicitari. Il browser memorizza la lingua scelta e la tua decisione sulla privacy. Con il tuo consenso ricorda anche il tema scelto. Puoi cambiare la decisione in fondo a ogni pagina."
 }

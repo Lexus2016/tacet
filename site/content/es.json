@@ -126,7 +126,7 @@
   "terms26": "Podemos cambiar el servicio y estos términos; Los cambios materiales se mostrarán en la aplicación. Puede dejar de usar Tacet en cualquier momento.",
   "terms27": "12. Ley aplicable",
   "terms28": "La ley ucraniana se aplica a estos términos, sin privarlo de los derechos obligatorios del consumidor de su país de residencia.",
-  "privacy0": "Actualizado el 29 de noviembre de 2026",
+  "privacy0": "Actualizado el 3 de diciembre de 2026",
   "privacy1": "Tacet es una aplicación para dictar y editar texto por voz en Mac y iPhone. Esta página explica qué datos procesamos, por qué, quién los recibe y cómo puedes controlarlos.",
   "privacy2": "1. Quién es el responsable de tus datos",
   "privacy3": "Ievgenii Muran, un individuo en Ucrania. Preguntas sobre datos y privacidad: support@murable.ai.",
@@ -206,5 +206,12 @@
   "arrival": "Estaré allí en diez minutos.",
   "targetEn": "Inglés",
   "targetEs": "Español",
-  "targetDe": "Alemán"
+  "targetDe": "Alemán",
+  "sitePrivacy": "Privacidad del sitio",
+  "themeQuestion": "¿Recordar tu tema?",
+  "themeNotice": "El sitio puede recordar el tema claro u oscuro en este dispositivo. Usamos tus preferencias de idioma. El sitio no utiliza cookies publicitarias.",
+  "rememberTheme": "Recordar el tema",
+  "necessaryOnly": "Solo lo necesario",
+  "privacyMeta": "En las versiones para iPhone con medición publicitaria, Meta recibe un evento de activación e información técnica de la app y del dispositivo para medir las instalaciones solo después de que autorices el rastreo en iOS. La extensión del teclado no envía estos eventos. Tacet no envía a Meta audio, texto dictado o escrito, tu correo electrónico ni datos de compras. Puedes cambiar el permiso en la sección de rastreo de los ajustes de privacidad de iOS.",
+  "privacyWebsite": "Este sitio no utiliza el píxel de Meta ni cookies publicitarias. El navegador guarda tu elección de idioma y tu decisión de privacidad. Con tu permiso también recuerda el tema elegido. Puedes cambiar tu decisión al pie de cualquier página."
 }

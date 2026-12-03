@@ -126,7 +126,7 @@
   "terms26": "Službu a tyto podmínky můžeme změnit; změny materiálu se zobrazí v aplikaci. Tacet můžete kdykoli přestat používat.",
   "terms27": "12. Rozhodné právo",
   "terms28": "Na tyto podmínky se vztahuje ukrajinské právo, aniž byste byli zbaveni povinných spotřebitelských práv platných v zemi vašeho bydliště.",
-  "privacy0": "Aktualizováno 29. listopadu 2026",
+  "privacy0": "Aktualizováno 3. prosince 2026",
   "privacy1": "Tacet je aplikace pro diktování a úpravu textu hlasem na Mac a iPhone. Tato stránka vysvětluje, jaké údaje zpracováváme, proč, kdo je přijímá a jak je můžete ovládat.",
   "privacy2": "1. Kdo je zodpovědný za vaše údaje",
   "privacy3": "Ievgenii Muran, jednotlivec na Ukrajině. Otázky týkající se dat a soukromí: support@murable.ai .",
@@ -206,5 +206,12 @@
   "arrival": "Budu tam za deset minut.",
   "targetEn": "Angličtina",
   "targetEs": "Španělština",
-  "targetDe": "Němčina"
+  "targetDe": "Němčina",
+  "sitePrivacy": "Soukromí na webu",
+  "themeQuestion": "Zapamatovat si vzhled?",
+  "themeNotice": "Web si může na tomto zařízení zapamatovat světlý nebo tmavý vzhled. Používáme vaše nastavení jazyka. Web nepoužívá reklamní cookies.",
+  "rememberTheme": "Zapamatovat vzhled",
+  "necessaryOnly": "Jen nezbytné",
+  "privacyMeta": "Ve verzích pro iPhone s měřením reklamy dostává Meta událost aktivace a technické informace o aplikaci a zařízení pro měření instalací až poté, co v iOS povolíte sledování. Rozšíření klávesnice tyto události neodesílá. Tacet společnosti Meta neposílá zvuk, diktovaný ani psaný text, e-mailovou adresu ani údaje o nákupech. Povolení můžete změnit v části Sledování v nastavení soukromí iOS.",
+  "privacyWebsite": "Tento web nepoužívá Meta Pixel ani reklamní cookies. Prohlížeč ukládá vaši volbu jazyka a rozhodnutí o soukromí. S vaším svolením si také zapamatuje vybraný vzhled. Rozhodnutí lze změnit v zápatí každé stránky."
 }

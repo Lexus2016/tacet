@@ -126,7 +126,7 @@
   "terms26": "Możemy zmienić usługę i niniejsze warunki; istotne zmiany zostaną pokazane w aplikacji. Możesz zaprzestać używania Tacet w dowolnym momencie.",
   "terms27": "12. Obowiązujące prawo",
   "terms28": "Do tych warunków ma zastosowanie prawo ukraińskie, nie pozbawiając Cię obowiązkowych praw konsumenckich obowiązujących w Twoim kraju zamieszkania.",
-  "privacy0": "Zaktualizowano 29 listopada 2026 r",
+  "privacy0": "Aktualizacja: 3 grudnia 2026 r.",
   "privacy1": "Tacet to aplikacja do dyktowania i edytowania tekstu za pomocą głosu na modelach Mac i iPhone. Na tej stronie wyjaśniono, jakie dane przetwarzamy, dlaczego, kto je otrzymuje i jak możesz je kontrolować.",
   "privacy2": "1. Kto jest odpowiedzialny za Twoje dane",
   "privacy3": "Ievgenii Muran, osoba fizyczna na Ukrainie. Pytania dotyczące danych i prywatności: support@murable.ai .",
@@ -206,5 +206,12 @@
   "arrival": "Będę tam za dziesięć minut.",
   "targetEn": "Angielski",
   "targetEs": "Hiszpański",
-  "targetDe": "Niemiecki"
+  "targetDe": "Niemiecki",
+  "sitePrivacy": "Prywatność w witrynie",
+  "themeQuestion": "Zapamiętać motyw?",
+  "themeNotice": "Witryna może zapamiętać jasny lub ciemny motyw na tym urządzeniu. Korzystamy z ustawień języka. Witryna nie używa reklamowych plików cookie.",
+  "rememberTheme": "Zapamiętaj motyw",
+  "necessaryOnly": "Tylko niezbędne",
+  "privacyMeta": "W wersjach na iPhone’a z pomiarem skuteczności reklam Meta otrzymuje zdarzenie aktywacji i informacje techniczne o aplikacji i urządzeniu w celu pomiaru instalacji dopiero po udzieleniu zgody na śledzenie w iOS. Rozszerzenie klawiatury nie wysyła tych zdarzeń. Tacet nie przesyła do Meta nagrań, tekstu dyktowanego lub wpisywanego, adresu e-mail ani danych o zakupach. Zgodę można zmienić w sekcji Śledzenie w ustawieniach prywatności iOS.",
+  "privacyWebsite": "Ta witryna nie używa piksela Meta ani reklamowych plików cookie. Przeglądarka zapisuje wybór języka i decyzję dotyczącą prywatności. Za zgodą użytkownika zapamiętuje również wybrany motyw. Decyzję można zmienić w stopce każdej strony."
 }

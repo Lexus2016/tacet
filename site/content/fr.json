@@ -126,7 +126,7 @@
   "terms26": "Nous pouvons modifier le service et ces conditions ; les changements importants seront affichés dans l’application. Vous pouvez arrêter d'utiliser Tacet à tout moment.",
   "terms27": "12. Loi applicable",
   "terms28": "La loi ukrainienne s'applique à ces conditions, sans vous priver des droits de consommateur obligatoires de votre pays de résidence.",
-  "privacy0": "Mis à jour le 29 novembre 2026",
+  "privacy0": "Mis à jour le 3 décembre 2026",
   "privacy1": "Tacet est une application pour dicter et éditer du texte vocalement sur Mac et iPhone. Cette page explique quelles données nous traitons, pourquoi, qui les reçoit et comment vous pouvez les contrôler.",
   "privacy2": "1. Qui est responsable de vos données",
   "privacy3": "Ievgenii Muran, un particulier en Ukraine. Questions sur les données et la confidentialité : support@murable.ai .",
@@ -206,5 +206,12 @@
   "arrival": "Je serai là dans dix minutes.",
   "targetEn": "Anglais",
   "targetEs": "Espagnol",
-  "targetDe": "Allemand"
+  "targetDe": "Allemand",
+  "sitePrivacy": "Confidentialité du site",
+  "themeQuestion": "Mémoriser votre thème ?",
+  "themeNotice": "Ce site peut mémoriser le thème clair ou sombre sur cet appareil. Nous utilisons vos préférences de langue. Le site ne dépose aucun cookie publicitaire.",
+  "rememberTheme": "Mémoriser le thème",
+  "necessaryOnly": "Nécessaire uniquement",
+  "privacyMeta": "Dans les versions pour iPhone qui proposent la mesure publicitaire, Meta reçoit un événement d’activation et des informations techniques sur l’app et l’appareil pour mesurer les installations, uniquement après votre autorisation de suivi dans iOS. L’extension de clavier n’envoie pas ces événements. Tacet ne transmet à Meta ni audio, ni texte dicté ou saisi, ni adresse e-mail, ni données d’achat. Vous pouvez modifier cette autorisation dans la rubrique Suivi des réglages de confidentialité d’iOS.",
+  "privacyWebsite": "Ce site n’utilise ni pixel Meta ni cookie publicitaire. Votre navigateur conserve votre choix de langue et votre décision de confidentialité. Avec votre accord, il mémorise aussi le thème choisi. Vous pouvez modifier votre décision en bas de chaque page."
 }

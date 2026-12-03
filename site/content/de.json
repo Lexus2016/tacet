@@ -126,7 +126,7 @@
   "terms26": "Wir können den Service und diese Bedingungen ändern; Wesentliche Änderungen werden in der App angezeigt. Sie können die Verwendung von Tacet jederzeit beenden.",
   "terms27": "12. Anwendbares Recht",
   "terms28": "Für diese Bedingungen gilt ukrainisches Recht, ohne dass Ihnen die zwingenden Verbraucherrechte Ihres Wohnsitzlandes entzogen werden.",
-  "privacy0": "Aktualisiert am 29. November 2026",
+  "privacy0": "Aktualisiert am 3. Dezember 2026",
   "privacy1": "Tacet ist eine App zum Diktieren und Bearbeiten von Text per Sprache auf Mac und iPhone. Auf dieser Seite erfahren Sie, welche Daten wir verarbeiten, warum, wer sie erhält und wie Sie sie kontrollieren können.",
   "privacy2": "1. Wer ist für Ihre Daten verantwortlich?",
   "privacy3": "Ievgenii Muran, eine Person aus der Ukraine. Fragen zu Daten und Datenschutz: support@murable.ai .",
@@ -206,5 +206,12 @@
   "arrival": "Ich bin in zehn Minuten da.",
   "targetEn": "Englisch",
   "targetEs": "Spanisch",
-  "targetDe": "Deutsch"
+  "targetDe": "Deutsch",
+  "sitePrivacy": "Datenschutz auf der Website",
+  "themeQuestion": "Design speichern?",
+  "themeNotice": "Diese Website kann sich das helle oder dunkle Design auf diesem Gerät merken. Wir nutzen Ihre Spracheinstellungen. Die Website verwendet keine Werbe-Cookies.",
+  "rememberTheme": "Design speichern",
+  "necessaryOnly": "Nur notwendige",
+  "privacyMeta": "In iPhone-Versionen mit Werbemessung erhält Meta ein Aktivierungsereignis und technische Informationen zur App und zum Gerät, um Installationen zu messen. Dies geschieht erst, nachdem Sie das Tracking in iOS erlaubt haben. Die Tastaturerweiterung sendet diese Ereignisse nicht. Tacet sendet weder Audio noch diktierte oder getippte Texte, E-Mail-Adressen oder Kaufdaten an Meta. Sie können die Erlaubnis in den iOS-Datenschutzeinstellungen unter „Tracking“ ändern.",
+  "privacyWebsite": "Diese Website verwendet weder das Meta-Pixel noch Werbe-Cookies. Ihr Browser speichert Ihre Sprachwahl und Ihre Datenschutzentscheidung. Mit Ihrer Erlaubnis merkt er sich auch das gewählte Design. Sie können Ihre Entscheidung in der Fußzeile jeder Seite ändern."
 }
