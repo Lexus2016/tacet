@@ -13,7 +13,7 @@ function fixture(previous) {
   const settings=element(),theme=element(),ads=element(),heading=element(),main=element();
   const accept=element({dataset:{choicePrivacy:'allow'}}),saveChoice=element({dataset:{choicePrivacy:'save'}});
   const reject=element({dataset:{choicePrivacy:'necessary'}}),reopen=element();
-  const panel=element({hidden:true,querySelector:s=>({'.privacy-settings':settings,'[data-choice-privacy="save"]':accept,
+  const panel=element({hidden:true,querySelector:s=>({'.privacy-settings':settings,'[data-choice-privacy="save"]':saveChoice,
     '[data-privacy-theme]':theme,'[data-privacy-ads]':ads,h2:heading})[s],querySelectorAll:()=>[accept,saveChoice,reject]});
   const picker=element({querySelectorAll:()=>[]}),themeSwitch=element();
   const html={lang:'uk',dataset:{page:'index',entry:'localized'}};
@@ -27,10 +27,10 @@ function fixture(previous) {
   return {panel,settings,theme,ads,accept,saveChoice,reject,reopen,window,events,handlers,storage,setWritable:value=>{writable=value;},
     decision:()=>storage.has(privacyKey)?JSON.parse(storage.get(privacyKey)):undefined};
 }
-test('first visit is compact and sends no consent until an explicit choice',()=>{
+test('technical preference acceptance remembers theme without granting advertising',()=>{
   const f=fixture();assert.equal(f.panel.hidden,false);assert.equal(f.settings.open,false);
   assert.equal(f.window.tacetPrivacy(),false);assert.equal(f.events.length,0);
-  f.accept.click();assert.equal(f.window.tacetPrivacy(),true);assert.equal(f.decision().theme,true);
+  f.accept.click();assert.equal(f.window.tacetPrivacy(),false);assert.equal(f.decision().theme,true);
   assert.equal(f.panel.hidden,true);assert.equal(f.events.length,1);
 });
 test('expanded settings save independent unticked advertising and ticked theme choices',()=>{
@@ -57,17 +57,27 @@ test('the save action never grants unticked advertising after settings collapse'
 });
 
 test('back-forward restored page reads a newer refusal without a storage event',()=>{
-  const f=fixture();f.accept.click();assert.equal(f.window.tacetPrivacy(),true);
+  const f=fixture();f.settings.open=true;f.ads.checked=true;f.saveChoice.click();assert.equal(f.window.tacetPrivacy(),true);
   f.storage.set(privacyKey,JSON.stringify({version:'2026-12-03',ads:false,theme:false}));
   f.handlers.get('pageshow')({persisted:true});
   assert.equal(f.window.tacetPrivacy(),false);assert.equal(f.events.at(-1).detail.ads,false);
 });
-test('a failed attempt to allow advertising cannot create in-memory permission',()=>{
-  const f=fixture();f.setWritable(false);f.accept.click();
+test('a failed settings save cannot create in-memory advertising permission',()=>{
+  const f=fixture();f.settings.open=true;f.ads.checked=true;f.setWritable(false);f.saveChoice.click();
   assert.equal(f.window.tacetPrivacy(),false);assert.equal(f.events.at(-1).detail.ads,false);
 });
 test('outdated consent never preselects optional advertising or theme controls',()=>{
   const f=fixture({version:'old-version',theme:true,ads:true});
   assert.equal(f.panel.hidden,false);assert.equal(f.ads.checked,false);assert.equal(f.theme.checked,false);
   f.settings.open=true;f.saveChoice.click();assert.equal(f.window.tacetPrivacy(),false);
+});
+
+test('advertising is enabled only by a separate explicit settings choice',()=>{
+  const f=fixture();f.settings.open=true;f.ads.checked=true;f.theme.checked=false;
+  f.saveChoice.click();assert.equal(f.window.tacetPrivacy(),true);assert.equal(f.decision().theme,false);
+});
+
+test('technical Accept cannot grant a previously ticked advertising choice',()=>{
+  const f=fixture();f.settings.open=true;f.ads.checked=true;f.settings.open=false;
+  f.accept.click();assert.equal(f.window.tacetPrivacy(),false);assert.equal(f.decision().ads,false);
 });

@@ -136,7 +136,7 @@ def page_html(lang, page, neutral=False):
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
 <meta name="referrer" content="no-referrer">{'<meta name="robots" content="noindex,nofollow"><script src="'+assets+'bridge-start.js"></script>' if page=='connect' else ''}
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy4"></script><script defer src="{assets}measurement.js?v=2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=4">{styles}{scripts}</head>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=privacy5"></script><script defer src="{assets}measurement.js?v=2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"><link rel="stylesheet" href="{assets}privacy-choice.css?v=4">{styles}{scripts}</head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{privacy_choice}{nav}<main id="main" tabindex="-1">{body}</main>{footer}</body></html>
 '''
 
