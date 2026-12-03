@@ -2,6 +2,9 @@
 
 Date / Дата: 2026-12-03.
 
+Subsequent correction: the additional advertising card has been removed from Mac landing pages at the owner’s request. The original appearance banner, its text and behavior remain unchanged. Advertising controls remain on the privacy page; its first-banner acceptance does not grant undisclosed advertising permission. / Подальше виправлення: на вимогу власника додатковий рекламний блок прибрано зі сторінок Mac. Початковий банер оформлення, його текст і поведінка незмінні. Рекламний вибір залишається на сторінці приватності; прийняття початкового банера не надає непоясненого рекламного дозволу.
+
+
 ## Result / Результат
 
 Independent optional advertising controls are available beside Mac downloads and on the privacy page in all 12 languages. The appearance banner HTML, copy and CSS remain unchanged on 91 entry pages. Downloads work without advertising consent. / Окремий добровільний дозвіл доступний біля завантаження Mac та на сторінці приватності всіма 12 мовами. Розмітка, текст і стилі банера оформлення незмінні на 91 сторінці. Завантаження працює без рекламної згоди.

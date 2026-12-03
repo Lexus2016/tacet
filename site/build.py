@@ -62,7 +62,7 @@ def page_html(lang, page, neutral=False):
     if page=='index':
         def installer(arch):
             return f'https://github.com/Lexus2016/tacet/releases/download/v{MAC_VERSION}/Tacet-{MAC_VERSION}-{arch}.dmg'
-        downloads = f'<div class="downloads"><a class="action" href="{installer("arm64")}">Apple Silicon ↓</a><a class="action" href="{installer("x86_64")}">Intel ↓</a></div>'+campaign_choice()
+        downloads = f'<div class="downloads"><a class="action" href="{installer("arm64")}">Apple Silicon ↓</a><a class="action" href="{installer("x86_64")}">Intel ↓</a></div>'
         topics=[('languageProblem','languageBody'),('localTitle','localBody'),('clipboardTitle','clipboardBody')]
         stories=''.join(f'<article><h3>{t(h)}</h3><p>{t(b)}</p></article>' for h,b in topics)
         steps=''.join(f'<li><h3>{t(h)}</h3><p>{t(b)}</p></li>' for h,b in [('downloadStep','downloadBody'),('setupStep','setupBody'),('talkStep','talkBody')])
@@ -127,7 +127,7 @@ def page_html(lang, page, neutral=False):
         schema['mainEntity']['downloadUrl'] = APP_STORE
     components = {'index': ('mac-motion',), 'iphone': ('phone-motion', 'typing-motion')}.get(page, ())
     styles = ''.join(f'<link rel="stylesheet" href="{assets}{name}.css">' for name in (*components, 'quality-story')) if components else ''
-    if page in ('index','privacy'): styles += f'<link rel="stylesheet" href="{assets}campaign-choice.css">'
+    if page == 'privacy': styles += f'<link rel="stylesheet" href="{assets}campaign-choice.css">'
     scripts = ''.join(f'<script defer src="{assets}{name}.js"></script>' for name in components)
     metadata = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     return f'''<!doctype html>
