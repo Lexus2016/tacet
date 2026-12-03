@@ -11,3 +11,6 @@
 .quality-audio{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.25rem;color:var(--muted);font-size:.92rem}
 .quality-audio audio{max-width:100%;height:40px}
 @media(max-width:720px){.quality-intro,.quality-pair{grid-template-columns:1fr;gap:0}.quality-intro p{margin-top:1rem}.quality-audio{gap:.65rem}.quality-audio audio{width:100%}}
+.pricing-faq details{border-top:1px solid var(--line);padding:.85rem 0}
+.pricing-faq summary{font-weight:650;padding:.3rem 0}
+.pricing-faq details p{margin-top:.9rem;color:var(--muted);max-width:60ch}

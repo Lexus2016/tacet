@@ -103,6 +103,8 @@ def page_html(lang, page, neutral=False):
         jump=''.join(f'<a href="#{a}">{t(k)}</a>' for a,k in outline)
         body=f'''<section class="paper-title"><div class="shell"><p class="platform">Tacet</p><h1>{t(page)}</h1><p class="date">{t(intro[0])}</p></div></section>
 <div class="shell article-grid"><aside><details open><summary>{t('contents')}</summary><nav>{jump}</nav></details></aside><article class="prose"><div class="opening">{textintro}</div>{''.join(sections)}</article></div>'''
+    if page in ('index', 'iphone'):
+        body += f'''<section id="pricing-faq" class="shell section split pricing-faq"><h2>{t('faqTitle')}</h2><details open><summary>{t('feeQuestion')}</summary><p>{t('feeAnswer')}</p></details></section>'''
     schema = {'@context':'https://schema.org','@type':'WebPage','name':data[TITLES[page]],'inLanguage':lang,'url':SITE+lang+'/'+file_for(page)}
     if page in ('index','iphone'):
         schema['mainEntity'] = {'@type':'SoftwareApplication','name':'Tacet','operatingSystem':'macOS' if page=='index' else 'iOS','applicationCategory':'ProductivityApplication','description':data[DESCRIPTIONS[page]]}
