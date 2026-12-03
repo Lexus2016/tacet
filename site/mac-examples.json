@@ -1,0 +1,110 @@
+{
+  "en": {
+    "subject": "Friday’s call",
+    "raw": "hey Mia um can we move Friday’s call to three",
+    "clean": "Hi Mia, can we move Friday’s call to three?",
+    "message": "New message",
+    "replay": "Replay example",
+    "draft": "Draft",
+    "recipient": "Mia"
+  },
+  "uk": {
+    "subject": "Дзвінок у п’ятницю",
+    "raw": "привіт Міє е-е можемо перенести дзвінок у п’ятницю на третю",
+    "clean": "Привіт, Міє! Можемо перенести дзвінок у п’ятницю на третю?",
+    "message": "Нове повідомлення",
+    "replay": "Повторити приклад",
+    "draft": "Чернетка",
+    "recipient": "Мія"
+  },
+  "de": {
+    "subject": "Anruf am Freitag",
+    "raw": "hallo Mia äh können wir den Anruf am Freitag auf drei verschieben",
+    "clean": "Hallo Mia, können wir den Anruf am Freitag auf drei verschieben?",
+    "message": "Neue Nachricht",
+    "replay": "Beispiel wiederholen",
+    "draft": "Entwurf",
+    "recipient": "Mia"
+  },
+  "es": {
+    "subject": "Llamada del viernes",
+    "raw": "hola Mía eh podemos pasar la llamada del viernes a las tres",
+    "clean": "Hola, Mía. ¿Podemos pasar la llamada del viernes a las tres?",
+    "message": "Nuevo mensaje",
+    "replay": "Repetir ejemplo",
+    "draft": "Borrador",
+    "recipient": "Mía"
+  },
+  "fr": {
+    "subject": "Appel de vendredi",
+    "raw": "salut Mia euh on peut décaler l’appel de vendredi à quinze heures",
+    "clean": "Salut Mia, on peut décaler l’appel de vendredi à quinze heures ?",
+    "message": "Nouveau message",
+    "replay": "Revoir l’exemple",
+    "draft": "Brouillon",
+    "recipient": "Mia"
+  },
+  "it": {
+    "subject": "Chiamata di venerdì",
+    "raw": "ciao Mia eh possiamo spostare la chiamata di venerdì alle tre",
+    "clean": "Ciao Mia, possiamo spostare la chiamata di venerdì alle tre?",
+    "message": "Nuovo messaggio",
+    "replay": "Ripeti l’esempio",
+    "draft": "Bozza",
+    "recipient": "Mia"
+  },
+  "pl": {
+    "subject": "Rozmowa w piątek",
+    "raw": "cześć Maju yyy możemy przesunąć piątkową rozmowę na piętnastą",
+    "clean": "Cześć, Maju! Możemy przesunąć piątkową rozmowę na piętnastą?",
+    "message": "Nowa wiadomość",
+    "replay": "Powtórz przykład",
+    "draft": "Szkic",
+    "recipient": "Maja"
+  },
+  "pt": {
+    "subject": "Chamada de sexta-feira",
+    "raw": "olá Mia hum podemos mudar a chamada de sexta-feira para as três",
+    "clean": "Olá, Mia! Podemos mudar a chamada de sexta-feira para as três?",
+    "message": "Nova mensagem",
+    "replay": "Repetir exemplo",
+    "draft": "Rascunho",
+    "recipient": "Mia"
+  },
+  "ru": {
+    "subject": "Звонок в пятницу",
+    "raw": "привет Мия э-э можем перенести звонок в пятницу на три",
+    "clean": "Привет, Мия! Можем перенести звонок в пятницу на три?",
+    "message": "Новое сообщение",
+    "replay": "Повторить пример",
+    "draft": "Черновик",
+    "recipient": "Мия"
+  },
+  "cs": {
+    "subject": "Páteční hovor",
+    "raw": "ahoj Mio ehm můžeme přesunout páteční hovor na třetí",
+    "clean": "Ahoj, Mio! Můžeme přesunout páteční hovor na třetí?",
+    "message": "Nová zpráva",
+    "replay": "Zopakovat ukázku",
+    "draft": "Koncept",
+    "recipient": "Mia"
+  },
+  "hi": {
+    "subject": "शुक्रवार की कॉल",
+    "raw": "हाय मिया उम्म क्या हम शुक्रवार की कॉल तीन बजे कर सकते हैं",
+    "clean": "हाय मिया, क्या हम शुक्रवार की कॉल तीन बजे कर सकते हैं?",
+    "message": "नया संदेश",
+    "replay": "उदाहरण फिर देखें",
+    "draft": "मसौदा",
+    "recipient": "मिया"
+  },
+  "zh-Hans": {
+    "subject": "周五的电话",
+    "raw": "米娅你好嗯周五的电话能改到三点吗",
+    "clean": "米娅，你好！周五的电话能改到三点吗？",
+    "message": "新邮件",
+    "replay": "重看示例",
+    "draft": "草稿",
+    "recipient": "米娅"
+  }
+}

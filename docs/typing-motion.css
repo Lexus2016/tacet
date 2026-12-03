@@ -1,0 +1,29 @@
+.tk-section {background:var(--paper);color:var(--ink);border-block:1px solid var(--line)}
+.tk-grid {display:grid;grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(2rem,7vw,7rem);padding-block:clamp(3.2rem,8vw,7.5rem)}
+.tk-intro .deck {max-width:38ch;line-height:1.55}
+.tk-modes {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.65rem}
+.tk-modes button,.tk-suggestions button,.tk-retry {color:inherit;cursor:pointer;font:inherit}
+.tk-modes button {color:var(--ink);border:1px solid var(--line);border-radius:1.5rem;background:transparent;padding:.65rem .95rem;font-size:.9rem;min-height:44px}
+.tk-modes button[aria-pressed=true] {color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.tk-stage {border-radius:24px;padding:clamp(1rem,3vw,2.2rem) clamp(.9rem,3vw,2.3rem) 0;background:linear-gradient(145deg,#24463e,#47735c 75%,#5a8367);overflow:hidden}
+.tk-device {max-width:450px;margin-inline:auto;border-radius:22px 22px 0 0;background:#f8faf7;color:#172820;overflow:hidden;box-shadow:0 12px 30px #152b2844}
+.tk-case {padding:clamp(1rem,2.5vw,1.8rem) clamp(.8rem,2vw,1.5rem) .55rem}
+.tk-display {display:flex;align-items:baseline;min-height:2.55em;font:500 clamp(1.7rem,3.8vw,3rem)/1.2 system-ui,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere;white-space:pre-wrap}
+.tk-display span {min-width:0}
+.tk-display i {display:inline-block;width:2px;height:.93em;flex:none;background:#317454;margin-left:2px;align-self:baseline}
+.tk-done .tk-display span {color:#116545}
+.tk-done .tk-display i,.tk-done .tk-caption {visibility:hidden}
+.tk-caption {font:600 .85rem/1.35 system-ui;color:#40584a;margin:.3rem 0 .45rem}
+.tk-suggestions {display:flex;border-radius:9px;overflow:hidden;background:#e6ebe7}
+.tk-suggestions button {flex:1 1 0;min-width:0;min-height:44px;padding:.3rem;font-weight:600;line-height:1.1;overflow-wrap:anywhere;border:0;border-inline-end:1px solid #bec6c1;background:none;font-size:clamp(.85rem,2vw,1.07rem)}
+.tk-suggestions button:last-child {border:0}
+.tk-suggestions button.tk-pick {color:#07422c;background:#cbe9d2}
+.tk-suggestions button:hover {background:#d3dcd4}
+.tk-suggestions button:focus-visible {outline-offset:-3px}
+.tk-retry {background:#e8ede8;color:#175235;border:0;border-radius:9px;width:100%;min-height:44px;font-weight:600}
+.tk-retry span {margin-inline-end:.3em}
+.tk-keys {width:100%;aspect-ratio:460/224;overflow:hidden;background:#dfe1e4}
+.tk-keys img {display:block;width:100%;height:auto;max-width:none;transform:translateY(-70%);pointer-events:none}
+.tk-fallback {margin:0;padding:1rem 2rem;list-style:none;background:var(--band)}
+.tk-fallback li {padding:.6rem 0}
+@media(max-width:760px){.tk-grid{grid-template-columns:1fr;gap:1.5rem}.tk-modes button{font-size:.86rem}.tk-stage{max-width:530px;width:100%;justify-self:center}}

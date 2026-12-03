@@ -4,13 +4,16 @@ from html import escape
 import json
 import re
 from itertools import groupby
+from mac_motion import render_mac
+from phone_motion import render_phone_motion
+from typing_motion import render_typing_motion
+from quality_story import render_quality
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 SITE = 'https://lexus2016.github.io/tacet/'
 APP_STORE = 'https://apps.apple.com/app/id6839115501'
 MAC_VERSION = '2.0.1'
-RELEASE = 'https://github.com/Lexus2016/tacet/releases/latest'
 LOCALES = {'en':'English','uk':'Українська','de':'Deutsch','es':'Español','fr':'Français','it':'Italiano','pl':'Polski','pt':'Português','ru':'Русский','cs':'Čeština','hi':'हिन्दी','zh-Hans':'简体中文'}
 PAGES = ('index','iphone','support','billing','privacy','terms')
 TITLES = dict(zip(PAGES, ('macTitle','phoneTitle','support','billing','privacy','terms')))
@@ -49,52 +52,23 @@ def page_html(lang, page, neutral=False):
         def installer(arch):
             return f'https://github.com/Lexus2016/tacet/releases/download/v{MAC_VERSION}/Tacet-{MAC_VERSION}-{arch}.dmg'
         downloads = f'<div class="downloads"><a class="action" href="{installer("arm64")}">Apple Silicon ↓</a><a class="action" href="{installer("x86_64")}">Intel ↓</a></div>'
-        media = f'{assets}media/mac-demo-{lang}'
         topics=[('languageProblem','languageBody'),('localTitle','localBody'),('clipboardTitle','clipboardBody')]
         stories=''.join(f'<article><h3>{t(h)}</h3><p>{t(b)}</p></article>' for h,b in topics)
         steps=''.join(f'<li><h3>{t(h)}</h3><p>{t(b)}</p></li>' for h,b in [('downloadStep','downloadBody'),('setupStep','setupBody'),('talkStep','talkBody')])
-        target = 'en' if lang == 'es' else 'es'
-        target_copy = json.loads((ROOT/'site/content'/f'{target}.json').read_text())
-        samples = [
-            ('sampleDictate', [('said','phrase'), ('inserted','phrase')]),
-            ('sampleRewrite', [('selectedText','longPhrase'), ('said','shortCommand'), ('result','phrase')]),
-            ('sampleTranslate', [('selectedText','phrase'), ('said','translatedCommand'), ('result','translation')]),
-            ('sampleSwitch', [('said','dualSample'), ('result','dualResult')]),
-        ]
-        panels = []
-        for heading, rows in samples:
-            entries = []
-            for label, key in rows:
-                value = t(key) if key != 'translation' else f'<span lang="{target}">{escape(target_copy["phrase"])}</span>'
-                result_class = ' class="example-result"' if label in ('result','inserted') else ''
-                entries.append(f'<dt{result_class}>{t(label)}</dt><dd>{value}</dd>')
-            opened = ' open' if heading == 'sampleRewrite' else ''
-            panels.append(f'<details class="example" name="examples"{opened}><summary>{t(heading)}</summary><dl>{"".join(entries)}</dl></details>')
-        examples = ''.join(panels)
-        body=f'''<section class="mac-hero"><div class="shell mac-grid">
-<div class="mac-intro"><p class="platform">Tacet / macOS</p><h1>{t('headline')}</h1><p class="deck">{t('lead')}</p>
-<div class="mac-actions"><a class="action" href="#install">{t('download')} <span aria-hidden="true">↓</span></a><a href="#demo" data-play-film><span aria-hidden="true">▶</span> {t('macWatch')}</a></div>
-<p class="mac-free">{t('dailyFree')}</p></div>
-<div class="mac-stage" id="demo"><figure class="mac-film" id="film"><video controls playsinline preload="none" poster="{media}.webp" aria-label="{t('macDemoAlt')}" src="{media}.mp4"><track kind="captions" srclang="{lang}" label="{LOCALES[lang]}" src="{media}.vtt"></video></figure></div>
-</div></section>
-<section id="features" class="shell section split mac-features"><div><h2>{t('featureTitle')}</h2><p class="deck">{t('editBody')}</p><p class="mac-allowance">{t('cloudOffer')}</p></div><div class="examples">{examples}</div></section>
-<div class="shell mac-stories"><div class="columns">{stories}</div></div>
-<section id="install" class="mac-install"><div class="shell section split"><div><h2>{t('installTitle')}</h2><p class="mac-compat">macOS 14+ · Apple Silicon / Intel</p>{downloads}<p>{t('filesAnswer')}</p><a href="{RELEASE}">{t('releases')}</a></div><ol class="steps">{steps}</ol></div></section>'''
+        body = render_mac(lang, t, assets, downloads, steps, stories, render_quality(lang, assets))
     elif page=='iphone':
         topics=[('iphoneCloud','iphoneCloudBody'),('iphoneOffline','iphoneOfflineBody'),('iphoneTyping','iphoneTypingBody')]
-        choices = [('en','targetEn'), ('es','targetEs'), ('de','targetDe')]
-        choices.sort(key=lambda item: item[0] == lang)
-        options = []
-        for code, label in choices:
-            translated = json.loads((ROOT/'site/content'/f'{code}.json').read_text())['arrival']
-            options.append(f'<option value="{code}" data-result="{escape(translated)}">{t(label)}</option>')
-        initial_lang, initial_label = choices[0]
-        initial_result = json.loads((ROOT/'site/content'/f'{initial_lang}.json').read_text())['arrival']
+        target = 'en' if lang == 'es' else 'es'
+        translated = escape(json.loads((ROOT/'site/content'/f'{target}.json').read_text())['phrase'])
         media = f'{assets}media/iphone-narrated-{lang}'
         body=f'''<section class="dark phone-hero"><div class="shell film-grid"><div class="intro"><p class="platform">Tacet / iPhone</p><h1>{t('iphoneTitle')}</h1><p class="dek">{t('iphoneLead')}</p>{offer}<div class="film-actions">{action(APP_STORE,"appStoreDownload")}<a href="#film" data-play-film><span aria-hidden="true">▶</span> {t('watch')}</a><a href="#setup">{t('alreadyInstalled')}</a></div></div>
 <figure class="film" id="film"><video controls playsinline preload="none" poster="{media}.webp" aria-label="{t('iphonePreview')}" src="{media}.mp4"><track kind="captions" srclang="{lang}" label="{LOCALES[lang]}" src="{media}.vtt"></video></figure></div></section>
-<section id="keyboard-translation" class="shell section split phone-story"><div><h2>{t('layoutTitle')}</h2><p class="deck">{t('layoutSteps')}</p></div><div class="layout-sample"><dl class="message-example"><dt>{t('said')}</dt><dd>{t('arrival')}</dd><dt><label for="layout-choice">{t('layoutChoice')}</label></dt><dd><span data-layout-static>{t(initial_label)}</span><select id="layout-choice" hidden>{''.join(options)}</select></dd><dt class="example-result">{t('inserted')}</dt><dd aria-live="polite"><span data-layout-result lang="{initial_lang}">{escape(initial_result)}</span></dd></dl></div></section>
-<section class="shell section split phone-story"><div><p class="platform">{t('sampleRewrite')}</p><h2>{t('phoneStory')}</h2><p class="deck">{t('phoneExample')}</p></div><dl class="message-example"><dt>{t('selectedText')}</dt><dd>{t('phoneBefore')}</dd><dt>{t('said')}</dt><dd>{t('phoneCommand')}</dd><dt class="example-result">{t('result')}</dt><dd>{t('phoneAfter')}</dd></dl></section>
+{render_phone_motion(lang, t, assets)}
+<section class="shell section split phone-story phone-selection"><div><h2>{t('editProblem')}</h2><p class="deck">{t('phoneStory')}</p></div>
+<div class="phone-edits"><details open name="phone-action"><summary>{t('sampleTranslate')}</summary><dl class="message-example"><dt>{t('selectedText')}</dt><dd><mark>{t('phrase')}</mark></dd><dt>{t('said')}</dt><dd>{t('translatedCommand')}</dd><dt class="example-result">{t('result')}</dt><dd lang="{target}">{translated}</dd></dl></details>
+<details name="phone-action"><summary>{t('sampleRewrite')}</summary><dl class="message-example"><dt>{t('selectedText')}</dt><dd>{t('phoneBefore')}</dd><dt>{t('said')}</dt><dd>{t('phoneCommand')}</dd><dt class="example-result">{t('result')}</dt><dd>{t('phoneAfter')}</dd></dl></details></div></section>
+{render_typing_motion(lang, assets)}
+{render_quality(lang, assets)}
 <section class="band"><div class="shell section"><div class="columns">{''.join(f'<article><h2>{t(h)}</h2><p>{t(b)}</p></article>' for h,b in topics)}</div></div></section>
 <section id="setup" class="shell section split setup"><h2>{t('support2')}</h2><div><p>{t('support3')}</p>{action(url('support')+'#iphone','support')}</div></section>'''
     elif page=='billing':
@@ -134,6 +108,9 @@ def page_html(lang, page, neutral=False):
         schema['mainEntity'] = {'@type':'SoftwareApplication','name':'Tacet','operatingSystem':'macOS' if page=='index' else 'iOS','applicationCategory':'ProductivityApplication','description':data[DESCRIPTIONS[page]]}
     if page == 'iphone':
         schema['mainEntity']['downloadUrl'] = APP_STORE
+    components = {'index': ('mac-motion',), 'iphone': ('phone-motion', 'typing-motion')}.get(page, ())
+    styles = ''.join(f'<link rel="stylesheet" href="{assets}{name}.css">' for name in (*components, 'quality-story')) if components else ''
+    scripts = ''.join(f'<script defer src="{assets}{name}.js"></script>' for name in components)
     metadata = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
     return f'''<!doctype html>
 <html lang="{lang}" data-page="{page}" data-entry="{'auto' if neutral else 'localized'}"><head>
@@ -142,7 +119,7 @@ def page_html(lang, page, neutral=False):
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{SITE}{file_for(page)}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{t(DESCRIPTIONS[page])}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}{lang}/{file_for(page)}"><meta property="og:image" content="{SITE}media/command-key.webp">
-<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=browser2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}"></head>
+<script type="application/ld+json">{metadata}</script><link rel="icon" href="{assets}media/app-icon.png"><script src="{assets}locale.js?v=browser2"></script><link rel="stylesheet" href="{assets}site.css{asset_version}">{styles}{scripts}</head>
 <body id="top"><a class="skip" href="#main">{t('skip')}</a>{nav}<main id="main">{body}</main>{footer}</body></html>
 '''
 

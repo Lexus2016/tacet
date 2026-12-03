@@ -1,0 +1,479 @@
+{
+  "en": {
+    "title": "Finish a word with a tap.",
+    "lead": "Type a few letters and Tacet suggests what fits. A tap completes a word, fixes a typo or adds the next word. Suggestions work on your iPhone, even offline.",
+    "modes": [
+      "Complete a word",
+      "Fix a typo",
+      "Next word"
+    ],
+    "tap": "Tap a suggestion",
+    "retry": "Try again",
+    "examples": [
+      {
+        "before": "Good m",
+        "choices": [
+          "m",
+          "morning",
+          "my"
+        ],
+        "pick": "morning"
+      },
+      {
+        "before": "Tommorow",
+        "choices": [
+          "Tommorow",
+          "Tomorrow"
+        ],
+        "pick": "Tomorrow"
+      },
+      {
+        "before": "Good ",
+        "choices": [
+          "morning",
+          "evening",
+          "night"
+        ],
+        "pick": "morning"
+      }
+    ]
+  },
+  "uk": {
+    "title": "Допишіть слово одним дотиком.",
+    "lead": "Введіть кілька літер — і Tacet запропонує продовження. Торкніться підказки, щоб дописати слово, виправити описку чи вставити наступне слово. Підказки працюють на iPhone навіть без інтернету.",
+    "modes": [
+      "Доповнити слово",
+      "Виправити описку",
+      "Наступне слово"
+    ],
+    "tap": "Торкніться підказки",
+    "retry": "Спробувати ще раз",
+    "examples": [
+      {
+        "before": "Доброго р",
+        "choices": [
+          "р",
+          "ранку",
+          "року"
+        ],
+        "pick": "ранку"
+      },
+      {
+        "before": "Превіт",
+        "choices": [
+          "Превіт",
+          "Привіт",
+          "Провів"
+        ],
+        "pick": "Привіт"
+      },
+      {
+        "before": "Доброго ",
+        "choices": [
+          "ранку",
+          "вечора",
+          "дня"
+        ],
+        "pick": "ранку"
+      }
+    ]
+  },
+  "ru": {
+    "title": "Допишите слово одним касанием.",
+    "lead": "Введите несколько букв, и Tacet предложит продолжение. Коснитесь подсказки, чтобы закончить слово, исправить опечатку или вставить следующее слово. Подсказки работают на iPhone даже без интернета.",
+    "modes": [
+      "Дополнить слово",
+      "Исправить опечатку",
+      "Следующее слово"
+    ],
+    "tap": "Коснитесь подсказки",
+    "retry": "Попробовать ещё раз",
+    "examples": [
+      {
+        "before": "Доброе у",
+        "choices": [
+          "у",
+          "утро",
+          "уже"
+        ],
+        "pick": "утро"
+      },
+      {
+        "before": "Клавиатуоа",
+        "choices": [
+          "Клавиатуоа",
+          "Клавиатура",
+          "Клавиатуры"
+        ],
+        "pick": "Клавиатура"
+      },
+      {
+        "before": "Спасибо ",
+        "choices": [
+          "вам",
+          "за",
+          "всем"
+        ],
+        "pick": "вам"
+      }
+    ]
+  },
+  "de": {
+    "title": "Ein Tipp vervollständigt das Wort.",
+    "lead": "Schon nach wenigen Buchstaben schlägt Tacet passende Wörter vor. Per Fingertipp ergänzt du ein Wort, korrigierst einen Tippfehler oder fügst das nächste Wort ein. Das funktioniert auf deinem iPhone auch offline.",
+    "modes": [
+      "Wort ergänzen",
+      "Tippfehler korrigieren",
+      "Nächstes Wort"
+    ],
+    "tap": "Vorschlag antippen",
+    "retry": "Erneut versuchen",
+    "examples": [
+      {
+        "before": "Bis m",
+        "choices": [
+          "m",
+          "morgen",
+          "mit"
+        ],
+        "pick": "morgen"
+      },
+      {
+        "before": "Tastatir",
+        "choices": [
+          "Tastatir",
+          "Tastatur"
+        ],
+        "pick": "Tastatur"
+      },
+      {
+        "before": "Bis ",
+        "choices": [
+          "bald",
+          "morgen",
+          "auf"
+        ],
+        "pick": "morgen"
+      }
+    ]
+  },
+  "es": {
+    "title": "Completa una palabra con un toque.",
+    "lead": "Escribe unas letras y Tacet te sugiere cómo seguir. Toca una sugerencia para completar la palabra, corregir un error o añadir la siguiente. Funciona en tu iPhone incluso sin conexión.",
+    "modes": [
+      "Completar palabra",
+      "Corregir un error",
+      "Siguiente palabra"
+    ],
+    "tap": "Toca una sugerencia",
+    "retry": "Volver a probar",
+    "examples": [
+      {
+        "before": "Buenos d",
+        "choices": [
+          "d",
+          "días",
+          "de"
+        ],
+        "pick": "días"
+      },
+      {
+        "before": "Teclqdo",
+        "choices": [
+          "Teclqdo",
+          "Teclado",
+          "Teclados"
+        ],
+        "pick": "Teclado"
+      },
+      {
+        "before": "Muchas ",
+        "choices": [
+          "gracias",
+          "personas",
+          "veces"
+        ],
+        "pick": "gracias"
+      }
+    ]
+  },
+  "fr": {
+    "title": "Un mot se termine d’un geste.",
+    "lead": "Saisissez quelques lettres et Tacet vous propose la suite. Touchez une suggestion pour compléter un mot, corriger une faute de frappe ou insérer le mot suivant. Tout se passe sur votre iPhone, même hors ligne.",
+    "modes": [
+      "Compléter un mot",
+      "Corriger une faute",
+      "Mot suivant"
+    ],
+    "tap": "Touchez une suggestion",
+    "retry": "Réessayer",
+    "examples": [
+      {
+        "before": "Merci b",
+        "choices": [
+          "b",
+          "beaucoup",
+          "bien"
+        ],
+        "pick": "beaucoup"
+      },
+      {
+        "before": "Clavirr",
+        "choices": [
+          "Clavirr",
+          "Clavier",
+          "Clair"
+        ],
+        "pick": "Clavier"
+      },
+      {
+        "before": "Bonne ",
+        "choices": [
+          "journée",
+          "soirée",
+          "nuit"
+        ],
+        "pick": "journée"
+      }
+    ]
+  },
+  "it": {
+    "title": "Completa una parola con un tocco.",
+    "lead": "Digita qualche lettera e Tacet ti suggerisce come continuare. Tocca un suggerimento per completare una parola, correggere un refuso o inserire la parola successiva. Funziona sul tuo iPhone anche senza internet.",
+    "modes": [
+      "Completa la parola",
+      "Correggi un refuso",
+      "Parola successiva"
+    ],
+    "tap": "Tocca un suggerimento",
+    "retry": "Riprova",
+    "examples": [
+      {
+        "before": "Grazie m",
+        "choices": [
+          "m",
+          "mille",
+          "ma"
+        ],
+        "pick": "mille"
+      },
+      {
+        "before": "Tastirra",
+        "choices": [
+          "Tastirra",
+          "Tastiera",
+          "Tastiere"
+        ],
+        "pick": "Tastiera"
+      },
+      {
+        "before": "Per ",
+        "choices": [
+          "favore",
+          "gli",
+          "i"
+        ],
+        "pick": "favore"
+      }
+    ]
+  },
+  "pl": {
+    "title": "Dokończ słowo jednym dotknięciem.",
+    "lead": "Wpisz kilka liter, a Tacet podpowie dalszy ciąg. Dotknij podpowiedzi, aby dokończyć słowo, poprawić literówkę lub wstawić następny wyraz. Podpowiedzi działają na iPhonie także bez internetu.",
+    "modes": [
+      "Dokończ słowo",
+      "Popraw literówkę",
+      "Następne słowo"
+    ],
+    "tap": "Dotknij podpowiedzi",
+    "retry": "Spróbuj ponownie",
+    "examples": [
+      {
+        "before": "Dzień d",
+        "choices": [
+          "d",
+          "dobry",
+          "do"
+        ],
+        "pick": "dobry"
+      },
+      {
+        "before": "Klawiatira",
+        "choices": [
+          "Klawiatira",
+          "Klawiatura",
+          "Klawiatury"
+        ],
+        "pick": "Klawiatura"
+      },
+      {
+        "before": "Bardzo ",
+        "choices": [
+          "dziękuję",
+          "dobrze",
+          "dużo"
+        ],
+        "pick": "dziękuję"
+      }
+    ]
+  },
+  "pt": {
+    "title": "Complete uma palavra com um toque.",
+    "lead": "Escreva algumas letras e o Tacet sugere como continuar. Toque numa sugestão para completar uma palavra, corrigir um erro ou inserir a palavra seguinte. As sugestões funcionam no iPhone mesmo sem internet.",
+    "modes": [
+      "Completar palavra",
+      "Corrigir um erro",
+      "Palavra seguinte"
+    ],
+    "tap": "Toque numa sugestão",
+    "retry": "Tentar de novo",
+    "examples": [
+      {
+        "before": "Bom d",
+        "choices": [
+          "d",
+          "dia",
+          "de"
+        ],
+        "pick": "dia"
+      },
+      {
+        "before": "Teclqdo",
+        "choices": [
+          "Teclqdo",
+          "Teclado",
+          "Tecido"
+        ],
+        "pick": "Teclado"
+      },
+      {
+        "before": "Muito ",
+        "choices": [
+          "obrigado",
+          "obrigada",
+          "bem"
+        ],
+        "pick": "obrigado"
+      }
+    ]
+  },
+  "cs": {
+    "title": "Dokončete slovo klepnutím.",
+    "lead": "Napište pár písmen a Tacet nabídne pokračování. Klepnutím na návrh dokončíte slovo, opravíte překlep nebo vložíte další slovo. Návrhy fungují na iPhonu i bez připojení k internetu.",
+    "modes": [
+      "Dokončit slovo",
+      "Opravit překlep",
+      "Další slovo"
+    ],
+    "tap": "Klepněte na návrh",
+    "retry": "Zkusit znovu",
+    "examples": [
+      {
+        "before": "Dobrý d",
+        "choices": [
+          "d",
+          "den",
+          "do"
+        ],
+        "pick": "den"
+      },
+      {
+        "before": "Klávesnive",
+        "choices": [
+          "Klávesnive",
+          "Klávesnice",
+          "Klávesnici"
+        ],
+        "pick": "Klávesnice"
+      },
+      {
+        "before": "Moc ",
+        "choices": [
+          "děkuji",
+          "dobře",
+          "se"
+        ],
+        "pick": "děkuji"
+      }
+    ]
+  },
+  "hi": {
+    "title": "एक टैप में शब्द पूरा करें।",
+    "lead": "कुछ अक्षर लिखें और Tacet आगे के शब्द सुझाएगा। किसी सुझाव पर टैप करके शब्द पूरा करें, टाइपिंग की गलती सुधारें या अगला शब्द जोड़ें। आपके iPhone पर ये सुझाव बिना इंटरनेट के भी काम करते हैं।",
+    "modes": [
+      "शब्द पूरा करें",
+      "गलती सुधारें",
+      "अगला शब्द"
+    ],
+    "tap": "किसी सुझाव पर टैप करें",
+    "retry": "फिर कोशिश करें",
+    "examples": [
+      {
+        "before": "बहुत ध",
+        "choices": [
+          "ध",
+          "धन्यवाद",
+          "धर्म"
+        ],
+        "pick": "धन्यवाद"
+      },
+      {
+        "before": "धन्यवद",
+        "choices": [
+          "धन्यवद",
+          "धन्यवाद",
+          "धन्य"
+        ],
+        "pick": "धन्यवाद"
+      },
+      {
+        "before": "बहुत ",
+        "choices": [
+          "धन्यवाद",
+          "कम",
+          "से"
+        ],
+        "pick": "धन्यवाद"
+      }
+    ]
+  },
+  "zh-Hans": {
+    "title": "输入拼音，轻点选词。",
+    "lead": "在 Tacet 键盘上输入拼音，候选栏会显示对应的汉字。轻点想要的词，就能把它插入消息。拼音选词在 iPhone 上离线也能用。",
+    "modes": [
+      "问好",
+      "道谢",
+      "道别"
+    ],
+    "tap": "轻点候选词",
+    "retry": "再试一次",
+    "examples": [
+      {
+        "before": "nihao",
+        "choices": [
+          "你好"
+        ],
+        "pick": "你好"
+      },
+      {
+        "before": "xiexie",
+        "choices": [
+          "谢谢",
+          "写写",
+          "写些",
+          "斜斜"
+        ],
+        "pick": "谢谢"
+      },
+      {
+        "before": "zaijian",
+        "choices": [
+          "再见",
+          "在建",
+          "再建"
+        ],
+        "pick": "再见"
+      }
+    ]
+  }
+}

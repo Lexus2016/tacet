@@ -1,0 +1,86 @@
+{
+  "en": {
+    "raw": "Um, I have two meeting tomorrow. I will send the updated schedule to the whole team before lunch.",
+    "after": "I have two meetings tomorrow. I will send the updated schedule to the whole team before lunch.",
+    "audio": "media/comparison/en.mp3",
+    "method": "measured-synthetic",
+    "sha256": "a322995766838de0cb797715411641d1c53a7303740adc21be85dc7017475760"
+  },
+  "uk": {
+    "raw": "Е, завтра в мене два важливі зустрічі. Я надію команді оновлений розклад до обіду.",
+    "after": "Завтра в мене дві важливі зустрічі. Я надішлю команді оновлений розклад до обіду.",
+    "audio": "media/comparison/uk.mp3",
+    "method": "measured-synthetic",
+    "sha256": "3a3530a36d018501395e24b9e1e38219bf7916b42633c8bdbfdd09a01a85d24d"
+  },
+  "de": {
+    "raw": "Ähm, ich habe morgen zwei wichtige Termine. Ich schicke dem Team den neuen Zeitplan vor dem Mittagessen.",
+    "after": "Ich habe morgen zwei wichtige Termine. Ich schicke dem Team den neuen Zeitplan vor dem Mittagessen.",
+    "audio": "media/comparison/de.mp3",
+    "method": "measured-synthetic",
+    "sha256": "b334704be2d78cbf2577a6b005ddcb32dc93a9c9f0718a613c4ed7d62c78aed1"
+  },
+  "es": {
+    "raw": "Eh, mañana tengo dos reunión importante. Le enviaré al equipo el horario actualizado antes del almuerzo.",
+    "after": "Mañana tengo dos reuniones importantes. Le enviaré al equipo el horario actualizado antes del almuerzo.",
+    "audio": "media/comparison/es.mp3",
+    "method": "measured-synthetic",
+    "sha256": "517bb2d2f554f1a5e5491af0a5de9b8bb2f60b88e8d52a086a2573048e7fb054"
+  },
+  "fr": {
+    "raw": "Euh, demain j'ai deux réunions importantes. Je vais envoyer le nouveau planning à toute l'équipe avant le déjeuner.",
+    "after": "Demain, j'ai deux réunions importantes. Je vais envoyer le nouveau planning à toute l'équipe avant le déjeuner.",
+    "audio": "media/comparison/fr.mp3",
+    "method": "measured-synthetic",
+    "sha256": "95389ad5fc37e2faca3c3c8bc838dab7e506289cef810c43d92a2d7c843b9e6d"
+  },
+  "it": {
+    "raw": "Ehm, domani ho due riunioni importanti. Manderò il nuovo programma a tutta la squadra prima di pranzo.",
+    "after": "Domani ho due riunioni importanti. Manderò il nuovo programma a tutta la squadra prima di pranzo.",
+    "audio": "media/comparison/it.mp3",
+    "method": "measured-synthetic",
+    "sha256": "4a7f8bdc12067afc85125725416ccc897ecdc595fc27916335e1476798d89ac2"
+  },
+  "pl": {
+    "raw": "Proszę wysłać, wysłać oba raporty do całego zespołu. Chcemy omówić je na jutrzejszym spotkaniu.",
+    "after": "Proszę wysłać oba raporty do całego zespołu. Chcemy omówić je na jutrzejszym spotkaniu.",
+    "audio": "media/comparison/pl.mp3",
+    "method": "measured-synthetic",
+    "sha256": "7aad641a64c0050168b4892cc2727430e08157da470124828e6ed2515c75c02b"
+  },
+  "pt": {
+    "raw": "Ah, amanhã tenho duas reunião. Vou mandar uma mensagem para a minha equipe antes do almoço.",
+    "after": "Ah, amanhã tenho duas reuniões. Vou mandar uma mensagem para a minha equipe antes do almoço.",
+    "audio": "media/comparison/pt.mp3",
+    "method": "measured-synthetic",
+    "sha256": "f0821bc8602850c71eab7d318185463487d22f96e2e7ae6a3b96b8d2251af631"
+  },
+  "ru": {
+    "raw": "Эээ, завтра у меня две важные встречи. Я отправлю команде обновленное расписание до обеда.",
+    "after": "Завтра у меня две важные встречи. Я отправлю команде обновленное расписание до обеда.",
+    "audio": "media/comparison/ru.mp3",
+    "method": "measured-synthetic",
+    "sha256": "09b6fe181142c3b1cb79b4b440a65e0f91605b95a1e444ba144563239106e32f"
+  },
+  "cs": {
+    "raw": "Ehm, zítra mám dvě důležitá schůzka. Pošlu celému týmu aktualizovaný rozvrh před obědem.",
+    "after": "Zítra mám dvě důležité schůzky. Pošlu celému týmu aktualizovaný rozvrh před obědem.",
+    "audio": "media/comparison/cs.mp3",
+    "method": "measured-synthetic",
+    "sha256": "27dcf5759acf541f597d45da299cb9e4b2b288a96eecc6804e99972099e04b98"
+  },
+  "hi": {
+    "raw": "टेक्स चुने, माइक दबाएं और बदलाव बताएं. अपनी बात कहें.",
+    "after": "टेक्स्ट चुनें, माइक दबाएँ और बदलाव बताएँ। अपनी बात कहें।",
+    "audio": "media/comparison/hi.mp3",
+    "method": "measured-promo-excerpt",
+    "sha256": "144f515c146b7db481e1d4d01c51b2add933e89b7226098bd7e273d8698832cd"
+  },
+  "zh-Hans": {
+    "raw": "我明天要参加两个会议,我会在午饭前把更新后的日程发给整个团队。",
+    "after": "我明天要参加两个会议，我会在午饭前把更新后的日程发给整个团队。",
+    "audio": "media/comparison/zh-Hans.mp3",
+    "method": "measured-synthetic",
+    "sha256": "b7948a15886dd9f603e9879de29a5bb8c8857ab28e10fefef998122653ca90d0"
+  }
+}

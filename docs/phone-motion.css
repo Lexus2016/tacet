@@ -1,0 +1,42 @@
+.pm-section{border-bottom:1px solid var(--line);scroll-margin-top:1rem}
+.pm-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(2rem,7vw,6.5rem);align-items:center;padding-block:clamp(3.2rem,7vw,6rem)}
+.pm-intro h2{max-width:16ch}.pm-intro .deck{max-width:36ch}
+.pm-languages{margin:2rem 0 0;padding:0;border:0;min-width:0}
+.pm-languages legend,.pm-label{display:block;font:600 .79rem/1.35 system-ui;letter-spacing:.03em}
+.pm-languages legend{padding:0 0 .55rem;color:var(--muted)}
+.pm-options{display:flex;flex-wrap:wrap;gap:.45rem}
+.pm-choice{position:relative;cursor:pointer}
+.pm-choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.pm-choice span{display:flex;align-items:center;min-height:44px;padding:.47rem .85rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 .88rem/1.2 system-ui}
+.pm-choice input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pm-choice input:focus-visible+span{outline:3px solid #4693bd;outline-offset:3px}
+.pm-setup{margin-top:1.55rem;font-size:.95rem;color:var(--muted)}
+.pm-setup summary{display:list-item;min-height:44px;width:fit-content;padding:.48rem 0;font-weight:600;color:var(--accent)}
+.pm-setup p{max-width:47ch;padding:.35rem 0 .6rem}
+.pm-stage{isolation:isolate;position:relative;overflow:hidden;padding:clamp(1.4rem,3.8vw,3rem) 1rem 0;display:grid;justify-items:center;border-radius:22px;background:#d7e4dc;color:#172622}
+.pm-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 12% 19%,#f1f1df 0,transparent 58%),radial-gradient(ellipse at 100% 100%,#b5cec8 0,transparent 58%)}
+.pm-device{width:min(21.3rem,100%);border:4px solid #36443f;border-bottom:0;border-radius:38px 38px 0 0;background:#f9faf7;box-shadow:0 15px 38px #24372f30;overflow:hidden;color-scheme:light}
+.pm-top{display:flex;justify-content:center;padding:.77rem 0 .4rem}.pm-top i{height:.42rem;width:3.2rem;border-radius:1rem;background:#25312f}
+.pm-screen{padding:clamp(1.15rem,2.4vw,1.85rem) clamp(1.05rem,2.25vw,1.75rem) 1.25rem}
+.pm-label{color:#4d625b;font-size:.74rem;line-height:1.5}
+.pm-audio{display:flex;gap:.66rem;align-items:flex-start;margin-top:.32rem}
+.pm-audio p,.pm-message{font:500 clamp(1.04rem,1.55vw,1.22rem)/1.4 system-ui;letter-spacing:-.02em}
+.pm-wave{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:2px;height:1.7rem;color:#38745c}
+.pm-wave i{display:block;width:2px;height:35%;border-radius:2px;background:currentColor}
+.pm-wave i:nth-child(3n){height:70%}.pm-wave i:nth-child(4n){height:45%}.pm-wave i:nth-child(5n){height:87%}
+.pm-output{margin-top:1.25rem;border-top:1px solid #d5ded8;padding-top:1rem}
+.pm-message{display:flex;align-items:center;min-height:3.8em;padding:.6em .84em;margin:.4rem 0 0;border-radius:14px 14px 5px 14px;background:#e2eee7;color:#153f30}
+.pm-message span{display:block}
+.pm-language{display:flex;align-items:center;gap:.43rem;border-top:1px solid #d4dcd7;background:#f0f3ef;padding:.42rem 1rem;color:#364f45;font:500 .84rem/1.4 system-ui}
+.pm-globe{font-size:1.18em}.pm-keys{position:relative;aspect-ratio:460/363;overflow:hidden;background:#dfe0e4}
+.pm-keys img{display:block;width:100%;height:auto;position:absolute;bottom:0}
+@media(min-width:761px){.pm-stage{min-height:29rem;align-items:end}}
+@media(max-width:760px){.pm-grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}.pm-languages{margin-top:1.25rem}.pm-setup{margin-top:.7rem}.pm-stage{border-radius:15px}.pm-device{width:min(18rem,100%)}}
+@media(prefers-reduced-motion:no-preference){
+ .pm-stage.pm-playing .pm-wave i{animation:pm-sound .31s ease-in-out 2 alternate}
+ .pm-stage.pm-playing .pm-wave i:nth-child(2n){animation-delay:.09s}
+ .pm-stage.pm-playing .pm-message span{animation:pm-insert 1.18s both}
+ @keyframes pm-sound{from{transform:scaleY(.5)}to{transform:scaleY(1.3)}}
+ @keyframes pm-insert{0%,52%{opacity:0;transform:translateY(.32em)}100%{opacity:1;transform:translateY(0)}}
+}
+.phone-edits details{border-top:1px solid var(--line);padding:.9rem 0}.phone-edits summary{font-weight:650;padding:.3rem 0}.phone-edits .message-example{margin:1rem 0 0}.phone-edits mark{background:#d6e8df;color:#193e34}.phone-edits dd:last-child{font-weight:600}
