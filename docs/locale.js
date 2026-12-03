@@ -96,7 +96,7 @@
       button.addEventListener('click', () => {
         const action = button.dataset.choicePrivacy;
         const selected = action !== 'necessary';
-        const decision = { version: '2026-12-03', theme: selected && panel.querySelector('[data-privacy-theme]').checked,
+        const decision = { version: '2026-12-03', theme: selected && (action === 'allow' || panel.querySelector('[data-privacy-theme]').checked),
           ads: selected && (action === 'allow' || panel.querySelector('[data-privacy-ads]').checked) };
         const persisted = save(privacyKey, JSON.stringify(decision));
         sessionPrivacy = persisted ? undefined : {...decision,ads:false};

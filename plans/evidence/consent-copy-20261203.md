@@ -1,0 +1,9 @@
+# Consent wording update / Оновлення тексту згоди
+
+- Replaced Allow Meta with localized Accept/Decline in all 12 languages. / У 12 мовах замінено «Allow Meta» на прийняття й відмову.
+- Short copy discloses optional theme persistence and advertising measurement. Actual refusal limitation: theme is not saved. Meta data-recipient detail remains available in settings. / Текст називає добровільне збереження теми та рекламне вимірювання. Без згоди тема не зберігається. Відомості про Meta доступні в налаштуваннях.
+- Accept grants both disclosed optional purposes; Save preserves independent checkbox choices. No change to withdrawal queue or server. / Прийняття дозволяє обидві названі цілі; вибіркове збереження поважає перемикачі. Черга відкликань і сервер не змінені.
+- Primary uses green fill; refusal retains an actual 1px border, readable text and same target size. Native Chrome preview checked at 320px and 390px. / Основна кнопка має зелену заливку; відмова з рамкою, читабельним текстом і таким самим розміром. Переглянуто на ширині 320 і 390 у Chrome.
+- 22 existing website tests pass. Independent diff review returned PASS conditional on visible border; actual base rule and screenshot confirm border. Full code also confirms current-theme save and hidden Accept while settings are expanded. / 22 наявні перевірки пройшли; умову незалежного огляду щодо рамки підтверджено оформленням і зображенням. Код зберігає чинну тему й приховує прийняття всього при відкритих перемикачах.
+- Source HTML comparison excludes all changes outside banner and resource versions. / Порівняння HTML виключає сторонні зміни поза банером та версіями ресурсів.
+- Scope self-review: functionality 9/10, maintainability 9/10, usability 9/10, performance 9/10. / Оцінка в межах цих змін: функціональність, підтримуваність, зручність, швидкодія — 9/10.

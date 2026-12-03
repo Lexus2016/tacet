@@ -30,7 +30,7 @@ function fixture(previous) {
 test('first visit is compact and sends no consent until an explicit choice',()=>{
   const f=fixture();assert.equal(f.panel.hidden,false);assert.equal(f.settings.open,false);
   assert.equal(f.window.tacetPrivacy(),false);assert.equal(f.events.length,0);
-  f.accept.click();assert.equal(f.window.tacetPrivacy(),true);assert.equal(f.decision().theme,false);
+  f.accept.click();assert.equal(f.window.tacetPrivacy(),true);assert.equal(f.decision().theme,true);
   assert.equal(f.panel.hidden,true);assert.equal(f.events.length,1);
 });
 test('expanded settings save independent unticked advertising and ticked theme choices',()=>{

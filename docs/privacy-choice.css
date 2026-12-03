@@ -30,6 +30,8 @@
   overflow-wrap: anywhere;cursor: pointer;
 }
 .privacy-actions button:hover {background: #183f34}
+.privacy-choice [data-choice-privacy="necessary"] {background:transparent;color:var(--ink);border-color:var(--line)}
+.privacy-choice [data-choice-privacy="necessary"]:hover {background:var(--band)}
 .privacy-choice .privacy-actions {position:sticky;bottom:0;background:var(--paper);padding-top:8px}
 .privacy-actions button:focus-visible, .privacy-open:focus-visible {outline: 3px solid #3b91bd;outline-offset: 3px}
 .privacy-open {appearance: none;border: 0;background: transparent;color: inherit;font: inherit;cursor: pointer;padding: 0;min-height: 44px}
