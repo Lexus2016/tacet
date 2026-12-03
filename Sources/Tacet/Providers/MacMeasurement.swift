@@ -182,7 +182,7 @@ struct MacMeasurementSettings: View {
             Text("Optional. Share this installation’s first opening, new registration and confirmed subscription payments with Meta. Never recordings, text, email or card details. The first opening may be just before your permission. Change this choice at any time.")
                 .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if measurement.state.consent == true {
-                Button(measurement.connected ? "Reconnect campaign visit" : "Connect campaign visit") {
+                Button(LocalizedStringKey(measurement.connected ? "Reconnect campaign visit" : "Connect campaign visit")) {
                     measurement.sync(openBrowser: true)
                 }
                 .buttonStyle(SoftButtonStyle()).disabled(measurement.busy)
