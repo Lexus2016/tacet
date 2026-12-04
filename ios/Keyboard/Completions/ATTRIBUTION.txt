@@ -21,6 +21,10 @@ This uses the licensed downloads, not the differently licensed online database.
 https://wortschatz.uni-leipzig.de/en/usage
 https://creativecommons.org/licenses/by/4.0/
 
+Ukrainian and Russian morphology (paradigms, prepositional cases, pronouns) is
+authored for Tacet and applied only to the word forms of the bundled lexicons;
+no third-party morphological dictionary is included.
+
 The current Pinyin data is adapted from Rime Ice's base and extension
 dictionaries, GPL-3.0-only, retaining frequency order and limiting the runtime
 table to 80,000 records and 16 candidates per key. Its complete license,
@@ -33,6 +37,9 @@ https://github.com/iDvel/rime-ice
 Контексти й моделі узгодження закінчень походять із завантажуваних корпусів Leipzig (CC BY 4.0), а ручні
 доповнення позначені окремо. Поточний піньїнь адаптовано з Rime Ice
 (GPL-3.0-only). Версії, джерела, ліцензії й контрольні суми додаються до пакетів.
+Морфологію української та російської (парадигми, відмінки після прийменників,
+займенники) створено для Tacet і застосовано лише до форм вбудованих лексиконів;
+сторонніх морфологічних словників немає.
 
 Legacy fallback vocabulary / Попередня резервна база
 

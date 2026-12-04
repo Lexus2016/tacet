@@ -39,6 +39,10 @@ targetTemplates:
         SKIP_INSTALL: YES
         TACET_KEYBOARD_PRIMARY_LANGUAGE: ${keyboardLocale}
         TACET_KEYBOARD_DISPLAY_NAME: "${keyboardName}"
+  Morphology:
+    sources:
+      - path: Keyboard/Lexicons/morphology-${keyboardCode}.json
+        buildPhase: resources
   AlphabeticVocabulary:
     sources:
       - path: Keyboard/Lexicons/lexicon-${keyboardCode}.twlx
@@ -133,7 +137,7 @@ targets:
       keyboardName: English
       keyboardBundleID: ua.rawira.tacet.ios.keyboard
   TacetKeyboardUK:
-    templates: [KeyboardExtension, AlphabeticVocabulary]
+    templates: [KeyboardExtension, AlphabeticVocabulary, Morphology]
     templateAttributes:
       keyboardCode: uk
       keyboardLocale: uk-UA
@@ -185,7 +189,7 @@ targets:
       keyboardName: Português
       keyboardBundleID: ua.rawira.tacet.ios.keyboard-pt
   TacetKeyboardRU:
-    templates: [KeyboardExtension, AlphabeticVocabulary]
+    templates: [KeyboardExtension, AlphabeticVocabulary, Morphology]
     templateAttributes:
       keyboardCode: ru
       keyboardLocale: ru-RU

@@ -1,0 +1,97 @@
+import XCTest
+@testable import Tacet
+
+final class KeyboardMorphologyTests: XCTestCase {
+    private func tags(_ model: KeyboardMorphology, _ word: String) -> Set<String> {
+        Set(model.analyse(word).map { [$0.tag.pos, $0.tag.grammaticalCase, $0.tag.number, $0.tag.gender,
+                                       $0.tag.person, $0.tag.tense].joined(separator: "|") })
+    }
+
+    // Hand-checked forms with an expected reading each (gold set).
+    // Вручну перевірені форми з очікуваним розбором.
+    func testUkrainianGoldReadings() throws {
+        let model = try XCTUnwrap(KeyboardMorphology.bundled(for: .ukrainian))
+        let gold: [(String, String)] = [
+            ("магазину", "N|gen|sg|m||"), ("магазині", "N|loc|sg|m||"), ("магазином", "N|ins|sg|m||"),
+            ("стіл", "N|nom|sg|m||"), ("стола", "N|gen|sg|m||"), ("день", "N|nom|sg|m||"), ("дня", "N|gen|sg|m||"),
+            ("ніч", "N|nom|sg|f||"), ("ночі", "N|gen|sg|f||"), ("машину", "N|acc|sg|f||"), ("руці", "N|loc|sg|f||"),
+            ("роботи", "N|gen|sg|f||"), ("роботою", "N|ins|sg|f||"), ("історії", "N|gen|sg|f||"), ("землі", "N|gen|sg|f||"),
+            ("місті", "N|loc|sg|n||"), ("морі", "N|loc|sg|n||"), ("громадян", "N|gen|pl|||"), ("осіб", "N|gen|pl|||"),
+            ("нову", "A|acc|sg|f||"), ("нового", "A|gen|sg|m||"), ("останній", "A|nom|sg|m||"), ("моєї", "A|gen|sg|f||"),
+            ("знаю", "V||sg||1|pres"), ("знаєш", "V||sg||2|pres"), ("робимо", "V||pl||1|pres"), ("кажуть", "V||pl||3|pres"),
+            ("пішла", "V||sg|f||past"), ("знав", "V||sg|m||past"), ("сміється", "V||sg||3|pres"),
+            ("мене", "P|gen||||"), ("нього", "P|acc||||"),
+        ]
+        for (word, expected) in gold { XCTAssertTrue(tags(model, word).contains(expected), "\(word): \(tags(model, word))") }
+    }
+
+    func testRussianGoldReadings() throws {
+        let model = try XCTUnwrap(KeyboardMorphology.bundled(for: .russian))
+        let gold: [(String, String)] = [
+            ("магазина", "N|gen|sg|m||"), ("столе", "N|loc|sg|m||"), ("другу", "N|dat|sg|m||"), ("другом", "N|ins|sg|m||"),
+            ("дня", "N|gen|sg|m||"), ("ночи", "N|gen|sg|f||"), ("машину", "N|acc|sg|f||"), ("воды", "N|gen|sg|f||"),
+            ("истории", "N|gen|sg|f||"), ("недели", "N|gen|sg|f||"), ("граждан", "N|gen|pl|||"), ("четверг", "N|acc|sg|m||"),
+            ("новую", "A|acc|sg|f||"), ("нового", "A|gen|sg|m||"), ("моей", "A|gen|sg|f||"),
+            ("иду", "V||sg||1|pres"), ("идешь", "V||sg||2|pres"), ("идёт", "V||sg||3|pres"), ("говоришь", "V||sg||2|pres"),
+            ("пошла", "V||sg|f||past"), ("знал", "V||sg|m||past"), ("учится", "V||sg||3|pres"), ("меня", "P|gen||||"),
+        ]
+        for (word, expected) in gold { XCTAssertTrue(tags(model, word).contains(expected), "\(word): \(tags(model, word))") }
+    }
+
+    func testVerdictsFollowCasePersonAndAgreement() throws {
+        let ukrainian = try XCTUnwrap(KeyboardMorphology.bundled(for: .ukrainian))
+        let russian = try XCTUnwrap(KeyboardMorphology.bundled(for: .russian))
+        let cases: [(KeyboardMorphology, String, String, Int)] = [
+            (ukrainian, "до", "магазину", 1), (ukrainian, "до", "магазині", -1), (ukrainian, "без", "води", 1),
+            (ukrainian, "без", "вода", -1), (ukrainian, "ти", "знаєш", 1), (ukrainian, "ти", "знаю", -1),
+            (ukrainian, "вона", "пішла", 1), (ukrainian, "вона", "пішов", -1), (ukrainian, "моєї", "мами", 1),
+            (ukrainian, "моєї", "мама", -1), (ukrainian, "нову", "машину", 1), (ukrainian, "про", "кота", 1),
+            (ukrainian, "про", "це", 1), (ukrainian, "за", "його", 1), (ukrainian, "з", "другом", 1),
+            (russian, "к", "другу", 1), (russian, "в", "москве", 1), (russian, "в", "москва", -1),
+            (russian, "я", "хочу", 1), (russian, "я", "хочет", -1), (russian, "мы", "идём", 1),
+            (russian, "она", "пошла", 1), (russian, "она", "пошел", -1), (russian, "моей", "мамы", 1),
+            (russian, "в", "четверг", 1), (russian, "на", "землю", 1),
+        ]
+        for (model, previous, word, expected) in cases {
+            let constraint = try XCTUnwrap(model.constraint(after: previous), previous)
+            XCTAssertEqual(model.verdict(constraint, for: word), expected, "\(previous) \(word)")
+        }
+        // Conjunctions and standalone demonstratives impose nothing.
+        // Сполучники й самостійні вказівні слова нічого не вимагають.
+        XCTAssertNil(ukrainian.constraint(after: "та"))
+        XCTAssertNil(ukrainian.constraint(after: "це"))
+        XCTAssertNil(russian.constraint(after: "это"))
+        XCTAssertNil(KeyboardMorphology.bundled(for: .english))
+    }
+
+    func testRevisitingOffersTheFormThePreviousWordRequires() async throws {
+        let engine = KeyboardCompletionLexicon()
+        let cases: [(KeyboardLayout, String, String, String, String?)] = [
+            (.ukrainian, "Я піду до магазин", " завтра", "магазину", "магазині"),
+            (.ukrainian, "ти знаю", " це", "знаєш", nil),
+            (.ukrainian, "Вона пішов", " додому", "пішла", nil),
+            (.ukrainian, "Я купив нову машина", " вчора", "машину", nil),
+            (.russian, "я хочет", " спать", "хочу", nil),
+            (.russian, "Мы идет", " домой", "идем", nil),
+            (.russian, "Я подарю это моей мама", " завтра", "мамы", nil),
+        ]
+        for (layout, before, after, expected, unwanted) in cases {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
+            let match = await engine.match(for: word, layout: layout)
+            XCTAssertTrue(match.forms.contains(expected), "\(before): \(match.forms)")
+            if let unwanted { XCTAssertFalse(match.forms.contains(unwanted), "\(before): \(match.forms)") }
+        }
+        await engine.release()
+    }
+
+    func testTypingRanksTheGovernedCaseFirst() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        let word = try XCTUnwrap(KeyboardWord(before: "Я йду до магази", after: "", selection: nil))
+        let match = await engine.match(for: word, layout: .ukrainian)
+        let first = try XCTUnwrap(match.completions.first)
+        XCTAssertNotEqual(first, "магазині", "\(match.completions)")
+        await engine.release()
+    }
+}

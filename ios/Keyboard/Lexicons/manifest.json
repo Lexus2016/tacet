@@ -470,6 +470,13 @@
       },
       "file": "lexicon-ru.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "morphology": {
+        "builder": "scripts/keyboard-morphology.py",
+        "file": "morphology-ru.json",
+        "lemmas": 11694,
+        "sha256": "5f1dbfa4dd896f2fad39e2837ea789a4ed979fa35a972a0aac3acc784dd12f7b",
+        "source": "authored paradigms applied to lexicon-ru.twlx forms; no external morphology data"
+      },
       "nodes": 146407,
       "rejected": 9094,
       "sha256": "fc3cb726b168f4a3d1ee60b6f8b877cae8c31797715d9a6d3e23a3bcc41558d9",
@@ -556,6 +563,13 @@
       },
       "file": "lexicon-uk.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "morphology": {
+        "builder": "scripts/keyboard-morphology.py",
+        "file": "morphology-uk.json",
+        "lemmas": 10564,
+        "sha256": "f273cc4ee487a9ed344443674da7ecf9a7f9e1a89543360f763f4e8f45df20b2",
+        "source": "authored paradigms applied to lexicon-uk.twlx forms; no external morphology data"
+      },
       "nodes": 158738,
       "rejected": 5567,
       "sha256": "0313855a0360affe75083d0f2848f0fc56b2a7e3c8dd88cabae86ae786ea217f",

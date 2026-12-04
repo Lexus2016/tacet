@@ -65,6 +65,7 @@ actor KeyboardCompletionLexicon {
         let replacements: [String: String]
         let typoModel: KeyboardTypoModel
         let agreement: KeyboardAgreementModel?
+        let morphology: KeyboardMorphology?
     }
 
     private var activeLayout: KeyboardLayout?
@@ -145,6 +146,9 @@ actor KeyboardCompletionLexicon {
         for (index, hint) in phraseHints.prefix(8).enumerated() {
             phraseWeights[KeyboardWord.completionKey(hint)] = max(1_200, 4_000 - index * 1_200)
         }
+        // Grammar the previous word imposes (case, person, agreement); computed once per match.
+        // Граматична вимога попереднього слова (відмінок, особа, узгодження); один раз на виклик.
+        let constraint = vocabulary.morphology?.constraint(after: word.previous)
         var rankCache: [String: Int] = [:]
         func rank(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
             if let cached = rankCache[candidate.word] { return cached + candidate.frequency }
@@ -154,6 +158,7 @@ actor KeyboardCompletionLexicon {
                 + max(phraseWeights[key] ?? 0, authoredContext.contains(key) ? 4_500
                       : min(2_400, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 400)))
                 + (vocabulary.agreement?.boost(after: word.previous, candidate: key) ?? 0)
+                + (vocabulary.morphology?.boost(constraint, candidate: key) ?? 0)
             rankCache[candidate.word] = boost
             return candidate.frequency + boost
         }
@@ -262,9 +267,16 @@ actor KeyboardCompletionLexicon {
         let split = known || !allCompletions.isEmpty || !explicit.isEmpty ? nil
             : vocabulary.index.flatMap { splitWord(word, index: $0, vocabulary: vocabulary, layout: layout) }
         let revising = !word.canComplete || !word.addsSpace
-        let forms = known && revising ? vocabulary.index.map {
-            otherForms(of: word, index: $0, vocabulary: vocabulary, rank: rank)
-        } ?? [] : []
+        var forms: [String] = []
+        if known && revising, let index = vocabulary.index {
+            if let morphology = vocabulary.morphology, let constraint,
+               let grammatical = grammaticalForms(of: word, index: index, morphology: morphology,
+                                                  constraint: constraint, rank: rank) {
+                forms = grammatical
+            } else {
+                forms = otherForms(of: word, index: index, vocabulary: vocabulary, rank: rank)
+            }
+        }
         return Match(known: known, completions: word.options(allCompletions),
                      corrections: word.options(explicit + corrected), preferred: word.options(explicit),
                      contextualCompletion: completions.first { phraseWeights[KeyboardWord.completionKey($0)] != nil },
@@ -314,6 +326,31 @@ actor KeyboardCompletionLexicon {
             if best.map({ score > $0.score }) ?? true { best = (score, left.word, right.word) }
         }
         return best.map { word.matchingCase($0.left + " " + $0.right) }
+    }
+
+    /// Other forms of the revisited word's lemmas, those that fit the previous word first (до магазин
+    /// → магазину, ти знаю → знаєш). Nil when the word is not in the morphology, so the statistical
+    /// fallback runs.
+    /// Інші форми лем слова, до якого повернулися; спершу ті, що пасують до попереднього слова.
+    /// Nil, якщо слова немає в морфології: тоді працює статистичний запасний варіант.
+    private func grammaticalForms(of word: KeyboardWord, index: KeyboardLexiconIndex, morphology: KeyboardMorphology,
+                                  constraint: KeyboardMorphology.Constraint,
+                                  rank: (KeyboardLexiconIndex.Candidate) -> Int) -> [String]? {
+        let key = KeyboardMorphology.key(word.completionPrefix)
+        let lemmas = Set(morphology.analyse(key).compactMap(\.lemma))
+        guard !lemmas.isEmpty else { return nil }
+        var seen = Set<String>([key])
+        var fitting: [KeyboardLexiconIndex.Candidate] = []
+        var others: [KeyboardLexiconIndex.Candidate] = []
+        for lemma in lemmas {
+            for (form, _) in morphology.forms(of: lemma) where seen.insert(form).inserted {
+                guard let candidate = index.candidate(for: form), candidate.word == form else { continue }
+                if morphology.verdict(constraint, for: form) > 0 { fitting.append(candidate) } else { others.append(candidate) }
+            }
+        }
+        let chosen = (fitting.isEmpty ? others : fitting)
+            .sorted { rank($0) == rank($1) ? $0.word < $1.word : rank($0) > rank($1) }
+        return chosen.prefix(2).map { word.matchingCase($0.word) }
     }
 
     /// Forms of the same word (shared stem, different ending) ranked by how well they follow the
@@ -405,7 +442,8 @@ actor KeyboardCompletionLexicon {
                                authoredContext: overrides?.contexts ?? [:],
                                phrases: overrides?.phrases ?? [:],
                                replacements: overrides?.replacements ?? [:], typoModel: KeyboardTypoModel(layout: layout),
-                               agreement: KeyboardAgreementModel.bundled(for: layout))
+                               agreement: KeyboardAgreementModel.bundled(for: layout),
+                               morphology: KeyboardMorphology.bundled(for: layout))
         active = value
         activeLayout = layout
         return value

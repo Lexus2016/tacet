@@ -544,6 +544,10 @@ def main():
         for code, expected in manifest["languages"].items():
             actual = validate_pack((OUT / expected["file"]).read_bytes())
             ensure(all(actual[key] == expected[key] for key in actual), f"Pack checksum/metadata mismatch / Змінився пакет: {code}")
+            if "morphology" in expected:
+                morphology = (OUT / expected["morphology"]["file"]).read_bytes()
+                ensure(digest(morphology) == expected["morphology"]["sha256"],
+                       f"Morphology checksum mismatch / Змінилася морфологія: {code}")
             if "agreement" in expected:
                 agreement = (OUT / expected["agreement"]["file"]).read_bytes()
                 ensure(digest(agreement) == expected["agreement"]["sha256"],
