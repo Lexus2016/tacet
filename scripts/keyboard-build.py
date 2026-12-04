@@ -544,6 +544,10 @@ def main():
         for code, expected in manifest["languages"].items():
             actual = validate_pack((OUT / expected["file"]).read_bytes())
             ensure(all(actual[key] == expected[key] for key in actual), f"Pack checksum/metadata mismatch / Змінився пакет: {code}")
+            if "agreement" in expected:
+                agreement = (OUT / expected["agreement"]["file"]).read_bytes()
+                ensure(digest(agreement) == expected["agreement"]["sha256"],
+                       f"Agreement checksum mismatch / Змінилася модель узгодження: {code}")
             context = (OUT / expected["context"]["file"]).read_bytes()
             ensure(digest(context) == expected["context"]["sha256"], f"Context checksum mismatch / Змінився контекст: {code}")
             parsed = json.loads(context)

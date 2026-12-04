@@ -8,6 +8,18 @@
   "format": "TWLEX001",
   "languages": {
     "cs": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/ces_news_2020_100K.tar.gz",
+        "corpus_sha256": "a76f63adea8e559b283889e8cfd0711b1f1167786537d8bac8bee818640754fe",
+        "endings": 368,
+        "file": "agreement-cs.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "08cfca45010e1db9cfc40e3bb1af4562ed62441b9f4248ba07b396cb78c00948",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 0,
       "bytes": 4445436,
       "context": {
@@ -39,6 +51,18 @@
       "terms": 75042
     },
     "de": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/deu_news_2021_100K.tar.gz",
+        "corpus_sha256": "8650d799ff2a4441cf38f3532a0b43123e9e5518e1c55c7cb35a3fcbf7e3eddb",
+        "endings": 265,
+        "file": "agreement-de.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "afabc46d88c9eef05da4c1a8a90c557fa3b8011e16c774d0b6dce4a7023ac043",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 0,
       "bytes": 6425529,
       "context": {
@@ -70,6 +94,18 @@
       "terms": 75050
     },
     "en": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/eng_news_2020_100K.tar.gz",
+        "corpus_sha256": "6cad210ef3d61d28b76f79f4eef53050aa52dff8dfb855a9de9dcb46658428fc",
+        "endings": 279,
+        "file": "agreement-en.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "fc04c7ce3f30cca743232ba5ff2ee95338ce09efe915d000fd57e04f0f2ca4e8",
+        "weight": 150,
+        "words": 600
+      },
       "apostrophe_words": 6554,
       "bytes": 5078657,
       "context": {
@@ -101,6 +137,18 @@
       "terms": 75012
     },
     "es": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/spa_news_2020_100K.tar.gz",
+        "corpus_sha256": "96323c33f61720dce3f15d41c7e3d375d19de2acd1eebf106cb28dc476360217",
+        "endings": 216,
+        "file": "agreement-es.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "12b99aebed50bfe81fb81e29dd434f41ece476d650e9757b3710e6edc95575c6",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 0,
       "bytes": 4733457,
       "context": {
@@ -132,6 +180,18 @@
       "terms": 75001
     },
     "fr": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/fra_newscrawl_2020_100K.tar.gz",
+        "corpus_sha256": "33a7a82714d1d6af19228786926dd005079a054ff7a971df9ab50eaa3934895f",
+        "endings": 248,
+        "file": "agreement-fr.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "3143de87d79e29ea47dd2bdc536eb776ce1a919233acfd95e8169dac7ef308c1",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 111,
       "bytes": 4886190,
       "context": {
@@ -163,6 +223,18 @@
       "terms": 75104
     },
     "hi": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/hin_news_2020_100K.tar.gz",
+        "corpus_sha256": "eba35f83f8d97e5f0dcd7393febaef49b31cc395d00ce9e8fe86063b62e2479b",
+        "endings": 567,
+        "file": "agreement-hi.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "fda6cf33c8cbc62c8cc3527dc58f2fc32ebc04b68815f0c6c0d7d912552afd0a",
+        "weight": 150,
+        "words": 600
+      },
       "apostrophe_words": 0,
       "bytes": 1549667,
       "context": {
@@ -195,6 +267,18 @@
       "terms": 21274
     },
     "it": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_100K.tar.gz",
+        "corpus_sha256": "6a335c396c970015ec995020cffd853115ecac9b162f0693fddf8ac39754ee91",
+        "endings": 191,
+        "file": "agreement-it.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "0facda57ff0ddabfed06475e080841d0d6d79966b42f9b2d0382e60d956ec8a1",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 3067,
       "bytes": 5150957,
       "context": {
@@ -226,6 +310,18 @@
       "terms": 75000
     },
     "nl": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/nld_news_2020_100K.tar.gz",
+        "corpus_sha256": "7c755d9ca793214ecd383b60590ac6556cebce82a070bd0d5837e65092c92559",
+        "endings": 240,
+        "file": "agreement-nl.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "f13782f2e5578a53a8d0b883f6a9855cbec443e2cd49b5f62ccf103737ae70dc",
+        "weight": 0,
+        "words": 600
+      },
       "apostrophe_words": 417,
       "bytes": 6284610,
       "context": {
@@ -257,6 +353,18 @@
       "terms": 75000
     },
     "pl": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/pol_newscrawl_2021_100K.tar.gz",
+        "corpus_sha256": "15cf7b5b867e2f417afb23d2b26780e79c2eed6b49f565e8ab726c9ecacf1e5b",
+        "endings": 357,
+        "file": "agreement-pl.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "66ea74412d9fee1d4e4363290174afc8a08af21117e5693e6953c01309288a70",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 0,
       "bytes": 4494359,
       "context": {
@@ -288,6 +396,18 @@
       "terms": 75009
     },
     "pt": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/por_newscrawl_2020_100K.tar.gz",
+        "corpus_sha256": "53ddd49c57d2c413189e251da519069f6e92e020af40789a80269bbe6b635b30",
+        "endings": 198,
+        "file": "agreement-pt.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "6c9a7d4cf44816452d9904134a4b9aecd1f0362782772cdc46d2fd779b0c05b6",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 0,
       "bytes": 4767058,
       "context": {
@@ -319,6 +439,18 @@
       "terms": 75102
     },
     "ru": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_100K.tar.gz",
+        "corpus_sha256": "775c7fe13db22912ff8205249aaded741032ce0e6f77ef92c46ec61483dd8521",
+        "endings": 317,
+        "file": "agreement-ru.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "de64ef1ce324e1f574c9ab23b97461b4c3646140e28e5d7da30dcd6a411caccc",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 0,
       "bytes": 5091704,
       "context": {
@@ -350,6 +482,18 @@
       "terms": 75047
     },
     "sv": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/swe_news_2020_100K.tar.gz",
+        "corpus_sha256": "16431b5648139f52d49ca189e2bf94a1b16dae5e00ef36e773980112e8d0fad9",
+        "endings": 279,
+        "file": "agreement-sv.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "00ce68fef12ccfae06f3382c7096437576306e3e490d1a22329d11acb6de92ad",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 1,
       "bytes": 5596041,
       "context": {
@@ -381,6 +525,18 @@
       "terms": 75001
     },
     "uk": {
+      "agreement": {
+        "builder": "scripts/keyboard-agreement.py",
+        "corpus": "https://downloads.wortschatz-leipzig.de/corpora/ukr_news_2020_100K.tar.gz",
+        "corpus_sha256": "ebecfb0d41cac75bd20c2e78aa4e923146325f813aef0b6a26b9d4d5cf985277",
+        "endings": 308,
+        "file": "agreement-uk.json",
+        "license": "CC-BY-4.0",
+        "processed_sentences": 100000,
+        "sha256": "4d267ed77463432507cf83edfb8072922d03bd652a0d0463ad6bbb01b520a48a",
+        "weight": 300,
+        "words": 600
+      },
       "apostrophe_words": 843,
       "bytes": 5266348,
       "context": {

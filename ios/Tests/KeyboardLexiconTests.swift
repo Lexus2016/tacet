@@ -386,4 +386,65 @@ final class KeyboardLexiconTests: XCTestCase {
         await engine.release()
         #endif
     }
+
+    func testMergedWordsAreOfferedAsTwoWordsAtEveryCaretPosition() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        for (before, after, expected) in [("Може ти пропустив і можливонам", "", "можливо нам"),
+                                          ("Може ти пропустив і можливо", "нам таке", "можливо нам"),
+                                          ("Може ти пропустив і моженам", " таке треба", "може нам"),
+                                          ("Можливонам", "", "Можливо нам"),
+                                          ("МОЖЛИВОНАМ", "", "МОЖЛИВО НАМ")] {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            XCTAssertEqual(match.split, expected, before + "|" + after)
+            XCTAssertEqual(match.choices(for: word).dropFirst().first, expected, before + "|" + after)
+        }
+        // Known words and unfinished prefixes of longer words are never split.
+        // Відомі слова й незавершені початки довших слів не розділяємо.
+        for text in ["налаштування", "можлив", "нам"] {
+            let word = try XCTUnwrap(KeyboardWord(before: text, after: "", selection: nil))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            XCTAssertNil(match.split, text)
+        }
+        await engine.prepare(.english)
+        let english = try XCTUnwrap(KeyboardWord(before: "I thinkthat", after: "", selection: nil))
+        let joined = await engine.match(for: english, layout: .english)
+        XCTAssertEqual(joined.split, "think that")
+        await engine.release()
+    }
+
+    func testAgreementPrefersTheFormThatFitsThePreviousWord() throws {
+        let ukrainian = try XCTUnwrap(KeyboardAgreementModel.bundled(for: .ukrainian))
+        XCTAssertGreaterThan(ukrainian.boost(after: "ти", candidate: "знаєш"), ukrainian.boost(after: "ти", candidate: "знаю"))
+        XCTAssertGreaterThan(ukrainian.boost(after: "в", candidate: "україні"), ukrainian.boost(after: "в", candidate: "україна"))
+        XCTAssertGreaterThan(ukrainian.boost(after: "моєї", candidate: "мами"), ukrainian.boost(after: "моєї", candidate: "мама"))
+        XCTAssertEqual(ukrainian.boost(after: nil, candidate: "знаєш"), 0)
+        XCTAssertLessThanOrEqual(abs(ukrainian.boost(after: "до", candidate: "магазину")), KeyboardAgreementModel.maximumBoost)
+        let russian = try XCTUnwrap(KeyboardAgreementModel.bundled(for: .russian))
+        XCTAssertGreaterThan(russian.boost(after: "я", candidate: "хочу"), russian.boost(after: "я", candidate: "хочет"))
+        // Held-out evaluation showed no gain for Dutch, so its model ships disabled.
+        // Для нідерландської перевірка не показала виграшу, тому модель вимкнена.
+        XCTAssertNil(KeyboardAgreementModel.bundled(for: .dutch))
+    }
+
+    func testRevisitingAKnownWordOffersFormsThatAgreeWithContext() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        for (before, after, expected) in [("Я піду до магазин", " завтра", "магазину"),
+                                          ("ти знаю", " це", "знаєш"),
+                                          ("Ми живемо в україна", " давно", "україні")] {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            XCTAssertTrue(match.known, before)
+            XCTAssertTrue(match.forms.contains(expected), "\(before): \(match.forms)")
+            XCTAssertTrue(match.choices(for: word).contains(expected), "\(before): \(match.choices(for: word))")
+        }
+        // While a word is still being typed at the end, other forms do not interrupt.
+        // Поки слово набирається в кінці, інші форми не втручаються.
+        let typing = try XCTUnwrap(KeyboardWord(before: "ти знаю", after: "", selection: nil))
+        let typed = await engine.match(for: typing, layout: .ukrainian)
+        XCTAssertTrue(typed.forms.isEmpty)
+        await engine.release()
+    }
 }

@@ -9,6 +9,12 @@ actor KeyboardCompletionLexicon {
         var preferred: [String] = []
         var contextualCompletion: String?
         var competingCorrection: String?
+        /// The unknown word read as two words without the missing space (можливонам → можливо нам).
+        /// Невідоме слово, прочитане як два слова без пропущеного пробілу.
+        var split: String?
+        /// Other forms of a known word that fit the preceding word, offered when revisiting it.
+        /// Інші форми відомого слова, що пасують до попереднього, — під час повернення до слова.
+        var forms: [String] = []
         var indexed = false
 
         func choices(for word: KeyboardWord, checkerWords: [String] = [], checkerMisspelled: Bool = false) -> [String] {
@@ -16,7 +22,8 @@ actor KeyboardCompletionLexicon {
             // Revisiting a word prioritizes fixes so completions cannot hide them in the two available slots.
             // При поверненні до слова виправлення мають перевагу, щоб доповнення не займали обидва місця.
             let revising = !word.canComplete || !word.addsSpace
-            let fixes = revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections
+            let split = split.map { [$0] } ?? []
+            let fixes = split + (revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections)
             // Reserve one revisiting slot for an explicit phrase match, and keep the other for a fix.
             // При редагуванні лишаємо одне місце явному фразовому збігу, а друге — виправленню.
             let contextual = contextualCompletion.map { [$0] } ?? []
@@ -26,7 +33,7 @@ actor KeyboardCompletionLexicon {
             } else {
                 typing = completions + fixes
             }
-            let alternatives = preferred + (revising ? contextual + fixes + completions : typing)
+            let alternatives = preferred + (revising ? contextual + fixes + forms + completions : typing)
             return [word.text] + word.options(alternatives).prefix(2)
         }
     }
@@ -53,6 +60,7 @@ actor KeyboardCompletionLexicon {
         let phrases: [String: [String]]
         let replacements: [String: String]
         let typoModel: KeyboardTypoModel
+        let agreement: KeyboardAgreementModel?
     }
 
     private var activeLayout: KeyboardLayout?
@@ -141,6 +149,7 @@ actor KeyboardCompletionLexicon {
             let boost = min(1_600, count * 180) + min(2_400, (selectedContext[key] ?? 0) * 350)
                 + max(phraseWeights[key] ?? 0, authoredContext.contains(key) ? 4_500
                       : min(2_400, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 400)))
+                + (vocabulary.agreement?.boost(after: word.previous, candidate: key) ?? 0)
             rankCache[candidate.word] = boost
             return candidate.frequency + boost
         }
@@ -245,10 +254,86 @@ actor KeyboardCompletionLexicon {
             }
             corrected = word.options(local + word.nearby(in: vocabulary.fallback.map(Array.init)))
         }
-        return Match(known: known, completions: word.options(manualCompletions + systemCompletions + completions),
+        let allCompletions = manualCompletions + Array(systemCompletions) + completions
+        let split = known || !allCompletions.isEmpty || !explicit.isEmpty ? nil
+            : vocabulary.index.flatMap { splitWord(word, index: $0, vocabulary: vocabulary, layout: layout) }
+        let revising = !word.canComplete || !word.addsSpace
+        let forms = known && revising ? vocabulary.index.map {
+            otherForms(of: word, index: $0, vocabulary: vocabulary, rank: rank)
+        } ?? [] : []
+        return Match(known: known, completions: word.options(allCompletions),
                      corrections: word.options(explicit + corrected), preferred: word.options(explicit),
                      contextualCompletion: completions.first { phraseWeights[KeyboardWord.completionKey($0)] != nil },
-                     competingCorrection: competingCorrection, indexed: vocabulary.index != nil)
+                     competingCorrection: competingCorrection, split: split, forms: word.options(forms),
+                     indexed: vocabulary.index != nil)
+    }
+
+    /// One-letter words that may stand on either side of a missing space, per language.
+    /// Однолітерні слова, які можуть стояти з будь-якого боку пропущеного пробілу.
+    private static let singleLetterWords: [KeyboardLayout: Set<String>] = [
+        .ukrainian: ["і", "й", "в", "у", "з", "а", "о", "я"], .russian: ["и", "в", "у", "с", "к", "а", "о", "я"],
+        .polish: ["i", "w", "z", "a", "o", "u"], .czech: ["a", "i", "k", "o", "s", "u", "v", "z"],
+        .english: ["a", "i"], .spanish: ["a", "o", "y", "e", "u"], .french: ["a", "à", "y"],
+        .italian: ["a", "e", "o", "i"], .portuguese: ["a", "e", "o"], .swedish: ["i", "å"],
+    ]
+
+    /// Reads an unknown word as two dictionary words joined by a missed space. Both halves must be
+    /// common; context and a caret resting exactly between them make the reading more likely.
+    /// Читає невідоме слово як два словникові слова без пробілу. Обидві частини мають бути вживаними;
+    /// контекст і курсор саме між ними підвищують імовірність такого прочитання.
+    private func splitWord(_ word: KeyboardWord, index: KeyboardLexiconIndex, vocabulary: Vocabulary,
+                           layout: KeyboardLayout) -> String? {
+        let letters = Array(word.completionPrefix.unicodeScalars)
+        guard (3...40).contains(letters.count), word.text.allSatisfy(\.isLetter) else { return nil }
+        let singles = Self.singleLetterWords[layout] ?? []
+        let caret = word.text.unicodeScalars.count - word.trailing.unicodeScalars.count
+        func part(_ scalars: ArraySlice<Unicode.Scalar>) -> KeyboardLexiconIndex.Candidate? {
+            var view = String.UnicodeScalarView(); view.append(contentsOf: scalars)
+            let text = String(view)
+            if scalars.count == 1 && !singles.contains(text) { return nil }
+            guard let candidate = index.candidate(for: text), candidate.word == text else { return nil }
+            return candidate
+        }
+        var best: (score: Int, left: String, right: String)?
+        for cut in 1..<letters.count {
+            guard let left = part(letters[..<cut]), let right = part(letters[cut...]) else { continue }
+            // Both words must be common: the weaker half decides (Zipf ≥ 3).
+            // Обидва слова мають бути вживаними; вирішує слабша частина (Zipf ≥ 3).
+            var score = min(left.frequency, right.frequency)
+            guard score >= 3_000 else { continue }
+            if let previous = word.previous, vocabulary.context[previous]?.contains(where: { $0.word == left.word }) == true {
+                score += 800
+            }
+            if vocabulary.context[left.word]?.contains(where: { $0.word == right.word }) == true { score += 1_200 }
+            if !word.trailing.isEmpty && cut == caret { score += 3_000 }
+            if best.map({ score > $0.score }) ?? true { best = (score, left.word, right.word) }
+        }
+        return best.map { word.matchingCase($0.left + " " + $0.right) }
+    }
+
+    /// Forms of the same word (shared stem, different ending) ranked by how well they follow the
+    /// preceding word. Only offered when the user returns to a word, never while typing it.
+    /// Форми того самого слова (спільна основа, інше закінчення), упорядковані за узгодженням
+    /// з попереднім словом. Пропонуються лише під час повернення до слова, не під час набору.
+    private func otherForms(of word: KeyboardWord, index: KeyboardLexiconIndex, vocabulary: Vocabulary,
+                            rank: (KeyboardLexiconIndex.Candidate) -> Int) -> [String] {
+        guard let agreement = vocabulary.agreement, let previous = word.previous,
+              agreement.score(after: previous, candidate: word.completionPrefix) != nil else { return [] }
+        let key = word.completionPrefix
+        let letters = Array(key.unicodeScalars)
+        guard letters.count >= 4 else { return [] }
+        // Endings are one or two letters; a four-letter word keeps a three-letter stem (знаю → зна).
+        // Закінчення має одну-дві літери; у слові з чотирьох літер основа — три (знаю → зна).
+        var view = String.UnicodeScalarView(); view.append(contentsOf: letters.dropLast(min(2, letters.count - 3)))
+        let stem = String(view)
+        guard stem.unicodeScalars.count >= 3 else { return [] }
+        let siblings = index.completions(for: stem, limit: 24).filter {
+            $0.word != key && $0.frequency >= 2_500 && abs($0.word.unicodeScalars.count - letters.count) <= 3
+        }
+        let current = index.candidate(for: key).map(rank) ?? 0
+        return siblings.sorted { rank($0) == rank($1) ? $0.word < $1.word : rank($0) > rank($1) }
+            .filter { rank($0) > current - 1_000 }
+            .prefix(2).map { word.matchingCase($0.word) }
     }
 
     func recordChoice(_ choice: String, after previous: String?, layout: KeyboardLayout) async {
@@ -314,7 +399,8 @@ actor KeyboardCompletionLexicon {
         let value = Vocabulary(index: index, fallback: fallback, known: Set(fallback), context: combined,
                                authoredContext: overrides?.contexts ?? [:],
                                phrases: overrides?.phrases ?? [:],
-                               replacements: overrides?.replacements ?? [:], typoModel: KeyboardTypoModel(layout: layout))
+                               replacements: overrides?.replacements ?? [:], typoModel: KeyboardTypoModel(layout: layout),
+                               agreement: KeyboardAgreementModel.bundled(for: layout))
         active = value
         activeLayout = layout
         return value

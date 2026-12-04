@@ -45,6 +45,8 @@ targetTemplates:
         buildPhase: resources
       - path: Keyboard/Lexicons/context-${keyboardCode}.json
         buildPhase: resources
+      - path: Keyboard/Lexicons/agreement-${keyboardCode}.json
+        buildPhase: resources
       - path: Keyboard/Lexicons/overrides.json
         buildPhase: resources
       - path: Keyboard/Completions/completion-${keyboardCode}.txt

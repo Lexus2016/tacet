@@ -14,8 +14,8 @@ OpenSubtitles, Wikipedia, ParaCrawl, Leeds and the other documented sources.
 https://github.com/rspeer/wordfreq
 https://creativecommons.org/licenses/by-sa/4.0/
 
-Next-word counts use Leipzig Corpora Collection's downloadable text corpora,
-CC BY 4.0, and explicit authored seeds. Exact corpus IDs, URLs, input/output
+Next-word counts and word-ending agreement counts use Leipzig Corpora Collection's
+downloadable text corpora, CC BY 4.0, and explicit authored seeds. Exact corpus IDs, URLs, input/output
 checksums and processed sentence counts are retained in Lexicons/manifest.json.
 This uses the licensed downloads, not the differently licensed online database.
 https://wortschatz.uni-leipzig.de/en/usage
@@ -30,7 +30,7 @@ https://github.com/iDvel/rime-ice
 Нові пакети містять частотні слова wordfreq 3.1.1, перевірені окремо
 ліцензованими словниками Hunspell, і власні доповнення. Hunspell працює лише
 під час підготовки даних; сирі некомерційні дані ВЕСУМ не імпортуються.
-Контексти походять із завантажуваних корпусів Leipzig (CC BY 4.0), а ручні
+Контексти й моделі узгодження закінчень походять із завантажуваних корпусів Leipzig (CC BY 4.0), а ручні
 доповнення позначені окремо. Поточний піньїнь адаптовано з Rime Ice
 (GPL-3.0-only). Версії, джерела, ліцензії й контрольні суми додаються до пакетів.
 
