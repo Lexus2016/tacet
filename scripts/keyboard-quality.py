@@ -38,6 +38,10 @@ with tempfile.TemporaryDirectory(prefix='tacet-keyboard-quality-') as temporary:
     files = [source / 'ios/Shared' / name for name in [
         'KeyboardTyping.swift', 'KeyboardLayout.swift', 'KeyboardLexiconIndex.swift',
         'KeyboardPersonalDictionary.swift', 'KeyboardSuggestionEngine.swift']]
+    # Agreement and morphology joined the engine later; older checkouts simply lack them.
+    # Узгодження й морфологія з'явилися в рушії пізніше; у старих версіях їх немає.
+    files += [path for name in ('KeyboardAgreement.swift', 'KeyboardMorphology.swift')
+              if (path := source / 'ios/Shared' / name).exists()]
     files.append(source / 'ios/Keyboard/KeyboardCompletionLexicon.swift')
     # Compile a frozen snapshot even if an editor changes the working tree during a run.
     # Складаємо незмінний знімок, навіть якщо робочі файли редагуються під час запуску.

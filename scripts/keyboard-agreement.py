@@ -10,7 +10,12 @@ case after a preposition, person after a pronoun, gender/case after an adjective
 (прийменників, займенників) і після закінчень попереднього слова. Клавіатура за цими
 підрахунками віддає перевагу формі з правильним відмінком, особою чи родом.
 
-Input: the same CC-BY-4.0 Leipzig news corpora the context model uses (.build/keyboard-sources).
+Input: the CC-BY-4.0 Leipzig 100K news corpora recorded in manifest.json (agreement.corpus and
+corpus_sha256), cached in .build/keyboard-sources/corpora-100K. The next-word context moved to the
+1M corpora of the same series; agreement stays on 100K because the 1M build measured no better on
+held-out text (top-2 from the stem at the shipped weight, e.g. uk .747 vs .734, ru .733 vs .713).
+Вхід: корпуси Leipzig 100K, зафіксовані в manifest.json. Контекст перейшов на 1M тієї ж серії, а
+узгодження лишається на 100K: на відкладеному тексті 1M не дав кращого результату.
 Output: ios/Keyboard/Lexicons/agreement-<code>.json
 """
 import collections
@@ -19,10 +24,11 @@ import json
 import sys
 import tarfile
 import unicodedata
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CORPORA = ROOT / ".build/keyboard-sources/corpora"
+CORPORA = ROOT / ".build/keyboard-sources/corpora-100K"
 OUT = ROOT / "ios/Keyboard/Lexicons"
 LANGUAGES = ["cs", "de", "en", "es", "fr", "hi", "it", "nl", "pl", "pt", "ru", "sv", "uk"]
 SUFFIX = 2          # characters of the next word's ending / довжина закінчення
@@ -52,7 +58,18 @@ def ending(word: str) -> str | None:
 def build(code: str, holdout: Path | None = None) -> dict:
     import regex
     corpus = CORPORA / f"{code}.tar.gz"
-    source = json.loads((CORPORA / f"{code}.source.json").read_text())
+    pinned = json.loads((OUT / "manifest.json").read_text())["languages"][code]["agreement"]
+    source = {"url": pinned["corpus"], "license": pinned["license"], "sha256": pinned["corpus_sha256"]}
+    if not corpus.exists():
+        if not source["url"].startswith("https://downloads.wortschatz-leipzig.de/corpora/"):
+            raise SystemExit(f"Unapproved corpus source / Непідтверджене джерело корпусу: {code}")
+        request = urllib.request.Request(source["url"], headers={"User-Agent": "Tacet-language-pack-builder/1"})
+        with urllib.request.urlopen(request, timeout=120) as response:
+            downloaded = response.read(60_000_001)
+        if len(downloaded) > 60_000_000:
+            raise SystemExit(f"Corpus exceeds budget / Завеликий корпус: {code}")
+        CORPORA.mkdir(parents=True, exist_ok=True)
+        corpus.write_bytes(downloaded)
     data = corpus.read_bytes()
     if source["license"] != "CC-BY-4.0" or hashlib.sha256(data).hexdigest() != source["sha256"]:
         raise SystemExit(f"Unapproved or changed corpus / Непідтверджений корпус: {code}")

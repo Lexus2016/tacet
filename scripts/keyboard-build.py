@@ -123,7 +123,7 @@ class Sources:
         path = CACHE / name
         if not path.exists():
             request = urllib.request.Request(url, headers={"User-Agent": "Tacet-language-pack-builder/1"})
-            with urllib.request.urlopen(request, timeout=45) as response:
+            with urllib.request.urlopen(request, timeout=120) as response:
                 data = response.read(maximum + 1)
             if len(data) > maximum:
                 raise ValueError(f"Source exceeds budget / Завелике джерело: {name}")
@@ -290,7 +290,7 @@ def build_context(code: str, vocabulary: dict[str, int], seed: dict, corpus_dir:
         ensure(source["sha256"] == digest(corpus.read_bytes()), "Corpus checksum mismatch / Не збігається контрольна сума корпусу")
         with tarfile.open(corpus, "r:gz") as archive:
             files = [x for x in archive.getmembers() if x.name.endswith("-sentences.txt")]
-            if len(files) != 1 or files[0].size > 150_000_000:
+            if len(files) != 1 or files[0].size > 400_000_000:
                 raise ValueError(f"Invalid corpus archive / Хибний корпус: {code}")
             stream = archive.extractfile(files[0])
             assert stream is not None
@@ -327,8 +327,12 @@ def build_context(code: str, vocabulary: dict[str, int], seed: dict, corpus_dir:
             pairs += 1
             if pairs >= 80_000:
                 break
-    # Budgets (80k pairs, 12 per word, 16k phrases; ~2 MB per language) were chosen on held-out typing:
+    # Budgets (80k pairs, 12 per word, 16k phrases) were chosen on held-out typing:
     # 20k/4k → 80k/16k raised keystroke savings uk 33.5→33.7%, ru 30.3→30.8%, en 37.8→38.7%.
+    # Leipzig 1M corpora (same series as the former 100K) fill this budget, 2.9–4.0 MB per language.
+    # Against 100K at the same budget on a held-out tenth of 1M: keystroke savings +0.3…+1.0 points
+    # in all 13 languages, next-word top-2 +0.2…+1.3 points (nl even over 10k words).
+    # Корпуси 1M заповнюють той самий бюджет і на відкладених реченнях кращі за 100K в усіх 13 мовах.
     # Keep recurring three-word phrases within a fixed mobile resource budget.
     # Зберігаємо повторювані трислівні фрази в межах сталого обсягу мобільного словника.
     phrase_count = 0
@@ -499,7 +503,7 @@ def prepare_corpora(sources: Sources, languages: list[str]) -> Path:
         specification = configuration["languages"].get(code)
         if not specification:
             raise ValueError(f"No approved corpus / Немає підтвердженого корпусу: {code}")
-        archive = sources.fetch(specification["url"], f"corpora/{code}.tar.gz", 50_000_000)
+        archive = sources.fetch(specification["url"], f"corpora/{code}.tar.gz", 400_000_000)
         source = {**specification, "license": configuration["corpus_license"],
                   "terms_url": configuration["terms_url"], "sha256": digest(archive.read_bytes())}
         write_json(archive.parent / f"{code}.source.json", source)
@@ -589,7 +593,13 @@ def main():
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {"format": "TWLEX001", "languages": {}}
     try:
         for code in ([] if args.pinyin_only else args.languages):
+            previous = manifest["languages"].get(code, {})
             manifest["languages"][code] = build_language(sources, code, seeds.get(code, {}), args.limit, corpus_dir)
+            # Agreement and morphology have their own builders; keep their provenance entries.
+            # Узгодження й морфологія мають власні формувачі; зберігаємо їхні записи походження.
+            for key in ("agreement", "morphology"):
+                if key in previous:
+                    manifest["languages"][code][key] = previous[key]
             sources.save()
             write_json(manifest_path, manifest)
         if args.pinyin or args.pinyin_only:

@@ -2,94 +2,94 @@
   "corpus_license": "CC-BY-4.0",
   "languages": {
     "cs": {
-      "data_id": "ces_news_2020_100K",
+      "data_id": "ces_news_2020_1M",
       "language": "Czech",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/ces_news_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/ces_news_2020_1M.tar.gz",
       "year": "2020"
     },
     "de": {
-      "data_id": "deu_news_2021_100K",
+      "data_id": "deu_news_2021_1M",
       "language": "German",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/deu_news_2021_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/deu_news_2021_1M.tar.gz",
       "year": "2021"
     },
     "en": {
-      "data_id": "eng_news_2020_100K",
+      "data_id": "eng_news_2020_1M",
       "language": "English",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/eng_news_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/eng_news_2020_1M.tar.gz",
       "year": "2020"
     },
     "es": {
-      "data_id": "spa_news_2020_100K",
+      "data_id": "spa_news_2020_1M",
       "language": "Spanish",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/spa_news_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/spa_news_2020_1M.tar.gz",
       "year": "2020"
     },
     "fr": {
-      "data_id": "fra_newscrawl_2020_100K",
+      "data_id": "fra_newscrawl_2020_1M",
       "language": "French",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/fra_newscrawl_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/fra_newscrawl_2020_1M.tar.gz",
       "year": "2020"
     },
     "hi": {
-      "data_id": "hin_news_2020_100K",
+      "data_id": "hin_news_2020_1M",
       "language": "Hindi",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/hin_news_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/hin_news_2020_1M.tar.gz",
       "year": "2020"
     },
     "it": {
-      "data_id": "ita_newscrawl_2020_100K",
+      "data_id": "ita_newscrawl_2020_1M",
       "language": "Italian",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_1M.tar.gz",
       "year": "2020"
     },
     "nl": {
-      "data_id": "nld_news_2020_100K",
+      "data_id": "nld_news_2020_1M",
       "language": "Dutch",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/nld_news_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/nld_news_2020_1M.tar.gz",
       "year": "2020"
     },
     "pl": {
-      "data_id": "pol_newscrawl_2021_100K",
+      "data_id": "pol_newscrawl_2021_1M",
       "language": "Polish",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/pol_newscrawl_2021_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/pol_newscrawl_2021_1M.tar.gz",
       "year": "2021"
     },
     "pt": {
-      "data_id": "por_newscrawl_2020_100K",
+      "data_id": "por_newscrawl_2020_1M",
       "language": "Portuguese",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/por_newscrawl_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/por_newscrawl_2020_1M.tar.gz",
       "year": "2020"
     },
     "ru": {
-      "data_id": "rus_news_2021_100K",
+      "data_id": "rus_news_2021_1M",
       "language": "Russian",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_1M.tar.gz",
       "year": "2021"
     },
     "sv": {
-      "data_id": "swe_news_2020_100K",
+      "data_id": "swe_news_2020_1M",
       "language": "Swedish",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/swe_news_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/swe_news_2020_1M.tar.gz",
       "year": "2020"
     },
     "uk": {
-      "data_id": "ukr_news_2020_100K",
+      "data_id": "ukr_news_2020_1M",
       "language": "Ukrainian",
-      "size": "100K",
-      "url": "https://downloads.wortschatz-leipzig.de/corpora/ukr_news_2020_100K.tar.gz",
+      "size": "1M",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/ukr_news_2020_1M.tar.gz",
       "year": "2020"
     }
   },
