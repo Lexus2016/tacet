@@ -809,7 +809,9 @@ final class KeyboardController: UIInputViewController {
         for (index, view) in suggestionBar.arrangedSubviews.enumerated() {
             guard let button = view as? UIButton else { continue }
             let title = choices.indices.contains(index) ? choices[index] : nil
-            let literal = options?.context.word.text.isEmpty == false
+            // The first slot quotes the typed text only when it holds it; a bare prefix gives way to completions.
+            // Перше місце бере набране в лапки, лише коли містить його; голий початок поступається доповненням.
+            let literal = options.map { !$0.context.word.text.isEmpty && choices.first == $0.context.word.text } ?? false
             let label = index == 0 && literal ? title.map { open + $0 + close } : title
             if button.title(for: .normal) != label {
                 button.setTitle(label, for: .normal)
@@ -862,7 +864,7 @@ final class KeyboardController: UIInputViewController {
             return
         }
         let word = suggestions.context.word
-        if index == 0, !word.text.isEmpty {
+        if index == 0, !word.text.isEmpty, suggestions.choices[0] == word.text {
             if word.addsSpace { edit { $0.insertText(" ") } }
             learnChoice(word.text, context: suggestions.context)
             displaySuggestions(nil)

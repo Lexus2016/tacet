@@ -1,6 +1,12 @@
 import XCTest
 @testable import Tacet
 
+/// The first suggestion on the bar: after the quoted typed text when it is shown, otherwise the first slot.
+/// Перша підказка на панелі: після набраного тексту в лапках, якщо він показаний, інакше перше місце.
+func firstSuggestion(_ choices: [String], for word: KeyboardWord) -> String? {
+    !word.text.isEmpty && choices.first == word.text ? choices.dropFirst().first : choices.first
+}
+
 final class KeyboardLexiconTests: XCTestCase {
     func testSuggestionsAfterWordJoinersAndInsideDevanagariClusters() async throws {
         let engine = KeyboardCompletionLexicon()
@@ -44,7 +50,7 @@ final class KeyboardLexiconTests: XCTestCase {
             }
             let selected = try XCTUnwrap(KeyboardWord(before: preceding, after: " tomorrow", selection: prefix))
             let match = await engine.match(for: selected, layout: layout)
-            XCTAssertEqual(match.choices(for: selected).dropFirst().first, expected)
+            XCTAssertEqual(firstSuggestion(match.choices(for: selected), for: selected), expected)
         }
     }
 
@@ -73,7 +79,7 @@ final class KeyboardLexiconTests: XCTestCase {
             await engine.prepare(layout)
             let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
             let result = await engine.match(for: word, layout: layout)
-            XCTAssertEqual(result.choices(for: word).dropFirst().first, expected, before)
+            XCTAssertEqual(firstSuggestion(result.choices(for: word), for: word), expected, before)
         }
         await engine.prepare(.russian)
         let unhinted = try XCTUnwrap(KeyboardWord(before: "прогу", after: "", selection: nil))
@@ -98,7 +104,7 @@ final class KeyboardLexiconTests: XCTestCase {
             let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
             let match = await engine.match(for: word, layout: layout)
             let choices = match.choices(for: word)
-            XCTAssertEqual(word.text.isEmpty ? choices.first : choices.dropFirst().first, expected)
+            XCTAssertEqual(firstSuggestion(choices, for: word), expected)
         }
     }
 
@@ -297,7 +303,7 @@ final class KeyboardLexiconTests: XCTestCase {
             await engine.prepare(layout)
             let word = try XCTUnwrap(KeyboardWord(before: previous + " " + expected.prefix(1), after: "", selection: nil))
             let match = await engine.match(for: word, layout: layout)
-            XCTAssertEqual(match.choices(for: word).dropFirst().first, expected, layout.rawValue)
+            XCTAssertEqual(firstSuggestion(match.choices(for: word), for: word), expected, layout.rawValue)
         }
         await engine.prepare(.english)
         let word = try XCTUnwrap(KeyboardWord(before: "workd", after: " next.", selection: nil))
@@ -398,7 +404,7 @@ final class KeyboardLexiconTests: XCTestCase {
             let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
             let match = await engine.match(for: word, layout: .ukrainian)
             XCTAssertEqual(match.split, expected, before + "|" + after)
-            XCTAssertEqual(match.choices(for: word).dropFirst().first, expected, before + "|" + after)
+            XCTAssertEqual(firstSuggestion(match.choices(for: word), for: word), expected, before + "|" + after)
         }
         // Known words and unfinished prefixes of longer words are never split.
         // Відомі слова й незавершені початки довших слів не розділяємо.
@@ -463,7 +469,7 @@ final class KeyboardLexiconTests: XCTestCase {
             let word = try XCTUnwrap(KeyboardWord(before: typed, after: "", selection: nil))
             let match = await engine.match(for: word, layout: .ukrainian)
             XCTAssertEqual(match.split, expected, typed)
-            XCTAssertEqual(match.choices(for: word).dropFirst().first, expected, typed)
+            XCTAssertEqual(firstSuggestion(match.choices(for: word), for: word), expected, typed)
         }
         // Weaker common halves still split (між + населеними).
         let common = try XCTUnwrap(KeyboardWord(before: "дорога міжнаселеними", after: "", selection: nil))
@@ -482,6 +488,26 @@ final class KeyboardLexiconTests: XCTestCase {
         let overin = try XCTUnwrap(KeyboardWord(before: "they are sitting overin", after: "", selection: nil))
         let shown = await engine.match(for: overin, layout: .english)
         XCTAssertTrue(shown.choices(for: overin).prefix(3).contains("over in"), "\(shown.choices(for: overin))")
+        await engine.release()
+    }
+
+    func testABarePrefixShowsThreeCompletionsAndNoShorterFix() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        for before in ["Це загальна заг", "Місто Зап"] {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
+            let choices = await engine.match(for: word, layout: .ukrainian).choices(for: word)
+            XCTAssertEqual(choices.count, 3, before)
+            XCTAssertFalse(choices.contains(word.text), "\(before): \(choices)")
+            XCTAssertFalse(choices.map(KeyboardWord.completionKey).contains("за"), "\(before): \(choices)")
+            XCTAssertTrue(choices.allSatisfy { KeyboardWord.completionKey($0).hasPrefix(KeyboardWord.completionKey(word.text)) },
+                          "\(before): \(choices)")
+        }
+        // A typed word that already is a word stays on the bar so it can be kept as typed.
+        // Набране, що вже є словом, лишається на панелі, щоб його можна було залишити.
+        let known = try XCTUnwrap(KeyboardWord(before: "Я при", after: "", selection: nil))
+        let choices = await engine.match(for: known, layout: .ukrainian).choices(for: known)
+        XCTAssertEqual(choices.first, "при")
         await engine.release()
     }
 }

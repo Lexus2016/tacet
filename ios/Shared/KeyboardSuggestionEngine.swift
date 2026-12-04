@@ -48,6 +48,14 @@ actor KeyboardCompletionLexicon {
             }
             let alternatives = preferred + (revising ? (formsFirst ? forms + contextual + fixes : contextual + fixes + forms)
                 + completions : typing)
+            // A bare prefix that is not a word yet, with plenty of continuations, is being typed: keeping
+            // it literally is useless, so its slot shows a third completion.
+            // Початок, що ще не є словом і має багато продовжень, набирається: залишати його як є
+            // марно, тож його місце займає третє доповнення.
+            if !revising, !checkerMisspelled, !known, self.split == nil, preferred.isEmpty, completions.count >= 3,
+               competingCorrection == nil {
+                return Array(word.options(alternatives).prefix(3))
+            }
             return [word.text] + word.options(alternatives).prefix(2)
         }
     }
@@ -259,15 +267,24 @@ actor KeyboardCompletionLexicon {
             }
             bestCorrection = rankedCorrections.first
             corrected = rankedCorrections.map { word.matchingCase(localDisplay[$0.word] ?? learnedDisplay[$0.word] ?? $0.word) }
-            // Keep the leading completion. Offer a one-edit fix if it outranks the best continuation
-            // by a full Zipf unit (10× base frequency before context/personal adjustments).
-            // Зберігаємо перше доповнення та показуємо близьке виправлення за значної переваги рейтингу.
+            // Keep the leading completion. Offer a one-edit fix only if it outranks all continuations
+            // of the typed prefix together by a full Zipf unit: «заг» has many rarer words that are
+            // jointly far likelier than a typo for «за».
+            // Зберігаємо перше доповнення; близьке виправлення показуємо, лише якщо воно на цілу одиницю
+            // Zipf переважає всі продовження набраного початку разом: слова на «заг» разом імовірніші
+            // за одруківку в «за».
             if completions.count >= 2, prefix.unicodeScalars.count >= 3, explicit.isEmpty, manualCompletions.isEmpty,
                systemCompletions.isEmpty, let fix = rankedCorrections.first, fix.distance == 1,
                !fix.word.unicodeScalars.starts(with: prefix.unicodeScalars),
-               let bestCompletion = rankedCompletions.first,
+               // Cutting the typed letters back to a short function word (заг → за) is no fix while letters
+               // are still being added; longer words keep their trailing-letter fixes (thinkk → think).
+               // Обрізати набране до короткого службового слова (заг → за) — не виправлення, поки літери
+               // додаються; довші слова зберігають виправлення зайвої літери в кінці.
+               !(word.canComplete && fix.word.unicodeScalars.count <= 3
+                 && prefix.unicodeScalars.starts(with: fix.word.unicodeScalars)),
+               let completionMass = Self.combinedRank(rankedCompletions.map(rank)),
                rank(fix) + vocabulary.typoModel.bonus(for: prefix, candidate: fix.word)
-                >= rank(bestCompletion) + Self.correctionMargin {
+                >= completionMass + Self.correctionMargin {
                 competingCorrection = corrected.first
             }
         } else {
@@ -322,6 +339,14 @@ actor KeyboardCompletionLexicon {
     /// margins add no fixes but cost keystroke savings (uk 34.4% at 1000, 33.7% at 0).
     /// Наскільки виправлення однієї літери може поступатися першому доповненню й усе ж посісти друге місце.
     static let correctionMargin = 1_000
+
+    /// Ranks are 1000 × log10 of a weight; the rank of the weights added together.
+    /// Рейтинги — це 1000 × log10 ваги; повертає рейтинг суми цих ваг.
+    static func combinedRank(_ ranks: [Int]) -> Int? {
+        guard let top = ranks.max() else { return nil }
+        let sum = ranks.reduce(0.0) { $0 + pow(10, Double($1 - top) / 1_000) }
+        return top + Int((log10(sum) * 1_000).rounded())
+    }
 
     /// One-letter words that may stand on either side of a missing space, per language.
     /// Однолітерні слова, які можуть стояти з будь-якого боку пропущеного пробілу.

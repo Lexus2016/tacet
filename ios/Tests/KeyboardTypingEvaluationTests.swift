@@ -65,7 +65,11 @@ final class KeyboardTypingEvaluationTests: XCTestCase {
             func visible(_ before: String, _ after: String) async -> [String] {
                 guard let word = KeyboardWord(before: before, after: after, selection: nil) else { return [] }
                 let match = await engine.match(for: word, layout: layout)
-                return Array(match.choices(for: word).prefix(3).dropFirst()).map { KeyboardWord.completionKey($0) }
+                // Everything the bar shows except the typed text quoted in the first slot.
+                // Усе, що показує панель, крім набраного тексту в лапках на першому місці.
+                let choices = match.choices(for: word)
+                let shown = !word.text.isEmpty && choices.first == word.text ? Array(choices.dropFirst()) : choices
+                return Array(shown.prefix(3)).map { KeyboardWord.completionKey($0) }
             }
             var typedKeys = 0, fullKeys = 0, evaluated = 0
             sentenceLoop: for sentence in sentences {
@@ -83,6 +87,7 @@ final class KeyboardTypingEvaluationTests: XCTestCase {
                     // 1. Next-word prediction before the first letter.
                     let predicted = await visible(before, "")
                     note("prediction_top2", predicted.prefix(2).contains(target), "\(context.suffix(30))|→\(target) got \(predicted)")
+                    note("prediction_bar", predicted.contains(target), first: predicted.first == target, "\(target)")
                     // 2. Completion: letters needed until the word is on the bar.
                     let letters = Array(token)
                     var cost = letters.count + 1
