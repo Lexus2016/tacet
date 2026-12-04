@@ -1,10 +1,13 @@
-Tacet unisce dettatura e tastiera completa sul tuo iPhone.
+Devi rispondere in spagnolo? Scegli la tastiera spagnola di Tacet, attiva la traduzione e detta in italiano. La risposta appare in spagnolo. Scrivere con la tastiera è gratis ogni giorno.
+
+Parla in una lingua, scrivi in un’altra.
+Nelle impostazioni della tastiera di Tacet, attiva la traduzione nella lingua della tastiera. Scegli la lingua con il tasto del globo, tocca il microfono e parla. La traduzione richiede internet e usa minuti cloud.
 
 PARLA E CONTINUA A SCRIVERE
 Tacet Ensemble aggiunge punteggiatura, corregge errori evidenti e rimuove ripetizioni. Seleziona il testo e chiedi a voce di accorciarlo, correggerlo o tradurlo. La traduzione è disattivata all’inizio. La voce richiede un account Tacet e accesso completo. Senza una sessione attiva, il microfono apre Tacet; torna con la navigazione iOS e tocca di nuovo il microfono, se necessario.
 
 SCRIVI NELLA TUA LINGUA
-Aggiungi le lingue Tacet in Impostazioni e cambia con il globo. Scrittura, suggerimenti e correzioni funzionano localmente, senza account, accesso completo o internet. L’app principale ha un’interfaccia in inglese e ucraino.
+Aggiungi le lingue Tacet in Impostazioni e cambia con il globo. Scrittura, suggerimenti e correzioni funzionano localmente, senza account, accesso completo o internet. L’app principale ha un’interfaccia in inglese e ucraino. Puoi scegliere tra 14 lingue della tastiera. Per il cinese semplificato, digita in pinyin e scegli un carattere o una parola tra le proposte.
 
 OFFLINE CON TACET SOLO
 Solo trascrive la voce sul tuo iPhone senza internet e senza consumare minuti Ensemble. Completa la configurazione, accedi, attiva l’accesso completo e scarica le risorse linguistiche tramite Wi-Fi prima dell’uso offline. I modelli locali dipendono dalla lingua: il cinese richiede un modello aggiuntivo; l’hindi, iOS 26 o successivo e le risorse linguistiche del sistema. La pulizia della dettatura, la traduzione e le modifiche vocali richiedono Ensemble.

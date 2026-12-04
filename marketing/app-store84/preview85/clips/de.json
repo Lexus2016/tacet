@@ -1,0 +1,24 @@
+{
+  "language": "de",
+  "app_ui": "en",
+  "input": "Ich schicke den Bericht am Freitagmorgen.",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 3.07,
+      "file": "de-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.81,
+      "file": "de-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.7,
+      "file": "de-translate.mov"
+    }
+  },
+  "transcript": "Ich schicke den Bericht am Freitagmorgen."
+}

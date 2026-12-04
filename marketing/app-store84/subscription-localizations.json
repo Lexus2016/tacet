@@ -1,0 +1,254 @@
+{
+  "en-US": {
+    "groupDisplayName": "Tacet plans",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · monthly",
+        "description": "600 cloud minutes per month on up to 3 devices."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · yearly",
+        "description": "600 cloud minutes per month on up to 3 devices."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · monthly",
+        "description": "2000 cloud minutes per month on up to 8 devices."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · yearly",
+        "description": "2000 cloud minutes per month on up to 8 devices."
+      }
+    }
+  },
+  "uk": {
+    "groupDisplayName": "Тарифи Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · на місяць",
+        "description": "600 хмарних хвилин щомісяця для 3 пристроїв."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · на рік",
+        "description": "600 хмарних хвилин щомісяця для 3 пристроїв."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · на місяць",
+        "description": "2000 хмарних хвилин щомісяця для 8 пристроїв."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · на рік",
+        "description": "2000 хмарних хвилин щомісяця для 8 пристроїв."
+      }
+    }
+  },
+  "de-DE": {
+    "groupDisplayName": "Tacet-Abos",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · monatlich",
+        "description": "600 Cloud-Minuten pro Monat für bis zu 3 Geräte."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · jährlich",
+        "description": "600 Cloud-Minuten pro Monat für bis zu 3 Geräte."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · monatlich",
+        "description": "2000 Cloud-Minuten pro Monat für bis zu 8 Geräte."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · jährlich",
+        "description": "2000 Cloud-Minuten pro Monat für bis zu 8 Geräte."
+      }
+    }
+  },
+  "es-ES": {
+    "groupDisplayName": "Planes de Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · mensual",
+        "description": "600 minutos en la nube al mes, hasta 3 dispositivos."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · anual",
+        "description": "600 minutos en la nube al mes, hasta 3 dispositivos."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · mensual",
+        "description": "2000 minutos en la nube al mes, hasta 8 dispositivos."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · anual",
+        "description": "2000 minutos en la nube al mes, hasta 8 dispositivos."
+      }
+    }
+  },
+  "fr-FR": {
+    "groupDisplayName": "Abonnements Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · mensuel",
+        "description": "600 min en ligne par mois sur 3 appareils."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · annuel",
+        "description": "600 min en ligne par mois sur 3 appareils."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · mensuel",
+        "description": "2000 min en ligne par mois sur 8 appareils."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · annuel",
+        "description": "2000 min en ligne par mois sur 8 appareils."
+      }
+    }
+  },
+  "it": {
+    "groupDisplayName": "Piani Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · mensile",
+        "description": "600 minuti cloud al mese al massimo su 3 dispositivi."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · annuale",
+        "description": "600 minuti cloud al mese al massimo su 3 dispositivi."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · mensile",
+        "description": "2000 minuti cloud al mese al massimo su 8 dispositivi."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · annuale",
+        "description": "2000 minuti cloud al mese al massimo su 8 dispositivi."
+      }
+    }
+  },
+  "pl": {
+    "groupDisplayName": "Plany Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · miesięczny",
+        "description": "600 minut w chmurze co miesiąc, do 3 urządzeń."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · roczny",
+        "description": "600 minut w chmurze co miesiąc, do 3 urządzeń."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · miesięczny",
+        "description": "2000 minut w chmurze co miesiąc, do 8 urządzeń."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · roczny",
+        "description": "2000 minut w chmurze co miesiąc, do 8 urządzeń."
+      }
+    }
+  },
+  "pt-PT": {
+    "groupDisplayName": "Planos Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · mensal",
+        "description": "600 minutos na nuvem por mês em até 3 dispositivos."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · anual",
+        "description": "600 minutos na nuvem por mês em até 3 dispositivos."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · mensal",
+        "description": "2000 minutos na nuvem por mês em até 8 dispositivos."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · anual",
+        "description": "2000 minutos na nuvem por mês em até 8 dispositivos."
+      }
+    }
+  },
+  "ru": {
+    "groupDisplayName": "Тарифы Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · на месяц",
+        "description": "600 облачных минут ежемесячно для 3 устройств."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · на год",
+        "description": "600 облачных минут ежемесячно для 3 устройств."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · на месяц",
+        "description": "2000 облачных минут ежемесячно для 8 устройств."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · на год",
+        "description": "2000 облачных минут ежемесячно для 8 устройств."
+      }
+    }
+  },
+  "cs": {
+    "groupDisplayName": "Tarify Tacet",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · měsíční",
+        "description": "600 minut v cloudu měsíčně až pro 3 zařízení."
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · roční",
+        "description": "600 minut v cloudu měsíčně až pro 3 zařízení."
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · měsíční",
+        "description": "2000 minut v cloudu měsíčně až pro 8 zařízení."
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · roční",
+        "description": "2000 minut v cloudu měsíčně až pro 8 zařízení."
+      }
+    }
+  },
+  "hi": {
+    "groupDisplayName": "Tacet प्लान",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · मासिक",
+        "description": "हर महीने 600 क्लाउड मिनट, 3 डिवाइस तक।"
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · वार्षिक",
+        "description": "हर महीने 600 क्लाउड मिनट, 3 डिवाइस तक।"
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · मासिक",
+        "description": "हर महीने 2000 क्लाउड मिनट, 8 डिवाइस तक।"
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · वार्षिक",
+        "description": "हर महीने 2000 क्लाउड मिनट, 8 डिवाइस तक।"
+      }
+    }
+  },
+  "zh-Hans": {
+    "groupDisplayName": "Tacet 订阅方案",
+    "subscriptions": {
+      "ua.rawira.tacet.basic.monthly": {
+        "displayName": "Tacet Basic · 月付",
+        "description": "每月 600 分钟云端处理时长，最多可在 3 台设备上使用。"
+      },
+      "ua.rawira.tacet.basic.yearly": {
+        "displayName": "Tacet Basic · 年付",
+        "description": "每月 600 分钟云端处理时长，最多可在 3 台设备上使用。"
+      },
+      "ua.rawira.tacet.pro.monthly": {
+        "displayName": "Tacet Pro · 月付",
+        "description": "每月 2000 分钟云端处理时长，最多可在 8 台设备上使用。"
+      },
+      "ua.rawira.tacet.pro.yearly": {
+        "displayName": "Tacet Pro · 年付",
+        "description": "每月 2000 分钟云端处理时长，最多可在 8 台设备上使用。"
+      }
+    }
+  }
+}

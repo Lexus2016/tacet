@@ -1,0 +1,158 @@
+[
+  {
+    "locale": "en",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      186,
+      351,
+      546,
+      726
+    ],
+    "lufs": -15.7,
+    "true_peak_dbtp": -4.8
+  },
+  {
+    "locale": "uk",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      263,
+      455,
+      669
+    ],
+    "lufs": -14.6,
+    "true_peak_dbtp": -4.9
+  },
+  {
+    "locale": "de",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      292,
+      526,
+      702
+    ],
+    "lufs": -16.0,
+    "true_peak_dbtp": -5.0
+  },
+  {
+    "locale": "es",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      303,
+      538,
+      724
+    ],
+    "lufs": -15.8,
+    "true_peak_dbtp": -4.9
+  },
+  {
+    "locale": "fr",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      288,
+      522,
+      717
+    ],
+    "lufs": -16.4,
+    "true_peak_dbtp": -4.6
+  },
+  {
+    "locale": "it",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      309,
+      537,
+      714
+    ],
+    "lufs": -14.3,
+    "true_peak_dbtp": -4.6
+  },
+  {
+    "locale": "pl",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      282,
+      516,
+      703
+    ],
+    "lufs": -15.2,
+    "true_peak_dbtp": -4.9
+  },
+  {
+    "locale": "pt",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      292,
+      531,
+      715
+    ],
+    "lufs": -14.2,
+    "true_peak_dbtp": -5.0
+  },
+  {
+    "locale": "ru",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      274,
+      509,
+      687
+    ],
+    "lufs": -14.2,
+    "true_peak_dbtp": -4.9
+  },
+  {
+    "locale": "cs",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      278,
+      515,
+      700
+    ],
+    "lufs": -15.3,
+    "true_peak_dbtp": -5.0
+  },
+  {
+    "locale": "hi",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      171,
+      277,
+      487,
+      699
+    ],
+    "lufs": -14.3,
+    "true_peak_dbtp": -4.9
+  },
+  {
+    "locale": "zh",
+    "decoded": true,
+    "sampled_frames": [
+      24,
+      180,
+      360,
+      540,
+      780
+    ],
+    "lufs": -16.3,
+    "true_peak_dbtp": -1.7
+  }
+]

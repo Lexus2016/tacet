@@ -1,10 +1,13 @@
-Tacet brings voice typing and a full keyboard to your iPhone.
+Need to reply in Spanish? Choose the Spanish keyboard in Tacet, turn on translation and dictate in English. Your reply appears in Spanish. Everyday typing is free.
+
+Speak one language. Type in another.
+In Tacet’s keyboard settings, turn on “Translate to the keyboard language”. Use the globe key to choose a language, then tap the microphone and speak. Translation uses cloud minutes and needs an internet connection.
 
 SPEAK AND KEEP WRITING
 Tacet Ensemble adds punctuation, corrects obvious mistakes and removes repeated words from dictation. Select text and give a spoken instruction to shorten, correct or translate it. Translation is off by default. Voice features require a Tacet account and Full Access. If a session is inactive, the keyboard microphone opens Tacet; return with the standard iOS navigation and tap the microphone again if needed.
 
 TYPE IN YOUR LANGUAGE
-Add Tacet languages in iPhone Settings and switch with the globe key. Typing, word suggestions and spelling corrections work locally without sign-in, Full Access or internet. The main iPhone app interface is available in English and Ukrainian.
+Add Tacet languages in iPhone Settings and switch with the globe key. Typing, word suggestions and spelling corrections work locally without sign-in, Full Access or internet. The main iPhone app interface is available in English and Ukrainian. Choose from 14 keyboard languages. For Simplified Chinese, enter Pinyin and pick a character or word from the candidates.
 
 OFFLINE WITH TACET SOLO
 Solo transcribes speech on your iPhone without internet and does not use Ensemble minutes. Complete setup and sign-in, enable Full Access and download the required language resources over Wi-Fi before going offline. Solo uses language-specific on-device models; Chinese needs an additional model, and Hindi needs iOS 26 or later and the system language assets. Dictation cleanup, translation and voice edits require Ensemble.

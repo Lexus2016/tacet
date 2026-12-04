@@ -1,10 +1,13 @@
-Tacet verbindet Spracheingabe mit einer vollständigen iPhone-Tastatur.
+Du möchtest auf Spanisch antworten? Wähle die spanische Tacet-Tastatur, aktiviere die Übersetzung und diktiere auf Deutsch. Deine Antwort erscheint auf Spanisch. Normales Tippen ist kostenlos.
+
+Eine Sprache sprechen, in einer anderen schreiben.
+Aktiviere in den Tastatureinstellungen von Tacet die Übersetzung in die Tastatursprache. Wähle mit der Globustaste die Sprache, tippe auf das Mikrofon und sprich. Die Übersetzung benötigt Internet und verbraucht Cloud-Minuten.
 
 SPRECHEN UND WEITERSCHREIBEN
 Tacet Ensemble ergänzt Satzzeichen, korrigiert offensichtliche Fehler und entfernt Wiederholungen. Wähle Text aus und bitte per Sprache darum, ihn zu kürzen, zu korrigieren oder zu übersetzen. Übersetzung ist standardmäßig aus. Sprachfunktionen benötigen ein Tacet-Konto und vollen Zugriff. Ohne aktive Sitzung öffnet das Tastaturmikrofon Tacet; kehre über die iOS-Navigation zurück und tippe bei Bedarf erneut auf das Mikrofon.
 
 IN DEINER SPRACHE TIPPEN
-Füge Tacet-Sprachen in den iPhone-Einstellungen hinzu und wechsle mit der Globustaste. Tippen, Wortvorschläge und Rechtschreibkorrekturen funktionieren lokal, ohne Anmeldung, vollen Zugriff oder Internet. Die Haupt-App ist auf Englisch und Ukrainisch verfügbar.
+Füge Tacet-Sprachen in den iPhone-Einstellungen hinzu und wechsle mit der Globustaste. Tippen, Wortvorschläge und Rechtschreibkorrekturen funktionieren lokal, ohne Anmeldung, vollen Zugriff oder Internet. Die Haupt-App ist auf Englisch und Ukrainisch verfügbar. Es stehen 14 Tastatursprachen zur Wahl. Für vereinfachtes Chinesisch gibst du Pinyin ein und wählst ein Zeichen oder Wort aus den Vorschlägen.
 
 OFFLINE MIT TACET SOLO
 Solo transkribiert Sprache auf deinem iPhone ohne Internet und verbraucht keine Ensemble-Minuten. Richte Solo vorher ein, melde dich an, aktiviere vollen Zugriff und lade die benötigten Sprachressourcen über WLAN herunter. Die Gerätemodelle hängen von der Sprache ab: Chinesisch benötigt ein zusätzliches Modell; Hindi benötigt iOS 26 oder neuer und die Sprachressourcen des Systems. Diktatbereinigung, Übersetzung und Sprachbearbeitung benötigen Ensemble.

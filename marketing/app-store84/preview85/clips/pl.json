@@ -1,0 +1,24 @@
+{
+  "language": "pl",
+  "app_ui": "en",
+  "input": "Wyślę raport w piątek rano.",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 2.96,
+      "file": "pl-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.71,
+      "file": "pl-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.71,
+      "file": "pl-translate.mov"
+    }
+  },
+  "transcript": "Wyślę raport w piątek rano."
+}

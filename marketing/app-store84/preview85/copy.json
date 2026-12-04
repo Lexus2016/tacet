@@ -1,0 +1,266 @@
+{
+  "en": [
+    [
+      "Dictate an update",
+      "A Friday update for your team, straight from the keyboard."
+    ],
+    [
+      "Your words, ready to send",
+      "I will send the report on Friday morning."
+    ],
+    [
+      "Shorten a message",
+      "Select text. Tap the mic. Say your edit."
+    ],
+    [
+      "Translate selected text",
+      "Select text. Tap the mic. Ask for a translation."
+    ],
+    [
+      "Dictate offline with Solo",
+      "Voice needs sign-in and Full Access. Set up Solo to dictate offline. Online Ensemble includes free minutes, then a subscription."
+    ]
+  ],
+  "uk": [
+    [
+      "Надиктуйте повідомлення",
+      "Говоріть замість того, щоб набирати відповідь вручну."
+    ],
+    [
+      "Ваші слова вже в полі",
+      "«Наступне повідомлення можна не набирати»."
+    ],
+    [
+      "Скоротіть повідомлення",
+      "Виділіть текст. Натисніть мікрофон. Скажіть, що змінити."
+    ],
+    [
+      "Перекладіть виділений текст",
+      "Виділіть текст. Натисніть мікрофон і попросіть перекласти."
+    ],
+    [
+      "Диктуйте офлайн із Solo",
+      "Для голосу потрібні вхід і повний доступ. Налаштуйте Solo для офлайну. В Ensemble є безплатні хвилини, далі — передплата."
+    ]
+  ],
+  "de": [
+    [
+      "Ein Update diktieren",
+      "Eine Freitagsnachricht fürs Team, direkt über die Tastatur."
+    ],
+    [
+      "Deine Worte stehen im Textfeld",
+      "Ich schicke den Bericht am Freitagmorgen."
+    ],
+    [
+      "Eine Nachricht kürzen",
+      "Text markieren. Mikrofon antippen. Änderung sagen."
+    ],
+    [
+      "Markierten Text übersetzen",
+      "Text markieren. Mikrofon antippen. Übersetzung anfordern."
+    ],
+    [
+      "Mit Solo offline diktieren",
+      "Für Sprache sind Anmeldung und voller Zugriff nötig. Solo vorher einrichten. Ensemble online: erst Freiminuten, danach Abo."
+    ]
+  ],
+  "es": [
+    [
+      "Dicta una novedad",
+      "Un mensaje para tu equipo desde el teclado."
+    ],
+    [
+      "Tus palabras ya están escritas",
+      "Enviaré el informe el viernes por la mañana."
+    ],
+    [
+      "Acorta un mensaje",
+      "Selecciona el texto. Toca el micro. Di qué cambiar."
+    ],
+    [
+      "Traduce el texto seleccionado",
+      "Selecciona el texto. Toca el micro y pide traducirlo."
+    ],
+    [
+      "Dicta sin conexión con Solo",
+      "La voz requiere iniciar sesión y acceso total. Configura Solo antes de usarlo sin conexión. Ensemble incluye minutos gratis y después requiere suscripción."
+    ]
+  ],
+  "fr": [
+    [
+      "Dictez un message",
+      "Une nouvelle pour votre équipe, directement depuis le clavier."
+    ],
+    [
+      "Vos mots sont dans le champ",
+      "Je vous enverrai le rapport vendredi matin."
+    ],
+    [
+      "Raccourcissez un message",
+      "Sélectionnez le texte. Touchez le micro. Dictez la modification."
+    ],
+    [
+      "Traduisez le texte sélectionné",
+      "Sélectionnez le texte. Touchez le micro et demandez la traduction."
+    ],
+    [
+      "Dictez hors ligne avec Solo",
+      "La voix nécessite un compte connecté et l’accès complet. Préparez Solo à l’avance. Ensemble en ligne offre des minutes, puis nécessite un abonnement."
+    ]
+  ],
+  "it": [
+    [
+      "Detta un aggiornamento",
+      "Un messaggio per il tuo team direttamente dalla tastiera."
+    ],
+    [
+      "Le tue parole sono già scritte",
+      "Invierò il rapporto venerdì mattina."
+    ],
+    [
+      "Accorcia un messaggio",
+      "Seleziona il testo. Tocca il microfono. Di’ cosa cambiare."
+    ],
+    [
+      "Traduci il testo selezionato",
+      "Seleziona il testo. Tocca il microfono e chiedi la traduzione."
+    ],
+    [
+      "Detta offline con Solo",
+      "Per la voce servono accesso all’account e accesso completo. Prepara Solo in anticipo. Ensemble online offre minuti gratuiti, poi serve un abbonamento."
+    ]
+  ],
+  "pl": [
+    [
+      "Podyktuj wiadomość",
+      "Krótka informacja dla zespołu prosto z klawiatury."
+    ],
+    [
+      "Twoje słowa są już w polu",
+      "Wyślę raport w piątek rano."
+    ],
+    [
+      "Skróć wiadomość",
+      "Zaznacz tekst. Dotknij mikrofonu. Powiedz, co zmienić."
+    ],
+    [
+      "Przetłumacz zaznaczony tekst",
+      "Zaznacz tekst. Dotknij mikrofonu i poproś o tłumaczenie."
+    ],
+    [
+      "Dyktuj offline z Solo",
+      "Głos wymaga logowania i pełnego dostępu. Najpierw skonfiguruj Solo. W Ensemble online po bezpłatnych minutach potrzebna jest subskrypcja."
+    ]
+  ],
+  "pt": [
+    [
+      "Dite uma mensagem",
+      "Uma novidade para a equipa, diretamente no teclado."
+    ],
+    [
+      "As suas palavras já estão no ecrã",
+      "Vou enviar o relatório na sexta-feira de manhã."
+    ],
+    [
+      "Encurte uma mensagem",
+      "Seleciona o texto. Toca no microfone. Diz o que mudar."
+    ],
+    [
+      "Traduza o texto selecionado",
+      "Seleciona o texto. Toca no microfone e pede a tradução."
+    ],
+    [
+      "Dite sem internet com o Solo",
+      "A voz requer sessão iniciada e acesso completo. Prepare o Solo antes de ficar sem internet. O Ensemble inclui minutos gratuitos, depois requer subscrição."
+    ]
+  ],
+  "ru": [
+    [
+      "Продиктуйте сообщение",
+      "Короткая новость для команды прямо с клавиатуры."
+    ],
+    [
+      "Ваши слова уже в поле ввода",
+      "Я отправлю отчёт в пятницу утром."
+    ],
+    [
+      "Сократите сообщение",
+      "Выделите текст. Нажмите микрофон. Скажите, что изменить."
+    ],
+    [
+      "Переведите выделенный текст",
+      "Выделите текст. Нажмите микрофон и попросите перевести."
+    ],
+    [
+      "Диктуйте офлайн с Solo",
+      "Для голоса нужны вход и полный доступ. Настройте Solo заранее. У Ensemble есть бесплатные минуты, затем нужна подписка."
+    ]
+  ],
+  "cs": [
+    [
+      "Nadiktujte zprávu",
+      "Krátká zpráva pro tým přímo z klávesnice."
+    ],
+    [
+      "Vaše slova už jsou v poli",
+      "Pošlu vám zprávu zítra ráno."
+    ],
+    [
+      "Zkraťte zprávu",
+      "Označte text. Klepněte na mikrofon. Řekněte, co změnit."
+    ],
+    [
+      "Přeložte označený text",
+      "Označte text. Klepněte na mikrofon a požádejte o překlad."
+    ],
+    [
+      "Diktujte offline se Solo",
+      "Hlas vyžaduje přihlášení a plný přístup. Solo si připravte předem. Online Ensemble nabízí minuty zdarma, poté vyžaduje předplatné."
+    ]
+  ],
+  "hi": [
+    [
+      "बोलकर संदेश लिखें",
+      "अंग्रेज़ी उदाहरण देखें: टीम के लिए शुक्रवार की जानकारी बोलकर लिखें।"
+    ],
+    [
+      "आपके शब्द अब टेक्स्ट हैं",
+      "“I will send the report on Friday morning.” यानी मैं शुक्रवार सुबह रिपोर्ट भेजूँगा।"
+    ],
+    [
+      "संदेश छोटा करें",
+      "टेक्स्ट चुनें। माइक दबाएँ। बदलाव बताएँ।"
+    ],
+    [
+      "चुने हुए टेक्स्ट का अनुवाद करें",
+      "टेक्स्ट चुनें। माइक दबाकर अनुवाद करने को कहें।"
+    ],
+    [
+      "Solo से ऑफ़लाइन लिखें",
+      "आवाज़ के लिए साइन इन और पूर्ण पहुँच चाहिए। Solo पहले सेट करें। ऑनलाइन Ensemble में मुफ़्त मिनटों के बाद सदस्यता चाहिए।"
+    ]
+  ],
+  "zh": [
+    [
+      "直接说出工作消息",
+      "在键盘上，给同事口述一句工作安排。"
+    ],
+    [
+      "说出的话已变成文字",
+      "我会在星期五早上发送报告。"
+    ],
+    [
+      "用语音缩短消息",
+      "选中文字，点麦克风，说出修改要求。"
+    ],
+    [
+      "翻译选中的文字",
+      "选中文字，点麦克风，请它翻译。"
+    ],
+    [
+      "用 Solo 离线听写",
+      "语音功能需要登录并开启完全访问。请预先设置 Solo。在线 Ensemble 提供免费分钟，用完后需订阅。"
+    ]
+  ]
+}

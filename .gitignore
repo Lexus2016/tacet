@@ -45,3 +45,8 @@ Tacet-iOS.xcodeproj/
 dist/
 .release/
 .release-*/
+
+# Generated App Store upload renders (~42 MB each); rebuild with scripts/store-preview-encode.py.
+# Згенеровані відео для App Store (~42 МБ кожне); відтворюються скриптом.
+marketing/app-store84/upload/
+__pycache__/

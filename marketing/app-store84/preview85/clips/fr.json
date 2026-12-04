@@ -1,0 +1,24 @@
+{
+  "language": "fr",
+  "app_ui": "en",
+  "input": "Je vous enverrai le rapport vendredi matin.",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 3.16,
+      "file": "fr-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.82,
+      "file": "fr-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.81,
+      "file": "fr-translate.mov"
+    }
+  },
+  "transcript": "Je vous enverrai le rapport vendredi matin."
+}

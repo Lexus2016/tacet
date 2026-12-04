@@ -30,31 +30,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/01-voice.png"
@@ -90,31 +90,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/01-voice.png"
@@ -150,31 +150,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/02-words.png"
@@ -210,31 +210,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/02-words.png"
@@ -270,31 +270,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/03-edit.png"
@@ -330,31 +330,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/03-edit.png"
@@ -390,31 +390,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/04-translate.png"
@@ -450,31 +450,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/04-translate.png"
@@ -510,31 +510,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/05-languages.png"
@@ -570,31 +570,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/05-languages.png"
@@ -630,31 +630,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/06-offline.png"
@@ -690,31 +690,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/en/06-offline.png"
@@ -750,31 +750,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/01-voice.png"
@@ -810,31 +810,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/01-voice.png"
@@ -870,31 +870,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/02-words.png"
@@ -930,31 +930,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/02-words.png"
@@ -990,31 +990,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/03-edit.png"
@@ -1050,31 +1050,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/03-edit.png"
@@ -1110,31 +1110,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/04-translate.png"
@@ -1170,31 +1170,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/04-translate.png"
@@ -1230,31 +1230,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/05-languages.png"
@@ -1290,31 +1290,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/05-languages.png"
@@ -1350,31 +1350,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/06-offline.png"
@@ -1410,31 +1410,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/uk/06-offline.png"
@@ -1470,31 +1470,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/01-voice.png"
@@ -1530,31 +1530,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/01-voice.png"
@@ -1590,31 +1590,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/02-words.png"
@@ -1650,31 +1650,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/02-words.png"
@@ -1710,31 +1710,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/03-edit.png"
@@ -1770,31 +1770,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/03-edit.png"
@@ -1830,31 +1830,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/04-translate.png"
@@ -1890,31 +1890,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/04-translate.png"
@@ -1950,31 +1950,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/05-languages.png"
@@ -2010,31 +2010,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/05-languages.png"
@@ -2070,31 +2070,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/06-offline.png"
@@ -2130,31 +2130,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/de/06-offline.png"
@@ -2190,31 +2190,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/01-voice.png"
@@ -2250,31 +2250,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/01-voice.png"
@@ -2310,31 +2310,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/02-words.png"
@@ -2370,31 +2370,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/02-words.png"
@@ -2430,31 +2430,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/03-edit.png"
@@ -2490,31 +2490,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/03-edit.png"
@@ -2550,31 +2550,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/04-translate.png"
@@ -2610,31 +2610,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/04-translate.png"
@@ -2670,31 +2670,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/05-languages.png"
@@ -2730,31 +2730,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/05-languages.png"
@@ -2790,31 +2790,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/06-offline.png"
@@ -2850,31 +2850,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/es/06-offline.png"
@@ -2910,31 +2910,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/01-voice.png"
@@ -2970,31 +2970,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/01-voice.png"
@@ -3030,31 +3030,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/02-words.png"
@@ -3090,31 +3090,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/02-words.png"
@@ -3150,31 +3150,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/03-edit.png"
@@ -3210,31 +3210,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/03-edit.png"
@@ -3270,31 +3270,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/04-translate.png"
@@ -3330,31 +3330,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/04-translate.png"
@@ -3390,31 +3390,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/05-languages.png"
@@ -3450,31 +3450,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/05-languages.png"
@@ -3510,31 +3510,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/06-offline.png"
@@ -3570,31 +3570,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/fr/06-offline.png"
@@ -3630,31 +3630,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/01-voice.png"
@@ -3690,31 +3690,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/01-voice.png"
@@ -3750,31 +3750,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/02-words.png"
@@ -3810,31 +3810,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/02-words.png"
@@ -3870,31 +3870,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/03-edit.png"
@@ -3930,31 +3930,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/03-edit.png"
@@ -3990,31 +3990,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/04-translate.png"
@@ -4050,31 +4050,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/04-translate.png"
@@ -4110,31 +4110,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/05-languages.png"
@@ -4170,31 +4170,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/05-languages.png"
@@ -4230,31 +4230,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/06-offline.png"
@@ -4290,31 +4290,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/it/06-offline.png"
@@ -4350,31 +4350,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/01-voice.png"
@@ -4410,31 +4410,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/01-voice.png"
@@ -4470,31 +4470,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/02-words.png"
@@ -4530,31 +4530,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/02-words.png"
@@ -4590,31 +4590,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/03-edit.png"
@@ -4650,31 +4650,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/03-edit.png"
@@ -4710,31 +4710,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/04-translate.png"
@@ -4770,31 +4770,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/04-translate.png"
@@ -4830,31 +4830,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/05-languages.png"
@@ -4890,31 +4890,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/05-languages.png"
@@ -4950,31 +4950,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/06-offline.png"
@@ -5010,31 +5010,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pl/06-offline.png"
@@ -5070,31 +5070,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/01-voice.png"
@@ -5130,31 +5130,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/01-voice.png"
@@ -5190,31 +5190,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/02-words.png"
@@ -5250,31 +5250,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/02-words.png"
@@ -5310,31 +5310,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/03-edit.png"
@@ -5370,31 +5370,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/03-edit.png"
@@ -5430,31 +5430,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/04-translate.png"
@@ -5490,31 +5490,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/04-translate.png"
@@ -5550,31 +5550,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/05-languages.png"
@@ -5610,31 +5610,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/05-languages.png"
@@ -5670,31 +5670,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/06-offline.png"
@@ -5730,31 +5730,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/pt/06-offline.png"
@@ -5790,31 +5790,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/01-voice.png"
@@ -5850,31 +5850,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/01-voice.png"
@@ -5910,31 +5910,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/02-words.png"
@@ -5970,31 +5970,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/02-words.png"
@@ -6030,31 +6030,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/03-edit.png"
@@ -6090,31 +6090,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/03-edit.png"
@@ -6150,31 +6150,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/04-translate.png"
@@ -6210,31 +6210,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/04-translate.png"
@@ -6270,31 +6270,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/05-languages.png"
@@ -6330,31 +6330,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/05-languages.png"
@@ -6390,31 +6390,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/06-offline.png"
@@ -6450,31 +6450,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/ru/06-offline.png"
@@ -6510,31 +6510,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/01-voice.png"
@@ -6570,31 +6570,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/01-voice.png"
@@ -6630,31 +6630,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/02-words.png"
@@ -6690,31 +6690,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/02-words.png"
@@ -6750,31 +6750,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/03-edit.png"
@@ -6810,31 +6810,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/03-edit.png"
@@ -6870,31 +6870,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/04-translate.png"
@@ -6930,31 +6930,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 119.59375,
+          "height": 131.75,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 623.25,
+          "bottom": 635.40625,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/04-translate.png"
@@ -6990,31 +6990,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/05-languages.png"
@@ -7050,31 +7050,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/05-languages.png"
@@ -7110,31 +7110,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/06-offline.png"
@@ -7170,31 +7170,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/cs/06-offline.png"
@@ -7230,31 +7230,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/01-voice.png"
@@ -7290,31 +7290,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/01-voice.png"
@@ -7350,31 +7350,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/02-words.png"
@@ -7410,31 +7410,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/02-words.png"
@@ -7470,31 +7470,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/03-edit.png"
@@ -7530,31 +7530,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/03-edit.png"
@@ -7590,31 +7590,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/04-translate.png"
@@ -7650,31 +7650,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2650.8125,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 95.1875,
-          "top": 2650.8125,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/04-translate.png"
@@ -7710,31 +7710,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/05-languages.png"
@@ -7770,31 +7770,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/05-languages.png"
@@ -7830,31 +7830,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/06-offline.png"
@@ -7890,31 +7890,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/hi/06-offline.png"
@@ -7950,31 +7950,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/01-voice.png"
@@ -8010,31 +8010,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/01-voice.png"
@@ -8070,31 +8070,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/02-words.png"
@@ -8130,31 +8130,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/02-words.png"
@@ -8190,31 +8190,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/03-edit.png"
@@ -8250,31 +8250,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/03-edit.png"
@@ -8310,31 +8310,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/04-translate.png"
@@ -8370,31 +8370,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2650.40625,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 117.59375,
+          "top": 2650.40625,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/04-translate.png"
@@ -8430,31 +8430,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/05-languages.png"
@@ -8490,31 +8490,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/05-languages.png"
@@ -8550,31 +8550,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/06-offline.png"
@@ -8610,31 +8610,31 @@
           "x": 88,
           "y": 503.65625,
           "width": 1080,
-          "height": 59.796875,
+          "height": 65.875,
           "top": 503.65625,
           "right": 1168,
-          "bottom": 563.453125,
+          "bottom": 569.53125,
           "left": 88
         },
         "scroll": 1080,
         "width": 1080,
-        "font": "46px"
+        "font": "54px"
       },
       {
         "tag": "foot",
         "box": {
           "x": 88,
-          "y": 2698.40625,
+          "y": 2709.203125,
           "width": 1144,
-          "height": 47.59375,
-          "top": 2698.40625,
+          "height": 58.796875,
+          "top": 2709.203125,
           "right": 1232,
-          "bottom": 2746,
+          "bottom": 2768,
           "left": 88
         },
         "scroll": 1144,
         "width": 1144,
-        "font": "34px"
+        "font": "42px"
       }
     ],
     "source": "raw/zh/06-offline.png"

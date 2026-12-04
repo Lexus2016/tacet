@@ -1,0 +1,24 @@
+{
+  "language": "cs",
+  "app_ui": "en",
+  "input": "Pošlu vám zprávu zítra ráno.",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 2.96,
+      "file": "cs-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.71,
+      "file": "cs-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.71,
+      "file": "cs-translate.mov"
+    }
+  },
+  "transcript": "Pošlu vám zprávu zítra ráno."
+}

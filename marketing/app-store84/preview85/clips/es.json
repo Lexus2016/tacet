@@ -1,0 +1,24 @@
+{
+  "language": "es",
+  "app_ui": "en",
+  "input": "Enviaré el informe el viernes por la mañana.",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 3.18,
+      "file": "es-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.81,
+      "file": "es-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.71,
+      "file": "es-translate.mov"
+    }
+  },
+  "transcript": "Enviaré el informe el viernes por la mañana."
+}

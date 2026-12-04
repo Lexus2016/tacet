@@ -3,22 +3,24 @@
     "language": "en",
     "store_locale": "en-US",
     "lengths": {
-      "subtitle": 23,
-      "keywords": 92,
-      "promo": 131,
-      "description": 2268
+      "subtitle": 24,
+      "keywords": 87,
+      "promo": 158,
+      "description": 2733
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
     "language": "uk",
     "store_locale": "uk",
     "lengths": {
-      "subtitle": 29,
-      "keywords": 75,
-      "promo": 138,
-      "description": 2095
+      "subtitle": 28,
+      "keywords": 93,
+      "promo": 147,
+      "description": 2560
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -26,10 +28,11 @@
     "store_locale": "de-DE",
     "lengths": {
       "subtitle": 17,
-      "keywords": 75,
-      "promo": 128,
-      "description": 2368
+      "keywords": 77,
+      "promo": 161,
+      "description": 2889
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -37,10 +40,11 @@
     "store_locale": "es-ES",
     "lengths": {
       "subtitle": 28,
-      "keywords": 73,
-      "promo": 131,
-      "description": 2217
+      "keywords": 75,
+      "promo": 147,
+      "description": 2702
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -48,10 +52,11 @@
     "store_locale": "fr-FR",
     "lengths": {
       "subtitle": 28,
-      "keywords": 69,
-      "promo": 139,
-      "description": 2311
+      "keywords": 70,
+      "promo": 162,
+      "description": 2837
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -60,9 +65,10 @@
     "lengths": {
       "subtitle": 24,
       "keywords": 71,
-      "promo": 137,
-      "description": 2247
+      "promo": 156,
+      "description": 2742
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -70,10 +76,11 @@
     "store_locale": "pl",
     "lengths": {
       "subtitle": 24,
-      "keywords": 74,
-      "promo": 119,
-      "description": 2077
+      "keywords": 77,
+      "promo": 145,
+      "description": 2529
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -81,10 +88,11 @@
     "store_locale": "pt-PT",
     "lengths": {
       "subtitle": 24,
-      "keywords": 65,
-      "promo": 122,
-      "description": 2154
+      "keywords": 69,
+      "promo": 148,
+      "description": 2625
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -92,10 +100,11 @@
     "store_locale": "ru",
     "lengths": {
       "subtitle": 24,
-      "keywords": 72,
-      "promo": 141,
-      "description": 2114
+      "keywords": 87,
+      "promo": 139,
+      "description": 2552
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -103,10 +112,11 @@
     "store_locale": "cs",
     "lengths": {
       "subtitle": 26,
-      "keywords": 68,
-      "promo": 124,
-      "description": 1942
+      "keywords": 73,
+      "promo": 133,
+      "description": 2378
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -114,10 +124,11 @@
     "store_locale": "hi",
     "lengths": {
       "subtitle": 21,
-      "keywords": 62,
-      "promo": 117,
-      "description": 2128
+      "keywords": 81,
+      "promo": 139,
+      "description": 2535
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   },
   {
@@ -125,10 +136,11 @@
     "store_locale": "zh-Hans",
     "lengths": {
       "subtitle": 14,
-      "keywords": 32,
-      "promo": 43,
-      "description": 896
+      "keywords": 77,
+      "promo": 52,
+      "description": 1042
     },
+    "keyword_unit": "UTF-8 bytes",
     "limits_passed": true
   }
 ]

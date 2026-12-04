@@ -1,0 +1,24 @@
+{
+  "language": "ru",
+  "app_ui": "en",
+  "input": "Я отправлю отчёт в пятницу утром.",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 3.06,
+      "file": "ru-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.81,
+      "file": "ru-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.71,
+      "file": "ru-translate.mov"
+    }
+  },
+  "transcript": "Я отправлю отчет в пятницу утром."
+}

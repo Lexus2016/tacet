@@ -1,0 +1,24 @@
+{
+  "language": "zh",
+  "app_ui": "en",
+  "input": "我会在星期五早上发送报告。",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 3.48,
+      "file": "zh-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.81,
+      "file": "zh-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.71,
+      "file": "zh-translate.mov"
+    }
+  },
+  "transcript": "我会在星期五早上发送报告。"
+}

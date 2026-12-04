@@ -1,10 +1,13 @@
-Tacet łączy dyktowanie z pełną klawiaturą na iPhonie.
+Chcesz odpisać po hiszpańsku? Wybierz hiszpańską klawiaturę Tacet, włącz tłumaczenie i podyktuj odpowiedź po polsku. W wiadomości pojawi się tekst po hiszpańsku. Zwykłe pisanie jest bezpłatne każdego dnia.
+
+Mów w jednym języku, pisz w innym.
+W ustawieniach klawiatury Tacet włącz tłumaczenie na język klawiatury. Wybierz język klawiszem z globusem, dotknij mikrofonu i mów. Tłumaczenie wymaga internetu i zużywa minuty w chmurze.
 
 MÓW I PISZ DALEJ
 Tacet Ensemble dodaje interpunkcję, poprawia oczywiste błędy i usuwa powtórzenia. Zaznacz tekst i poproś głosem o skrócenie, poprawienie lub przetłumaczenie. Tłumaczenie jest domyślnie wyłączone. Funkcje głosowe wymagają konta Tacet i pełnego dostępu. Bez aktywnej sesji mikrofon otwiera Tacet; wróć standardową nawigacją iOS i w razie potrzeby dotknij mikrofonu ponownie.
 
 PISZ W SWOIM JĘZYKU
-Dodaj języki Tacet w Ustawieniach i przełączaj je globusem. Pisanie, podpowiedzi i korekta działają lokalnie, bez logowania, pełnego dostępu i internetu. Interfejs głównej aplikacji jest dostępny po angielsku i ukraińsku.
+Dodaj języki Tacet w Ustawieniach i przełączaj je globusem. Pisanie, podpowiedzi i korekta działają lokalnie, bez logowania, pełnego dostępu i internetu. Interfejs głównej aplikacji jest dostępny po angielsku i ukraińsku. Do wyboru jest 14 języków klawiatury. Aby pisać po chińsku uproszczonym, wpisz tekst w pinyin i wybierz znak lub słowo z listy.
 
 OFFLINE Z TACET SOLO
 Solo rozpoznaje mowę na iPhonie bez internetu i nie zużywa minut Ensemble. Przed użyciem offline skonfiguruj Solo, zaloguj się, włącz pełny dostęp i pobierz zasoby językowe przez Wi-Fi. Modele na urządzeniu zależą od języka: chiński wymaga dodatkowego modelu; hindi — iOS 26 lub nowszego i zasobów językowych systemu. Porządkowanie dyktowania, tłumaczenie i edycja głosem wymagają Ensemble.

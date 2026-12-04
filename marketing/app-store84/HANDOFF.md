@@ -1,4 +1,12 @@
-# Current finished-media pass / Поточне оформлення зі звуком
+# Подання Tacet 1.0 (85) · Current submission
+
+Поточний комплект та порядок подання викладено у [звіті для збірки 85](../../plans/app-store-audit85.md). Для Apple використовуйте [галерею](index.html), п’ять полів із кожної папки [metadata](metadata/), [знімки](screenshots/), англійські [інструкції рецензенту](review-notes-en.txt) і 12 озвучених [роликів для завантаження](upload/). Попередні 11 озвучених рекламних оригіналів збережено, для китайського додано мандаринську начитку. [Перевірка обох комплектів](preview85/REVIEW.md). Матеріали нижче описують попередні етапи 84.
+
+Use the [build 85 release audit](../../plans/app-store-audit85.md) for the current binary, upload files, URLs and submission checks. All twelve locales have narrated App Store previews. The advertising set retains eleven original narrated masters and adds a Mandarin track. The chronology below concerns build 84.
+
+---
+
+# 2026-11-29 · Historical delivery / Попередній комплект
 
 Current delivery: 12 localized 30-second films with licensed music and on-screen instructions; 11 include narration and full SRT (all except Chinese). Ten new voices cost 253 credits, balance 1140 → 887; prior English 25, total 278. All 592 words preserved. Current evidence: `promo-v2/finish/REVIEW.md`, `promo-v2/evidence/finished/final-validation.json`, `promo-v2/evidence/narration-spend.json`. No Apple upload. Joint listening/iPhone review and Chinese narration remain open.
 

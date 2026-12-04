@@ -1,10 +1,13 @@
-Tacet associe dictée vocale et clavier complet sur iPhone.
+Vous voulez répondre en espagnol ? Choisissez le clavier espagnol de Tacet, activez la traduction et dictez en français. Votre réponse s’affiche en espagnol. La saisie au clavier est gratuite au quotidien.
+
+Parlez une langue, écrivez dans une autre.
+Dans les réglages du clavier Tacet, activez la traduction vers la langue du clavier. Choisissez la langue avec la touche globe, touchez le micro et parlez. La traduction nécessite Internet et utilise des minutes de traitement en ligne.
 
 PARLEZ, PUIS CONTINUEZ À ÉCRIRE
 Tacet Ensemble ajoute la ponctuation, corrige les erreurs évidentes et retire les répétitions. Sélectionnez du texte et demandez à la voix de le raccourcir, le corriger ou le traduire. La traduction est désactivée au départ. La voix nécessite un compte Tacet et l’accès complet. Sans session active, le micro ouvre Tacet ; revenez avec la navigation iOS et touchez de nouveau le micro si nécessaire.
 
 ÉCRIVEZ DANS VOTRE LANGUE
-Ajoutez les langues Tacet dans Réglages et changez avec le globe. Saisie, suggestions et corrections fonctionnent localement, sans compte, accès complet ni internet. L’interface de l’app principale est en anglais et en ukrainien.
+Ajoutez les langues Tacet dans Réglages et changez avec le globe. Saisie, suggestions et corrections fonctionnent localement, sans compte, accès complet ni internet. L’interface de l’app principale est en anglais et en ukrainien. Le clavier propose 14 langues. En chinois simplifié, saisissez le pinyin puis choisissez le caractère ou le mot voulu parmi les suggestions.
 
 HORS LIGNE AVEC TACET SOLO
 Solo transcrit la voix sur votre iPhone sans internet et sans utiliser de minutes Ensemble. Configurez Solo, connectez-vous, activez l’accès complet et téléchargez les ressources linguistiques en Wi-Fi avant de passer hors ligne. Les modèles dépendent de la langue : le chinois nécessite un modèle supplémentaire ; le hindi, iOS 26 ou ultérieur et les ressources linguistiques du système. Le nettoyage de la dictée, la traduction et la modification vocale nécessitent Ensemble.

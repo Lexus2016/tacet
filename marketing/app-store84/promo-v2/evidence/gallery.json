@@ -10,8 +10,20 @@
       "duration": 30
     },
     {
+      "src": "upload/tacet-en-preview.mp4",
+      "width": 886,
+      "height": 1920,
+      "duration": 30
+    },
+    {
       "src": "promo-v2/renders/tacet-uk-final.mp4",
       "width": 1080,
+      "height": 1920,
+      "duration": 30
+    },
+    {
+      "src": "upload/tacet-uk-preview.mp4",
+      "width": 886,
       "height": 1920,
       "duration": 30
     },
@@ -22,8 +34,20 @@
       "duration": 30
     },
     {
+      "src": "upload/tacet-de-preview.mp4",
+      "width": 886,
+      "height": 1920,
+      "duration": 30
+    },
+    {
       "src": "promo-v2/renders/tacet-es-final.mp4",
       "width": 1080,
+      "height": 1920,
+      "duration": 30
+    },
+    {
+      "src": "upload/tacet-es-preview.mp4",
+      "width": 886,
       "height": 1920,
       "duration": 30
     },
@@ -34,8 +58,20 @@
       "duration": 30
     },
     {
+      "src": "upload/tacet-fr-preview.mp4",
+      "width": 886,
+      "height": 1920,
+      "duration": 30
+    },
+    {
       "src": "promo-v2/renders/tacet-it-final.mp4",
       "width": 1080,
+      "height": 1920,
+      "duration": 30
+    },
+    {
+      "src": "upload/tacet-it-preview.mp4",
+      "width": 886,
       "height": 1920,
       "duration": 30
     },
@@ -46,8 +82,20 @@
       "duration": 30
     },
     {
+      "src": "upload/tacet-pl-preview.mp4",
+      "width": 886,
+      "height": 1920,
+      "duration": 30
+    },
+    {
       "src": "promo-v2/renders/tacet-pt-final.mp4",
       "width": 1080,
+      "height": 1920,
+      "duration": 30
+    },
+    {
+      "src": "upload/tacet-pt-preview.mp4",
+      "width": 886,
       "height": 1920,
       "duration": 30
     },
@@ -58,8 +106,20 @@
       "duration": 30
     },
     {
+      "src": "upload/tacet-ru-preview.mp4",
+      "width": 886,
+      "height": 1920,
+      "duration": 30
+    },
+    {
       "src": "promo-v2/renders/tacet-cs-final.mp4",
       "width": 1080,
+      "height": 1920,
+      "duration": 30
+    },
+    {
+      "src": "upload/tacet-cs-preview.mp4",
+      "width": 886,
       "height": 1920,
       "duration": 30
     },
@@ -70,22 +130,22 @@
       "duration": 30
     },
     {
-      "src": "promo-v2/renders/tacet-zh-final.mp4",
+      "src": "upload/tacet-hi-preview.mp4",
+      "width": 886,
+      "height": 1920,
+      "duration": 30
+    },
+    {
+      "src": "preview85/tacet-zh-promo-voiced.mp4",
       "width": 1080,
       "height": 1920,
       "duration": 30
     },
     {
-      "src": "video/renders/tacet-en-app-store.mp4",
+      "src": "upload/tacet-zh-preview.mp4",
       "width": 886,
       "height": 1920,
-      "duration": 18
-    },
-    {
-      "src": "video/renders/tacet-uk-app-store.mp4",
-      "width": 886,
-      "height": 1920,
-      "duration": 18
+      "duration": 30
     }
   ],
   "sections": 12

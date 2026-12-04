@@ -1,10 +1,13 @@
-Tacet reúne dictado y un teclado completo en tu iPhone.
+¿Tienes que responder en inglés? Elige el teclado inglés de Tacet, activa la traducción y dicta en español. Tu respuesta aparecerá en inglés. Escribir con el teclado es gratis todos los días.
+
+Habla en un idioma y escribe en otro.
+En los ajustes de teclado de Tacet, activa la traducción al idioma del teclado. Elige el idioma con la tecla del globo, toca el micrófono y habla. La traducción necesita internet y consume minutos en la nube.
 
 HABLA Y SIGUE ESCRIBIENDO
 Tacet Ensemble añade puntuación, corrige errores evidentes y elimina repeticiones del dictado. Selecciona texto y pide por voz que lo acorte, corrija o traduzca. La traducción está desactivada inicialmente. La voz requiere una cuenta Tacet y acceso total. Sin una sesión activa, el micrófono abre Tacet; vuelve mediante la navegación de iOS y pulsa de nuevo el micrófono si es necesario.
 
 ESCRIBE EN TU IDIOMA
-Añade los idiomas de Tacet en Ajustes del iPhone y cambia con el globo. La escritura, las sugerencias y las correcciones funcionan localmente, sin iniciar sesión, acceso total ni internet. La interfaz de la app principal está en inglés y ucraniano.
+Añade los idiomas de Tacet en Ajustes del iPhone y cambia con el globo. La escritura, las sugerencias y las correcciones funcionan localmente, sin iniciar sesión, acceso total ni internet. La interfaz de la app principal está en inglés y ucraniano. Elige entre 14 idiomas de teclado. Para el chino simplificado, escribe en pinyin y elige un carácter o una palabra entre las opciones.
 
 SIN CONEXIÓN CON TACET SOLO
 Solo transcribe voz en tu iPhone sin internet y no consume minutos de Ensemble. Completa la configuración, inicia sesión, activa el acceso total y descarga los recursos de idioma por Wi-Fi antes de desconectarte. Los modelos locales dependen del idioma: el chino necesita un modelo adicional; el hindi, iOS 26 o posterior y los recursos de idioma del sistema. La limpieza del dictado, la traducción y la edición por voz requieren Ensemble.

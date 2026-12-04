@@ -1,20 +1,22 @@
-Tacet 1.0 (84) — review instructions
+Tacet 1.0 (88) — review instructions
 
 Tacet includes a full iPhone keyboard and voice typing. The main app UI is English/Ukrainian. Twelve keyboard language extensions are available in Settings > General > Keyboard > Keyboards > Add New Keyboard > Tacet. Use the system globe key to switch languages.
 
+To test translation while dictating, open Keyboard in Tacet and enable “Translate to the keyboard language”. In a new empty message, use the globe to select the Spanish Tacet keyboard. Tap its microphone and say “I’ll be there in ten minutes” in English. The inserted message should say in Spanish that you will arrive in ten minutes. This uses Ensemble and requires an internet connection. Turn the option off to return to dictation in the spoken language.
+
 Ordinary typing, suggestions and spelling correction work locally without account sign-in, internet or Full Access. Chinese uses Pinyin composition/candidates; spelling-correction availability varies by language.
 
-Voice features require sign-in, microphone permission, Full Access and the in-app data-processing consent. Ensemble requires internet and uses plan minutes. Solo uses on-device language resources downloaded before offline use; Chinese requires an additional model and Hindi requires iOS26+ and system language resources. Solo does not use Ensemble minutes.
+Voice features require sign-in, microphone permission, Full Access and the in-app data-processing consent. Ensemble requires internet and uses plan minutes. Solo uses on-device language resources downloaded before offline use; Chinese requires an additional model and Hindi requires iOS 26 or later and system language resources. Solo does not use Ensemble minutes.
 
-If no voice session is ready, tapping the keyboard microphone opens the containing Tacet app to enable the session. Return to the original app with standard iOS navigation; tap the keyboard microphone again if recording did not start. There is no automatic return to another app. The keyboard opens no unrelated app or website. Please evaluate this containing-app activation flow under guideline4.4.1. An alternative is the in-app Enable action or the Enable Tacet dictation shortcut assigned to the Action Button.
+If no voice session is ready, tapping the keyboard microphone opens the containing Tacet app to enable the session. Return to the original app with standard iOS navigation; tap the keyboard microphone again if recording did not start. There is no automatic return to another app. The keyboard opens no unrelated app or website. An alternative is the in-app Enable action or the Enable Tacet dictation shortcut assigned to the Action Button.
 
-Session readiness defaults to60minutes;15/30/60 can be chosen. The microphone stays active during readiness; audio received while idle is discarded, not stored/transmitted. Audio is recorded only while explicitly dictating. A visible session can be ended at any time.
+Session readiness defaults to 60 minutes; 15/30/60 can be chosen. The microphone stays active during readiness; audio received while idle is discarded, not stored/transmitted. Audio is recorded only while explicitly dictating. A visible session can be ended at any time.
 
-Subscriptions: Basic600 Ensemble minutes/month on up to3devices; Pro2000/month on up to8. Annual subscriptions are billed annually with monthly minute refreshes. Use the in-app plan chooser for Apple's localized prices, purchase and Restore Purchases. The introductory100minutes is a one-time grant: neither account nor device may claim again. Restore does not create an active subscription if none was purchased.
+Subscriptions: Basic 600 Ensemble minutes/month on up to 3 devices; Pro 2,000/month on up to 8. Annual subscriptions are billed annually with monthly minute refreshes. Use the in-app plan chooser for Apple's localized prices, purchase and Restore Purchases. With an active plan, open subscription management to change plans through Apple. The introductory 100 minutes is a one-time grant: neither account nor device may claim again. Restore does not create an active subscription if none was purchased.
 
-Reviewer account details must be entered in the dedicated App Review sign-in fields using the existing secured reviewer account. Do not put credentials in public metadata or this file. Verify a fresh reviewer sign-in and adequate free device slots before submission. The reviewer account can skip the tour.
+Use the demo account in the App Review sign-in fields. If the demo account asks you to choose a device to disconnect, select one listed demo device and continue signing in. The account is dedicated to App Review. You can skip the introductory tour. To try the practice flow, return from Settings and choose the keyboard language in Tacet.
 
-The store screenshots use fictional text with the actual compiled84keyboard extension. App previews show real interactions in the shipping typing-practice screen: Helo→Hello / Приввіт→Привіт and native language switching. Voice recognition results are not simulated.
+The store screenshots use fictional text with the actual build 84 keyboard extension. The previews use build 85’s practice screen and keyboard. A prerecorded speech sample was supplied to Solo and its actual transcript inserted into the practice field in a simulator capture harness. The next exercises show text selection and instructions for voice editing and translation.
 
 Privacy: https://lexus2016.github.io/tacet/privacy.html
 Terms: https://lexus2016.github.io/tacet/terms.html

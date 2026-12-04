@@ -1,0 +1,24 @@
+{
+  "language": "uk",
+  "app_ui": "uk",
+  "input": "Наступне повідомлення можна не набирати.",
+  "build": 85,
+  "stages": {
+    "dictate": {
+      "action_at": 1.6,
+      "result_at": 4.12,
+      "file": "uk-dictate.mov"
+    },
+    "edit": {
+      "action_at": 1.6,
+      "result_at": 1.82,
+      "file": "uk-edit.mov"
+    },
+    "translate": {
+      "action_at": 1.6,
+      "result_at": 1.82,
+      "file": "uk-translate.mov"
+    }
+  },
+  "transcript": "Наступне повідомлення можна не набирати."
+}

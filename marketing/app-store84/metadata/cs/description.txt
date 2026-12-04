@@ -1,10 +1,13 @@
-Tacet spojuje diktování a plnohodnotnou klávesnici na iPhonu.
+Potřebujete odpovědět španělsky? Vyberte v Tacetu španělskou klávesnici, zapněte překlad a nadiktujte odpověď česky. Ve zprávě se objeví španělský text. Běžné psaní je každý den zdarma.
+
+Mluvte jedním jazykem, pište jiným.
+V nastavení klávesnice Tacet zapněte překlad do jazyka klávesnice. Klávesou s glóbem vyberte jazyk, klepněte na mikrofon a mluvte. Překlad vyžaduje internet a čerpá minuty v cloudu.
 
 MLUVTE A PIŠTE DÁL
 Tacet Ensemble doplňuje interpunkci, opravuje zjevné chyby a odstraňuje opakování. Vyberte text a hlasem požádejte o zkrácení, opravu nebo překlad. Překlad je zpočátku vypnutý. Hlas vyžaduje účet Tacet a plný přístup. Bez aktivní relace mikrofon otevře Tacet; vraťte se běžnou navigací iOS a případně mikrofon znovu stiskněte.
 
 PIŠTE SVÝM JAZYKEM
-Přidejte jazyky Tacet v Nastavení a přepínejte glóbem. Psaní, návrhy a opravy fungují místně bez přihlášení, plného přístupu a internetu. Hlavní aplikace má rozhraní v angličtině a ukrajinštině.
+Přidejte jazyky Tacet v Nastavení a přepínejte glóbem. Psaní, návrhy a opravy fungují místně bez přihlášení, plného přístupu a internetu. Hlavní aplikace má rozhraní v angličtině a ukrajinštině. Na výběr je 14 jazyků klávesnice. Pro zjednodušenou čínštinu pište v pchin-jinu a z nabízených možností vyberte znak nebo slovo.
 
 OFFLINE S TACET SOLO
 Solo přepisuje řeč na iPhonu bez internetu a nespotřebovává minuty Ensemble. Před použitím offline nastavte Solo, přihlaste se, povolte plný přístup a stáhněte jazykové prostředky přes Wi-Fi. Modely v zařízení závisí na jazyce: čínština potřebuje další model; hindština — iOS 26 nebo novější a jazykové prostředky systému. Úprava diktátu, překlad a hlasové úpravy vyžadují Ensemble.
