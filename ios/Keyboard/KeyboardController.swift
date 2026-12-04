@@ -1321,12 +1321,19 @@ final class KeyboardController: UIInputViewController {
         keyPreview.isHidden = true
     }
 
+    /// One typing tap for both the haptic engine and the UIKit fallback (owner: +10% from 0.33).
+    /// Сила дотику під час набору для обох механізмів (за вказівкою власника на 10% більше за 0.33).
+    static let typingIntensity: CGFloat = 0.363
+    /// Lighter tick for held-delete repeats, raised by the same 10% (0.25 → 0.275).
+    /// Легший імпульс для повторів видалення, теж на 10% сильніший.
+    static let repeatIntensity: CGFloat = 0.275
+
     private func prepareTypingPulse() {
         guard CHHapticEngine.capabilitiesForHardware().supportsHaptics,
               let engine = try? CHHapticEngine() else { return }
         engine.playsHapticsOnly = true
         let event = CHHapticEvent(eventType: .hapticContinuous, parameters: [
-            .init(parameterID: .hapticIntensity, value: 0.33),
+            .init(parameterID: .hapticIntensity, value: Float(Self.typingIntensity)),
             .init(parameterID: .hapticSharpness, value: 0.9)
         ], relativeTime: 0, duration: 0.008)
         guard let pattern = try? CHHapticPattern(events: [event], parameters: []),
@@ -1349,7 +1356,7 @@ final class KeyboardController: UIInputViewController {
                 self.typingPulse = nil
             }
         }
-        impact(intensity: 0.33)
+        impact(intensity: Self.typingIntensity)
     }
 
     private func impact(intensity: CGFloat) {
@@ -1396,7 +1403,7 @@ final class KeyboardController: UIInputViewController {
                 deleteRepeat = Task { [weak self] in
                     while !Task.isCancelled {
                         guard let self, deletePinyinLetter() else { self?.endDeleteRepeat(); return }
-                        impact(intensity: 0.25)
+                        impact(intensity: Self.repeatIntensity)
                         do { try await Task.sleep(for: KeyboardDeletion.interval(for: .character)) } catch { return }
                     }
                 }
@@ -1428,7 +1435,7 @@ final class KeyboardController: UIInputViewController {
                     }
                     // A lighter tick for repeats, so a long hold does not buzz.
                     // Легший імпульс для повторів, щоб довге утримання не «гуділо».
-                    if count > 0 { impact(intensity: 0.25) }
+                    if count > 0 { impact(intensity: Self.repeatIntensity) }
                     do { try await Task.sleep(for: KeyboardDeletion.interval(for: unit)) } catch { return }
                 }
             }
