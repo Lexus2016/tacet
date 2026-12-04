@@ -1,0 +1,62 @@
+{
+  "identifier": "763B8465",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "614AA481",
+      "localizations": [],
+      "name": "Tacet Plans",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "00000001",
+          "localizations": [
+            {
+              "description": "Tacet Basic",
+              "displayName": "Tacet Basic",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "ua.rawira.tacet.basic.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Tacet Basic",
+          "subscriptionGroupID": "614AA481",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "9.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "00000002",
+          "localizations": [
+            {
+              "description": "Tacet Pro",
+              "displayName": "Tacet Pro",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "ua.rawira.tacet.pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Tacet Pro",
+          "subscriptionGroupID": "614AA481",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

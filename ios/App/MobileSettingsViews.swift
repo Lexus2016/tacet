@@ -87,7 +87,7 @@ enum MobileSettingsPage: Hashable {
         case .keyboardLanguages: KeyboardLanguagesView()
         case .dictionary: KeyboardDictionaryView()
         case .plan:
-            Form { Section { AccountPlanView() } }
+            Form { Section { AccountPlanView().buttonStyle(.borderless) } }
                 .navigationTitle("Plan and usage")
         }
     }

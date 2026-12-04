@@ -83,13 +83,16 @@ struct MobileConsentView: View {
 struct MobileOnboardingView: View {
     @ObservedObject var tour: MobileOnboarding
     @ObservedObject var session: MobileDictationSession
-    @Environment(\.scenePhase) private var scenePhase
     @State private var practice = ""
     @State private var selectAll = 0
     @State private var keyboardDismissal = 0
     @State private var canSkip = false
+    @State private var keyboardVisible = false
 
-    private static let sample = "hello, this is a quick note i wrote yesterday it is a bit long and could be shorter"
+    @Environment(\.locale) private var locale
+    private var sample: String {
+        String(localized: "hello, this is a quick note i wrote yesterday it is a bit long and could be shorter", locale: locale)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -106,13 +109,13 @@ struct MobileOnboardingView: View {
                 .padding(.top, 12)
                 .padding(.bottom, 16)
             }
+            .id(tour.step)
             .scrollDismissesKeyboard(.immediately)
             footer
         }
         .background(Color(.systemBackground))
         .onAppear {
             tour.screenChanged(visible: true)
-            tour.refreshKeyboard()
             enter(tour.step)
         }
         // Only the App Review account is told it may skip the tour; nobody else sees the button.
@@ -123,9 +126,8 @@ struct MobileOnboardingView: View {
         .onDisappear {
             tour.screenChanged(visible: false)
         }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { tour.refreshKeyboard() }
-        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in keyboardVisible = true }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in keyboardVisible = false }
         .onChange(of: session.deadline) { _, deadline in if deadline != nil { tour.note(.session) } }
         .onChange(of: session.delivery) { _, delivery in if let delivery { tour.delivered(delivery) } }
         .onChange(of: practice) { _, text in
@@ -152,11 +154,13 @@ struct MobileOnboardingView: View {
                     .font(.system(size: 13, weight: .bold)).tracking(1.2)
                     .foregroundStyle(TourStyle.accentStart)
                 Spacer()
-                Button { keyboardDismissal += 1 } label: {
-                    Label("Hide keyboard", systemImage: "keyboard.chevron.compact.down")
-                        .font(.system(size: 14, weight: .medium))
+                if keyboardVisible {
+                    Button { keyboardDismissal += 1 } label: {
+                        Label("Hide keyboard", systemImage: "keyboard.chevron.compact.down")
+                            .font(.subheadline.weight(.medium)).frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("tour-hide-keyboard")
                 }
-                .accessibilityIdentifier("tour-hide-keyboard")
             }
             GeometryReader { proxy in
                 let total = CGFloat(MobileOnboarding.Step.allCases.count)
@@ -177,11 +181,15 @@ struct MobileOnboardingView: View {
 
     private var footer: some View {
         VStack(spacing: 10) {
+            if tour.step == .keyboard { keyboardLanguageMenu }
             Group {
                 if tour.canContinue {
                     Label("Done", systemImage: "checkmark.circle.fill").foregroundStyle(.green)
-                } else {
-                    HStack(spacing: 8) { ProgressView().controlSize(.small); Text(waiting(tour.step)) }
+                } else if tour.step != .keyboard {
+                    HStack(spacing: 8) {
+                        if tour.step == .session && session.working { ProgressView().controlSize(.small) }
+                        Text(waiting(tour.step))
+                    }
                         .foregroundStyle(.secondary)
                 }
             }
@@ -233,6 +241,7 @@ struct MobileOnboardingView: View {
             }
         case .typing:
             card {
+                keyboardLanguageMenu
                 if tour.typingLayout.usesPinyin {
                     Text("Type nihao in the practice field, then choose 你好 above the keyboard.")
                         .font(.system(size: 16.5))
@@ -246,6 +255,42 @@ struct MobileOnboardingView: View {
         case .dictate, .correct, .languages, .edit, .translateSelection:
             EmptyView()
         }
+    }
+
+    private var keyboardLanguageMenu: some View {
+        Menu {
+            ForEach(KeyboardLayout.allCases) { layout in
+                Button {
+                    tour.confirmKeyboard(layout)
+                } label: {
+                    if (tour.step != .keyboard || tour.canContinue) && layout == tour.typingLayout {
+                        Label(layout.name, systemImage: "checkmark")
+                    } else {
+                        Text(layout.name)
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "keyboard")
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Choose keyboard language").font(.headline)
+                    if tour.step == .keyboard && !tour.canContinue {
+                        Text("Tap to choose the language you enabled").font(.subheadline)
+                    } else {
+                        Text(tour.typingLayout.name).font(.subheadline)
+                    }
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.up.chevron.down").font(.subheadline.weight(.semibold))
+            }
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
+            .background(Color.accentColor.opacity(0.13), in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.accentColor.opacity(0.65)))
+            .contentShape(Rectangle())
+        }
+        .accessibilityIdentifier("tour-keyboard-language")
     }
 
     @ViewBuilder
@@ -293,7 +338,7 @@ struct MobileOnboardingView: View {
 
     private var field: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Practice field").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(.secondary)
+            Text("Tap the field below to open the keyboard").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
             PracticeTextView(text: $practice, selectAll: selectAll, focus: false,
                              dismissal: keyboardDismissal, allowsSuggestions: tour.step == .typing)
                 .accessibilityIdentifier("tour-practice-field")
@@ -309,8 +354,9 @@ struct MobileOnboardingView: View {
             HStack {
                 Button { selectAll += 1 } label: { Label("Select the text", systemImage: "text.cursor") }
                     .buttonStyle(.bordered)
-                Button("Restore the sample") { practice = Self.sample }.buttonStyle(.bordered)
+                Button("Restore the sample") { practice = sample }.buttonStyle(.bordered)
             }
+            .controlSize(.large)
         }
     }
 
@@ -381,7 +427,7 @@ struct MobileOnboardingView: View {
 
     private func enter(_ step: MobileOnboarding.Step) {
         switch step {
-        case .edit, .translateSelection: practice = Self.sample
+        case .edit, .translateSelection: practice = sample
         case .typing: practice = tour.typoSample
         default: practice = ""
         }
@@ -405,7 +451,7 @@ struct MobileOnboardingView: View {
 
     private func detail(_ step: MobileOnboarding.Step) -> LocalizedStringKey {
         switch step {
-        case .keyboard: "Tacet is a keyboard: it works in every app. Turn it on once."
+        case .keyboard: "Enable a Tacet keyboard in Settings, then return here and choose its language."
         case .session: "Dictation needs a short session. You can start one any time from the keyboard."
         case .dictate: "The text appears where the cursor is."
         case .correct: "Tacet writes what you meant, not every sound you made: it drops slips and fillers and adds punctuation and capitals."
@@ -419,14 +465,14 @@ struct MobileOnboardingView: View {
 
     private func waiting(_ step: MobileOnboarding.Step) -> LocalizedStringKey {
         switch step {
-        case .keyboard: "Waiting for the keyboard to be turned on"
-        case .session: "Waiting for the session"
-        case .dictate: "Waiting for your dictation"
-        case .correct: tour.attempts > 0 ? "Try once more, with a slip in the phrase" : "Waiting for your dictation"
-        case .languages: tour.attempts > 0 ? "Now dictate the second phrase, in another language." : "Waiting for your first phrase"
-        case .translate: tour.attempts > 0 ? "That phrase was not translated. Switch the keyboard to a different language." : "Waiting for a translated dictation"
-        case .edit, .translateSelection: "Waiting for a voice edit of the selected text"
-        case .typing: "Waiting for you to pick the suggestion"
+        case .keyboard: "Choose an enabled language to continue."
+        case .session: "Tap Start the session."
+        case .dictate: "Tap the field and dictate the example."
+        case .correct: tour.attempts > 0 ? "Try once more, with a slip in the phrase" : "Tap the field and dictate the example."
+        case .languages: tour.attempts > 0 ? "Now dictate the second phrase, in another language." : "Dictate the first phrase."
+        case .translate: tour.attempts > 0 ? "That phrase was not translated. Switch the keyboard to a different language." : "Turn on translation and dictate."
+        case .edit, .translateSelection: "Select the text, then dictate the command."
+        case .typing: "Tap the word above the keyboard to insert it."
         }
     }
 }
@@ -444,7 +490,8 @@ struct PracticeTextView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> UITextView {
         let view = UITextView()
-        view.font = .systemFont(ofSize: 20)
+        view.font = .preferredFont(forTextStyle: .title3)
+        view.adjustsFontForContentSizeCategory = true
         view.backgroundColor = .secondarySystemBackground
         view.textContainerInset = UIEdgeInsets(top: 14, left: 12, bottom: 14, right: 12)
         view.delegate = context.coordinator

@@ -172,33 +172,39 @@ struct KeyboardLexiconIndex: Sendable {
             var found: [Candidate] = []
             var visited = 0
             var seen: Set<UInt32> = [0]
-            func search(_ node: UInt32, previous: [Int], earlier: [Int]?, preceding: UInt32?, depth: Int) {
+            // Reuse a narrow edit-distance band at each trie depth. Siblings overwrite the same row.
+            // Повторно використовуємо вузьку смугу відстаней для всіх сусідніх вузлів одного рівня.
+            let width = input.count + 1
+            var cells = Array(repeating: tolerance + 1, count: width * (width + tolerance))
+            for column in 0...input.count { cells[column] = column }
+            func search(_ node: UInt32, preceding: UInt32?, depth: Int) {
                 guard visited < maximumNodes, depth <= input.count + tolerance, seen.insert(node).inserted else { return }
                 visited += 1
                 let scalar = view.field(node, 0)
-                var row = [previous[0] + 1]
-                row.reserveCapacity(input.count + 1)
-                for column in 1...input.count {
-                    var cost = min(row[column - 1] + 1, previous[column] + 1,
-                                   previous[column - 1] + (scalar == input[column - 1] ? 0 : 1))
-                    if column > 1, let earlier, let preceding,
-                       scalar == input[column - 2], preceding == input[column - 1] {
-                        cost = min(cost, earlier[column - 2] + 1)
+                let row = depth * width
+                let previous = row - width
+                let first = max(1, depth - tolerance)
+                let last = min(input.count, depth + tolerance)
+                cells[row] = depth
+                var minimum = depth
+                for column in first...last {
+                    var cost = min(cells[row + column - 1] + 1, cells[previous + column] + 1,
+                                   cells[previous + column - 1] + (scalar == input[column - 1] ? 0 : 1))
+                    if column > 1, let preceding, scalar == input[column - 2], preceding == input[column - 1] {
+                        cost = min(cost, cells[previous - width + column - 2] + 1)
                     }
-                    row.append(cost)
+                    cells[row + column] = cost
+                    minimum = min(minimum, cost)
                 }
-                if row[input.count] > 0, row[input.count] <= tolerance,
-                   var candidate = view.term(view.field(node, 12)) {
-                    candidate.distance = row[input.count]
+                let distance = cells[row + input.count]
+                if distance > 0, distance <= tolerance, var candidate = view.term(view.field(node, 12)) {
+                    candidate.distance = distance
                     found.append(candidate)
                 }
-                guard row.min()! <= tolerance else { return }
-                view.children(node) { child in
-                    search(child, previous: row, earlier: previous, preceding: scalar, depth: depth + 1)
-                }
+                guard minimum <= tolerance else { return }
+                view.children(node) { child in search(child, preceding: scalar, depth: depth + 1) }
             }
-            let row = Array(0...input.count)
-            view.children(0) { search($0, previous: row, earlier: nil, preceding: nil, depth: 1) }
+            view.children(0) { search($0, preceding: nil, depth: 1) }
             return Array(found.sorted {
                 if $0.distance != $1.distance { return $0.distance < $1.distance }
                 if $0.frequency != $1.frequency { return $0.frequency > $1.frequency }

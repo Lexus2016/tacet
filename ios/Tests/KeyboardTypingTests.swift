@@ -168,6 +168,16 @@ final class KeyboardTypingTests: XCTestCase {
         XCTAssertEqual(KeyboardWord.dictionary(for: .czech, in: ["sk", "cs_CZ"]), "cs_CZ")
     }
 
+    func testDutchAndSwedishTypingKeysAndLocales() {
+        XCTAssertEqual(KeyboardLayout.dutch.speechLocale, "nl-NL")
+        XCTAssertEqual(KeyboardLayout.dutch.code, "NL")
+        XCTAssertEqual(KeyboardLayout.dutch.letters.first, "qwertyuiop")
+        XCTAssertTrue(KeyboardLayout.dutch.alternatives(for: "e").contains("ë"))
+        XCTAssertEqual(KeyboardLayout.swedish.speechLocale, "sv-SE")
+        XCTAssertEqual(KeyboardLayout.swedish.code, "SV")
+        XCTAssertEqual(KeyboardLayout.swedish.letters, ["qwertyuiopå", "asdfghjklöä", "zxcvbnm"])
+    }
+
     func testChineseAndHindiProvideExplicitOptionalLayouts() throws {
         XCTAssertEqual(KeyboardLayout.chinesePinyin.id, "zh")
         XCTAssertEqual(KeyboardLayout.chinesePinyin.speechLocale, "zh-CN")

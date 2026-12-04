@@ -280,7 +280,7 @@
 "Edit by voice" = "Правка голосом";
 "Translate a selection" = "Переклад виділеного";
 "Typing and suggestions" = "Набір і підказки";
-"Tacet is a keyboard: it works in every app. Turn it on once." = "Tacet — це клавіатура: вона працює в кожному застосунку. Увімкніть її один раз.";
+"Enable a Tacet keyboard in Settings, then return here and choose its language." = "Увімкніть клавіатуру Tacet у налаштуваннях, потім поверніться сюди й виберіть її мову.";
 "Dictation needs a short session. You can start one any time from the keyboard." = "Для диктування потрібен короткий сеанс. Розпочати його можна будь-коли з клавіатури.";
 "The text appears where the cursor is." = "Текст з’являється там, де курсор.";
 "Tacet writes what you meant, not every sound you made: it drops slips and fillers and adds punctuation and capitals." = "Tacet пише те, що ви мали на увазі, а не кожен звук: прибирає обмовки й слова-паразити, ставить розділові знаки й великі літери.";
@@ -289,7 +289,8 @@
 "Select text anywhere and tell Tacet what to do with it. Up to 1000 words at a time." = "Виділіть текст будь-де й скажіть Tacet, що з ним зробити. До 1000 слів за раз.";
 "The same gesture translates: select, tap the microphone, name the language." = "Той самий жест перекладає: виділіть, натисніть мікрофон, назвіть мову.";
 "Word suggestions and typo correction work on the device, without a connection." = "Підказки слів і виправлення одруківок працюють на пристрої, без зв’язку.";
-"Waiting for the keyboard to be turned on" = "Чекаю, поки ви ввімкнете клавіатуру";
+"Choose an enabled language to continue." = "Щоб продовжити, виберіть увімкнену мову.";
+"Choose the language you enabled" = "Вибрати мову ввімкненої клавіатури";
 "Waiting for the session" = "Чекаю на сеанс";
 "Waiting for your dictation" = "Чекаю на ваше диктування";
 "Try once more, with a slip in the phrase" = "Спробуйте ще раз, із обмовкою у фразі";
@@ -388,3 +389,33 @@
 "Terms of use" = "Умови користування";
 
 "Tacet plans" = "Тарифи Tacet";
+"Apple recorded your purchase. Check your subscription status before trying again." = "Apple зареєструвала покупку. Перевірте стан передплати перед повторною спробою.";
+"Apple subscription" = "Передплата Apple";
+"Current subscription" = "Чинна передплата";
+"Subscription" = "Передплата";
+"Check your payment method in Apple subscription settings." = "Перевірте спосіб оплати в налаштуваннях передплати Apple.";
+"Renews on" = "Наступне поновлення";
+"Access until" = "Доступ до";
+"At next renewal" = "Після поновлення";
+"Purchase" = "Покупка";
+"Check your subscription status with Apple." = "Перевірте стан передплати в Apple.";
+"Minute allowance period ends" = "Період використання хвилин завершується";
+"Apple test subscription. No charge. Test periods are shorter." = "Тестова передплата Apple. Кошти не списуються. Тестові періоди скорочені.";
+
+"Change plan with Apple" = "Змінити тариф через Apple";
+"Preparing language support…" = "Підготовка додаткової мови…";
+
+"Choose keyboard language" = "Вибрати мову клавіатури";
+
+"Tap to choose the language you enabled" = "Торкніться, щоб вибрати увімкнену мову";
+
+"Tap the field below to open the keyboard" = "Торкніться поля, щоб відкрити клавіатуру";
+
+"Tap the field and dictate the example." = "Торкніться поля й надиктуйте приклад.";
+
+"Tap the word above the keyboard to insert it." = "Торкніться слова над клавіатурою, щоб вставити його.";
+"Tap Start the session." = "Натисніть «Розпочати сеанс».";
+"Dictate the first phrase." = "Надиктуйте першу фразу.";
+"Turn on translation and dictate." = "Увімкніть переклад і надиктуйте фразу.";
+"Select the text, then dictate the command." = "Виділіть текст і продиктуйте команду.";
+"hello, this is a quick note i wrote yesterday it is a bit long and could be shorter" = "привіт це коротка нотатка яку я написав учора вона вийшла задовгою і її можна скоротити";

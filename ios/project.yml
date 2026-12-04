@@ -9,9 +9,12 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     SUPPORTS_MACCATALYST: NO
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "84"
+    MARKETING_VERSION: "1.0.2"
+    CURRENT_PROJECT_VERSION: "90"
 packages:
+  Facebook:
+    url: https://github.com/meta/facebook-ios-sdk.git
+    exactVersion: "19.0.1"
   FluidAudio:
     url: https://github.com/FluidInference/FluidAudio.git
     exactVersion: "0.18.4"
@@ -74,7 +77,22 @@ targets:
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: Shared/Dictation.entitlements
         OTHER_LDFLAGS: ["-lsqlite3"]
+    preBuildScripts:
+      - name: Validate Meta install measurement for distribution
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$ACTION" = install ] && [ "$CONFIGURATION" = Release ]; then
+            case "$TACET_META_APP_ID" in
+              ''|*[!0-9]*) echo "error: A numeric TACET_META_APP_ID is required for distribution"; exit 1 ;;
+            esac
+            if [ -z "$TACET_META_CLIENT_TOKEN" ]; then
+              echo "error: TACET_META_CLIENT_TOKEN is required for distribution"
+              exit 1
+            fi
+          fi
     dependencies:
+      - package: Facebook
+        product: FacebookCore
       - package: FluidAudio
         product: FluidAudio
       - target: TacetKeyboard
@@ -94,6 +112,10 @@ targets:
       - target: TacetKeyboardPT
         embed: true
       - target: TacetKeyboardRU
+        embed: true
+      - target: TacetKeyboardNL
+        embed: true
+      - target: TacetKeyboardSV
         embed: true
       - target: TacetKeyboardCS
         embed: true
@@ -170,6 +192,20 @@ targets:
     settings:
       base:
         INFOPLIST_FILE: Keyboard/Info-NonASCII.plist
+  TacetKeyboardNL:
+    templates: [KeyboardExtension, AlphabeticVocabulary]
+    templateAttributes:
+      keyboardCode: nl
+      keyboardLocale: nl-NL
+      keyboardName: Nederlands
+      keyboardBundleID: ua.rawira.tacet.ios.keyboard-nl
+  TacetKeyboardSV:
+    templates: [KeyboardExtension, AlphabeticVocabulary]
+    templateAttributes:
+      keyboardCode: sv
+      keyboardLocale: sv-SE
+      keyboardName: Svenska
+      keyboardBundleID: ua.rawira.tacet.ios.keyboard-sv
   TacetKeyboardCS:
     templates: [KeyboardExtension, AlphabeticVocabulary]
     templateAttributes:

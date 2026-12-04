@@ -123,14 +123,20 @@ struct KeyboardWord: Equatable, Sendable {
         let left = String(reversed.reversed().drop(while: { !$0.isLetter }))
         let trailing = String(right.reversed().drop(while: { !$0.isLetter }).reversed())
         let word = left + trailing
-        let preceding = String((before ?? "").dropLast(reversed.count))
+        // The predictor reads at most 160 preceding characters, even in a long host document.
+        // Навіть у довгому документі застосунку для підказок потрібно до 160 попередніх символів.
+        let preceding = String((before ?? "").suffix(160 + reversed.count).dropLast(reversed.count))
         previous = Self.precedingWord(in: preceding)
         contextWords = Self.precedingWords(in: preceding)
         if word.isEmpty {
             guard before?.last?.isWhitespace == true, previous != nil,
                   after?.first.map(Self.isWordCharacter) != true else { return nil }
         } else {
-            guard word.first?.isLetter == true, word.last?.isLetter == true else { return nil }
+            // A single joiner can begin the rest of a word (зв’ → зв’язок, кто- → кто-то).
+            // Один апостроф чи дефіс після літери може продовжувати слово.
+            let endsInJoiner = trailing.isEmpty && word.last.map(Self.isJoiner) == true
+                && word.dropLast().last?.isLetter == true
+            guard word.first?.isLetter == true, word.last?.isLetter == true || endsInJoiner else { return nil }
         }
         text = word
         self.trailing = trailing
@@ -138,9 +144,15 @@ struct KeyboardWord: Equatable, Sendable {
         addsSpace = trailing.isEmpty && after?.isEmpty != false
     }
 
-    private static func isWordCharacter(_ character: Character) -> Bool {
-        character.isLetter || character == "'" || character == "’" || character == "-" || character == "ʼ"
+    private static func isJoiner(_ character: Character) -> Bool {
+        character == "'" || character == "’" || character == "-" || character == "ʼ"
     }
+
+    private static func isWordCharacter(_ character: Character) -> Bool {
+        character.isLetter || isJoiner(character)
+    }
+
+    var endsInJoiner: Bool { text.last.map(Self.isJoiner) == true }
 
     var canComplete: Bool {
         !selected && trailing.isEmpty
@@ -190,12 +202,18 @@ struct KeyboardWord: Equatable, Sendable {
     // Як системна клавіатура, доповнюємо слово біля курсора, де б курсор не стояв.
     func completions(_ candidates: [String]) -> [String] {
         let prefix = completionPrefix
-        let length = prefix.count
+        let length = prefix.unicodeScalars.count
         let matches = candidates.lazy.compactMap { candidate -> String? in
             let normalized = Self.completionKey(candidate)
-            guard normalized.hasPrefix(prefix), normalized.count > length,
+            // The first vowel sign can extend the last typed character (म → में).
+            // Знак голосного може доповнити останній введений символ (म → में).
+            guard normalized.unicodeScalars.starts(with: prefix.unicodeScalars),
+                  normalized.unicodeScalars.count > length,
                   normalized.allSatisfy(Self.isWordCharacter) else { return nil }
-            return matchingCase(text + candidate.dropFirst(length))
+            let suffix = normalized.hasPrefix(prefix)
+                ? String(candidate.dropFirst(prefix.count))
+                : String(normalized.unicodeScalars.dropFirst(length))
+            return matchingCase(text + suffix)
         }
         return options(matches)
     }

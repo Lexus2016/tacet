@@ -4,6 +4,22 @@
 <dict>
 	<key>TacetPilotGateway</key>
 	<string>$(TACET_PILOT_GATEWAY)</string>
+    <key>FacebookAppID</key>
+    <string>$(TACET_META_APP_ID)</string>
+    <key>FacebookClientToken</key>
+    <string>$(TACET_META_CLIENT_TOKEN)</string>
+    <key>FacebookDisplayName</key>
+    <string>Tacet</string>
+    <key>FacebookAutoLogAppEventsEnabled</key>
+    <false/>
+    <key>FBSDKAutoLogMetaDataEnabled</key>
+    <false/>
+    <key>FBSDKAutoLogProductImprovementEnabled</key>
+    <false/>
+    <key>FBSDKAemAutoSetupEnabled</key>
+    <false/>
+    <key>NSUserTrackingUsageDescription</key>
+    <string>With your permission, Tacet shares app activation and device information with Meta to measure installs from ads. Your recordings and keyboard text are never sent to Meta.</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>

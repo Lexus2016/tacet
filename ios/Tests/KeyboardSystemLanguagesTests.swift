@@ -3,9 +3,9 @@ import XCTest
 
 final class KeyboardSystemLanguagesTests: XCTestCase {
     func testEachSystemEntryHasOneFixedLanguageAndUniqueIdentity() {
-        XCTAssertEqual(KeyboardLayout.allCases.count, 12)
-        XCTAssertEqual(Set(KeyboardLayout.allCases.map(\.extensionIdentifier)).count, 12)
-        XCTAssertEqual(Set(KeyboardLayout.allCases.map(\.extensionName)).count, 12)
+        XCTAssertEqual(KeyboardLayout.allCases.count, 14)
+        XCTAssertEqual(Set(KeyboardLayout.allCases.map(\.extensionIdentifier)).count, 14)
+        XCTAssertEqual(Set(KeyboardLayout.allCases.map(\.extensionName)).count, 14)
         XCTAssertEqual(KeyboardLayout.english.extensionIdentifier, "ua.rawira.tacet.ios.keyboard")
         for layout in KeyboardLayout.allCases {
             let suffix = layout.extensionIdentifier.dropFirst("ua.rawira.tacet.ios.".count)
@@ -15,15 +15,6 @@ final class KeyboardSystemLanguagesTests: XCTestCase {
             XCTAssertEqual(KeyboardLayout.extensionLayout(in: info), layout)
         }
         XCTAssertEqual(KeyboardLayout.extensionLayout(in: nil), .english)
-    }
-
-    func testSystemListMatchesRegisteredIdentitiesWithoutPrefixFalsePositives() {
-        let system = ["en_US@sw=QWERTY", "ua.rawira.tacet.ios.keyboard-uk", "ua.rawira.tacet.ios.keyboard-pl"]
-        XCTAssertEqual(KeyboardLayout.systemEnabled(in: system), [.ukrainian, .polish])
-        XCTAssertEqual(KeyboardLayout.guidanceLayouts(system: system, fallback: [.english]), [.ukrainian, .polish])
-        XCTAssertEqual(KeyboardLayout.systemEnabled(in: ["ua.rawira.tacet.ios.keyboard-uk.other", "ua.rawira.tacet.ios.keyboardevil", "ua.rawira.tacet.ios.keyboard.uk"]), [])
-        XCTAssertEqual(KeyboardLayout.systemEnabled(in: ["ua.rawira.tacet.ios.keyboard"]), [.english])
-        XCTAssertEqual(KeyboardLayout.guidanceLayouts(system: nil, fallback: [.russian]), [.russian])
     }
 
     func testAppResolvesEachPackFromItsOwnExtension() throws {

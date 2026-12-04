@@ -36,8 +36,7 @@ final class MobileOnboarding: ObservableObject {
     static let shared = MobileOnboarding()
     /// Raised when a later version adds a step, so current users see it too.
     /// Збільшується, коли наступна версія додає крок, щоб його побачили й чинні користувачі.
-    static let version = 1
-    static let keyboardBundle = KeyboardLayout.extensionPrefix
+    nonisolated static let version = 1
     /// The misspelled word of the typing step and its fix, chosen from the layouts the user has.
     /// Слово з помилкою для кроку про набір і його виправлення, залежно від розкладок користувача.
     static let typo = "Приввіт"
@@ -60,15 +59,21 @@ final class MobileOnboarding: ObservableObject {
         case .italian: typoPair = ("Ciaoo", "Ciao")
         case .polish: typoPair = ("Cześc", "Cześć")
         case .portuguese: typoPair = ("Obigado", "Obrigado")
+        case .dutch: typoPair = ("Bednakt", "Bedankt")
+        case .swedish: typoPair = ("Hejj", "Hej")
         case .czech: typoPair = ("Ahojj", "Ahoj")
         case .hindi: typoPair = ("भारतत", "भारत")
         case .chinesePinyin: typoPair = ("", "你好")
         }
     }
-    private static let doneKey = "onboarding.ios.version"
-    private static let stepKey = "onboarding.ios.step"
-    private static let openKey = "onboarding.ios.open"
-    private static let translationKey = "onboarding.ios.translation"
+    private static let practiceLayoutKey = "onboarding.practiceLayout"
+    private static let usedLayoutsKey = "keyboard.usedLayouts"
+    @Published private(set) var usedLayouts: Set<KeyboardLayout>
+
+    nonisolated private static let doneKey = "onboarding.ios.version"
+    nonisolated private static let stepKey = "onboarding.ios.step"
+    nonisolated private static let openKey = "onboarding.ios.open"
+    nonisolated private static let translationKey = "onboarding.ios.translation"
 
     @Published var translatesToLayout = false {
         didSet { defaults.set(translatesToLayout, forKey: Self.translationKey) }
@@ -85,8 +90,13 @@ final class MobileOnboarding: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        usedLayouts = Set((defaults.stringArray(forKey: Self.usedLayoutsKey) ?? []).compactMap(KeyboardLayout.init(rawValue:)))
         isComplete = defaults.integer(forKey: Self.doneKey) >= Self.version
         step = Step(rawValue: defaults.integer(forKey: Self.stepKey)) ?? .keyboard
+        if let code = defaults.string(forKey: Self.practiceLayoutKey), let layout = KeyboardLayout(rawValue: code) {
+            configureTyping(layouts: [layout])
+            note(.keyboard)
+        }
     }
 
     var canContinue: Bool { finished.contains(step) }
@@ -111,17 +121,20 @@ final class MobileOnboarding: ObservableObject {
         return defaults.integer(forKey: stepKey) == Step.translate.rawValue && defaults.bool(forKey: translationKey)
     }
 
-    /// Observe the system list for setup guidance; it does not control which keyboard iOS enables.
-    /// Спостерігаємо список для навчання; увімкненням клавіатур керує лише iOS.
-    nonisolated static func keyboardEnabled(in list: Any?) -> Bool {
-        !KeyboardLayout.systemEnabled(in: list).isEmpty
+    func confirmKeyboard(_ layout: KeyboardLayout) {
+        if step == .typing && typingLayout != layout { finished.remove(.typing) }
+        defaults.set(layout.rawValue, forKey: Self.practiceLayoutKey)
+        configureTyping(layouts: [layout])
+        recordKeyboardUse(layout)
+        note(.keyboard)
     }
 
-    func refreshKeyboard() {
-        let system = UserDefaults.standard.object(forKey: "AppleKeyboards")
-        let fallback = (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults
-        configureTyping(layouts: KeyboardLayout.guidanceLayouts(system: system, fallback: fallback))
-        if Self.keyboardEnabled(in: system) { note(.keyboard) }
+    /// Model downloads use only languages chosen in Tacet or used for Tacet dictation.
+    /// Для завантаження моделей враховуємо мови, вибрані в Tacet або використані для його диктування.
+    func recordKeyboardUse(_ layout: KeyboardLayout) {
+        guard !usedLayouts.contains(layout) else { return }
+        usedLayouts.insert(layout)
+        defaults.set(usedLayouts.map(\.rawValue).sorted(), forKey: Self.usedLayoutsKey)
     }
 
     func note(_ step: Step) {

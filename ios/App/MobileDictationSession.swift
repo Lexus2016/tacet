@@ -159,6 +159,7 @@ final class MobileDictationSession: ObservableObject {
                 complete(request: command.request, phase: .error, text: DictationBridge.BridgeError.selectionTooLong.localizedDescription)
                 return
             }
+            if let layout = command.layout { MobileOnboarding.shared.recordKeyboardUse(layout) }
             audio.begin()
             phase = .recording
             phaseUntil = Date().addingTimeInterval(60)

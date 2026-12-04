@@ -257,6 +257,44 @@
       "dettatura"
     ]
   },
+  "nl": {
+    "contexts": {
+      "goede": [
+        "morgen",
+        "avond"
+      ],
+      "hartelijk": [
+        "bedankt"
+      ],
+      "heel": [
+        "erg",
+        "goed"
+      ],
+      "met": [
+        "vriendelijke"
+      ],
+      "tot": [
+        "morgen",
+        "ziens",
+        "straks"
+      ],
+      "vriendelijke": [
+        "groet",
+        "groeten"
+      ]
+    },
+    "replacements": {
+      "bednakt": "bedankt",
+      "halllo": "hallo"
+    },
+    "words": [
+      "toetsenbord",
+      "dicteren",
+      "bedankt",
+      "goedemorgen",
+      "afspraak"
+    ]
+  },
   "pl": {
     "contexts": {
       "bardzo": [
@@ -392,6 +430,39 @@
       "диктовка",
       "подключение",
       "приложение"
+    ]
+  },
+  "sv": {
+    "contexts": {
+      "god": [
+        "morgon",
+        "kväll",
+        "natt"
+      ],
+      "ha": [
+        "det"
+      ],
+      "tack": [
+        "så",
+        "för"
+      ],
+      "vi": [
+        "ses"
+      ],
+      "vänliga": [
+        "hälsningar"
+      ]
+    },
+    "replacements": {
+      "hejj": "hej",
+      "tacck": "tack"
+    },
+    "words": [
+      "tangentbord",
+      "diktering",
+      "tack",
+      "morgon",
+      "möte"
     ]
   },
   "uk": {

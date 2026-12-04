@@ -36,6 +36,11 @@ https://github.com/iDvel/rime-ice
 
 Legacy fallback vocabulary / Попередня резервна база
 
+The Dutch and Swedish fallback lists use the top 3,000 validated entries from
+the wordfreq-based native packs described above, distributed under CC BY-SA 4.0.
+Нідерландський і шведський резервні списки містять по 3 000 перевірених слів
+із частотних пакетів wordfreq, описаних вище, за ліцензією CC BY-SA 4.0.
+
 Tacet's legacy offline completion vocabulary is adapted from hermitdave's
 FrequencyWords, using its 2018 OpenSubtitles word-frequency lists.
 https://github.com/hermitdave/FrequencyWords/tree/525f9b560de45753a5ea01069454e72e9aa541c6

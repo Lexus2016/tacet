@@ -3,10 +3,10 @@ import Foundation
 enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
     case english = "en", ukrainian = "uk", german = "de", spanish = "es", french = "fr"
     case italian = "it", polish = "pl", portuguese = "pt", russian = "ru", czech = "cs"
-    case chinesePinyin = "zh", hindi = "hi"
+    case chinesePinyin = "zh", hindi = "hi", dutch = "nl", swedish = "sv"
 
     static let defaults: [Self] = [
-        .english, .ukrainian, .german, .spanish, .french, .italian, .portuguese, .russian, .czech
+        .english, .ukrainian, .german, .spanish, .french, .italian, .portuguese, .russian, .czech, .dutch, .swedish
     ]
 
     static let extensionPrefix = "ua.rawira.tacet.ios.keyboard"
@@ -21,18 +21,6 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         let values = attributes?["NSExtensionAttributes"] as? [String: Any]
         let language = (values?["PrimaryLanguage"] as? String)?.lowercased().split(separator: "-").first.map(String.init)
         return language.flatMap(Self.init(rawValue:)) ?? .english
-    }
-
-    static func systemEnabled(in value: Any?) -> [Self] {
-        let identifiers = Set((value as? [String] ?? []).map { $0.split(separator: "@").first.map(String.init) ?? $0 })
-        return allCases.filter { identifiers.contains($0.extensionIdentifier) }
-    }
-
-    // This observation is guidance only: iOS remains the owner of its enabled keyboard list.
-    // Це лише допоміжне спостереження: списком увімкнених клавіатур керує iOS.
-    static func guidanceLayouts(system: Any?, fallback: [Self]) -> [Self] {
-        let installed = systemEnabled(in: system)
-        return installed.isEmpty ? ordered(fallback) : installed
     }
 
     func resourceURL(_ name: String, withExtension ext: String, bundle: Bundle = .main) -> URL? {
@@ -56,6 +44,8 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         case .portuguese: "pt-PT"
         case .russian: "ru-RU"
         case .czech: "cs-CZ"
+        case .dutch: "nl-NL"
+        case .swedish: "sv-SE"
         case .chinesePinyin: "zh-CN"
         case .hindi: "hi-IN"
         }
@@ -83,6 +73,8 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         case .portuguese: return "Português"
         case .russian: return "Русский"
         case .czech: return "Čeština"
+        case .dutch: return "Nederlands"
+        case .swedish: return "Svenska"
         case .chinesePinyin: return "简体中文 · 拼音"
         case .hindi: return "हिन्दी"
         }
@@ -100,6 +92,8 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         case .polish: return "spacja"
         case .russian: return "пробел"
         case .czech: return "mezerník"
+        case .dutch: return "spatie"
+        case .swedish: return "mellanslag"
         case .chinesePinyin: return "空格"
         case .hindi: return "स्पेस"
         }
@@ -113,7 +107,8 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         case .french: return ["azertyuiop", "qsdfghjklm", "wxcvbn"]
         case .russian: return ["йцукенгшщзхъ", "фывапролджэ", "ячсмитьбюё"]
         case .czech: return ["qwertzuiop", "asdfghjkl", "yxcvbnm"]
-        case .english, .italian, .polish, .portuguese, .chinesePinyin:
+        case .swedish: return ["qwertyuiopå", "asdfghjklöä", "zxcvbnm"]
+        case .english, .italian, .polish, .portuguese, .chinesePinyin, .dutch:
             return ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
         case .hindi:
             return Self.hindiKeys.map { $0.map(\.text).joined() }
@@ -171,6 +166,8 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         case .italian: accented = ["a": "à", "e": "èé", "i": "ì", "o": "òó", "u": "ù"]
         case .polish: accented = ["a": "ą", "c": "ć", "e": "ę", "l": "ł", "n": "ń", "o": "ó", "s": "ś", "z": "źż"]
         case .portuguese: accented = ["a": "áàâã", "c": "ç", "e": "éê", "i": "í", "o": "óôõ", "u": "úü"]
+        case .dutch: accented = ["a": "áäàâ", "e": "éëèê", "i": "ïí", "o": "öóô", "u": "üú"]
+        case .swedish: accented = ["a": "åäá", "e": "éè", "o": "ö", "u": "ü"]
         case .czech:
             accented = ["a": "á", "c": "č", "d": "ď", "e": "ěé", "i": "í", "n": "ň",
                         "o": "ó", "r": "ř", "s": "š", "t": "ť", "u": "ůú", "y": "ý", "z": "ž"]

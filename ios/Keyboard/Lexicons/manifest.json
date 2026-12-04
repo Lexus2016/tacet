@@ -1,7 +1,7 @@
 {
   "builder": {
     "limit": 75000,
-    "seed_sha256": "94f8ecaf01a86963bcbe6ccf876bfcdf41cc3e44e451d9749f475b42d7f0a9c4",
+    "seed_sha256": "c03162246b0a8d039a23f6c6dd0e3b323fbfa2f50f4bcf5bd5247f9bbb90a6f7",
     "version": 1,
     "wordfreq": "3.1.1"
   },
@@ -16,9 +16,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Czech",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "0eef4db726e66ed01294db73081f9b7db3db820fcaf5c18ec9ffa3faa54924a7",
+        "sha256": "754652cca2a3ab524366d04674590c01f181a75106c57659ba14e55f4417987d",
         "size": "100K",
         "source_sha256": "a76f63adea8e559b283889e8cfd0711b1f1167786537d8bac8bee818640754fe",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -47,9 +47,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "German",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "0086bb1ce93fc721b63e0e2c029990c00c4d3d726b159ff515ca6566edb29917",
+        "sha256": "13fb593dffcff291f94863b19ade770643f5ca26b497e20330bea1964f29bfab",
         "size": "100K",
         "source_sha256": "8650d799ff2a4441cf38f3532a0b43123e9e5518e1c55c7cb35a3fcbf7e3eddb",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -78,9 +78,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "English",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "5871d2c409c18fba00393e1d549d5b518f80eef765338e7fd3fe6fe8b5793f3d",
+        "sha256": "40de23a58fa2967d72a44c3dfde3be0836c3312061ee3388d63b0676906fcda5",
         "size": "100K",
         "source_sha256": "6cad210ef3d61d28b76f79f4eef53050aa52dff8dfb855a9de9dcb46658428fc",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -109,9 +109,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Spanish",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "f3b9e6a083fb136e2a480c6d7f040e59876a5bb4d3cdc0248f2fbc2e3b633c23",
+        "sha256": "b2765cd3cedfa1f5500e3f3b6745cd74bcabc7c1239e845c777789f40a5b43be",
         "size": "100K",
         "source_sha256": "96323c33f61720dce3f15d41c7e3d375d19de2acd1eebf106cb28dc476360217",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -140,9 +140,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "French",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "31fd7f408f38bd77c9406a8d0ad0b36bd0822166ecf3fe393213b4bd7b1c42df",
+        "sha256": "99bad496777e5beb1ba901ac7fcea3969a6918cb48ab4f7b899cdcbae4bd5a62",
         "size": "100K",
         "source_sha256": "33a7a82714d1d6af19228786926dd005079a054ff7a971df9ab50eaa3934895f",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -171,9 +171,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Hindi",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "0eeb7bd80fa9f21cf1cb25e04eafb9e2639e7715ead16eb8c270ff58b6e834bf",
+        "sha256": "d06729c2d9378d9cff7f0154440b243a8433a3904330c031b224accf62ab098b",
         "size": "100K",
         "source_sha256": "eba35f83f8d97e5f0dcd7393febaef49b31cc395d00ce9e8fe86063b62e2479b",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -203,9 +203,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Italian",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "2911b1eb93943f066eb0e17ea4dda2d9a3c86144fb7b7ad47e85936cdbfae570",
+        "sha256": "5b2198e2d2704ba86809973a9ca1dc15b58e571cdf43c01707a68364c78c9799",
         "size": "100K",
         "source_sha256": "6a335c396c970015ec995020cffd853115ecac9b162f0693fddf8ac39754ee91",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -225,6 +225,37 @@
       ],
       "terms": 75000
     },
+    "nl": {
+      "apostrophe_words": 417,
+      "bytes": 6284610,
+      "context": {
+        "data_id": "nld_news_2020_100K",
+        "file": "context-nl.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Dutch",
+        "license": "CC-BY-4.0",
+        "pairs": 24000,
+        "processed_sentences": 100000,
+        "sha256": "ccfe5193a0b3133d162c889132157eb196e6abee20712a5dda9376575fd29c2f",
+        "size": "100K",
+        "source_sha256": "7c755d9ca793214ecd383b60590ac6556cebce82a070bd0d5837e65092c92559",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/nld_news_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-nl.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 235539,
+      "rejected": 20267,
+      "sha256": "1c15fa086b7a1ff03fcc5c4c52efc92b770a926fa5eee5f3a412fa06434515d7",
+      "source_files": [
+        "nl/index.aff",
+        "nl/index.dic",
+        "nl/license",
+        "nl/readme.md"
+      ],
+      "terms": 75000
+    },
     "pl": {
       "apostrophe_words": 0,
       "bytes": 4494359,
@@ -234,9 +265,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Polish",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "767b9eb25439b9406eead63a39b3a008b846ccbc623b1f8f8fe693b648089a67",
+        "sha256": "1868fd24da2961a73a84331e500d325feb9faaf1c6dc55d3411756dfe0bd8a26",
         "size": "100K",
         "source_sha256": "15cf7b5b867e2f417afb23d2b26780e79c2eed6b49f565e8ab726c9ecacf1e5b",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -265,9 +296,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Portuguese",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "81d79c18c2f889bdbbe42e922196e0eb614f8fe541df6629ebb4f1085944bcae",
+        "sha256": "3e7f3195d8d87ab1f2f4c8f7a69dea4ebe0c81143d6afa23321287c493b7fd84",
         "size": "100K",
         "source_sha256": "53ddd49c57d2c413189e251da519069f6e92e020af40789a80269bbe6b635b30",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -296,9 +327,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Russian",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "235967469081838bf6a1a548a84b95cfd9a1fe5651ec1f97281773e6ed92f927",
+        "sha256": "186918797f82584d197b29852f546cae04e3ee3b8ebeea043b9d9051da954c37",
         "size": "100K",
         "source_sha256": "775c7fe13db22912ff8205249aaded741032ce0e6f77ef92c46ec61483dd8521",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -318,6 +349,37 @@
       ],
       "terms": 75047
     },
+    "sv": {
+      "apostrophe_words": 1,
+      "bytes": 5596041,
+      "context": {
+        "data_id": "swe_news_2020_100K",
+        "file": "context-sv.json",
+        "kind": "Leipzig corpus + authored seeds",
+        "language": "Swedish",
+        "license": "CC-BY-4.0",
+        "pairs": 24000,
+        "processed_sentences": 100000,
+        "sha256": "5e9207bc49af60a21585643a17a0c504bf9530916d4fe685deeb0f63ae858e13",
+        "size": "100K",
+        "source_sha256": "16431b5648139f52d49ca189e2bf94a1b16dae5e00ef36e773980112e8d0fad9",
+        "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/swe_news_2020_100K.tar.gz",
+        "year": "2020"
+      },
+      "file": "lexicon-sv.twlx",
+      "frequency": "Zipf × 1000; authored seed minimum 4.0",
+      "nodes": 200746,
+      "rejected": 17189,
+      "sha256": "8a2d5768222b2a641dab317333472c5d52460fc3783c4434d5ec3607e93c70f1",
+      "source_files": [
+        "sv/index.aff",
+        "sv/index.dic",
+        "sv/license",
+        "sv/readme.md"
+      ],
+      "terms": 75001
+    },
     "uk": {
       "apostrophe_words": 843,
       "bytes": 5266348,
@@ -327,9 +389,9 @@
         "kind": "Leipzig corpus + authored seeds",
         "language": "Ukrainian",
         "license": "CC-BY-4.0",
-        "pairs": 20000,
+        "pairs": 24000,
         "processed_sentences": 100000,
-        "sha256": "1fda37eb649eb14979e3ae79888998af8f7847bb3dbda3f1d3709ee9439991cf",
+        "sha256": "8e7e1491ea69f285b3d87e70e345029ef55acaaf1d261e873d6dcb8b658aec2e",
         "size": "100K",
         "source_sha256": "ebecfb0d41cac75bd20c2e78aa4e923146325f813aef0b6a26b9d4d5cf985277",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -352,7 +414,7 @@
   },
   "overrides": {
     "file": "overrides.json",
-    "sha256": "01e3a72768b32db0e70146ff5df6fbcd8e9a7b6122af7c9bc64ec6c17a969643"
+    "sha256": "50368d7fbadbb11c785b9e6ff87bacff59d543c5b2f77f0843b81cf93f35a622"
   },
   "pinyin": {
     "baseline_sha256": "f318b65b9837e5a57954944776c938aae98e4a7645a26a41d56c031c1de7d9d2",
@@ -405,6 +467,11 @@
         "sha256": "6a335c396c970015ec995020cffd853115ecac9b162f0693fddf8ac39754ee91",
         "url": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_100K.tar.gz"
       },
+      "corpora/nl.tar.gz": {
+        "bytes": 18388875,
+        "sha256": "7c755d9ca793214ecd383b60590ac6556cebce82a070bd0d5837e65092c92559",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/nld_news_2020_100K.tar.gz"
+      },
       "corpora/pl.tar.gz": {
         "bytes": 21068244,
         "sha256": "15cf7b5b867e2f417afb23d2b26780e79c2eed6b49f565e8ab726c9ecacf1e5b",
@@ -419,6 +486,11 @@
         "bytes": 23252891,
         "sha256": "775c7fe13db22912ff8205249aaded741032ce0e6f77ef92c46ec61483dd8521",
         "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_100K.tar.gz"
+      },
+      "corpora/sv.tar.gz": {
+        "bytes": 19816782,
+        "sha256": "16431b5648139f52d49ca189e2bf94a1b16dae5e00ef36e773980112e8d0fad9",
+        "url": "https://downloads.wortschatz-leipzig.de/corpora/swe_news_2020_100K.tar.gz"
       },
       "corpora/uk.tar.gz": {
         "bytes": 20641463,
@@ -585,6 +657,26 @@
         "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
         "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt"
       },
+      "nl/index.aff": {
+        "bytes": 46732,
+        "sha256": "b430d9cf5f4170d9e5072397927e1402b34aa877d1f4c8fbc00dab6370d87312",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/index.aff"
+      },
+      "nl/index.dic": {
+        "bytes": 2489166,
+        "sha256": "be192fdc36efd39dde0fb9a5a113143e0a906782e81ed68a74a710edced378d0",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/index.dic"
+      },
+      "nl/license": {
+        "bytes": 25817,
+        "sha256": "fd9e95c360245eab3c388885062820754785faa4123964994cfdecb950b71948",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/license"
+      },
+      "nl/readme.md": {
+        "bytes": 3034,
+        "sha256": "dd009812b51e0db4cd119932101a02c5d5f737fa8a91f0973030b0a86158c3e0",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/readme.md"
+      },
       "pl/index.aff": {
         "bytes": 268824,
         "sha256": "de7b54a8fa37562d58b481cf3d87a63e3dcc2d74021f6403eb0e4f5df9ecc225",
@@ -664,6 +756,26 @@
         "bytes": 3017,
         "sha256": "a2a6688eac35a4fa0f38bb03a94c211ba1c54a9bdaf01c5b47fe60058af4fa91",
         "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/readme.md"
+      },
+      "sv/index.aff": {
+        "bytes": 18581,
+        "sha256": "ff8ddb979daa9f128e7489ece5edd666ada7af787933221543b7cecb2b3ed478",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/index.aff"
+      },
+      "sv/index.dic": {
+        "bytes": 2344199,
+        "sha256": "540ff8d0d9b05aae66dd919625d3a0bd25026d1e157027e6602e5dd11a07b645",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/index.dic"
+      },
+      "sv/license": {
+        "bytes": 378,
+        "sha256": "1314b6004bff32053ca25aca5fc419e905d75a6d49f9f9825baf4f02298af6d9",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/license"
+      },
+      "sv/readme.md": {
+        "bytes": 3075,
+        "sha256": "c0f4208f76adbf7897ab2ff53813caf2c8a15a41dc21c9e87046804baef8da3c",
+        "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/readme.md"
       },
       "uk/index.aff": {
         "bytes": 203292,

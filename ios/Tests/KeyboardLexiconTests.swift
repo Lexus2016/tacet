@@ -2,6 +2,28 @@ import XCTest
 @testable import Tacet
 
 final class KeyboardLexiconTests: XCTestCase {
+    func testSuggestionsAfterWordJoinersAndInsideDevanagariClusters() async throws {
+        let engine = KeyboardCompletionLexicon()
+        for (layout, before, expected) in [(KeyboardLayout.ukrainian, "зв’", "зв’язок"),
+                                             (.russian, "кто-", "кто-то"), (.hindi, "के बारे म", "में")] {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
+            let match = await engine.match(for: word, layout: layout)
+            XCTAssertTrue(match.choices(for: word).dropFirst().contains(expected), before)
+            if word.endsInJoiner { XCTAssertTrue(match.corrections.isEmpty) }
+        }
+        XCTAssertNil(KeyboardWord(before: "-", after: "", selection: nil))
+        XCTAssertNil(KeyboardWord(before: "yes--", after: "", selection: nil))
+    }
+
+    func testCommonCorrectionRemainsVisibleBesideRarePrefixCompletions() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.english)
+        let word = try XCTUnwrap(KeyboardWord(before: "workd", after: "", selection: nil))
+        let match = await engine.match(for: word, layout: .english)
+        XCTAssertEqual(match.choices(for: word), ["workd", "workday", "world"])
+    }
+
     func testPhraseCompletionRemainsVisibleWhenEditingWithFollowingText() async throws {
         let engine = KeyboardCompletionLexicon()
         for (layout, preceding, prefix, expected) in [
@@ -64,6 +86,30 @@ final class KeyboardLexiconTests: XCTestCase {
         XCTAssertTrue(protected.known)
         XCTAssertTrue(protected.corrections.isEmpty)
         XCTAssertEqual(protected.choices(for: known).first, "прогулки")
+    }
+
+    func testTwoWordContextPredictsAtBoundaryAndInsideWord() async throws {
+        let engine = KeyboardCompletionLexicon()
+        for (layout, before, expected) in [(KeyboardLayout.ukrainian, "після довгої ", "прогулянки"),
+                                          (.russian, "после долгой ", "прогулки"),
+                                          (.ukrainian, "у звʼязку з ц", "цим"),
+                                          (.russian, "в связи с э", "этим")] {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
+            let match = await engine.match(for: word, layout: layout)
+            let choices = match.choices(for: word)
+            XCTAssertEqual(word.text.isEmpty ? choices.first : choices.dropFirst().first, expected)
+        }
+    }
+
+    func testBoundedEditSearchRetainsTwoChangesAndLongWords() throws {
+        let long = String(repeating: "а", count: 48)
+        let index = try XCTUnwrap(KeyboardLexiconIndex.personal(["абвгде": 5000, long: 4000]))
+        for (typed, expected, distance) in [("абгвд", "абвгде", 2), ("хабвгдех", "абвгде", 2),
+                                           (String(long.dropLast(2)), long, 2)] {
+            let candidate = try XCTUnwrap(index.corrections(for: typed).first { $0.word == expected })
+            XCTAssertEqual(candidate.distance, distance)
+        }
     }
 
     private func index(_ layout: KeyboardLayout) throws -> KeyboardLexiconIndex {
@@ -245,7 +291,8 @@ final class KeyboardLexiconTests: XCTestCase {
             (.french, "merci", "beaucoup"), (.italian, "grazie", "mille"),
             (.polish, "dzień", "dobry"), (.portuguese, "bom", "dia"),
             (.russian, "доброе", "утро"), (.czech, "dobrý", "den"),
-            (.hindi, "बहुत", "धन्यवाद")
+            (.hindi, "बहुत", "धन्यवाद"), (.dutch, "hartelijk", "bedankt"),
+            (.swedish, "god", "morgon")
         ] {
             await engine.prepare(layout)
             let word = try XCTUnwrap(KeyboardWord(before: previous + " " + expected.prefix(1), after: "", selection: nil))

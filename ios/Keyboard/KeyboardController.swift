@@ -1,3 +1,4 @@
+import CoreHaptics
 import UIKit
 
 /// A letter key drawn as a plain view with a label. `UIButton.Configuration` re-renders its
@@ -270,6 +271,7 @@ final class KeyboardController: UIInputViewController {
     private let keys = UIStackView()
     private let globe = UIButton(configuration: .filled())
     private weak var spaceKey: UIButton?
+    private weak var spaceCodeLabel: UILabel?
     private weak var spaceLanguageLabel: UILabel?
     private var spaceLanguageTask: Task<Void, Never>?
     private var spaceLanguageUntil: ContinuousClock.Instant?
@@ -283,6 +285,8 @@ final class KeyboardController: UIInputViewController {
     private var shiftButton: UIButton?
     private var letterButtons: [(UIButton, KeyboardLayout.Key)] = []
     private var feedback: UIImpactFeedbackGenerator?
+    private var typingEngine: CHHapticEngine?
+    private var typingPulse: CHHapticPatternPlayer?
     private lazy var checker = UITextChecker()
     private let lexicon = KeyboardCompletionLexicon()
     private let pinyinLexicon = KeyboardPinyinLexicon()
@@ -357,6 +361,7 @@ final class KeyboardController: UIInputViewController {
             feedback = UIImpactFeedbackGenerator(style: .rigid)
         }
         feedback?.prepare()
+        prepareTypingPulse()
         pollTask?.cancel()
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -383,6 +388,9 @@ final class KeyboardController: UIInputViewController {
         spaceLanguageTask?.cancel()
         spaceLanguageLabel?.removeFromSuperview()
         clearPinyin()
+        typingPulse = nil
+        typingEngine?.stop(completionHandler: nil)
+        typingEngine = nil
         feedback = nil
         pollTask?.cancel()
         pollTask = nil
@@ -1018,6 +1026,19 @@ final class KeyboardController: UIInputViewController {
         let trackpadHold = UILongPressGestureRecognizer(target: self, action: #selector(holdSpace(_:)))
         trackpadHold.minimumPressDuration = 0.38
         space.addGestureRecognizer(trackpadHold)
+        let code = UILabel()
+        code.text = layout.rawValue.uppercased()
+        code.font = .systemFont(ofSize: 10, weight: .medium)
+        code.textColor = .secondaryLabel
+        code.isUserInteractionEnabled = false
+        code.isAccessibilityElement = false
+        code.translatesAutoresizingMaskIntoConstraints = false
+        space.addSubview(code)
+        NSLayoutConstraint.activate([
+            code.rightAnchor.constraint(equalTo: space.rightAnchor, constant: -7),
+            code.bottomAnchor.constraint(equalTo: space.bottomAnchor, constant: -4)
+        ])
+        spaceCodeLabel = code
         spaceKey = space
         updateSpaceLanguage()
         space.accessibilityValue = layout.name
@@ -1051,12 +1072,14 @@ final class KeyboardController: UIInputViewController {
         scheduleSuggestions()
     }
 
-    /// Briefly identify the selected system language; the space key itself stays blank.
-    /// Коротко показуємо вибрану системну мову; сама клавіша пробілу залишається без напису.
+    /// Show the full name first, then leave the two-letter code on the space bar.
+    /// Спочатку показуємо назву мови, потім залишаємо дволітерний код на пробілі.
     private func updateSpaceLanguage() {
         spaceLanguageTask?.cancel()
         spaceLanguageLabel?.removeFromSuperview()
+        spaceCodeLabel?.isHidden = false
         guard visible, let spaceKey, let until = spaceLanguageUntil, until > .now else { return }
+        spaceCodeLabel?.isHidden = true
         let label = UILabel()
         label.text = layout.name
         label.textColor = .label
@@ -1077,6 +1100,7 @@ final class KeyboardController: UIInputViewController {
         spaceLanguageTask = Task { [weak self, weak label] in
             do { try await Task.sleep(until: until, clock: .continuous) } catch { return }
             guard let self, let label, visible, spaceLanguageLabel === label else { return }
+            spaceCodeLabel?.isHidden = false
             UIView.animate(withDuration: 0.25, delay: 0,
                            options: [.allowUserInteraction, .beginFromCurrentState, .curveEaseOut]) {
                 label.alpha = 0
@@ -1297,8 +1321,35 @@ final class KeyboardController: UIInputViewController {
         keyPreview.isHidden = true
     }
 
+    private func prepareTypingPulse() {
+        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics,
+              let engine = try? CHHapticEngine() else { return }
+        engine.playsHapticsOnly = true
+        let event = CHHapticEvent(eventType: .hapticContinuous, parameters: [
+            .init(parameterID: .hapticIntensity, value: 0.33),
+            .init(parameterID: .hapticSharpness, value: 0.9)
+        ], relativeTime: 0, duration: 0.008)
+        guard let pattern = try? CHHapticPattern(events: [event], parameters: []),
+              let player = try? engine.makePlayer(with: pattern) else { return }
+        typingEngine = engine
+        engine.start { [weak self, weak engine] error in
+            Task { @MainActor in
+                guard error == nil, let self, let engine, self.typingEngine === engine else { return }
+                self.typingPulse = player
+            }
+        }
+    }
+
     @objc private func keyFeedback() {
-        impact(intensity: 0.66)
+        if let typingPulse {
+            do {
+                try typingPulse.start(atTime: CHHapticTimeImmediate)
+                return
+            } catch {
+                self.typingPulse = nil
+            }
+        }
+        impact(intensity: 0.33)
     }
 
     private func impact(intensity: CGFloat) {

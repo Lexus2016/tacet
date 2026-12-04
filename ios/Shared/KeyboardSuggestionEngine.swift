@@ -8,6 +8,7 @@ actor KeyboardCompletionLexicon {
         var predictions: [String] = []
         var preferred: [String] = []
         var contextualCompletion: String?
+        var competingCorrection: String?
         var indexed = false
 
         func choices(for word: KeyboardWord, checkerWords: [String] = [], checkerMisspelled: Bool = false) -> [String] {
@@ -19,7 +20,13 @@ actor KeyboardCompletionLexicon {
             // Reserve one revisiting slot for an explicit phrase match, and keep the other for a fix.
             // При редагуванні лишаємо одне місце явному фразовому збігу, а друге — виправленню.
             let contextual = contextualCompletion.map { [$0] } ?? []
-            let alternatives = preferred + (revising ? contextual + fixes + completions : completions + fixes)
+            let typing: [String]
+            if let competingCorrection, let first = completions.first {
+                typing = [first, competingCorrection] + completions + fixes
+            } else {
+                typing = completions + fixes
+            }
+            let alternatives = preferred + (revising ? contextual + fixes + completions : typing)
             return [word.text] + word.options(alternatives).prefix(2)
         }
     }
@@ -116,25 +123,23 @@ actor KeyboardCompletionLexicon {
         } ?? [:]
         let selectedContext = word.previous.flatMap { personal?.contexts[$0] } ?? [:]
         let authoredContext = Set((vocabulary.authoredContext[word.previous ?? ""] ?? []).map(KeyboardWord.completionKey))
-        var phraseHints: [String] = []
-        if !prefix.isEmpty {
-            for length in [2, 1] where word.contextWords.count >= length {
-                if let hints = vocabulary.phrases[word.contextWords.suffix(length).joined(separator: " ")] {
-                    phraseHints = Array(hints.prefix(8))
-                    break
-                }
-            }
-        }
-        let phraseWeights = Dictionary(phraseHints.enumerated().map {
-            (KeyboardWord.completionKey($0.element), max(1_200, 4_000 - $0.offset * 1_200))
+        let phraseKey = word.contextWords.count == 2 ? word.contextWords.joined(separator: " ") : nil
+        let specificContext = phraseKey.flatMap { vocabulary.context[$0] } ?? []
+        let phraseHints = phraseKey.flatMap { vocabulary.phrases[$0] }
+            ?? (prefix.isEmpty ? nil : vocabulary.phrases[word.previous ?? ""]) ?? []
+        var phraseWeights = Dictionary(specificContext.map {
+            ($0.word, min(4_000, 2_500 + Int(log2(Double($0.count) + 1) * 250)))
         }, uniquingKeysWith: max)
+        for (index, hint) in phraseHints.prefix(8).enumerated() {
+            phraseWeights[KeyboardWord.completionKey(hint)] = max(1_200, 4_000 - index * 1_200)
+        }
         var rankCache: [String: Int] = [:]
         func rank(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
             if let cached = rankCache[candidate.word] { return cached + candidate.frequency }
             let key = KeyboardWord.completionKey(candidate.word)
             let count = personal?.words[key]?.count ?? 0
             let boost = min(1_600, count * 180) + min(2_400, (selectedContext[key] ?? 0) * 350)
-                + max(phraseWeights[key] ?? 0, authoredContext.contains(key) ? 3_000
+                + max(phraseWeights[key] ?? 0, authoredContext.contains(key) ? 4_500
                       : min(2_400, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 400)))
             rankCache[candidate.word] = boost
             return candidate.frequency + boost
@@ -149,7 +154,16 @@ actor KeyboardCompletionLexicon {
             }
             candidates += selectedContext.keys.map { .init(word: personal?.words[$0]?.display ?? $0, frequency: 4_000) }
             if candidates.isEmpty { candidates = vocabulary.index?.completions(for: "", limit: 8) ?? [] }
-            let predictions = candidates.sorted(by: ranksBefore).map(\.word)
+            // Show a specific two-word continuation in the first slot and retain the broader alternatives.
+            // Першою показуємо підказку за двома словами, поруч залишаємо загальні варіанти.
+            let ranked = candidates.sorted(by: ranksBefore).map(\.word)
+            let nearTies = specificContext.prefix { $0.count * 5 >= (specificContext.first?.count ?? 0) * 4 }
+            let mostSpecific = phraseHints.first
+                ?? ranked.first { candidate in nearTies.contains { $0.word == candidate } }
+                ?? specificContext.first?.word
+            let learnedChoices = ranked.filter { selectedContext[$0] != nil }
+            let preferred = ranked.filter { authoredContext.contains($0) }
+            let predictions = learnedChoices + [mostSpecific].compactMap { $0 } + preferred + ranked + specificContext.map(\.word)
             return Match(known: false, completions: [], corrections: [], predictions: word.options(predictions), indexed: vocabulary.index != nil)
         }
         let protected = manual.contains { $0.key == prefix && KeyboardWord.completionKey($0.output) == prefix }
@@ -163,9 +177,9 @@ actor KeyboardCompletionLexicon {
         let contextual = Set(context.keys).union(phraseWeights.keys).sorted().compactMap {
             vocabulary.index?.candidate(for: $0)
         }
-        candidates += contextual.filter { $0.word.hasPrefix(prefix) }
+        candidates += contextual.filter { $0.word.unicodeScalars.starts(with: prefix.unicodeScalars) }
         if vocabulary.index == nil {
-            candidates = vocabulary.fallback.enumerated().filter { $0.element.hasPrefix(prefix) }
+            candidates = vocabulary.fallback.enumerated().filter { $0.element.unicodeScalars.starts(with: prefix.unicodeScalars) }
                 .prefix(16).map { .init(word: $0.element, frequency: 6_000 - $0.offset) }
         }
         candidates += (learnedIndex?.completions(for: prefix, limit: 16) ?? []).map {
@@ -176,23 +190,25 @@ actor KeyboardCompletionLexicon {
         }
         // Keep the at-most-four context matches even when their global rank misses the index limit.
         // Зберігаємо до чотирьох контекстних слів, навіть якщо загальний рейтинг не включив їх до межі пошуку.
-        for key in selectedContext.keys where key.hasPrefix(prefix) {
+        for key in selectedContext.keys where key.unicodeScalars.starts(with: prefix.unicodeScalars) {
             if let entry = personal?.words[key], entry.count >= 2 {
                 candidates.append(.init(word: entry.display, frequency: 5_000))
             }
         }
-        let completions = word.completions(candidates.sorted(by: ranksBefore).map(\.word)).map {
+        let rankedCompletions = candidates.sorted(by: ranksBefore)
+        let completions = word.completions(rankedCompletions.map(\.word)).map {
             let key = KeyboardWord.completionKey($0)
             return word.matchingCase(localDisplay[key] ?? learnedDisplay[key] ?? $0)
         }
         var explicit = manual.filter { $0.key == prefix }.map(\.output)
         if let replacement = vocabulary.replacements[prefix] { explicit.append(word.matchingCase(replacement)) }
         explicit += (systemReplacements[prefix] ?? []).filter { $0 != word.text }
-        let manualCompletions = manual.filter { $0.key.hasPrefix(prefix) && $0.key != prefix }.map(\.output)
-        let systemCompletions = systemKeys.lazy.filter { $0.hasPrefix(prefix) && $0 != prefix }.prefix(6)
+        let manualCompletions = manual.filter { $0.key.unicodeScalars.starts(with: prefix.unicodeScalars) && $0.key != prefix }.map(\.output)
+        let systemCompletions = systemKeys.lazy.filter { $0.unicodeScalars.starts(with: prefix.unicodeScalars) && $0 != prefix }.prefix(6)
             .flatMap { self.systemReplacements[$0] ?? [] }
         let corrected: [String]
-        if known { corrected = [] }
+        var competingCorrection: String?
+        if known || word.endsInJoiner { corrected = [] }
         else if let index = vocabulary.index {
             let local = (localIndex?.corrections(for: prefix, limit: 8) ?? [])
                 + (learnedIndex?.corrections(for: prefix, limit: 8) ?? [])
@@ -207,11 +223,21 @@ actor KeyboardCompletionLexicon {
                 scores[candidate.word] = max(scores[candidate.word] ?? 0,
                     rank(candidate) + vocabulary.typoModel.bonus(for: prefix, candidate: candidate.word))
             }
-            corrected = correctionCandidates.sorted {
+            let rankedCorrections = correctionCandidates.sorted {
                 if $0.distance != $1.distance { return $0.distance < $1.distance }
                 let a = scores[$0.word] ?? 0, b = scores[$1.word] ?? 0
                 return a == b ? $0.word < $1.word : a > b
-            }.map { word.matchingCase(localDisplay[$0.word] ?? learnedDisplay[$0.word] ?? $0.word) }
+            }
+            corrected = rankedCorrections.map { word.matchingCase(localDisplay[$0.word] ?? learnedDisplay[$0.word] ?? $0.word) }
+            // Keep the leading completion. Offer a one-edit fix if it outranks the best continuation
+            // by a full Zipf unit (10× base frequency before context/personal adjustments).
+            // Зберігаємо перше доповнення та показуємо близьке виправлення за значної переваги рейтингу.
+            if completions.count >= 2, prefix.count >= 4, explicit.isEmpty, manualCompletions.isEmpty,
+               systemCompletions.isEmpty, let fix = rankedCorrections.first, fix.distance == 1,
+               !fix.word.unicodeScalars.starts(with: prefix.unicodeScalars),
+               let bestCompletion = rankedCompletions.first, rank(fix) >= rank(bestCompletion) + 1_000 {
+                competingCorrection = corrected.first
+            }
         } else {
             let local = ((localIndex?.corrections(for: prefix, limit: 8) ?? [])
                 + (learnedIndex?.corrections(for: prefix, limit: 8) ?? [])).map {
@@ -222,7 +248,7 @@ actor KeyboardCompletionLexicon {
         return Match(known: known, completions: word.options(manualCompletions + systemCompletions + completions),
                      corrections: word.options(explicit + corrected), preferred: word.options(explicit),
                      contextualCompletion: completions.first { phraseWeights[KeyboardWord.completionKey($0)] != nil },
-                     indexed: vocabulary.index != nil)
+                     competingCorrection: competingCorrection, indexed: vocabulary.index != nil)
     }
 
     func recordChoice(_ choice: String, after previous: String?, layout: KeyboardLayout) async {
@@ -278,9 +304,12 @@ actor KeyboardCompletionLexicon {
             .flatMap { try? JSONDecoder().decode([String: Overrides].self, from: $0) }?[layout.rawValue]
         var combined = context
         for (previous, next) in overrides?.contexts ?? [:] {
-            combined[KeyboardWord.completionKey(previous)] = next.enumerated().map {
+            let key = KeyboardWord.completionKey(previous)
+            let authored = Set(next.map(KeyboardWord.completionKey))
+            let other = (context[key] ?? []).filter { !authored.contains($0.word) }
+            combined[key] = next.enumerated().map {
                 ContextWord(word: $0.element, count: max(2, 20 - $0.offset))
-            }
+            } + other
         }
         let value = Vocabulary(index: index, fallback: fallback, known: Set(fallback), context: combined,
                                authoredContext: overrides?.contexts ?? [:],

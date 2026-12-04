@@ -4,6 +4,47 @@ import SwiftUI
 
 @MainActor
 final class MobileOnboardingTests: XCTestCase {
+    func testCompactOnboardingScreens() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        for language in ["uk", "en"] {
+            for step in MobileOnboarding.Step.allCases {
+                let model = tour(step: step)
+                let screen = MobileOnboardingView(tour: model, session: .shared)
+                    .environment(\.locale, Locale(identifier: language))
+                let host = UIHostingController(rootView: screen)
+                let window = UIWindow(windowScene: scene)
+                window.frame = CGRect(x: 0, y: 0, width: 375, height: 667)
+                window.rootViewController = host
+                window.isHidden = false
+                host.view.layoutIfNeeded()
+                try await Task.sleep(for: .milliseconds(120))
+                let renderer = UIGraphicsImageRenderer(bounds: window.bounds)
+                let image = renderer.image { _ in
+                    XCTAssertTrue(window.drawHierarchy(in: window.bounds, afterScreenUpdates: true))
+                }
+                let attachment = XCTAttachment(image: image)
+                attachment.name = "wizard-\(language)-\(step.rawValue)"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+                window.isHidden = true
+            }
+        }
+    }
+
+    func testPreviouslyInstalledSoloWaitsForExplicitRepair() async throws {
+        let key = "solo.primaryInstalled"
+        let defaults = UserDefaults.standard
+        let previous = defaults.object(forKey: key)
+        defer { defaults.set(previous, forKey: key) }
+        try XCTSkipIf(ParakeetRecognizer.shared.isConfigured(), "Requires a device without the primary model.")
+        defaults.set(true, forKey: key)
+        let solo = SoloDownload.shared
+        let asksForMobileData = await solo.startIfAppropriate(connected: true, canAsk: true)
+        XCTAssertFalse(asksForMobileData)
+        XCTAssertNil(solo.startAfterLimit())
+        XCTAssertEqual(solo.phase, .absent)
+    }
+
     private func tour(step: MobileOnboarding.Step = .keyboard) -> MobileOnboarding {
         let defaults = UserDefaults(suiteName: "tour-\(UUID().uuidString)")!
         let tour = MobileOnboarding(defaults: defaults)
@@ -11,10 +52,19 @@ final class MobileOnboardingTests: XCTestCase {
         return tour
     }
 
-    func testKeyboardStepReadsTheSystemKeyboardList() {
-        XCTAssertTrue(MobileOnboarding.keyboardEnabled(in: ["en_US@sw=QWERTY", "ua.rawira.tacet.ios.keyboard"]))
-        XCTAssertFalse(MobileOnboarding.keyboardEnabled(in: ["en_US@sw=QWERTY"]))
-        XCTAssertFalse(MobileOnboarding.keyboardEnabled(in: nil))
+    func testKeyboardConfirmationPersistsPracticeAndDictationLanguages() throws {
+        let name = "tour-language-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let tour = MobileOnboarding(defaults: defaults)
+        XCTAssertFalse(tour.canContinue)
+        tour.confirmKeyboard(.polish)
+        tour.recordKeyboardUse(.hindi)
+        tour.recordKeyboardUse(.hindi)
+        let reopened = MobileOnboarding(defaults: defaults)
+        XCTAssertTrue(reopened.canContinue)
+        XCTAssertEqual(reopened.typingLayout, .polish)
+        XCTAssertEqual(reopened.usedLayouts, [.polish, .hindi])
     }
 
     func testEachStepFinishesOnlyWithItsOwnAction() {

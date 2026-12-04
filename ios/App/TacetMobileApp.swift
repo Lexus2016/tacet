@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct TacetMobileApp: App {
     init() {
+        MobileInstallMeasurement.recordInstallationState()
         #if DEBUG
         MobileGateway.provisionDevelopmentDevice()
         #endif
@@ -12,6 +13,13 @@ struct TacetMobileApp: App {
     var body: some Scene {
         WindowGroup {
             SessionView()
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+                    Task { await MobileInstallMeasurement.becameActive() }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+                    MobileInstallMeasurement.enteredBackground()
+                }
+                .task { await MobileInstallMeasurement.becameActive() }
         }
     }
 }
@@ -165,9 +173,12 @@ private struct SessionView: View {
         // Tacet Solo завантажується сам через Wi-Fi; через мобільну мережу питаємо користувача один раз.
         .task(id: hasAccess) {
             if hasAccess { Task { await MobilePurchases.shared.refreshEntitlements() } }
-            let layouts = KeyboardLayout.guidanceLayouts(
-                system: UserDefaults.standard.object(forKey: "AppleKeyboards"),
-                fallback: (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults)
+        }
+        .task(id: hasAccess ? tour.usedLayouts : nil) {
+            guard hasAccess else { return }
+            let layouts = tour.usedLayouts.isEmpty
+                ? (try? DictationBridge.keyboardLayouts()) ?? KeyboardLayout.defaults
+                : Array(tour.usedLayouts)
             SoloDownload.shared.languages = Set(layouts.map(\.rawValue))
             askingSoloDownload = await SoloDownload.shared.startIfAppropriate(connected: hasAccess, canAsk: true)
         }

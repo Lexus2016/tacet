@@ -74,8 +74,8 @@ final class MobileTextOutputTests: XCTestCase {
         XCTAssertEqual(messages.count, 1)
         let prompt = try XCTUnwrap(messages.first?.first?["content"])
         XCTAssertTrue(prompt.contains("Likely source language: Ukrainian"))
-        XCTAssertTrue(prompt.contains("closest existing word"))
-        XCTAssertTrue(prompt.contains("return that word exactly as it appears in the original transcript"))
+        XCTAssertTrue(prompt.contains("when the intended wording is clear from pronunciation and the surrounding sentence"))
+        XCTAssertTrue(prompt.contains("If a fragment is ambiguous, preserve it and correct the rest"))
         XCTAssertEqual(messages.first?.last?["content"], raw)
     }
 

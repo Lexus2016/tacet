@@ -19,11 +19,16 @@ actor KeyboardPinyinLexicon {
         if dictionary == nil { await prepare() }
         let manual = settings.entries.filter { $0.layout == .chinesePinyin && $0.key == pinyin }.map(\.output)
         let original = dictionary?.candidates(for: pinyin) ?? []
-        let ordered = original.enumerated().sorted {
-            let a = settings.learningEnabled ? learned?.words[KeyboardWord.completionKey($0.element)]?.count ?? 0 : 0
-            let b = settings.learningEnabled ? learned?.words[KeyboardWord.completionKey($1.element)]?.count ?? 0 : 0
-            return a == b ? $0.offset < $1.offset : a > b
-        }.map(\.element)
+        let ordered: [String]
+        if settings.learningEnabled, let words = learned?.words, !words.isEmpty {
+            ordered = original.enumerated().sorted {
+                let a = words[KeyboardWord.completionKey($0.element)]?.count ?? 0
+                let b = words[KeyboardWord.completionKey($1.element)]?.count ?? 0
+                return a == b ? $0.offset < $1.offset : a > b
+            }.map(\.element)
+        } else {
+            ordered = original
+        }
         var seen = Set<String>()
         return Array((manual + ordered).filter { seen.insert($0).inserted }.prefix(16))
     }

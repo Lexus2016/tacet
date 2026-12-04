@@ -16,9 +16,95 @@ final class MobilePurchases: ObservableObject {
     private var listener: Task<Void, Never>?
     private var processing: [UInt64: Task<Bool, Error>] = [:]
 
+    struct Membership: Equatable {
+        let product: String
+        let next: String?
+        let renews: Bool
+        let end: Date?
+        let isSandbox: Bool
+        let paymentIssue: Bool
+
+        var scheduled: String? { renews && next != product ? next : nil }
+    }
+
+    @Published private(set) var membership: Membership?
+    @Published private(set) var canPurchase = false
+
+    private var statusNeedsRefresh = false
+
+    func subscriptionStatusChanged() async {
+        if busy {
+            statusNeedsRefresh = true
+            return
+        }
+        // Read renewal preferences without resending every transaction.
+        // Оновлюємо умови поновлення без повторної передачі всіх транзакцій.
+        busy = true
+        defer { endOperation() }
+        do {
+            let catalog: Catalog = try await request("account")
+            try await readMembership(account: catalog.appAccountToken)
+            canPurchase = membership == nil && Set(catalog.products) == Set(Self.productIDs)
+        } catch {
+            canPurchase = false
+            self.error = error.localizedDescription
+        }
+    }
+
+    private func endOperation() {
+        busy = false
+        if statusNeedsRefresh {
+            statusNeedsRefresh = false
+            Task { await subscriptionStatusChanged() }
+        }
+    }
+
+    private func readMembership(account: UUID, purchased: String? = nil) async throws {
+        guard let group = products.first?.subscription else {
+            throw Failure(message: String(localized: "Purchases are temporarily unavailable. Your current plan still works."))
+        }
+        membership = try await Self.membershipAfterChange(in: group, account: account) { status in
+            purchased == nil || status?.product == purchased
+        }
+    }
+
+    // Apple may deliver a verified purchase before the group publishes its new state.
+    // Apple може підтвердити покупку до оновлення стану групи передплат.
+    static func membershipAfterChange(in group: Product.SubscriptionInfo, account: UUID,
+                                      until matches: (Membership?) -> Bool) async throws -> Membership? {
+        var status = try await membership(in: group, account: account)
+        for _ in 0..<15 {
+            if matches(status) { break }
+            try await Task.sleep(for: .milliseconds(150))
+            status = try await membership(in: group, account: account)
+        }
+        return status
+    }
+
+    static func membership(in group: Product.SubscriptionInfo, account: UUID) async throws -> Membership? {
+        var current: (Date, Membership)?
+        for status in try await group.status {
+            guard [.subscribed, .inGracePeriod, .inBillingRetryPeriod].contains(status.state) else { continue }
+            guard case .verified(let tx) = status.transaction,
+                  case .verified(let renewal) = status.renewalInfo else {
+                throw Failure(message: String(localized: "Apple could not verify this purchase. Try restoring purchases."))
+            }
+            guard !tx.isUpgraded, tx.revocationDate == nil, Self.productIDs.contains(tx.productID) else { continue }
+            guard tx.appAccountToken == account else {
+                throw Failure(message: String(localized: "This Apple subscription belongs to another Tacet account. Sign in to the original account to restore it."))
+            }
+            if current.map({ tx.purchaseDate > $0.0 }) ?? true {
+                current = (tx.purchaseDate, Membership(product: tx.productID, next: renewal.autoRenewPreference,
+                    renews: renewal.willAutoRenew, end: renewal.gracePeriodExpirationDate ?? tx.expirationDate,
+                    isSandbox: tx.environment == .sandbox, paymentIssue: status.state != .subscribed))
+            }
+        }
+        return current?.1
+    }
+
     struct Catalog: Decodable { let appAccountToken: UUID; let products: [String] }
     private struct Reply: Decodable { struct Detail: Decodable { let code: String }; let error: Detail }
-    private struct Acknowledgment: Decodable { let accepted: Bool; let active: Bool }
+    private struct Acknowledgment: Decodable { let accepted: Bool; let active: Bool; let product: String }
     private struct Failure: LocalizedError {
         let message: String
         var errorDescription: String? { message }
@@ -46,7 +132,9 @@ final class MobilePurchases: ObservableObject {
         start()
         busy = true
         error = nil
-        defer { busy = false }
+        canPurchase = false
+        membership = nil
+        defer { endOperation() }
         do {
             let catalog: Catalog = try await request("account")
             guard Set(catalog.products) == Set(Self.productIDs) else {
@@ -58,26 +146,37 @@ final class MobilePurchases: ObservableObject {
             if products.count != Self.productIDs.count {
                 throw Failure(message: String(localized: "Purchases are temporarily unavailable. Your current plan still works."))
             }
+            try await readMembership(account: catalog.appAccountToken)
             try await synchronizeTransactions()
+            canPurchase = membership == nil
         } catch { self.error = error.localizedDescription }
     }
 
     func buy(_ product: Product) async {
-        guard !busy else { return }
+        guard !busy, canPurchase, membership == nil else { return }
         busy = true
         error = nil
         notice = nil
-        defer { busy = false }
+        defer { endOperation() }
         do {
             let catalog: Catalog = try await request("account")
-            guard Self.productIDs.contains(product.id), catalog.products.contains(product.id) else { return }
+            canPurchase = false
+            guard Self.productIDs.contains(product.id), catalog.products.contains(product.id) else {
+                throw Failure(message: String(localized: "Purchases are temporarily unavailable. Your current plan still works."))
+            }
+            try await readMembership(account: catalog.appAccountToken)
+            guard membership == nil else { return }
             switch try await product.purchase(options: [.appAccountToken(catalog.appAccountToken)]) {
             case .success(let result):
-                if try await accept(result) { notice = String(localized: "Purchase confirmed. Your Tacet plan is updated.") }
+                let activated = try await accept(result)
+                try await readMembership(account: catalog.appAccountToken, purchased: product.id)
+                notice = activated && membership?.product == product.id
+                    ? String(localized: "Purchase confirmed. Your Tacet plan is updated.")
+                    : String(localized: "Apple recorded your purchase. Check your subscription status before trying again.")
             case .pending:
                 notice = String(localized: "Waiting for Apple to approve the purchase. Your plan will update automatically.")
-            case .userCancelled: break
-            @unknown default: break
+            case .userCancelled: canPurchase = membership == nil
+            @unknown default: throw Failure(message: String(localized: "Check your subscription status with Apple."))
             }
         } catch { self.error = error.localizedDescription }
     }
@@ -87,10 +186,13 @@ final class MobilePurchases: ObservableObject {
         busy = true
         error = nil
         notice = nil
-        defer { busy = false }
+        defer { endOperation() }
         do {
             try await AppStore.sync()
             let count = try await synchronizeTransactions()
+            let catalog: Catalog = try await request("account")
+            try await readMembership(account: catalog.appAccountToken)
+            canPurchase = membership == nil && Set(catalog.products) == Set(Self.productIDs)
             notice = count > 0 ? String(localized: "Purchases restored. Your Tacet plan is updated.")
                 : String(localized: "No active Apple subscription found for this account.")
         } catch { self.error = error.localizedDescription }
@@ -126,7 +228,7 @@ final class MobilePurchases: ObservableObject {
             // Збій мережі залишає транзакцію незавершеною, щоб StoreKit передав її повторно.
             await transaction.finish()
             revision += 1
-            return acknowledgment.active
+            return acknowledgment.active && acknowledgment.product == transaction.productID
         }
         processing[transaction.id] = task
         defer { processing[transaction.id] = nil }
@@ -166,28 +268,64 @@ struct MobilePurchasesView: View {
     @ObservedObject private var store = MobilePurchases.shared
     @State private var yearly = false
     @State private var showsManagement = false
-    @State private var restorationResult: String?
+    @State private var actionResult: String?
+    @State private var feedbackTitle: LocalizedStringKey = "Purchase"
+
+    private func productName(_ id: String) -> String {
+        let plan = id.contains(".basic.") ? "Tacet Basic" : "Tacet Pro"
+        let term = id.hasSuffix(".yearly") ? String(localized: "Yearly") : String(localized: "Monthly")
+        return "\(plan) · \(term)"
+    }
+
     var onPlanChanged: () -> Void
 
     var body: some View {
         Form {
-            Section("Choose a plan") {
-                Picker("Billing period", selection: $yearly) {
-                    Text("Monthly").tag(false)
-                    Text("Yearly").tag(true)
+            if let member = store.membership {
+                Section("Apple subscription") {
+                    LabeledContent(member.paymentIssue ? "Subscription" : "Current subscription") {
+                        Text(productName(member.product))
+                    }
+                    if member.isSandbox {
+                        Text("Apple test subscription. No charge. Test periods are shorter.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    if member.paymentIssue {
+                        Text("Check your payment method in Apple subscription settings.")
+                    } else if let end = member.end {
+                        LabeledContent(member.renews ? "Renews on" : "Access until") {
+                            Text(end, format: .dateTime.day().month().year().hour().minute())
+                        }
+                    }
+                    if !member.paymentIssue, let next = member.scheduled {
+                        LabeledContent("At next renewal") { Text(productName(next)) }
+                    }
+                    Button("Change plan with Apple") { showsManagement = true }
+                        .accessibilityIdentifier("manage-subscription")
                 }
-                .pickerStyle(.segmented)
-            }
-            ForEach(store.products.filter { $0.id.hasSuffix(yearly ? ".yearly" : ".monthly") }) { product in
-                Section {
-                    MobilePurchaseOption(
-                        name: product.id.contains(".basic.") ? "Tacet Basic" : "Tacet Pro",
-                        details: product.id.contains(".basic.")
-                            ? "600 Ensemble minutes each month · 3 devices" : "2,000 Ensemble minutes each month · 8 devices",
-                        subscription: yearly ? "Subscribe for \(product.displayPrice) / year" : "Subscribe for \(product.displayPrice) / month",
-                        productID: product.id
-                    ) {
-                        Task { await store.buy(product) }
+            } else if store.canPurchase {
+                Section("Choose a plan") {
+                    Picker("Billing period", selection: $yearly) {
+                        Text("Monthly").tag(false)
+                        Text("Yearly").tag(true)
+                    }
+                    .pickerStyle(.segmented)
+                }
+                ForEach(store.products.filter { $0.id.hasSuffix(yearly ? ".yearly" : ".monthly") }) { product in
+                    Section {
+                        MobilePurchaseOption(
+                            name: product.id.contains(".basic.") ? "Tacet Basic" : "Tacet Pro",
+                            details: product.id.contains(".basic.")
+                                ? "600 Ensemble minutes each month · 3 devices" : "2,000 Ensemble minutes each month · 8 devices",
+                            subscription: yearly ? "Subscribe for \(product.displayPrice) / year" : "Subscribe for \(product.displayPrice) / month",
+                            productID: product.id
+                        ) {
+                            Task {
+                                await store.buy(product)
+                                feedbackTitle = "Purchase"
+                                actionResult = store.error ?? store.notice
+                            }
+                        }.disabled(store.busy)
                     }
                 }
             }
@@ -197,16 +335,21 @@ struct MobilePurchasesView: View {
                     Text(error).font(.footnote).foregroundStyle(.red)
                     Button("Try again") { Task { await store.load() } }
                 }
-                if let notice = store.notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }
+
                 Button("Restore purchases") {
                     Task {
+                        feedbackTitle = "Restore purchases"
                         await store.restore()
-                        restorationResult = store.error ?? store.notice
+                        actionResult = store.error ?? store.notice
                     }
                 }
+                .disabled(store.busy)
                 .accessibilityIdentifier("restore-purchases")
-                Button("Manage Apple subscription") { showsManagement = true }
-                    .accessibilityIdentifier("manage-subscription")
+                if store.membership == nil {
+                    Button("Manage Apple subscription") { showsManagement = true }
+                        .disabled(store.busy)
+                        .accessibilityIdentifier("manage-subscription")
+                }
             }
             Section {
                 Text("Subscriptions renew automatically until cancelled in your Apple settings. The price and period are confirmed by Apple before you pay. Annual plans include a new allowance every month. Unused monthly minutes do not roll over.")
@@ -222,16 +365,24 @@ struct MobilePurchasesView: View {
         // Each action has its own row; a restore tap must never activate a legal link.
         // Кожна дія має окремий рядок; відновлення не повинно відкривати правові посилання.
         .buttonStyle(.borderless)
-        .disabled(store.busy)
+
         .task { await store.load() }
+        .task {
+            for await _ in Product.SubscriptionInfo.Status.updates {
+                await store.subscriptionStatusChanged()
+            }
+        }
+        .onChange(of: showsManagement) { _, open in
+            if !open { Task { await store.subscriptionStatusChanged(); await store.refreshEntitlements(); onPlanChanged() } }
+        }
         .onChange(of: store.revision) { _, _ in onPlanChanged() }
         .manageSubscriptionsSheet(isPresented: $showsManagement)
-        .alert("Restore purchases", isPresented: Binding(
-            get: { restorationResult != nil }, set: { if !$0 { restorationResult = nil } }
+        .alert(feedbackTitle, isPresented: Binding(
+            get: { actionResult != nil }, set: { if !$0 { actionResult = nil } }
         )) {
-            Button("OK", role: .cancel) { restorationResult = nil }
+            Button("OK", role: .cancel) { actionResult = nil }
         } message: {
-            Text(restorationResult ?? "")
+            Text(actionResult ?? "")
         }
     }
 }
