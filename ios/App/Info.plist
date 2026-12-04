@@ -17,9 +17,9 @@
     <key>FBSDKAutoLogProductImprovementEnabled</key>
     <false/>
     <key>FBSDKAemAutoSetupEnabled</key>
-    <false/>
+    <true/>
     <key>NSUserTrackingUsageDescription</key>
-    <string>With your permission, Tacet shares app activation and device information with Meta to measure installs from ads. Your recordings and keyboard text are never sent to Meta.</string>
+    <string>If you allow tracking, Tacet shares your device advertising identifier with Meta so installs from ads are measured more precisely. Your recordings and keyboard text are never sent to Meta.</string>
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
