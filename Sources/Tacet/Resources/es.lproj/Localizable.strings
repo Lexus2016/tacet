@@ -220,3 +220,6 @@
 "Reconnect campaign visit" = "Volver a vincular la visita";
 "Connect campaign visit" = "Vincular la visita de campaña";
 "Waiting for a connection. Your privacy choice is saved and will be sent again." = "Esperando conexión. Guardamos tu elección de privacidad y volveremos a enviarla.";
+"The microphone was muted in macOS — Tacet turned it on" = "El micrófono estaba silenciado en macOS: Tacet lo ha activado";
+"The microphone was muted in macOS — Tacet turned it on. Dictate again." = "El micrófono estaba silenciado en macOS: Tacet lo ha activado. Vuelve a dictar.";
+"Microphone turned on — dictate again" = "Micrófono activado: vuelve a dictar";

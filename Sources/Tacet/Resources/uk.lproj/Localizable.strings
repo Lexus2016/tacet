@@ -499,3 +499,6 @@
 "Reconnect campaign visit" = "Пов’язати рекламний перехід знову";
 "Connect campaign visit" = "Пов’язати рекламний перехід";
 "Waiting for a connection. Your privacy choice is saved and will be sent again." = "Очікуємо підключення. Ваш вибір приватності збережено; запит буде повторено.";
+"The microphone was muted in macOS — Tacet turned it on" = "Мікрофон був вимкнений у macOS — Tacet увімкнув його";
+"The microphone was muted in macOS — Tacet turned it on. Dictate again." = "Мікрофон був вимкнений у macOS — Tacet увімкнув його. Продиктуйте ще раз.";
+"Microphone turned on — dictate again" = "Мікрофон увімкнено — продиктуйте ще раз";

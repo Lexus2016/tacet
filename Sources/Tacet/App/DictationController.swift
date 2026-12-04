@@ -320,6 +320,14 @@ final class DictationController: ObservableObject {
                 return
             }
 
+            // Pressing dictation means the user wants the microphone: clear a system mute left by
+            // a screen recording instead of recording silence.
+            // Натискання диктування означає, що мікрофон потрібен: знімаємо системне «без звуку»,
+            // яке лишив запис екрана, замість запису тиші.
+            if InputMute.clearOnDefaultInput() {
+                status(String(localized: "The microphone was muted in macOS — Tacet turned it on"))
+            }
+
             if stopRequested {
                 stopRequested = false
                 phase = .idle
@@ -398,6 +406,12 @@ final class DictationController: ObservableObject {
         if result.peak == 0, result.rms == 0 {
             phase = .idle
             AudioStore.delete(path: result.url.path)
+            // Muted during the recording: unmute and ask for one more try, not for permissions.
+            // Звук вимкнули під час запису: вмикаємо й просимо повторити, а не дозволів.
+            if InputMute.clearOnDefaultInput() {
+                handleUnmutedMicrophone()
+                return
+            }
             handleBlockedMicrophone()
             return
         }
@@ -1009,6 +1023,15 @@ final class DictationController: ObservableObject {
                 guard let self else { return }
                 if self.phase == .idle, self.lastFailure == nil { self.statusNote = "Ready" }
             }
+        }
+    }
+
+    private func handleUnmutedMicrophone() {
+        lastFailure = nil
+        status(String(localized: "The microphone was muted in macOS — Tacet turned it on. Dictate again."))
+        HUDController.shared.finish(error: settings.showHUD ? String(localized: "Microphone turned on — dictate again") : nil)
+        if settings.playSounds {
+            SoundService.shared.play(.error, style: settings.soundStyle)
         }
     }
 

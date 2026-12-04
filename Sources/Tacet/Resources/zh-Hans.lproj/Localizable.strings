@@ -220,3 +220,6 @@
 "Reconnect campaign visit" = "重新关联广告访问";
 "Connect campaign visit" = "关联广告访问";
 "Waiting for a connection. Your privacy choice is saved and will be sent again." = "等待联网。您的隐私选择已保存，将再次发送。";
+"The microphone was muted in macOS — Tacet turned it on" = "麦克风在 macOS 中被静音，Tacet 已将其打开";
+"The microphone was muted in macOS — Tacet turned it on. Dictate again." = "麦克风在 macOS 中被静音，Tacet 已将其打开。请再次听写。";
+"Microphone turned on — dictate again" = "麦克风已打开，请再次听写";

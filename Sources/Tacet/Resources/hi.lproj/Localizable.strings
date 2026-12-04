@@ -220,3 +220,6 @@
 "Reconnect campaign visit" = "अभियान यात्रा फिर जोड़ें";
 "Connect campaign visit" = "अभियान यात्रा जोड़ें";
 "Waiting for a connection. Your privacy choice is saved and will be sent again." = "कनेक्शन की प्रतीक्षा है। आपका गोपनीयता विकल्प सहेजा गया है और फिर भेजा जाएगा।";
+"The microphone was muted in macOS — Tacet turned it on" = "macOS में माइक्रोफ़ोन म्यूट था — Tacet ने उसे चालू कर दिया";
+"The microphone was muted in macOS — Tacet turned it on. Dictate again." = "macOS में माइक्रोफ़ोन म्यूट था — Tacet ने उसे चालू कर दिया। फिर से बोलें।";
+"Microphone turned on — dictate again" = "माइक्रोफ़ोन चालू — फिर से बोलें";
