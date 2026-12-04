@@ -12,12 +12,19 @@ actor KeyboardCompletionLexicon {
         /// The unknown word read as two words without the missing space (можливонам → можливо нам).
         /// Невідоме слово, прочитане як два слова без пропущеного пробілу.
         var split: String?
-        /// Compounding languages write joined words on purpose; there the split follows other fixes.
-        /// У мовах зі складними словами злите написання буває навмисним — розділення йде після виправлень.
-        var splitAfterFixes = false
+        /// Where the split goes among fixes: 0 first, 1 after the best correction, otherwise last.
+        /// Compounding languages write joined words on purpose, so there it follows the other fixes.
+        /// Місце розділення серед виправлень: 0 — перше, 1 — після найкращого виправлення, інакше в кінці.
+        var splitPosition = 0
+        /// A clearly joined pair of common words also competes with completions for the second slot.
+        /// Явно злиті вживані слова змагаються й з доповненнями за друге місце.
+        var splitCompetes = false
         /// Other forms of a known word that fit the preceding word, offered when revisiting it.
         /// Інші форми відомого слова, що пасують до попереднього, — під час повернення до слова.
         var forms: [String] = []
+        /// The revisited word contradicts the previous word (до магазині): its fitting forms lead the bar.
+        /// Слово, до якого повернулися, суперечить попередньому: пасовні форми стають першими.
+        var formsFirst = false
         var indexed = false
 
         func choices(for word: KeyboardWord, checkerWords: [String] = [], checkerMisspelled: Bool = false) -> [String] {
@@ -27,17 +34,20 @@ actor KeyboardCompletionLexicon {
             let revising = !word.canComplete || !word.addsSpace
             let split = split.map { [$0] } ?? []
             let ordered = revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections
-            let fixes = splitAfterFixes ? ordered + split : split + ordered
+            let fixes = Array(ordered.prefix(splitPosition)) + split + ordered.dropFirst(splitPosition)
             // Reserve one revisiting slot for an explicit phrase match, and keep the other for a fix.
             // При редагуванні лишаємо одне місце явному фразовому збігу, а друге — виправленню.
             let contextual = contextualCompletion.map { [$0] } ?? []
             let typing: [String]
-            if let competingCorrection, let first = completions.first {
+            if splitCompetes, let split = self.split, let first = completions.first {
+                typing = [first, split] + completions + fixes
+            } else if let competingCorrection, let first = completions.first {
                 typing = [first, competingCorrection] + completions + fixes
             } else {
                 typing = completions + fixes
             }
-            let alternatives = preferred + (revising ? contextual + fixes + forms + completions : typing)
+            let alternatives = preferred + (revising ? (formsFirst ? forms + contextual + fixes : contextual + fixes + forms)
+                + completions : typing)
             return [word.text] + word.options(alternatives).prefix(2)
         }
     }
@@ -226,6 +236,7 @@ actor KeyboardCompletionLexicon {
             .flatMap { self.systemReplacements[$0] ?? [] }
         let corrected: [String]
         var competingCorrection: String?
+        var bestCorrection: KeyboardLexiconIndex.Candidate?
         if known || word.endsInJoiner { corrected = [] }
         else if let index = vocabulary.index {
             let local = (localIndex?.corrections(for: prefix, limit: 8) ?? [])
@@ -246,14 +257,17 @@ actor KeyboardCompletionLexicon {
                 let a = scores[$0.word] ?? 0, b = scores[$1.word] ?? 0
                 return a == b ? $0.word < $1.word : a > b
             }
+            bestCorrection = rankedCorrections.first
             corrected = rankedCorrections.map { word.matchingCase(localDisplay[$0.word] ?? learnedDisplay[$0.word] ?? $0.word) }
             // Keep the leading completion. Offer a one-edit fix if it outranks the best continuation
             // by a full Zipf unit (10× base frequency before context/personal adjustments).
             // Зберігаємо перше доповнення та показуємо близьке виправлення за значної переваги рейтингу.
-            if completions.count >= 2, prefix.count >= 4, explicit.isEmpty, manualCompletions.isEmpty,
+            if completions.count >= 2, prefix.unicodeScalars.count >= 3, explicit.isEmpty, manualCompletions.isEmpty,
                systemCompletions.isEmpty, let fix = rankedCorrections.first, fix.distance == 1,
                !fix.word.unicodeScalars.starts(with: prefix.unicodeScalars),
-               let bestCompletion = rankedCompletions.first, rank(fix) >= rank(bestCompletion) + 1_000 {
+               let bestCompletion = rankedCompletions.first,
+               rank(fix) + vocabulary.typoModel.bonus(for: prefix, candidate: fix.word)
+                >= rank(bestCompletion) + Self.correctionMargin {
                 competingCorrection = corrected.first
             }
         } else {
@@ -264,15 +278,32 @@ actor KeyboardCompletionLexicon {
             corrected = word.options(local + word.nearby(in: vocabulary.fallback.map(Array.init)))
         }
         let allCompletions = manualCompletions + Array(systemCompletions) + completions
-        let split = known || !allCompletions.isEmpty || !explicit.isEmpty ? nil
+        let split = known || !explicit.isEmpty ? nil
             : vocabulary.index.flatMap { splitWord(word, index: $0, vocabulary: vocabulary, layout: layout) }
+        // With completions on offer only a strong pair (or a case/script boundary) is shown, beside the
+        // leading completion. Without them the split leads the fixes unless a one-letter correction of the
+        // whole word is clearly more frequent than the weaker half (hais → has, not «ha is»).
+        // Коли є доповнення, показуємо лише сильну пару поруч із першим доповненням. Без них розділення
+        // йде першим, якщо виправлення однієї літери не значно частіше за слабшу половину.
+        let splitCompetes = split.map { candidate in
+            candidate.score >= 4_000 && !allCompletions.isEmpty
+                && (bestCorrection.map { $0.distance > 1 || rank($0) <= candidate.score } ?? true)
+        } ?? false
+        let usableSplit = split.flatMap { allCompletions.isEmpty || splitCompetes ? $0 : nil }
+        var splitPosition = 0
+        if [.german, .dutch, .swedish].contains(layout) { splitPosition = Int.max }
+        else if let usableSplit, let fix = bestCorrection, fix.distance == 1, rank(fix) > usableSplit.score + 300 {
+            splitPosition = 1
+        }
         let revising = !word.canComplete || !word.addsSpace
         var forms: [String] = []
+        var formsFirst = false
         if known && revising, let index = vocabulary.index {
             if let morphology = vocabulary.morphology, let constraint,
                let grammatical = grammaticalForms(of: word, index: index, morphology: morphology,
                                                   constraint: constraint, rank: rank) {
                 forms = grammatical
+                formsFirst = !grammatical.isEmpty && morphology.verdict(constraint, for: prefix) < 0
             } else {
                 forms = otherForms(of: word, index: index, vocabulary: vocabulary, rank: rank)
             }
@@ -280,10 +311,17 @@ actor KeyboardCompletionLexicon {
         return Match(known: known, completions: word.options(allCompletions),
                      corrections: word.options(explicit + corrected), preferred: word.options(explicit),
                      contextualCompletion: completions.first { phraseWeights[KeyboardWord.completionKey($0)] != nil },
-                     competingCorrection: competingCorrection, split: split,
-                     splitAfterFixes: [.german, .dutch, .swedish].contains(layout), forms: word.options(forms),
+                     competingCorrection: competingCorrection, split: usableSplit?.text,
+                     splitPosition: splitPosition, splitCompetes: splitCompetes, forms: word.options(forms),
+                     formsFirst: formsFirst,
                      indexed: vocabulary.index != nil)
     }
+
+    /// How much a one-edit fix of an unknown word may trail the leading completion and still take the
+    /// second slot (сеа → села beside сеанс). Held-out typing (KeyboardTypingEvaluationTests): smaller
+    /// margins add no fixes but cost keystroke savings (uk 34.4% at 1000, 33.7% at 0).
+    /// Наскільки виправлення однієї літери може поступатися першому доповненню й усе ж посісти друге місце.
+    static let correctionMargin = 1_000
 
     /// One-letter words that may stand on either side of a missing space, per language.
     /// Однолітерні слова, які можуть стояти з будь-якого боку пропущеного пробілу.
@@ -299,25 +337,48 @@ actor KeyboardCompletionLexicon {
     /// Читає невідоме слово як два словникові слова без пробілу. Обидві частини мають бути вживаними;
     /// контекст і курсор саме між ними підвищують імовірність такого прочитання.
     private func splitWord(_ word: KeyboardWord, index: KeyboardLexiconIndex, vocabulary: Vocabulary,
-                           layout: KeyboardLayout) -> String? {
+                           layout: KeyboardLayout) -> (text: String, score: Int)? {
         let letters = Array(word.completionPrefix.unicodeScalars)
         guard (3...40).contains(letters.count), word.text.allSatisfy(\.isLetter) else { return nil }
         let singles = Self.singleLetterWords[layout] ?? []
-        let caret = word.text.unicodeScalars.count - word.trailing.unicodeScalars.count
-        func part(_ scalars: ArraySlice<Unicode.Scalar>) -> KeyboardLexiconIndex.Candidate? {
+        func lookup(_ scalars: ArraySlice<Unicode.Scalar>) -> KeyboardLexiconIndex.Candidate? {
             var view = String.UnicodeScalarView(); view.append(contentsOf: scalars)
             let text = String(view)
-            if scalars.count == 1 && !singles.contains(text) { return nil }
             guard let candidate = index.candidate(for: text), candidate.word == text else { return nil }
             return candidate
         }
+        // A lowercase letter followed by a capital, or a change of script, inside one word is almost
+        // always a missed space (дляNintendo, пунктамиНародичі, newsпоказало). Original spelling is kept.
+        // Мала літера перед великою або зміна письма всередині слова майже завжди означають пропущений
+        // пробіл. Написання обох частин зберігаємо.
+        let original = Array(word.text)
+        if original.count == letters.count {
+            for cut in 2..<max(2, original.count - 1) {
+                let left = original[cut - 1], right = original[cut]
+                let cased = left.isLowercase && right.isUppercase
+                let scripts = Self.isLatin(left) != Self.isLatin(right)
+                guard cased || scripts else { continue }
+                let known = [lookup(letters[..<cut]), lookup(letters[cut...])].compactMap { $0 }
+                guard known.contains(where: { $0.frequency >= 3_000 }) || scripts && !known.isEmpty else { continue }
+                return (String(original[..<cut]) + " " + String(original[cut...]), 9_000)
+            }
+        }
+        // Each half must be a common word; short halves must be very common, single letters listed.
+        // Кожна частина — вживане слово; короткі — дуже вживані, однолітерні — лише зі списку.
+        func part(_ scalars: ArraySlice<Unicode.Scalar>) -> KeyboardLexiconIndex.Candidate? {
+            var view = String.UnicodeScalarView(); view.append(contentsOf: scalars)
+            // A trailing single letter is a doubled key far more often than a missed space (безопасноо).
+            // Одна літера в кінці частіше є подвоєним натисканням, ніж пропущеним пробілом.
+            if scalars.count == 1 && (!singles.contains(String(view)) || scalars.endIndex == letters.endIndex) { return nil }
+            guard let candidate = lookup(scalars) else { return nil }
+            let floor = scalars.count == 1 ? 0 : scalars.count == 2 ? 5_000 : scalars.count == 3 ? 3_000 : 2_400
+            return candidate.frequency >= floor ? candidate : nil
+        }
+        let caret = word.text.unicodeScalars.count - word.trailing.unicodeScalars.count
         var best: (score: Int, left: String, right: String)?
         for cut in 1..<letters.count {
             guard let left = part(letters[..<cut]), let right = part(letters[cut...]) else { continue }
-            // Both words must be common: the weaker half decides (Zipf ≥ 3).
-            // Обидва слова мають бути вживаними; вирішує слабша частина (Zipf ≥ 3).
             var score = min(left.frequency, right.frequency)
-            guard score >= 3_000 else { continue }
             if let previous = word.previous, vocabulary.context[previous]?.contains(where: { $0.word == left.word }) == true {
                 score += 800
             }
@@ -325,7 +386,11 @@ actor KeyboardCompletionLexicon {
             if !word.trailing.isEmpty && cut == caret { score += 3_000 }
             if best.map({ score > $0.score }) ?? true { best = (score, left.word, right.word) }
         }
-        return best.map { word.matchingCase($0.left + " " + $0.right) }
+        return best.map { (word.matchingCase($0.left + " " + $0.right), $0.score) }
+    }
+
+    private static func isLatin(_ character: Character) -> Bool {
+        character.unicodeScalars.first.map { $0.value < 0x0250 } ?? false
     }
 
     /// Other forms of the revisited word's lemmas, those that fit the previous word first (до магазин

@@ -79,8 +79,11 @@ final class KeyboardMorphologyTests: XCTestCase {
             await engine.prepare(layout)
             let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
             let match = await engine.match(for: word, layout: layout)
-            XCTAssertTrue(match.forms.contains(expected), "\(before): \(match.forms)")
-            if let unwanted { XCTAssertFalse(match.forms.contains(unwanted), "\(before): \(match.forms)") }
+            // What the bar shows: the typed word and two alternatives.
+            // Те, що показує смуга: набране слово й дві альтернативи.
+            let visible = Array(match.choices(for: word).prefix(3))
+            XCTAssertTrue(visible.contains(expected), "\(before): \(visible)")
+            if let unwanted { XCTAssertFalse(visible.contains(unwanted), "\(before): \(visible)") }
         }
         await engine.release()
     }
@@ -93,5 +96,20 @@ final class KeyboardMorphologyTests: XCTestCase {
         let first = try XCTUnwrap(match.completions.first)
         XCTAssertNotEqual(first, "магазині", "\(match.completions)")
         await engine.release()
+    }
+
+    // scripts/keyboard-morphology.py --fixture writes the Python analyser's readings; the phone must match.
+    // Python-аналізатор записує розбори; Swift на телефоні має збігатися з ними повністю.
+    func testSwiftAnalysisMatchesTheEvaluatedPythonAnalyser() throws {
+        for layout in [KeyboardLayout.ukrainian, .russian] {
+            let model = try XCTUnwrap(KeyboardMorphology.bundled(for: layout))
+            let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "morphology-parity-\(layout.rawValue)",
+                                                              withExtension: "json"))
+            let expected = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String]])
+            XCTAssertGreaterThan(expected.count, 400)
+            for (word, labels) in expected {
+                XCTAssertEqual(tags(model, word).sorted(), labels, "\(layout.rawValue) \(word)")
+            }
+        }
     }
 }

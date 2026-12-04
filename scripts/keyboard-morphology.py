@@ -640,7 +640,116 @@ def build(code: str) -> dict:
     }
 
 
+class Analyser:
+    """Python twin of KeyboardMorphology.swift, for evaluation and the Swift parity fixture.
+    Python-двійник KeyboardMorphology.swift для оцінки й тесту відповідності."""
+
+    def __init__(self, model: dict):
+        self.tags = [label.split("|") for label in model["tags"]]
+        self.paradigms = model["paradigms"]
+        self.endings: dict[str, list[tuple[str, int]]] = collections.defaultdict(list)
+        for pid, slots in self.paradigms.items():
+            for index, (ending, label) in enumerate(slots):
+                if label >= 0:
+                    self.endings[ending].append((pid, index))
+        self.longest = max(len(ending) for ending in self.endings)
+        self.lemmas: dict[tuple[str, str], dict[int, str]] = {}
+        self.exceptions: dict[str, list[tuple[tuple[str, str], int]]] = collections.defaultdict(list)
+        for entry in model["lemmas"]:
+            key, forms = (entry[0], entry[1]), {index: form for index, form in entry[2:]}
+            self.lemmas[key] = forms
+            for index, form in forms.items():
+                if self.paradigms[key[1]][index][1] >= 0:
+                    self.exceptions[form].append((key, index))
+        self.closed = {form: [self.tags[i] for i in labels] for form, labels in model["closed"].items()}
+        self.government = {word: set(cases) for word, cases in model["government"].items()}
+        self.subjects, self.standalone = model["subjects"], set(model["standalone"])
+
+    def analyse(self, word: str) -> list[tuple[tuple[str, str] | None, list[str]]]:
+        word = fold(word)
+        if word in self.closed:
+            return [(None, label) for label in self.closed[word]]
+        if len(word) < 3:
+            return []
+        readings = []
+        for size in range(0, min(self.longest, len(word) - 2) + 1):
+            stem, ending = word[:len(word) - size], word[len(word) - size:]
+            for pid, index in self.endings.get(ending, []):
+                forms = self.lemmas.get((stem, pid))
+                if forms is not None and index not in forms:
+                    readings.append(((stem, pid), self.tags[self.paradigms[pid][index][1]]))
+        for key, index in self.exceptions.get(word, []):
+            readings.append((key, self.tags[self.paradigms[key[1]][index][1]]))
+        return readings
+
+    def forms(self, key: tuple[str, str]) -> list[str]:
+        stem, pid = key
+        return [self.lemmas[key].get(index, stem + ending)
+                for index, (ending, label) in enumerate(self.paradigms[pid]) if label >= 0]
+
+    def constraint(self, previous: str):
+        previous = fold(previous)
+        if previous in self.government:
+            return ("case", self.government[previous])
+        if previous in self.subjects:
+            return ("subject", tuple(self.subjects[previous]))
+        if previous in self.standalone:
+            return None
+        readings = self.analyse(previous)
+        if readings and all(label[0] == "A" for _, label in readings):
+            return ("modifier", [label for _, label in readings])
+        return None
+
+    @staticmethod
+    def relevant(constraint, label) -> bool:
+        if constraint[0] == "case":
+            return label[0] in ("N", "A", "P") and label[1] != ""
+        if constraint[0] == "subject":
+            return label[0] == "V" and label[5] in ("pres", "fut", "past")
+        return label[0] in ("N", "A") and label[1] != ""
+
+    @staticmethod
+    def fits(constraint, label) -> bool:
+        if constraint[0] == "case":
+            return label[1] in constraint[1]
+        if constraint[0] == "subject":
+            person, number, gender = constraint[1]
+            if label[5] == "past":
+                return label[2] == number and (number == "pl" or not gender or label[3] == gender)
+            return label[4] == person and label[2] == number
+        return any(label[1] == m[1] and label[2] == m[2] and
+                   (label[0] == "N" or m[2] == "pl" or not label[3] or not m[3] or label[3] == m[3])
+                   for m in constraint[1])
+
+    def verdict(self, constraint, word: str) -> int:
+        readings = [label for _, label in self.analyse(word)]
+        relevant = [label for label in readings if self.relevant(constraint, label)]
+        if not relevant:
+            return 0
+        if any(self.fits(constraint, label) for label in relevant):
+            return 1
+        return -1 if len(relevant) == len(readings) else 0
+
+
+def parity_fixture(code: str, model: dict, count: int = 400) -> dict:
+    """Readings for a fixed sample of lexicon words; the Swift test must reproduce them exactly.
+    Розбори фіксованої вибірки слів; тест Swift має відтворити їх точно."""
+    import random
+    analyser = Analyser(model)
+    words = sorted(read_lexicon(code))
+    sample = random.Random(20261204).sample(words, count) + sorted(model["closed"])[:60]
+    return {word: sorted({"|".join(label) for _, label in analyser.analyse(word)}) for word in sample}
+
+
 def main():
+    if sys.argv[1:2] == ["--fixture"]:
+        for code in sys.argv[2:] or ["uk", "ru"]:
+            model = json.loads((LEXICONS / f"morphology-{code}.json").read_text())
+            path = ROOT / f"ios/Tests/Fixtures/morphology-parity-{code}.json"
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(json.dumps(parity_fixture(code, model), ensure_ascii=False, sort_keys=True, indent=0) + "\n")
+            print(code, "fixture", path.relative_to(ROOT))
+        return
     for code in sys.argv[1:] or ["uk", "ru"]:
         model = build(code)
         data = (json.dumps(model, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()

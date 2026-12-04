@@ -411,11 +411,11 @@ final class KeyboardLexiconTests: XCTestCase {
         let english = try XCTUnwrap(KeyboardWord(before: "I thinkthat", after: "", selection: nil))
         let joined = await engine.match(for: english, layout: .english)
         XCTAssertEqual(joined.split, "think that")
-        XCTAssertFalse(joined.splitAfterFixes)
+        XCTAssertEqual(joined.splitPosition, 0)
         await engine.prepare(.german)
         let compound = try XCTUnwrap(KeyboardWord(before: "Das Hausdach", after: "", selection: nil))
         let german = await engine.match(for: compound, layout: .german)
-        XCTAssertTrue(german.split == nil || german.splitAfterFixes)
+        XCTAssertTrue(german.split == nil || german.splitPosition == Int.max)
         await engine.release()
     }
 
@@ -450,6 +450,38 @@ final class KeyboardLexiconTests: XCTestCase {
         let typing = try XCTUnwrap(KeyboardWord(before: "ти знаю", after: "", selection: nil))
         let typed = await engine.match(for: typing, layout: .ukrainian)
         XCTAssertTrue(typed.forms.isEmpty)
+        await engine.release()
+    }
+
+    func testSplitHandlesCaseBoundariesTrailingLettersAndCompetingCompletions() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        // A capital or a change of script inside a word marks the missed space; spelling is kept.
+        // Велика літера чи зміна письма всередині слова позначають пропущений пробіл.
+        for (text, expected) in [("Він грає для Nintendo", "для Nintendo"), ("між пунктамиНародичі", "пунктами Народичі")] {
+            let typed = text.replacingOccurrences(of: expected, with: expected.replacingOccurrences(of: " ", with: ""))
+            let word = try XCTUnwrap(KeyboardWord(before: typed, after: "", selection: nil))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            XCTAssertEqual(match.split, expected, typed)
+            XCTAssertEqual(match.choices(for: word).dropFirst().first, expected, typed)
+        }
+        // Weaker common halves still split (між + населеними).
+        let common = try XCTUnwrap(KeyboardWord(before: "дорога міжнаселеними", after: "", selection: nil))
+        let joined = await engine.match(for: common, layout: .ukrainian)
+        XCTAssertEqual(joined.split, "між населеними")
+        await engine.prepare(.russian)
+        // A trailing single letter is a doubled key, not a word.
+        // Одна літера в кінці — подвоєне натискання, а не слово.
+        let doubled = try XCTUnwrap(KeyboardWord(before: "для удобного и безопасноо", after: "", selection: nil))
+        let fixed = await engine.match(for: doubled, layout: .russian)
+        XCTAssertNil(fixed.split)
+        XCTAssertTrue(fixed.choices(for: doubled).contains("безопасно"), "\(fixed.choices(for: doubled))")
+        await engine.prepare(.english)
+        // A clear pair competes with the leading completion for the second slot.
+        // Явна пара змагається з першим доповненням за друге місце.
+        let overin = try XCTUnwrap(KeyboardWord(before: "they are sitting overin", after: "", selection: nil))
+        let shown = await engine.match(for: overin, layout: .english)
+        XCTAssertTrue(shown.choices(for: overin).prefix(3).contains("over in"), "\(shown.choices(for: overin))")
         await engine.release()
     }
 }
