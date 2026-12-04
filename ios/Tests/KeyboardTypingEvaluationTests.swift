@@ -95,6 +95,13 @@ final class KeyboardTypingEvaluationTests: XCTestCase {
                     }
                     typedKeys += cost; fullKeys += letters.count + 1
                     note("completion_by_half", cost <= (letters.count + 1) / 2 + 1, "\(target) cost \(cost)")
+                    // 2b. The word on the bar after 1, 2 and 3 typed letters (words longer than that).
+                    // Слово на панелі після 1, 2 і 3 набраних літер (для довших слів).
+                    for count in 1...3 where letters.count > count {
+                        let shown = await visible(before + String(letters.prefix(count)), "")
+                        note("after_\(count)_letters", shown.contains(target), first: shown.first == target,
+                             "\(String(letters.prefix(count)))→\(target) got \(shown)")
+                    }
                     // 3. One realistic typo in a known word of 4+ letters (never in the first letter).
                     if letters.count >= 4 {
                         var typo = letters.map { Character($0.lowercased()) }
