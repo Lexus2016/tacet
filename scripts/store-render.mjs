@@ -20,7 +20,7 @@ try{
    const raw=path.join(root,'raw',locale,`${String(index+1).padStart(2,'0')}-${names[index]}.png`);await fs.access(raw);
    await page.setViewportSize({width:1320,height:2868});await page.goto(pathToFileURL(path.join(root,'screenshot.html')).href);
    const metrics=await page.evaluate(async options=>window.configureShot(options),{copy,index,source:pathToFileURL(raw).href,locale});
-   const invalid=metrics.filter(m=>m.scroll>m.width+1||m.box.right>1232||m.box.bottom>2800||m.box.left<60);
+   const invalid=metrics.filter(m=>m.scroll>m.width+1||m.box.right>1232||m.box.bottom>2800||m.box.left<60||(m.tag==='caption'&&m.box.bottom>=860)||(m.tag==='foot'&&m.box.top<=2430));
    if(invalid.length)throw Error('Text overflow '+locale+'/'+names[index]+': '+JSON.stringify(invalid));
    for(const [width,height] of [[1320,2868],[1206,2622]]){
     const dir=path.join(root,'screenshots',copy.storeLocale,`${width}x${height}`);await fs.mkdir(dir,{recursive:true});

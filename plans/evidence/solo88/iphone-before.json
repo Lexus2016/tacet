@@ -1,0 +1,99 @@
+{
+  "device": "iPhone 15 Pro",
+  "build": 87,
+  "totalBytes": 483257242,
+  "files": {
+    "parakeet-tdt-0.6b-v3/Decoder.mlmodelc/analytics/coremldata.bin": {
+      "bytes": 243,
+      "modifiedAt": "2026-11-30T16:24:12.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Decoder.mlmodelc/coremldata.bin": {
+      "bytes": 554,
+      "modifiedAt": "2026-11-30T17:27:20.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Decoder.mlmodelc/metadata.json": {
+      "bytes": 3427,
+      "modifiedAt": "2026-11-30T17:27:20.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Decoder.mlmodelc/model.mil": {
+      "bytes": 13110,
+      "modifiedAt": "2026-11-30T17:27:21.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Decoder.mlmodelc/weights/weight.bin": {
+      "bytes": 23604992,
+      "modifiedAt": "2026-11-30T17:27:20.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Encoder.mlmodelc/analytics/coremldata.bin": {
+      "bytes": 243,
+      "modifiedAt": "2026-11-30T17:27:21.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Encoder.mlmodelc/coremldata.bin": {
+      "bytes": 485,
+      "modifiedAt": "2026-11-30T17:28:09.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Encoder.mlmodelc/metadata.json": {
+      "bytes": 2921,
+      "modifiedAt": "2026-11-30T17:28:09.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Encoder.mlmodelc/model.mil": {
+      "bytes": 959769,
+      "modifiedAt": "2026-11-30T17:28:10.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Encoder.mlmodelc/weights/weight.bin": {
+      "bytes": 445187200,
+      "modifiedAt": "2026-11-30T17:28:09.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/JointDecisionv3.mlmodelc/analytics/coremldata.bin": {
+      "bytes": 243,
+      "modifiedAt": "2026-11-30T17:28:10.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/JointDecisionv3.mlmodelc/coremldata.bin": {
+      "bytes": 521,
+      "modifiedAt": "2026-11-30T17:28:13.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/JointDecisionv3.mlmodelc/metadata.json": {
+      "bytes": 3453,
+      "modifiedAt": "2026-11-30T17:28:13.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/JointDecisionv3.mlmodelc/model.mil": {
+      "bytes": 11775,
+      "modifiedAt": "2026-11-30T17:28:13.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/JointDecisionv3.mlmodelc/weights/weight.bin": {
+      "bytes": 12642764,
+      "modifiedAt": "2026-11-30T17:28:12.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Preprocessor.mlmodelc/analytics/coremldata.bin": {
+      "bytes": 243,
+      "modifiedAt": "2026-11-30T17:28:14.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Preprocessor.mlmodelc/coremldata.bin": {
+      "bytes": 486,
+      "modifiedAt": "2026-11-30T17:28:15.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Preprocessor.mlmodelc/metadata.json": {
+      "bytes": 2841,
+      "modifiedAt": "2026-11-30T17:28:15.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Preprocessor.mlmodelc/model.mil": {
+      "bytes": 28181,
+      "modifiedAt": "2026-11-30T17:28:15.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/Preprocessor.mlmodelc/weights/weight.bin": {
+      "bytes": 491072,
+      "modifiedAt": "2026-11-30T17:28:14.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/config.json": {
+      "bytes": 475,
+      "modifiedAt": "2026-11-30T17:28:15.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/parakeet_v3_vocab.json": {
+      "bytes": 151122,
+      "modifiedAt": "2026-11-30T17:28:16.000Z"
+    },
+    "parakeet-tdt-0.6b-v3/parakeet_vocab.json": {
+      "bytes": 151122,
+      "modifiedAt": "2026-11-30T17:28:17.000Z"
+    }
+  }
+}

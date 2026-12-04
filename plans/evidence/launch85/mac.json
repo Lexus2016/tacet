@@ -1,0 +1,19 @@
+{
+  "version": "2.0.1",
+  "build": 20001,
+  "macSourceRevision": "f93c1198",
+  "signedAndNotarized": [
+    "arm64",
+    "x86_64"
+  ],
+  "published": true,
+  "sha256": {
+    "Tacet-2.0.1-arm64.dmg": "49c96ab406a62ec7a7a0a2d477e994facb13bb940903c38a47c007d86f51dfbb",
+    "Tacet-2.0.1-arm64.zip": "74ff9bb714d75c7a4768295d9ff5bd53307fa7a6ec6c862c95db6ae4118422e8",
+    "appcast-arm64.xml": "4e2b591072fb423b55a4edb07b81d81c3e6926e92ea998b704e69882fd8f7424",
+    "Tacet-2.0.1-x86_64.dmg": "dc97b1a40505b8e48884ff30f335b64146e98caccf2d1fb783bcbb91cfe2a95a",
+    "Tacet-2.0.1-x86_64.zip": "ce92342e9c10ef6f71d9054998d53f143c0647d709a5f1942958ae62a36388bf",
+    "appcast-x86_64.xml": "790a178141c41adef80cc15fa022a9894c5406af8b84d4a9c387e369a534f321"
+  },
+  "publishedAt": "2026-11-30T17:30:44Z"
+}

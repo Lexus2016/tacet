@@ -17,7 +17,7 @@ try {
   }
   return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,images:document.images.length,videos,sections:document.querySelectorAll('section').length};
  });
- if(report.scrollWidth>390||report.images!==72||report.sections!==12||report.videos.length!==14)throw Error(JSON.stringify(report));
+ if(report.scrollWidth>390||report.images!==72||report.sections!==12||report.videos.length!==24)throw Error(JSON.stringify(report));
  await page.screenshot({path:'marketing/app-store84/promo-v2/evidence/gallery-mobile.png',fullPage:false});
  await fs.writeFile('marketing/app-store84/promo-v2/evidence/gallery.json',JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({width:report.width,scrollWidth:report.scrollWidth,images:report.images,videos:report.videos.length,sections:report.sections}));

@@ -38,3 +38,8 @@ This is diagnostic coverage, not representative user accuracy or an Apple compar
 Системні додаткові слова, власні скорочення, навчання та заміна тексту окремо перевіряються `KeyboardLexiconTests` і справжнім розширенням у симуляторі. Швидкість — окремим `python3 scripts/keyboard-benchmark.py`; оцінювач якості не вимірює затримку дотику на iPhone.
 
 Supplementary words, shortcuts, learning and text replacement have separate iOS tests and actual simulator extension checks. Use `python3 scripts/keyboard-benchmark.py` for timing; this quality runner does not measure physical iPhone touch latency.
+
+
+`everyday-phrases.json` covers 54 everyday scenarios in thirteen alphabetic languages plus five Chinese Pinyin conversions. Run the same fixtures with `--timings` to measure 20 warm passes per language, including caret parsing or Pinyin composition and the returned choices. Simulator touch and display latency are measured separately.
+
+`everyday-phrases.json` містить 54 повсякденні сценарії тринадцяти алфавітних мов і п’ять прикладів китайського піньїня. Параметр `--timings` виконує 20 повторів для кожної мови після прогріву. Вимір охоплює розбір слова біля курсора або введення піньїня та отримання підказок. Час від дотику до відображення в симуляторі перевіряють окремо.

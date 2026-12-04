@@ -1,0 +1,77 @@
+{
+  "simulator": "04D84ABC-DC06-4E77-BC11-2A532A6CDC14",
+  "build": 89,
+  "cases": {
+    "ru": {
+      "before": {
+        "field": "В связи с ",
+        "microphone": true,
+        "suggestions": {
+          "tacet-suggestion-0": "этим",
+          "tacet-suggestion-1": "уважением",
+          "tacet-suggestion-2": "тем"
+        }
+      },
+      "typed": {
+        "field": "В связи с э",
+        "microphone": true,
+        "suggestions": {
+          "tacet-suggestion-0": "«э»",
+          "tacet-suggestion-1": "этим",
+          "tacet-suggestion-2": "это"
+        }
+      },
+      "after": {
+        "field": "В связи с этим ",
+        "microphone": true,
+        "suggestions": {
+          "tacet-suggestion-0": "в",
+          "tacet-suggestion-1": "летом",
+          "tacet-suggestion-2": "не"
+        }
+      }
+    },
+    "uk": {
+      "before": {
+        "field": "У зв’язку з ",
+        "microphone": true,
+        "suggestions": {
+          "tacet-suggestion-0": "цим",
+          "tacet-suggestion-1": "повагою",
+          "tacet-suggestion-2": "тим"
+        }
+      },
+      "typed": {
+        "field": "У зв’язку з ц",
+        "microphone": true,
+        "suggestions": {
+          "tacet-suggestion-0": "«ц»",
+          "tacet-suggestion-1": "цим",
+          "tacet-suggestion-2": "це"
+        }
+      },
+      "after": {
+        "field": "У зв’язку з цим ",
+        "microphone": true,
+        "suggestions": {
+          "tacet-suggestion-0": "не",
+          "tacet-suggestion-1": "фактом",
+          "tacet-suggestion-2": "робити"
+        }
+      }
+    },
+    "zh": {
+      "typed": {
+        "composition": "nihao",
+        "microphone": true,
+        "suggestions": {
+          "tacet-pinyin-0": "“nihao”",
+          "tacet-pinyin-1": "你好"
+        }
+      },
+      "after": {
+        "field": "你好"
+      }
+    }
+  }
+}

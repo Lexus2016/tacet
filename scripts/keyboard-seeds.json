@@ -9,5 +9,7 @@
   "pl": {"words": ["klawiatura", "ustawienia", "dyktowanie"], "replacements": {"cześść": "cześć"}, "contexts": {"dzień": ["dobry"], "dobry": ["wieczór"], "bardzo": ["dziękuję"], "do": ["zobaczenia", "widzenia"], "miłego": ["dnia"], "jak": ["się"], "się": ["masz"]}},
   "pt": {"words": ["teclado", "configurações", "ditado"], "replacements": {"ollá": "olá"}, "contexts": {"bom": ["dia"], "boa": ["tarde", "noite"], "muito": ["obrigado", "obrigada"], "por": ["favor"], "até": ["logo", "amanhã"], "como": ["está"]}},
   "cs": {"words": ["klávesnice", "nastavení", "diktování"], "replacements": {"ahooj": "ahoj"}, "contexts": {"dobrý": ["den", "večer"], "dobré": ["ráno"], "moc": ["děkuji"], "na": ["shledanou"], "hezký": ["den"], "jak": ["se"], "se": ["máte"]}},
-  "hi": {"words": ["नमस्ते", "धन्यवाद", "कीबोर्ड"], "replacements": {}, "contexts": {"बहुत": ["धन्यवाद"], "आप": ["कैसे", "क्या"], "कैसे": ["हैं"], "शुभ": ["प्रभात", "रात्रि"], "फिर": ["मिलेंगे"]}}
+  "hi": {"words": ["नमस्ते", "धन्यवाद", "कीबोर्ड"], "replacements": {}, "contexts": {"बहुत": ["धन्यवाद"], "आप": ["कैसे", "क्या"], "कैसे": ["हैं"], "शुभ": ["प्रभात", "रात्रि"], "फिर": ["मिलेंगे"]}},
+  "nl": {"words": ["toetsenbord", "dicteren", "bedankt", "goedemorgen", "afspraak"], "replacements": {"bednakt": "bedankt", "halllo": "hallo"}, "contexts": {"tot": ["morgen", "ziens", "straks"], "heel": ["erg", "goed"], "goede": ["morgen", "avond"], "hartelijk": ["bedankt"], "met": ["vriendelijke"], "vriendelijke": ["groet", "groeten"]}},
+  "sv": {"words": ["tangentbord", "diktering", "tack", "morgon", "möte"], "replacements": {"hejj": "hej", "tacck": "tack"}, "contexts": {"god": ["morgon", "kväll", "natt"], "tack": ["så", "för"], "vi": ["ses"], "vänliga": ["hälsningar"], "ha": ["det"]}}
 }

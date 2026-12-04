@@ -50,6 +50,13 @@
       "url": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_100K.tar.gz",
       "year": "2020"
     },
+    "nl": {
+      "data_id": "nld_news_2020_100K",
+      "language": "Dutch",
+      "size": "100K",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/nld_news_2020_100K.tar.gz",
+      "year": "2020"
+    },
     "pl": {
       "data_id": "pol_newscrawl_2021_100K",
       "language": "Polish",
@@ -70,6 +77,13 @@
       "size": "100K",
       "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_100K.tar.gz",
       "year": "2021"
+    },
+    "sv": {
+      "data_id": "swe_news_2020_100K",
+      "language": "Swedish",
+      "size": "100K",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/swe_news_2020_100K.tar.gz",
+      "year": "2020"
     },
     "uk": {
       "data_id": "ukr_news_2020_100K",

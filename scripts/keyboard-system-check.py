@@ -17,7 +17,7 @@ manifest = json.loads((root / 'ios/Keyboard/Lexicons/manifest.json').read_text()
 languages = set(manifest['languages']) | {'zh'}
 info = plistlib.loads((app / 'Info.plist').read_bytes())
 extensions = sorted((app / 'PlugIns').glob('*.appex'))
-assert len(extensions) == len(languages) == 12
+assert len(extensions) == len(languages) == 14
 seen = set()
 records = []
 for extension in extensions:
@@ -53,7 +53,7 @@ for extension in extensions:
     records.append({'id': expected_id, 'language': attributes['PrimaryLanguage'],
                     'name': item['CFBundleDisplayName'], 'ascii': attributes['IsASCIICapable']})
 counts = Counter(pack.name for pack in app.rglob('*.twlx'))
-assert len(counts) == 11 and set(counts.values()) == {1}
+assert len(counts) == len(manifest['languages']) and set(counts.values()) == {1}
 assert len(list(app.rglob('pinyin-zh.txt'))) == 1
 assert (app / 'LICENSES').is_dir() and (app / 'manifest.json').is_file()
 subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)

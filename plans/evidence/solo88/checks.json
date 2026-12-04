@@ -1,0 +1,50 @@
+{
+  "macRelease": "v2.0.1",
+  "macSource": "f93c1198f22359dc540077fe6d1cd620c5f97324",
+  "websiteRevision": "1e081466",
+  "publicAssetHashesVerified": 6,
+  "localizedMacPagesVerified": 12,
+  "simulatorUpgrade": {
+    "oldBuild": 67,
+    "newBuild": 88,
+    "files": 23,
+    "bytes": 483257242,
+    "compared": [
+      "sha256",
+      "mtime_ns",
+      "size"
+    ],
+    "unchanged": true
+  },
+  "deviceBefore": {
+    "build": 87,
+    "files": 23,
+    "bytes": 483257242
+  },
+  "mobileTests": {
+    "passed": 78,
+    "skipped": 3,
+    "failed": 0,
+    "additionalRepairTestPassed": true
+  },
+  "productionStoreUpdateVerified": false,
+  "sameSignedIdentityAndAppGroups87to88": true,
+  "testFlight": {
+    "build": 88,
+    "group": "Tacet Internal",
+    "status": "Testing"
+  },
+  "physicalTestFlightUpgrade": {
+    "from": 87,
+    "to": 88,
+    "appRunning": true,
+    "compared": [
+      "relativePath",
+      "bytes",
+      "modifiedAt"
+    ],
+    "files": 23,
+    "totalBytes": 483257242,
+    "unchanged": true
+  }
+}

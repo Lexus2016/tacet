@@ -1,0 +1,537 @@
+{
+  "description": "Everyday phrase probes written before tuning. Suggestions vary by context. / Приклади повсякденних фраз, підготовлені до налаштування.",
+  "cases": [
+    {
+      "id": "en-everyday-1",
+      "language": "en",
+      "kind": "phrase-in-context",
+      "before": "as soon a",
+      "accepted": [
+        "as"
+      ]
+    },
+    {
+      "id": "en-everyday-2",
+      "language": "en",
+      "kind": "phrase-in-context",
+      "before": "one of th",
+      "accepted": [
+        "the"
+      ]
+    },
+    {
+      "id": "en-everyday-3",
+      "language": "en",
+      "kind": "phrase-in-context",
+      "before": "at the sam",
+      "accepted": [
+        "same"
+      ]
+    },
+    {
+      "id": "en-everyday-4",
+      "language": "en",
+      "kind": "phrase-in-context",
+      "before": "thank you f",
+      "accepted": [
+        "for"
+      ]
+    },
+    {
+      "id": "uk-everyday-1",
+      "language": "uk",
+      "kind": "phrase-in-context",
+      "before": "одним із най",
+      "accepted": [
+        "найбільших"
+      ]
+    },
+    {
+      "id": "uk-everyday-2",
+      "language": "uk",
+      "kind": "phrase-in-context",
+      "before": "у зв’язку з ц",
+      "accepted": [
+        "цим"
+      ]
+    },
+    {
+      "id": "uk-everyday-3",
+      "language": "uk",
+      "kind": "phrase-in-context",
+      "before": "у свою ч",
+      "accepted": [
+        "чергу"
+      ]
+    },
+    {
+      "id": "uk-everyday-4",
+      "language": "uk",
+      "kind": "phrase-in-context",
+      "before": "звернути у",
+      "accepted": [
+        "увагу"
+      ]
+    },
+    {
+      "id": "uk-everyday-5",
+      "language": "uk",
+      "kind": "phrase-in-context",
+      "before": "після довгої ",
+      "accepted": [
+        "прогулянки"
+      ]
+    },
+    {
+      "id": "uk-everyday-6",
+      "language": "uk",
+      "kind": "phrase-in-context",
+      "before": "на сьогоднішній д",
+      "accepted": [
+        "день"
+      ]
+    },
+    {
+      "id": "uk-everyday-7",
+      "language": "uk",
+      "kind": "phrase-in-context",
+      "before": "у будь-якому р",
+      "accepted": [
+        "разі"
+      ]
+    },
+    {
+      "id": "ru-everyday-1",
+      "language": "ru",
+      "kind": "phrase-in-context",
+      "before": "в свою оч",
+      "accepted": [
+        "очередь"
+      ]
+    },
+    {
+      "id": "ru-everyday-2",
+      "language": "ru",
+      "kind": "phrase-in-context",
+      "before": "в связи с э",
+      "accepted": [
+        "этим"
+      ]
+    },
+    {
+      "id": "ru-everyday-3",
+      "language": "ru",
+      "kind": "phrase-in-context",
+      "before": "обратить вн",
+      "accepted": [
+        "внимание"
+      ]
+    },
+    {
+      "id": "ru-everyday-4",
+      "language": "ru",
+      "kind": "phrase-in-context",
+      "before": "в том чи",
+      "accepted": [
+        "числе"
+      ]
+    },
+    {
+      "id": "ru-everyday-5",
+      "language": "ru",
+      "kind": "phrase-in-context",
+      "before": "после долгой ",
+      "accepted": [
+        "прогулки"
+      ]
+    },
+    {
+      "id": "ru-everyday-6",
+      "language": "ru",
+      "kind": "phrase-in-context",
+      "before": "на сегодняшний д",
+      "accepted": [
+        "день"
+      ]
+    },
+    {
+      "id": "ru-everyday-7",
+      "language": "ru",
+      "kind": "phrase-in-context",
+      "before": "по крайней м",
+      "accepted": [
+        "мере"
+      ]
+    },
+    {
+      "id": "de-everyday-1",
+      "language": "de",
+      "kind": "phrase-in-context",
+      "before": "zum Beispiel ",
+      "accepted": [
+        "die"
+      ]
+    },
+    {
+      "id": "de-everyday-2",
+      "language": "de",
+      "kind": "phrase-in-context",
+      "before": "in der Reg",
+      "accepted": [
+        "Regel"
+      ]
+    },
+    {
+      "id": "de-everyday-3",
+      "language": "de",
+      "kind": "phrase-in-context",
+      "before": "auf jeden F",
+      "accepted": [
+        "Fall"
+      ]
+    },
+    {
+      "id": "es-everyday-1",
+      "language": "es",
+      "kind": "phrase-in-context",
+      "before": "a través d",
+      "accepted": [
+        "de"
+      ]
+    },
+    {
+      "id": "es-everyday-2",
+      "language": "es",
+      "kind": "phrase-in-context",
+      "before": "por lo tan",
+      "accepted": [
+        "tanto"
+      ]
+    },
+    {
+      "id": "es-everyday-3",
+      "language": "es",
+      "kind": "phrase-in-context",
+      "before": "sin emb",
+      "accepted": [
+        "embargo"
+      ]
+    },
+    {
+      "id": "fr-everyday-1",
+      "language": "fr",
+      "kind": "phrase-in-context",
+      "before": "de plus en p",
+      "accepted": [
+        "plus"
+      ]
+    },
+    {
+      "id": "fr-everyday-2",
+      "language": "fr",
+      "kind": "phrase-in-context",
+      "before": "dans le cad",
+      "accepted": [
+        "cadre"
+      ]
+    },
+    {
+      "id": "fr-everyday-3",
+      "language": "fr",
+      "kind": "phrase-in-context",
+      "before": "à partir d",
+      "accepted": [
+        "de"
+      ]
+    },
+    {
+      "id": "it-everyday-1",
+      "language": "it",
+      "kind": "phrase-in-context",
+      "before": "in ogni c",
+      "accepted": [
+        "caso"
+      ]
+    },
+    {
+      "id": "it-everyday-2",
+      "language": "it",
+      "kind": "phrase-in-context",
+      "before": "per la pri",
+      "accepted": [
+        "prima"
+      ]
+    },
+    {
+      "id": "it-everyday-3",
+      "language": "it",
+      "kind": "phrase-in-context",
+      "before": "nel corso d",
+      "accepted": [
+        "di"
+      ]
+    },
+    {
+      "id": "pl-everyday-1",
+      "language": "pl",
+      "kind": "phrase-in-context",
+      "before": "w związku z t",
+      "accepted": [
+        "tym"
+      ]
+    },
+    {
+      "id": "pl-everyday-2",
+      "language": "pl",
+      "kind": "phrase-in-context",
+      "before": "w tym r",
+      "accepted": [
+        "roku"
+      ]
+    },
+    {
+      "id": "pl-everyday-3",
+      "language": "pl",
+      "kind": "phrase-in-context",
+      "before": "po raz pier",
+      "accepted": [
+        "pierwszy"
+      ]
+    },
+    {
+      "id": "pt-everyday-1",
+      "language": "pt",
+      "kind": "phrase-in-context",
+      "before": "a partir d",
+      "accepted": [
+        "de"
+      ]
+    },
+    {
+      "id": "pt-everyday-2",
+      "language": "pt",
+      "kind": "phrase-in-context",
+      "before": "cada vez m",
+      "accepted": [
+        "mais"
+      ]
+    },
+    {
+      "id": "pt-everyday-3",
+      "language": "pt",
+      "kind": "phrase-in-context",
+      "before": "por exemplo ",
+      "accepted": [
+        "a"
+      ]
+    },
+    {
+      "id": "cs-everyday-1",
+      "language": "cs",
+      "kind": "phrase-in-context",
+      "before": "v tomto ro",
+      "accepted": [
+        "roce"
+      ]
+    },
+    {
+      "id": "cs-everyday-2",
+      "language": "cs",
+      "kind": "phrase-in-context",
+      "before": "v žádném pří",
+      "accepted": [
+        "případě"
+      ]
+    },
+    {
+      "id": "cs-everyday-3",
+      "language": "cs",
+      "kind": "phrase-in-context",
+      "before": "v současné d",
+      "accepted": [
+        "době"
+      ]
+    },
+    {
+      "id": "hi-everyday-1",
+      "language": "hi",
+      "kind": "phrase-in-context",
+      "before": "के बारे म",
+      "accepted": [
+        "में"
+      ]
+    },
+    {
+      "id": "hi-everyday-2",
+      "language": "hi",
+      "kind": "phrase-in-context",
+      "before": "के लिए ए",
+      "accepted": [
+        "एक"
+      ]
+    },
+    {
+      "id": "hi-everyday-3",
+      "language": "hi",
+      "kind": "phrase-in-context",
+      "before": "के बाद भ",
+      "accepted": [
+        "भी"
+      ]
+    },
+    {
+      "id": "zh-common-1",
+      "language": "zh",
+      "kind": "pinyin",
+      "before": "nihao",
+      "accepted": [
+        "你好"
+      ]
+    },
+    {
+      "id": "zh-common-2",
+      "language": "zh",
+      "kind": "pinyin",
+      "before": "xiexie",
+      "accepted": [
+        "谢谢"
+      ]
+    },
+    {
+      "id": "zh-common-3",
+      "language": "zh",
+      "kind": "pinyin",
+      "before": "zaijian",
+      "accepted": [
+        "再见"
+      ]
+    },
+    {
+      "id": "zh-common-4",
+      "language": "zh",
+      "kind": "pinyin",
+      "before": "zhongguo",
+      "accepted": [
+        "中国"
+      ]
+    },
+    {
+      "id": "zh-common-5",
+      "language": "zh",
+      "kind": "pinyin",
+      "before": "mingtian",
+      "accepted": [
+        "明天"
+      ]
+    },
+    {
+      "id": "nl-everyday-1",
+      "language": "nl",
+      "kind": "typo",
+      "before": "Bednakt",
+      "accepted": [
+        "Bedankt"
+      ]
+    },
+    {
+      "id": "nl-everyday-2",
+      "language": "nl",
+      "kind": "phrase-in-context",
+      "before": "hartelijk b",
+      "accepted": [
+        "bedankt"
+      ]
+    },
+    {
+      "id": "nl-everyday-3",
+      "language": "nl",
+      "kind": "phrase-in-context",
+      "before": "vriendelijke g",
+      "accepted": [
+        "groet",
+        "groeten"
+      ]
+    },
+    {
+      "id": "nl-everyday-4",
+      "language": "nl",
+      "kind": "completion",
+      "before": "afspraa",
+      "accepted": [
+        "afspraak"
+      ]
+    },
+    {
+      "id": "nl-everyday-5",
+      "language": "nl",
+      "kind": "protected",
+      "before": "vergadering",
+      "accepted": [
+        "vergadering"
+      ]
+    },
+    {
+      "id": "nl-everyday-6",
+      "language": "nl",
+      "kind": "next-word",
+      "before": "hartelijk ",
+      "accepted": [
+        "bedankt"
+      ]
+    },
+    {
+      "id": "sv-everyday-1",
+      "language": "sv",
+      "kind": "typo",
+      "before": "Hejj",
+      "accepted": [
+        "Hej"
+      ]
+    },
+    {
+      "id": "sv-everyday-2",
+      "language": "sv",
+      "kind": "phrase-in-context",
+      "before": "god m",
+      "accepted": [
+        "morgon"
+      ]
+    },
+    {
+      "id": "sv-everyday-3",
+      "language": "sv",
+      "kind": "phrase-in-context",
+      "before": "vänliga h",
+      "accepted": [
+        "hälsningar"
+      ]
+    },
+    {
+      "id": "sv-everyday-4",
+      "language": "sv",
+      "kind": "completion",
+      "before": "tangentbor",
+      "accepted": [
+        "tangentbord"
+      ]
+    },
+    {
+      "id": "sv-everyday-5",
+      "language": "sv",
+      "kind": "protected",
+      "before": "möte",
+      "accepted": [
+        "möte"
+      ]
+    },
+    {
+      "id": "sv-everyday-6",
+      "language": "sv",
+      "kind": "next-word",
+      "before": "god ",
+      "accepted": [
+        "morgon"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@ CACHE = ROOT / ".build/keyboard-sources"
 LOCK = ROOT / "scripts/keyboard-sources.lock.json"
 NONE = 0xFFFFFFFF
 MAGIC = b"TWLEX001"
-LANGUAGES = ("en", "uk", "de", "es", "fr", "it", "pl", "pt", "ru", "cs", "hi")
+LANGUAGES = ("en", "uk", "de", "es", "fr", "it", "pl", "pt", "ru", "cs", "hi", "nl", "sv")
 REVISIONS = {
     "wooorm/dictionaries": "8cfea406b505e4d7df52d5a19bce525df98c54ab",
     "LibreOffice/dictionaries": "79195b017e6d70151337856c59e7d13d311d6630",
@@ -279,6 +279,7 @@ def validate_pack(data: bytes) -> dict:
 
 def build_context(code: str, vocabulary: dict[str, int], seed: dict, corpus_dir: Path | None) -> tuple[dict, dict]:
     counts = collections.Counter()
+    triples = collections.Counter()
     provenance = {"kind": "authored seeds", "source": "scripts/keyboard-seeds.json"}
     corpus = corpus_dir / f"{code}.tar.gz" if corpus_dir else None
     if corpus and corpus.exists():
@@ -297,7 +298,14 @@ def build_context(code: str, vocabulary: dict[str, int], seed: dict, corpus_dir:
             for line in stream:
                 sentence_count += 1
                 text = line.decode("utf-8").split("\t", 1)[-1]
-                words = [normalized(x) for x in regex.findall(r"\p{L}[\p{L}\p{M}'’ʼ-]*", text)]
+                tokens = list(regex.finditer(r"\p{L}[\p{L}\p{M}'’ʼ-]*", text))
+                words = [normalized(token.group()) for token in tokens]
+                for i in range(2, len(words)):
+                    a, b, c = words[i - 2:i + 1]
+                    if a in vocabulary and b in vocabulary and c in vocabulary and \
+                            text[tokens[i-2].end():tokens[i-1].start()].isspace() and \
+                            text[tokens[i-1].end():tokens[i].start()].isspace():
+                        triples[a, b, c] += 1
                 for first, second in zip(words, words[1:]):
                     if first in vocabulary and second in vocabulary:
                         counts[(first, second)] += 1
@@ -318,6 +326,17 @@ def build_context(code: str, vocabulary: dict[str, int], seed: dict, corpus_dir:
             choices.append({"word": word, "count": count})
             pairs += 1
             if pairs >= 20_000:
+                break
+    # Keep recurring three-word phrases within a fixed mobile resource budget.
+    # Зберігаємо повторювані трислівні фрази в межах сталого обсягу мобільного словника.
+    phrase_count = 0
+    frequent = ((sequence, count) for sequence, count in triples.items() if count >= 4)
+    for (a, b, word), count in sorted(frequent, key=lambda pair: (-pair[1], pair[0])):
+        variants = result.setdefault(f"{a} {b}", [])
+        if len(variants) < 3:
+            variants.append({"word": word, "count": count})
+            phrase_count += 1
+            if phrase_count == 4_000:
                 break
     return result, provenance
 
@@ -340,6 +359,10 @@ def build_language(sources: Sources, code: str, seed: dict, maximum: int, corpus
             if len(entries) >= maximum:
                 break
         legacy = ROOT / f"ios/Keyboard/Completions/completion-{code}.txt"
+        # These new packs derive their lightweight fallback from the same validated list.
+        # Нові пакети формують резервний словник із того самого перевіреного списку.
+        if code in ("nl", "sv"):
+            write_bytes(legacy, ("\n".join(list(entries)[:3000]) + "\n").encode())
         for word in map(normalized, legacy.read_text().splitlines()):
             if valid_word(word) and checker.accepts(word):
                 entries.setdefault(word, max(1000, round(wordfreq.zipf_frequency(word, code) * 1000)))
@@ -525,9 +548,10 @@ def main():
             ensure(digest(context) == expected["context"]["sha256"], f"Context checksum mismatch / Змінився контекст: {code}")
             parsed = json.loads(context)
             pair_count = sum(map(len, parsed.values()))
-            ensure(pair_count == expected["context"]["pairs"] and pair_count <= 20_000, f"Context count mismatch / Хибний обсяг контексту: {code}")
+            ensure(pair_count == expected["context"]["pairs"] and pair_count <= 24_000, f"Context count mismatch / Хибний обсяг контексту: {code}")
             for word, values in parsed.items():
-                ensure(word == normalized(word) and valid_word(word) and len(values) <= 8,
+                ensure(word == normalized(word) and 1 <= len(word.split(" ")) <= 2
+                       and all(valid_word(token) for token in word.split(" ")) and len(values) <= (3 if " " in word else 8),
                        f"Invalid context key / Хибний ключ контексту: {code}")
                 ensure(all(valid_word(x["word"]) and x["word"] == normalized(x["word"]) and x["count"] > 0 for x in values),
                        f"Invalid context candidate / Хибний варіант контексту: {code}")

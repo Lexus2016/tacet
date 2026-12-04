@@ -35,6 +35,11 @@
       "sha256": "6a335c396c970015ec995020cffd853115ecac9b162f0693fddf8ac39754ee91",
       "url": "https://downloads.wortschatz-leipzig.de/corpora/ita_newscrawl_2020_100K.tar.gz"
     },
+    "corpora/nl.tar.gz": {
+      "bytes": 18388875,
+      "sha256": "7c755d9ca793214ecd383b60590ac6556cebce82a070bd0d5837e65092c92559",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/nld_news_2020_100K.tar.gz"
+    },
     "corpora/pl.tar.gz": {
       "bytes": 21068244,
       "sha256": "15cf7b5b867e2f417afb23d2b26780e79c2eed6b49f565e8ab726c9ecacf1e5b",
@@ -49,6 +54,11 @@
       "bytes": 23252891,
       "sha256": "775c7fe13db22912ff8205249aaded741032ce0e6f77ef92c46ec61483dd8521",
       "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_100K.tar.gz"
+    },
+    "corpora/sv.tar.gz": {
+      "bytes": 19816782,
+      "sha256": "16431b5648139f52d49ca189e2bf94a1b16dae5e00ef36e773980112e8d0fad9",
+      "url": "https://downloads.wortschatz-leipzig.de/corpora/swe_news_2020_100K.tar.gz"
     },
     "corpora/uk.tar.gz": {
       "bytes": 20641463,
@@ -215,6 +225,26 @@
       "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
       "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt"
     },
+    "nl/index.aff": {
+      "bytes": 46732,
+      "sha256": "b430d9cf5f4170d9e5072397927e1402b34aa877d1f4c8fbc00dab6370d87312",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/index.aff"
+    },
+    "nl/index.dic": {
+      "bytes": 2489166,
+      "sha256": "be192fdc36efd39dde0fb9a5a113143e0a906782e81ed68a74a710edced378d0",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/index.dic"
+    },
+    "nl/license": {
+      "bytes": 25817,
+      "sha256": "fd9e95c360245eab3c388885062820754785faa4123964994cfdecb950b71948",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/license"
+    },
+    "nl/readme.md": {
+      "bytes": 3034,
+      "sha256": "dd009812b51e0db4cd119932101a02c5d5f737fa8a91f0973030b0a86158c3e0",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/nl/readme.md"
+    },
     "pl/index.aff": {
       "bytes": 268824,
       "sha256": "de7b54a8fa37562d58b481cf3d87a63e3dcc2d74021f6403eb0e4f5df9ecc225",
@@ -294,6 +324,26 @@
       "bytes": 3017,
       "sha256": "a2a6688eac35a4fa0f38bb03a94c211ba1c54a9bdaf01c5b47fe60058af4fa91",
       "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/ru/readme.md"
+    },
+    "sv/index.aff": {
+      "bytes": 18581,
+      "sha256": "ff8ddb979daa9f128e7489ece5edd666ada7af787933221543b7cecb2b3ed478",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/index.aff"
+    },
+    "sv/index.dic": {
+      "bytes": 2344199,
+      "sha256": "540ff8d0d9b05aae66dd919625d3a0bd25026d1e157027e6602e5dd11a07b645",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/index.dic"
+    },
+    "sv/license": {
+      "bytes": 378,
+      "sha256": "1314b6004bff32053ca25aca5fc419e905d75a6d49f9f9825baf4f02298af6d9",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/license"
+    },
+    "sv/readme.md": {
+      "bytes": 3075,
+      "sha256": "c0f4208f76adbf7897ab2ff53813caf2c8a15a41dc21c9e87046804baef8da3c",
+      "url": "https://raw.githubusercontent.com/wooorm/dictionaries/8cfea406b505e4d7df52d5a19bce525df98c54ab/dictionaries/sv/readme.md"
     },
     "uk/index.aff": {
       "bytes": 203292,

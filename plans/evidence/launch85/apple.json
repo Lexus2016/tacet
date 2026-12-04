@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-30",
+  "version": "1.0",
+  "build": 85,
+  "bundleIdentifier": "ua.rawira.tacet.ios",
+  "upload": "accepted",
+  "lastAppleDeliveryState": "Testing",
+  "deviceInstalledBuild": 85,
+  "device": "iPhone 15 Pro",
+  "physicalAppLaunch": "phone locked",
+  "sandboxPurchaseVerified": false,
+  "reviewSubmissionChanged": false,
+  "testFlightGroup": "Tacet Internal",
+  "internalTesterCount": 1,
+  "appStoreVersionInReview": "1.0 (80)",
+  "appStoreVersionStatus": "Waiting for Review",
+  "releaseMode": "Manual",
+  "paidAppsAgreement": "Active",
+  "subscriptionGroup": "Tacet Plans",
+  "subscriptionCount": 4,
+  "subscriptionProductStates": [
+    "Prepare for Submission",
+    "Prepare for Submission",
+    "Prepare for Submission",
+    "Prepare for Submission"
+  ],
+  "reviewerPlan": "free",
+  "reviewerDeviceCount": 2,
+  "reviewerDeviceLimit": 2
+}

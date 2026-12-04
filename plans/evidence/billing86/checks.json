@@ -1,0 +1,32 @@
+{
+  "build": 86,
+  "iosTests": {
+    "passedTests": 78,
+    "failedTests": 0,
+    "skippedTests": 3
+  },
+  "gatewayAppleTestsPassed": 9,
+  "source": "read-only production service query on 2026-11-30",
+  "sandboxTransactions": 2,
+  "productionAppleSubscriptions": 0,
+  "productionApplePaymentsRecorded": 0,
+  "sandboxCurrentProduct": "ua.rawira.tacet.pro.monthly",
+  "sandboxPeriodUtc": [
+    "2026-11-30T15:35:01Z",
+    "2026-12-01T15:35:01Z"
+  ],
+  "purchaseCycleTest": "Basic > Pro > scheduled Basic > cancel; verified Pro remains active until expiry",
+  "physicalModelInspection": "Main Parakeet components, vocabulary and configuration present under Application Support; no before-update snapshot",
+  "physicalBuild86Tested": false,
+  "localExportSHA256": "da1fe777ba7f4d3a36a5e88313267a7d66bebe0abc1d4d5a0cee48038658a726",
+  "testFlight": {
+    "version": "1.0",
+    "upload": "accepted",
+    "localAcceptedAt": "2026-11-30T16:58:57+01:00",
+    "processing": "complete",
+    "internalGroupVerified": true,
+    "group": "Tacet Internal",
+    "groupBuildStatus": "Testing",
+    "groupTesterCount": 1
+  }
+}

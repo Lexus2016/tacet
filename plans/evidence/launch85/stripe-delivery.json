@@ -1,0 +1,11 @@
+{
+  "signedProviderWebhooks": true,
+  "hostedCheckoutThroughGateway": true,
+  "portalThroughGateway": true,
+  "subscriptionCreatedUsing": "Stripe API with test payment method",
+  "macPaidPlan": "pro",
+  "secondDeviceApiPlan": "pro",
+  "firstMonthMinutes": 2100,
+  "afterFullRefund": "free",
+  "eventCount": 4
+}

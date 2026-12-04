@@ -1,0 +1,49 @@
+model,file,lat_seconds,status,transcript,usd
+direct/whisper-large-v3,uk-3.flac,0.4088,200," Рослини продукують кисень, яким дихає людина, і поглинають вуглекислий газ, який людина виводить з організму, тобто видихає.",
+microsoft/mai-transcribe-2,uk-3.flac,0.6133,200,"Рослини продукують кисень, яким дихає людина, і поглинають вуглекислий газ, який людина виводить з організму, тобто видихає.",0.0002777777777777778
+elevenlabs/scribe-v2,uk-3.flac,0.9988,200,"Рослини продукують кисень, яким дихає людина, і поглинають вуглекислий газ, який людина виводить з організму, тобто видихає.",0.000557333333333232
+nvidia/nemotron-3.5-transcribe,uk-3.flac,1.2986,200,"Рослини продукують кисень, яким дихає людина, і поглинають вуглекислий газ, який людина виводить з організму, тобто видихає.",0.000151962
+microsoft/mai-transcribe-2,ru-3.flac,0.3495,200,"В различных местах Рима были установлены большие телевизионные экраны, с помощью которых люди могли наблюдать за церемонией.",0.00022222222222222223
+elevenlabs/scribe-v2,ru-3.flac,1.6881,200,"В различных местах Рима были установлены большие телевизионные экраны, с помощью которых люди могли наблюдать за церемонией.",0.000483999999999912
+nvidia/nemotron-3.5-transcribe,ru-3.flac,1.3242,200,"В различных местах Рима были установлены большие телевизионные экраны, с помощью которых люди могли наблюдать за церемонией.",0.000131967
+direct/whisper-large-v3,ru-3.flac,0.3039,200," В различных местах Рима были установлены большие телевизионные экраны, с помощью которых люди могли наблюдать за церемонией.",
+elevenlabs/scribe-v2,en-3.flac,1.3896,200,"The cabbage juice changes color depending on how acidic, basic, alkaline the chemical is",0.000351999999999936
+nvidia/nemotron-3.5-transcribe,en-3.flac,0.3346,200,"The cabbage juice changes color depending on how acidic, basic, alkaline the chemical is.",9.5976e-05
+direct/whisper-large-v3,en-3.flac,0.2148,200," The cabbage juice changes color depending on how acidic, basic, alkaline the chemical is.",
+microsoft/mai-transcribe-2,en-3.flac,0.4045,200,"The cabbage juice changes color depending on how acidic, basic, alkaline the chemical is.",0.00016666666666666666
+nvidia/nemotron-3.5-transcribe,de-3.flac,1.158,200,Die Höhle befindet sich auf der Spitze eines der Berge nördlich von Mekka und ist vom Rest der Welt völlig isoliert.,0.00016500033
+direct/whisper-large-v3,de-3.flac,0.3393,200, Die Höhle befindet sich auf der Spitze eines der Berge nördlich von Mekka und ist zum Rest der Welt völlig isoliert.,
+microsoft/mai-transcribe-2,de-3.flac,0.5304,200,Die Höhle befindet sich auf der Spitze eines der Berge nördlich von Mekka und ist vom Rest der Welt völlig isoliert.,0.0002777777777777778
+elevenlabs/scribe-v2,de-3.flac,0.8607,200,Die Höhle befindet sich auf der Spitze eines der Berge nördlich von Mekka und ist vom Rest der Welt völlig isoliert.,0.00060499999999989
+direct/whisper-large-v3,es-3.flac,0.2703,200, Carpaneo participó en dos carreras individuales del campeonato aparte de la competencia del miércoles.,
+microsoft/mai-transcribe-2,es-3.flac,0.3373,200,Carpaneo participó en dos carreras individuales del campeonato aparte de la competencia del miércoles.,0.00030555555555555555
+elevenlabs/scribe-v2,es-3.flac,0.5486,200,Carpaneo participó en dos carreras individuales del campeonato aparte de la competencia del miércoles.,0.000648999999999882
+nvidia/nemotron-3.5-transcribe,es-3.flac,0.6727,200,"Carpaneo participó en dos carreras individuales del campeonato, aparte de la competencia del miércoles.",0.00017695575
+microsoft/mai-transcribe-2,fr-3.flac,0.3555,200,"Le même mois, un autre avion de ligne a fait une sortie de piste à Mashhad et heurté un mur, tuant ainsi 17 personnes.",0.00025
+elevenlabs/scribe-v2,fr-3.flac,0.8296,200,"Le même mois, un autre avion de ligne a fait une sortie de piste à Mashhad et heurté un mur, tuant ainsi dix-sept personnes",0.000509666666666574
+nvidia/nemotron-3.5-transcribe,fr-3.flac,0.5184,200,"Le même mois, un autre avion de ligne a fait une sortie de piste à Machad et heurté un mur, tuant ainsi dix sept personnes.",0.000277722
+direct/whisper-large-v3,fr-3.flac,4.9318,200," Le même mois, un autre avion de ligne a fait une sortie de piste à Machad et heurté un mur, tuant ainsi 17 personnes.",
+elevenlabs/scribe-v2,it-3.flac,1.1054,200,"Con ioni idrogeno si intendono dei protoni cui sono stati strappati via gli elettroni, dato che gli atomi di idrogeno sono formati da un protone e da un elettrone.",0.000689333333333208
+nvidia/nemotron-3.5-transcribe,it-3.flac,1.0378,200,"Con ioni idrogeno si intendono dei protoni cui sono stati strappati via gli elettroni, dato che gli atomi di idrogeno sono formati da un protone e da un elettrone.",0.000187953
+direct/whisper-large-v3,it-3.flac,0.4841,200," Con ioni idrogeno si intendono dei protoni cui sono stati strappati via gli elettroni, dato che gli atomi di idrogeno sono formati da un protone e da un elettrone.",
+microsoft/mai-transcribe-2,it-3.flac,0.5256,200,"Con ioni idrogeno si intendono dei protoni cui sono stati strappati via gli elettroni, dato che gli atomi di idrogeno sono formati da un protone e da un elettrone.",0.0003333333333333333
+nvidia/nemotron-3.5-transcribe,pl-3.flac,1.5043,200,"Dzieci umieszcza się w pieczy zastępczej z rozmaitych przyczyn, jak zaniedbanie, wykorzystywanie, a nawet wymuszenie.",0.000128000256
+direct/whisper-large-v3,pl-3.flac,0.4062,200," Dzieci umieszcza się w pieczy zastępczej z rozmaitych przyczyn, jak zaniedbanie, wykorzystywanie, a nawet wymuszenia.",
+microsoft/mai-transcribe-2,pl-3.flac,0.4597,200,"Dzieci umieszcza się w pieczy zastępczej z rozmaitych przyczyn, jak zaniedbanie, wykorzystywanie, a nawet wymuszenie.",0.00022222222222222223
+elevenlabs/scribe-v2,pl-3.flac,0.963,200,"Dzieci umieszcza się w pieczy zastępczej z rozmaitych przyczyn, jak zaniedbanie, wykorzystywanie, a nawet wymuszenia",0.000469333333333248
+direct/whisper-large-v3,pt-3.flac,0.2703,200," O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um computador ou começar um novo projeto.",
+microsoft/mai-transcribe-2,pt-3.flac,0.5031,200,"O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um computador ou começar um novo projeto.",0.0003611111111111111
+elevenlabs/scribe-v2,pt-3.flac,0.6883,200,"O scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um computador ou começar um novo projeto",0.000777333333333192
+nvidia/nemotron-3.5-transcribe,pt-3.flac,0.8642,200,"O Scaffolding não é um método de aprendizado, mas sim uma ajuda para alunos que estão passando por uma nova experiência de aprendizado, como usar um computador ou começar um novo projeto.",0.000423576
+microsoft/mai-transcribe-2,cs-3.flac,0.4973,200,Internet kombinuje prvky masové a mezilidské komunikace.,0.0002777777777777778
+elevenlabs/scribe-v2,cs-3.flac,0.8683,200,Internet kombinuje prvky masové a mezilidské komunikace.,0.000571999999999896
+nvidia/nemotron-3.5-transcribe,cs-3.flac,0.5894,200,Internet kombinuje prvky masové a mezilidské komunikace.,0.000311688
+direct/whisper-large-v3,cs-3.flac,0.37,200, Internet kombinuje prvky masové a mezilidské komunikace.,
+elevenlabs/scribe-v2,hi-3.flac,0.6462,200,टेलीविजन रिपोर्ट्स में प्लांट से निकलने वाला सफेद धुआँ दिखाया गया है।,0.00031166666666661
+nvidia/nemotron-3.5-transcribe,hi-3.flac,0.3965,200,टेलीविजन रिपोर्टों में प्लांट से निकलने वाला सफेद धुआं दिखाया गया है।,8.497875e-05
+direct/whisper-large-v3,hi-3.flac,0.3778,200, टेलेविजिन रिपोर्टों में प्लांट से निकलने वाला सफेद धूआ दिखाया गया है।,
+microsoft/mai-transcribe-2,hi-3.flac,0.4127,200,टेलीविज़न रिपोर्टों में प्लांट से निकलने वाला सफ़ेद धुआँ दिखाया गया है.,0.00016666666666666666
+nvidia/nemotron-3.5-transcribe,zh-3.flac,3.0868,200,适当使用博客可以使学生变得更善于分析和进行思辨，通过积极回应网络材料，学生们可以在他人的文章的上下文与经中找到自己的立场，并能够针对特定问题提出自己的观点。Work 2002,0.000257000514
+direct/whisper-large-v3,zh-3.flac,0.4471,200,适当使用博客可以使学生变得更善于分析和进行思辨通过积极回忆网络材料学生们可以在他人的文章的上下文语经中找到自己的立场并能够针对特定问题提出自己的观点Work 2002,
+microsoft/mai-transcribe-2,zh-3.flac,0.4815,200,适当使用博客可以使学生变得更善于分析和进行思辨。通过积极回忆网络材料，学生们可以在他人的文章的上下文语境中找到自己的立场，并能够针对特定问题提出自己的观点。Worc 2002。,0.00044444444444444447
+elevenlabs/scribe-v2,zh-3.flac,2.2873,200,适当使用博客可以使学生变得更善于分析和进行思辨。通过积极回忆网络的材料，学生们可以在他人的文章的上下文语境中找到自己的立场，并能够针对特定问题提出自己的观点。Warwick，2002。,0.000942333333333162

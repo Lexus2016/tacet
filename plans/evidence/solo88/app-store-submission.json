@@ -1,0 +1,46 @@
+{
+  "build": 88,
+  "version": "1.0",
+  "release": "manual",
+  "status": "Ready for Distribution",
+  "submitted": true,
+  "draftItems": 6,
+  "subscriptions": 4,
+  "verifiedStoreTextLocales": 12,
+  "localizedPreviewsAttached": 12,
+  "newScreenshotLocales": 12,
+  "ukrainianScreenshots": "six replacements confirmed in 01 to 06 order",
+  "localizedPublicURLsChecked": 36,
+  "keywordBytes": {
+    "cs": 73,
+    "de-DE": 77,
+    "en-US": 87,
+    "es-ES": 75,
+    "fr-FR": 70,
+    "hi": 81,
+    "it": 71,
+    "pl": 77,
+    "pt-PT": 69,
+    "ru": 87,
+    "uk": 93,
+    "zh-Hans": 77
+  },
+  "submittedItems": 6,
+  "asoSkill": "appeeky/aso-skills: metadata-optimization",
+  "verifiedNewOpeningParagraphs": 12,
+  "submissionReview": "Review Completed",
+  "approvedItems": 6,
+  "reviewSubmissionID": "f797844a-f1aa-4bf2-b000-5ded48315733",
+  "verifiedAt": "2026-12-01T21:59:12+01:00",
+  "manualReleaseConfirmed": true,
+  "storefrontChecks": {
+    "ua": {
+      "page": 404,
+      "lookup": []
+    },
+    "us": {
+      "page": 404,
+      "lookup": []
+    }
+  }
+}
