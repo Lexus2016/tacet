@@ -411,6 +411,11 @@ final class KeyboardLexiconTests: XCTestCase {
         let english = try XCTUnwrap(KeyboardWord(before: "I thinkthat", after: "", selection: nil))
         let joined = await engine.match(for: english, layout: .english)
         XCTAssertEqual(joined.split, "think that")
+        XCTAssertFalse(joined.splitAfterFixes)
+        await engine.prepare(.german)
+        let compound = try XCTUnwrap(KeyboardWord(before: "Das Hausdach", after: "", selection: nil))
+        let german = await engine.match(for: compound, layout: .german)
+        XCTAssertTrue(german.split == nil || german.splitAfterFixes)
         await engine.release()
     }
 

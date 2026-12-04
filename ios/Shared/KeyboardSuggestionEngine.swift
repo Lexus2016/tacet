@@ -12,6 +12,9 @@ actor KeyboardCompletionLexicon {
         /// The unknown word read as two words without the missing space (можливонам → можливо нам).
         /// Невідоме слово, прочитане як два слова без пропущеного пробілу.
         var split: String?
+        /// Compounding languages write joined words on purpose; there the split follows other fixes.
+        /// У мовах зі складними словами злите написання буває навмисним — розділення йде після виправлень.
+        var splitAfterFixes = false
         /// Other forms of a known word that fit the preceding word, offered when revisiting it.
         /// Інші форми відомого слова, що пасують до попереднього, — під час повернення до слова.
         var forms: [String] = []
@@ -23,7 +26,8 @@ actor KeyboardCompletionLexicon {
             // При поверненні до слова виправлення мають перевагу, щоб доповнення не займали обидва місця.
             let revising = !word.canComplete || !word.addsSpace
             let split = split.map { [$0] } ?? []
-            let fixes = split + (revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections)
+            let ordered = revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections
+            let fixes = splitAfterFixes ? ordered + split : split + ordered
             // Reserve one revisiting slot for an explicit phrase match, and keep the other for a fix.
             // При редагуванні лишаємо одне місце явному фразовому збігу, а друге — виправленню.
             let contextual = contextualCompletion.map { [$0] } ?? []
@@ -264,7 +268,8 @@ actor KeyboardCompletionLexicon {
         return Match(known: known, completions: word.options(allCompletions),
                      corrections: word.options(explicit + corrected), preferred: word.options(explicit),
                      contextualCompletion: completions.first { phraseWeights[KeyboardWord.completionKey($0)] != nil },
-                     competingCorrection: competingCorrection, split: split, forms: word.options(forms),
+                     competingCorrection: competingCorrection, split: split,
+                     splitAfterFixes: [.german, .dutch, .swedish].contains(layout), forms: word.options(forms),
                      indexed: vocabulary.index != nil)
     }
 
