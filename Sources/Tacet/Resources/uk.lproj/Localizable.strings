@@ -326,7 +326,7 @@
 "Connected device limit" = "Ліміт підключених пристроїв";
 "Enter a valid email address." = "Введіть дійсну адресу електронної пошти.";
 "The code is incorrect or expired. Request a new code if needed." = "Код неправильний або його термін дії минув. Запросіть новий код.";
-"Too many code requests. Wait a few minutes and try again." = "Забагато запитів на код. Зачекайте кілька хвилин і спробуйте знову.";
+"Too many code requests. Wait a minute and try again." = "Забагато запитів на код. Зачекайте хвилину й спробуйте знову.";
 "Tacet sign-in is unavailable. Try again shortly." = "Вхід у Tacet тимчасово недоступний. Спробуйте трохи пізніше.";
 "This device is no longer listed. Refresh your devices and try again." = "Цього пристрою вже немає у списку. Оновіть список і спробуйте знову.";
 "Your Tacet sign-in expired. Sign out and sign in again." = "Доступ до акаунта Tacet припинено. Вийдіть і ввійдіть знову.";
@@ -348,6 +348,10 @@
 "Check your email at %@." = "Перевірте пошту %@.";
 "Verify code" = "Підтвердити код";
 "Resend code" = "Надіслати код повторно";
+"Resend code in %lld s" = "Надіслати повторно через %lld с";
+"No email? Check Spam and Promotions. It can take a minute." = "Листа немає? Перевірте «Спам» і «Промоакції». Лист може йти до хвилини.";
+"New Tacet accounts start with 100 free minutes of cloud dictation. No password needed." = "Новий акаунт Tacet отримує 100 безкоштовних хвилин хмарної диктовки. Пароль не потрібен.";
+"Did you mean %@?" = "Можливо, ви мали на увазі %@?";
 "Use another email address" = "Використати іншу адресу";
 "Device limit reached" = "Усі місця для пристроїв зайняті";
 "Choose a device to disconnect so you can sign in here." = "Оберіть пристрій, який хочете від’єднати, щоб підключити цей.";

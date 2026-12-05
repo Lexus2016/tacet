@@ -135,6 +135,33 @@ final class EmailAccountTests: XCTestCase {
         XCTAssertEqual(count, 3)
     }
 
+    func testMistypedCommonDomainsSuggestACorrection() {
+        let cases: [(String, String?)] = [
+            ("ravi@gmial.com", "ravi@gmail.com"),
+            ("ravi@gmail.con", "ravi@gmail.com"),
+            ("ravi@gmail.co", "ravi@gmail.com"),
+            (" Ravi.K@GMAL.COM ", "Ravi.K@gmail.com"),
+            ("ravi@hotmial.com", "ravi@hotmail.com"),
+            ("ravi@yaho.com", "ravi@yahoo.com"),
+            ("ravi@icloud.co", "ravi@icloud.com"),
+            ("ravi@outlok.com", "ravi@outlook.com"),
+            ("ravi@rediffmial.com", "ravi@rediffmail.com"),
+            // Correct, unrelated or ambiguous domains stay untouched.
+            ("ravi@gmail.com", nil),
+            ("ravi@yahoo.co.in", nil),
+            ("ravi@gmx.com", nil),
+            ("ravi@company.in", nil),
+            ("ravi@murable.ai", nil),
+            ("ravi@live.cz", nil),
+            ("ravi@gmai", nil),
+            ("not an email", nil),
+            ("ravi@", nil),
+        ]
+        for (typed, expected) in cases {
+            XCTAssertEqual(EmailAccountClient.suggestedEmail(for: typed), expected, typed)
+        }
+    }
+
     @MainActor
     func testInstallationIdentityPersistsAndDeviceNamesMeetServerLimits() throws {
         let domain = "tacet.email-account.fixture.\(UUID())"

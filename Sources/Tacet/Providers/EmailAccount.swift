@@ -69,7 +69,7 @@ struct EmailAccountClient: Sendable {
             switch self {
             case .invalidEmail: String(localized: "Enter a valid email address.")
             case .invalidCode: String(localized: "The code is incorrect or expired. Request a new code if needed.")
-            case .rateLimited: String(localized: "Too many code requests. Wait a few minutes and try again.")
+            case .rateLimited: String(localized: "Too many code requests. Wait a minute and try again.")
             case .unavailable: String(localized: "Tacet sign-in is unavailable. Try again shortly.")
             case .deviceNotFound: String(localized: "This device is no longer listed. Refresh your devices and try again.")
             case .deviceLimit: String(localized: "Device limit reached")
@@ -189,6 +189,58 @@ struct EmailAccountClient: Sendable {
         let parts = email.split(separator: "@", omittingEmptySubsequences: false)
         return email.utf8.count <= 254 && parts.count == 2 && parts.allSatisfy { !$0.isEmpty }
             && !email.contains(where: \.isWhitespace)
+    }
+
+    /// Domains people mistype most; a near miss of one of these is offered as a correction.
+    /// Найпоширеніші поштові домени; близьку до них помилку пропонуємо виправити.
+    static let commonEmailDomains: Set<String> = [
+        "gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.in", "yahoo.in", "ymail.com", "outlook.com",
+        "hotmail.com", "live.com", "msn.com", "icloud.com", "me.com", "mac.com", "aol.com", "mail.com",
+        "gmx.com", "gmx.net", "gmx.de", "web.de", "proton.me", "protonmail.com", "rediffmail.com",
+        "zoho.com", "yandex.ru", "ukr.net", "i.ua", "meta.ua",
+    ]
+
+    /// Suggests a corrected address when the domain is one or two typos away from a common one.
+    /// A misspelled domain silently loses the sign-in code, so the user should see it before sending.
+    /// Пропонує виправлену адресу, якщо домен на одну-дві помилки відрізняється від поширеного.
+    static func suggestedEmail(for email: String) -> String? {
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard isValidEmail(email), let at = email.lastIndex(of: "@") else { return nil }
+        let domain = email[email.index(after: at)...].lowercased()
+        guard domain.count >= 4, !commonEmailDomains.contains(domain) else { return nil }
+        let allowed = domain.count <= 7 ? 1 : 2
+        var best: (domain: String, distance: Int)?
+        var tied = false
+        for candidate in commonEmailDomains {
+            let distance = typoDistance(Array(domain), Array(candidate))
+            guard distance <= allowed else { continue }
+            if let current = best, distance >= current.distance {
+                if distance == current.distance { tied = true }
+                continue
+            }
+            best = (candidate, distance)
+            tied = false
+        }
+        guard let best, !tied else { return nil }
+        return String(email[..<at]) + "@" + best.domain
+    }
+
+    /// Edit distance that counts a swap of neighbouring letters as one typo (optimal string alignment).
+    private static func typoDistance(_ a: [Character], _ b: [Character]) -> Int {
+        if a.isEmpty || b.isEmpty { return max(a.count, b.count) }
+        var d = Array(repeating: Array(repeating: 0, count: b.count + 1), count: a.count + 1)
+        for i in 0...a.count { d[i][0] = i }
+        for j in 0...b.count { d[0][j] = j }
+        for i in 1...a.count {
+            for j in 1...b.count {
+                let cost = a[i - 1] == b[j - 1] ? 0 : 1
+                d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+                if i > 1, j > 1, a[i - 1] == b[j - 2], a[i - 2] == b[j - 1] {
+                    d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+                }
+            }
+        }
+        return d[a.count][b.count]
     }
 
     static func isValidCode(_ code: String) -> Bool {
@@ -329,6 +381,7 @@ struct EmailAccountConnection<Legacy: View>: View {
     @State private var showsConfirmation = false
     @State private var showsDeletion = false
     @State private var deletionEmail = ""
+    @State private var resendAvailableAt: Date?
     @FocusState private var codeFocused: Bool
 
     private let client: EmailAccountClient
@@ -387,7 +440,13 @@ struct EmailAccountConnection<Legacy: View>: View {
                 case .email:
                     Text("Sign in with your email").font(.headline)
                     Text("Tacet will email you a six-digit code.").font(.footnote).foregroundStyle(.secondary)
+                    Text("New Tacet accounts start with 100 free minutes of cloud dictation. No password needed.")
+                        .font(.footnote).foregroundStyle(.secondary)
                     emailField
+                    if let suggestion = EmailAccountClient.suggestedEmail(for: email) {
+                        Button("Did you mean \(suggestion)?") { email = suggestion }
+                            .accessibilityIdentifier("account-email-suggestion")
+                    }
                     Button("Send code", action: sendCode)
                         .buttonStyle(.borderedProminent)
                         .disabled(!EmailAccountClient.isValidEmail(email))
@@ -398,7 +457,9 @@ struct EmailAccountConnection<Legacy: View>: View {
                     Button("Verify code") { verify(challenge: challenge) }
                         .buttonStyle(.borderedProminent)
                         .disabled(!EmailAccountClient.isValidCode(code))
-                    Button("Resend code", action: sendCode)
+                    Text("No email? Check Spam and Promotions. It can take a minute.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    resendButton
                     Button("Use another email address", action: resetChallenge)
                 case .replace(let ticket, let choices):
                     Text("Device limit reached").font(.headline)
@@ -421,6 +482,19 @@ struct EmailAccountConnection<Legacy: View>: View {
                 .disabled(pending != nil)
             DisclosureGroup("Use an existing access key", content: legacyAccess)
                 .disabled(pending != nil)
+        }
+    }
+
+    // The gateway accepts one code per address a minute; counting down avoids a dead-end error.
+    // Шлюз приймає один код на адресу за хвилину; відлік замість помилки, що зупиняє людину.
+    private var resendButton: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let wait = Int((resendAvailableAt?.timeIntervalSince(context.date) ?? 0).rounded(.up))
+            if wait > 0 {
+                Button("Resend code in \(wait) s", action: sendCode).disabled(true)
+            } else {
+                Button("Resend code", action: sendCode)
+            }
         }
     }
 
@@ -501,6 +575,7 @@ struct EmailAccountConnection<Legacy: View>: View {
             let challenge = try await client.sendCode(email: address)
             email = address
             code = ""
+            resendAvailableAt = Date().addingTimeInterval(60)
             step = .code(challenge: challenge)
             codeFocused = true
         }
@@ -521,6 +596,7 @@ struct EmailAccountConnection<Legacy: View>: View {
 
     private func resetChallenge() {
         code = ""
+        resendAvailableAt = nil
         step = .email
         error = nil
     }
