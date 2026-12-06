@@ -88,6 +88,31 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    // Owner's chat, 2026-12-06: the subject pronoun is several words back, past adverbs and objects.
+    // Чат власника: займенник-підмет стоїть за кілька слів, після прислівників і додатків.
+    func testTypingAgreesWithADistantSubjectPronoun() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        let cases: [(String, String, String?)] = [
+            ("ну що, ви вже зроби", "зробили", nil),
+            ("вона вчора мені сказ", "сказала", "сказав"),
+            ("ти зараз що роб", "робиш", "робить"),
+            ("ми завтра теж пої", "поїдемо", nil),
+        ]
+        for (before, expected, unwanted) in cases {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
+            let visible = await engine.match(for: word, layout: .ukrainian).choices(for: word)
+            XCTAssertTrue(visible.contains(expected), "\(before): \(visible)")
+            if let unwanted { XCTAssertFalse(visible.contains(unwanted), "\(before): \(visible)") }
+        }
+        // A finite verb between the pronoun and the caret already took the subject.
+        // Дієслово між займенником і курсором уже узгоджене з підметом.
+        let model = try XCTUnwrap(KeyboardMorphology.bundled(for: .ukrainian))
+        XCTAssertNotNil(model.subjectConstraint(in: ["ви", "вже"]))
+        XCTAssertNil(model.subjectConstraint(in: ["ти", "знаєш", "що"]))
+        await engine.release()
+    }
+
     func testTypingRanksTheGovernedCaseFirst() async throws {
         let engine = KeyboardCompletionLexicon()
         await engine.prepare(.ukrainian)

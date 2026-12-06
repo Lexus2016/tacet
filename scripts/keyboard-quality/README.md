@@ -25,6 +25,7 @@ python3 scripts/keyboard-quality.py --cases scripts/keyboard-quality/context-val
 | `validation.json` | 90 детермінованих повторів літери, пропусків і перестановок у 30 словах EN/UK. 90 deterministic repeat/deletion/transposition mutations of 30 fixed EN/UK words. |
 | `context-validation.json` | 27 додаткових природних фраз поза списком ручних контекстів. 27 natural phrase probes not copied from authored context seeds. |
 | `phrase-forms.json` | 24 контрастні форми RU/UK/EN. 24 authored phrase-form contrasts. |
+| `owner-chat.json` | 12 фраз зі справжнього чату власника 6 грудня 2026 (наказовий спосіб, 2-га особа множини, відмінок після прийменника, рідший іменник). 12 phrases from the owner's real chat. |
 | `phrase-editing.json` | 72 зафіксовані зміни положення курсора й тексту праворуч для тих самих фраз. 72 frozen caret/following-text variants; no additional authored hints. |
 
 `first` означає, що очікуване слово стало першою альтернативою. `visible` — що воно є серед двох альтернатив, або трьох передбачень наступного слова. Поточне набране слово в лапках не зараховується. Захист правильного слова оцінюється окремо: слово відоме, не має виправлень і лишається першим. Тому загальний рядок `all` поєднує різні перевірки й не є відсотком точності виправлень.

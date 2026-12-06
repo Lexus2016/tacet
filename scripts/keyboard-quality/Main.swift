@@ -64,7 +64,9 @@ struct Observation: Codable {
                         }
                         match = await engine.match(for: word, layout: layout)
                         choices = match.choices(for: word)
-                        alternatives = word.text.isEmpty ? choices : Array(choices.dropFirst())
+                        // A bare prefix shows three completions without the quoted literal; count them all.
+                        // Для голого початку панель показує три доповнення без набраного тексту — рахуємо всі.
+                        alternatives = word.text.isEmpty || choices.first != word.text ? choices : Array(choices.dropFirst())
                         protected = match.known && match.corrections.isEmpty && choices.first == word.text
                     }
                     if pass > 0 {

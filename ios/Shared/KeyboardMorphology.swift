@@ -174,12 +174,50 @@ struct KeyboardMorphology: Sendable {
         return .modifier(readings.map(\.tag))
     }
 
+    /// The subject pronoun of the clause being typed: the nearest of up to six preceding words, unless
+    /// a finite verb stands between it and the caret (that verb already took the subject). Lets «ви вже
+    /// зроби» and «ви в нірвану зливає» prefer the forms that agree with «ви».
+    /// Займенник-підмет речення: найближчий серед шести попередніх слів, якщо між ним і курсором немає
+    /// дієслова в особовій формі (воно вже узгоджене з підметом).
+    func subjectConstraint(in clause: [String]) -> Constraint? {
+        for word in clause.reversed() {
+            let key = Self.key(word)
+            if let subject = subjects[key] { return .subject(person: subject.0, number: subject.1, gender: subject.2) }
+            let readings = analyse(key)
+            if !readings.isEmpty, readings.allSatisfy({ $0.tag.pos == "V" && !$0.tag.tense.isEmpty && $0.tag.tense != "inf" }) {
+                return nil
+            }
+        }
+        return nil
+    }
+
+    /// Forms of the word's lemmas that satisfy the constraint, for a word that does not.
+    /// Форми лем слова, що задовольняють обмеження, — для слова, яке йому не відповідає.
+    func fittingForms(of word: String, _ constraint: Constraint) -> [String] {
+        let readings = analyse(word)
+        guard !readings.isEmpty, verdict(constraint, for: word) < 0 else { return [] }
+        var result: [String] = []
+        for lemma in Set(readings.compactMap(\.lemma)) {
+            for (form, tag) in forms(of: lemma) where Self.isRelevant(tag, to: constraint) && Self.fits(tag, constraint) {
+                if !result.contains(form) { result.append(form) }
+            }
+        }
+        return result
+    }
+
     /// +1 when some reading fits, -1 when every reading is of the constrained kind and none fits,
     /// 0 when the word is unknown or ambiguous with an unconstrained reading.
     /// +1 — якщо якийсь розбір пасує; -1 — якщо всі розбори підлягають обмеженню й жоден не пасує;
     /// 0 — якщо слово невідоме або має розбір, якого обмеження не стосується.
     func verdict(_ constraint: Constraint, for word: String) -> Int {
-        let readings = analyse(word)
+        var readings = analyse(word)
+        // The colloquial short infinitive (робить) shadows every third-person verb in -ть; beside a
+        // subject pronoun it is not a reading worth protecting.
+        // Розмовний короткий інфінітив (робить) збігається з формами 3-ї особи на -ть; поруч із
+        // займенником-підметом це прочитання не варто захищати.
+        if case .subject = constraint, readings.contains(where: { $0.tag.pos == "V" && $0.tag.tense != "inf" }) {
+            readings.removeAll { $0.tag.pos == "V" && $0.tag.tense == "inf" }
+        }
         guard !readings.isEmpty else { return 0 }
         let relevant = readings.filter { Self.isRelevant($0.tag, to: constraint) }
         guard !relevant.isEmpty else { return 0 }
@@ -188,8 +226,22 @@ struct KeyboardMorphology: Sendable {
     }
 
     func boost(_ constraint: Constraint?, candidate: String) -> Int {
-        constraint.map { weight * verdict($0, for: candidate) } ?? 0
+        guard let constraint else { return 0 }
+        let value = verdict(constraint, for: candidate)
+        // A verb that contradicts the subject pronoun (ти … робить) is wrong, not merely less likely:
+        // its penalty must outweigh corpus context, which comes from news text, not chats.
+        // Дієслово, що суперечить займеннику-підмету, — помилка, а не менш імовірний варіант.
+        if case .subject = constraint {
+            // Right after a subject pronoun the verb is the likeliest next word, so fitting verbs gain more.
+            // Одразу після займенника-підмета найімовірніше дієслово, тож пасовні дієслова отримують більше.
+            return value < 0 ? -Self.subjectMismatchPenalty : 2 * weight * value
+        }
+        return weight * value
     }
+
+    /// Larger than the strongest context boost (4000), so a mismatching verb drops below fitting ones.
+    /// Більший за найсильніший контекстний бонус (4000): невідповідне дієслово опускається нижче.
+    static let subjectMismatchPenalty = 4_500
 
     private static func isRelevant(_ tag: Tag, to constraint: Constraint) -> Bool {
         switch constraint {

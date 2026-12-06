@@ -166,8 +166,21 @@ actor KeyboardCompletionLexicon {
         }
         // Grammar the previous word imposes (case, person, agreement); computed once per match.
         // Граматична вимога попереднього слова (відмінок, особа, узгодження); один раз на виклик.
-        let constraint = vocabulary.morphology?.constraint(after: word.previous)
+        // Without a constraint from the previous word, the clause's subject pronoun still governs the verb.
+        // Якщо попереднє слово нічого не вимагає, дієслово все одно узгоджується з підметом речення.
+        let constraint = vocabulary.morphology.flatMap {
+            $0.constraint(after: word.previous) ?? $0.subjectConstraint(in: word.clauseWords)
+        }
         var rankCache: [String: Int] = [:]
+        // A subject pronoun settles a verb's person and number; the previous word's ending statistics
+        // (news text: «зараз триває») must not outvote it, so they only rank words grammar leaves open.
+        // Підмет визначає особу й число дієслова; статистика закінчень після попереднього слова
+        // (новинний текст) не може її переважити, тож діє лише там, де граматика нічого не каже.
+        func grammar(_ key: String) -> Int {
+            let syntax = vocabulary.morphology?.boost(constraint, candidate: key) ?? 0
+            if case .subject = constraint, syntax != 0 { return syntax }
+            return syntax + (vocabulary.agreement?.boost(after: word.previous, candidate: key) ?? 0)
+        }
         func rank(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
             if let cached = rankCache[candidate.word] { return cached + candidate.frequency }
             let key = KeyboardWord.completionKey(candidate.word)
@@ -175,8 +188,7 @@ actor KeyboardCompletionLexicon {
             let boost = min(1_600, count * 180) + min(2_400, (selectedContext[key] ?? 0) * 350)
                 + max(phraseWeights[key] ?? 0, authoredContext.contains(key) ? 4_500
                       : min(2_400, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 400)))
-                + (vocabulary.agreement?.boost(after: word.previous, candidate: key) ?? 0)
-                + (vocabulary.morphology?.boost(constraint, candidate: key) ?? 0)
+                + grammar(key)
             rankCache[candidate.word] = boost
             return candidate.frequency + boost
         }
@@ -207,7 +219,10 @@ actor KeyboardCompletionLexicon {
             || (personal?.words[prefix]?.count ?? 0) >= 2
         let known = protected || learnedIndex?.contains(prefix) == true || localIndex?.contains(prefix) == true
             || (vocabulary.index?.contains(prefix) ?? vocabulary.known.contains(prefix))
-        var candidates = vocabulary.index?.completions(for: prefix, limit: 16) ?? []
+        // Grammar can only promote words it sees: with a constraint, look deeper than the 16 most frequent
+        // (ми пої → поїдемо sits below поїзд, поїздки, поїхав…).
+        // Граматика підносить лише слова, які бачить: з обмеженням беремо більше за 16 найчастіших.
+        var candidates = vocabulary.index?.completions(for: prefix, limit: constraint == nil ? 16 : 48) ?? []
         // Retrieve contextual words before the global shortlist can discard them.
         // Додаємо контекстні слова до того, як загальний короткий список зможе їх відкинути.
         let contextual = Set(context.keys).union(phraseWeights.keys).sorted().compactMap {
@@ -229,6 +244,19 @@ actor KeyboardCompletionLexicon {
         for key in selectedContext.keys where key.unicodeScalars.starts(with: prefix.unicodeScalars) {
             if let entry = personal?.words[key], entry.count >= 2 {
                 candidates.append(.init(word: entry.display, frequency: 5_000))
+            }
+        }
+        // A leading word in the wrong form (ви … зробив) brings its fitting forms (зробили) at nearly its own
+        // frequency: the lemma is what the context predicts, grammar picks the form.
+        // Провідне слово в невідповідній формі приводить свої пасовні форми майже з власною частотою:
+        // контекст передбачає лему, а форму обирає граматика.
+        if let constraint, let morphology = vocabulary.morphology, let index = vocabulary.index {
+            for leading in candidates.sorted(by: ranksBefore).prefix(8) {
+                for form in morphology.fittingForms(of: leading.word, constraint)
+                where form != leading.word && form.unicodeScalars.starts(with: prefix.unicodeScalars) {
+                    guard let shipped = index.candidate(for: form), shipped.word == form else { continue }
+                    candidates.append(.init(word: form, frequency: max(shipped.frequency, leading.frequency - Self.inheritedFormPenalty)))
+                }
             }
         }
         let rankedCompletions = candidates.sorted(by: ranksBefore)
@@ -340,6 +368,10 @@ actor KeyboardCompletionLexicon {
     /// Наскільки виправлення однієї літери може поступатися першому доповненню й усе ж посісти друге місце.
     static let correctionMargin = 1_000
 
+    /// How far below its leading sibling an inherited fitting form starts, before grammar boosts.
+    /// На скільки нижче за провідну форму стартує успадкована пасовна форма до граматичних бонусів.
+    static let inheritedFormPenalty = 300
+
     /// Ranks are 1000 × log10 of a weight; the rank of the weights added together.
     /// Рейтинги — це 1000 × log10 ваги; повертає рейтинг суми цих ваг.
     static func combinedRank(_ ranks: [Int]) -> Int? {
@@ -403,6 +435,10 @@ actor KeyboardCompletionLexicon {
         var best: (score: Int, left: String, right: String)?
         for cut in 1..<letters.count {
             guard let left = part(letters[..<cut]), let right = part(letters[cut...]) else { continue }
+            // Ukrainian second person plural is the third person singular plus «те» (зливає + те =
+            // зливаєте): a rare verb form, not a missed space.
+            // Українська 2-га особа множини — це 3-тя особа однини + «те»: рідкісна форма, а не пропущений пробіл.
+            if layout == .ukrainian, right.word == "те", left.word.hasSuffix("є") || left.word.hasSuffix("е") { continue }
             var score = min(left.frequency, right.frequency)
             if let previous = word.previous, vocabulary.context[previous]?.contains(where: { $0.word == left.word }) == true {
                 score += 800

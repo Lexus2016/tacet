@@ -1,0 +1,17 @@
+{
+  "description": "Owner's real Telegram chat on iPhone, 2026-12-06 (screenshots), frozen before the fix. Conversational Ukrainian: imperative, 2nd person plural, case after a preposition, a rarer noun. / Справжній чат власника 6 грудня 2026, зафіксовано до виправлення.",
+  "cases": [
+    {"id": "uk-chat-imperative", "language": "uk", "kind": "completion", "before": "Привіт їй передав", "after": "", "accepted": ["передавай"]},
+    {"id": "uk-chat-past-plural", "language": "uk", "kind": "completion", "before": "Привіт їй передавай :) ці йоги вже все забра", "after": "", "accepted": ["забрали"]},
+    {"id": "uk-chat-genitive-after-z", "language": "uk", "kind": "completion", "before": "ці йоги вже все забрали з реаль", "after": "", "accepted": ["реальності"]},
+    {"id": "uk-chat-rare-noun", "language": "uk", "kind": "completion", "before": "ви вже висосали :))) тепер в нірван", "after": "", "accepted": ["нірвану", "нірвані"]},
+    {"id": "uk-chat-2pl-after-distant-vy", "language": "uk", "kind": "completion", "before": "тепер ви в нірвану зливає", "after": "", "accepted": ["зливаєте", "зливаєтесь", "зливаєтеся"]},
+    {"id": "uk-chat-2pl-partial", "language": "uk", "kind": "completion", "before": "тепер ви в нірвану зливаєт", "after": "", "accepted": ["зливаєте", "зливаєтесь", "зливаєтеся"]},
+    {"id": "uk-chat-2pl-known", "language": "uk", "kind": "protected", "before": "тепер ви в нірвану зливаєте", "after": "", "accepted": ["зливаєте"]},
+    {"id": "uk-chat-vy-past", "language": "uk", "kind": "completion", "before": "ну що, ви вже зроби", "after": "", "accepted": ["зробили"]},
+    {"id": "uk-chat-ty-present", "language": "uk", "kind": "completion", "before": "ти зараз що роб", "after": "", "accepted": ["робиш"]},
+    {"id": "uk-chat-my-future", "language": "uk", "kind": "completion", "before": "ми завтра теж пої", "after": "", "accepted": ["поїдемо"]},
+    {"id": "uk-chat-vona-past", "language": "uk", "kind": "completion", "before": "вона вчора мені сказ", "after": "", "accepted": ["сказала"]},
+    {"id": "uk-chat-imperative-2", "language": "uk", "kind": "completion", "before": "Напиши мені, як дої", "after": "", "accepted": ["доїдеш"]}
+  ]
+}

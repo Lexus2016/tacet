@@ -32,6 +32,19 @@ The first build needs network access. `keyboard-sources.lock.json` pins URLs and
 
 The legacy 3,000-word lists remain a fallback. Noncommercial raw VESUM data is not imported; Ukrainian validation uses its separately licensed Hunspell distribution. These are frequency-ranked word forms rather than a full morphological engine.
 
+## Обсяг словника / Dictionary size
+
+Спільний бюджет — 75 000 словоформ (`--limit`). Українська має власний бюджет 260 000 (`LANGUAGE_LIMITS`,
+Zipf ≥ 1.5): за 75 000 бракувало повсякденних форм («нірвану», «зливаєте»). Після цього
+`scripts/keyboard-morphology.py uk` і `--fixture uk` перебудовують морфологію з більшого словника.
+Вимір 6 грудня 2026 на 1 500 відкладених словах новин Leipzig 100K: економія натискань 40,7 → 42,2%,
+виправлення одруківок 87,3 → 94,0%, перше місце після 1/2/3 літер 347/336/426 → 353/347/437;
+файл 5,3 → 18,0 МБ (відображається в пам'ять), пам'ять тестового процесу 42 → 45 МБ.
+
+The shared budget is 75,000 forms; Ukrainian uses 260,000 (Zipf ≥ 1.5). Rebuild morphology and its
+parity fixture afterwards. Held-out news (1,500 words): keystroke savings 40.7 → 42.2%, typo recovery
+87.3 → 94.0%; the pack grows 5.3 → 18.0 MB (memory-mapped), test-process memory 42 → 45 MB.
+
 ## Ручні доповнення / Authored additions
 
 `keyboard-seeds.json` має ключ мови та поля `words`, `replacements` (помилка → заміна), `contexts` (попереднє слово → наступні слова за пріоритетом). Ручні доповнення позначаються окремо й не видаються за статистику корпусу. Не додавайте сюди особисті повідомлення чи персональні словники користувачів.

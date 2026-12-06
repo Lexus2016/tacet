@@ -35,6 +35,13 @@ REVISIONS = {
 }
 
 
+# Inflected languages need far more word forms than the shared budget: at 75k Ukrainian lacked
+# everyday forms such as «нірвану», «зливаєте», «доїдеш» (owner's chat, 2026-12-06). See
+# scripts/keyboard-build-README.md for the held-out measurement behind each value.
+# Флективним мовам потрібно значно більше словоформ, ніж спільний бюджет.
+LANGUAGE_LIMITS = {"uk": 260_000}
+
+
 def normalized(value: str) -> str:
     return unicodedata.normalize("NFC", value.lower()).replace("’", "'").replace("ʼ", "'")
 
@@ -354,7 +361,7 @@ def build_language(sources: Sources, code: str, seed: dict, maximum: int, corpus
     entries = {}
     rejected = 0
     try:
-        for raw in wordfreq.top_n_list(code, 200_000):
+        for raw in wordfreq.top_n_list(code, max(200_000, maximum * 2)):
             word = normalized(raw)
             if not valid_word(word) or word in entries:
                 continue
@@ -582,7 +589,7 @@ def main():
         return
     if importlib.metadata.version("wordfreq") != "3.1.1":
         raise ValueError("Build requires wordfreq3.1.1. / Потрібен wordfreq3.1.1.")
-    if not 3000 <= args.limit <= 200_000:
+    if not 3000 <= args.limit <= 200_000 or not all(3000 <= x <= 400_000 for x in LANGUAGE_LIMITS.values()):
         raise ValueError("Dictionary budget out of range. / Хибний обсяг словника.")
     sources = Sources(args.record_sources)
     archive_frequency_license(sources)
@@ -594,7 +601,8 @@ def main():
     try:
         for code in ([] if args.pinyin_only else args.languages):
             previous = manifest["languages"].get(code, {})
-            manifest["languages"][code] = build_language(sources, code, seeds.get(code, {}), args.limit, corpus_dir)
+            manifest["languages"][code] = build_language(sources, code, seeds.get(code, {}),
+                                                          LANGUAGE_LIMITS.get(code, args.limit), corpus_dir)
             # Agreement and morphology have their own builders; keep their provenance entries.
             # Узгодження й морфологія мають власні формувачі; зберігаємо їхні записи походження.
             for key in ("agreement", "morphology"):

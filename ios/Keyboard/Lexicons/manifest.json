@@ -544,8 +544,8 @@
         "weight": 300,
         "words": 600
       },
-      "apostrophe_words": 843,
-      "bytes": 5266348,
+      "apostrophe_words": 3036,
+      "bytes": 18024035,
       "context": {
         "data_id": "ukr_news_2020_1M",
         "file": "context-uk.json",
@@ -554,7 +554,7 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "e065925bf66ee4485eeb06a638b0bc9a9def1a55baa27e8adc7a33d6db294ffb",
+        "sha256": "fb6f9b6580bd8449f702b728904db3603f1d936ca1547d9fb83fb22b2950bc4e",
         "size": "1M",
         "source_sha256": "d384692acbd7fe72409d53b92f1dd00feb48447c0a61158b560e6613079e6b5a",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -566,20 +566,20 @@
       "morphology": {
         "builder": "scripts/keyboard-morphology.py",
         "file": "morphology-uk.json",
-        "lemmas": 10564,
-        "sha256": "f273cc4ee487a9ed344443674da7ecf9a7f9e1a89543360f763f4e8f45df20b2",
+        "lemmas": 34888,
+        "sha256": "eb473233680abffd72ee491854553d136a3768cc5325ec040e4d577cee140e01",
         "source": "authored paradigms applied to lexicon-uk.twlx forms; no external morphology data"
       },
-      "nodes": 158738,
-      "rejected": 5567,
-      "sha256": "0313855a0360affe75083d0f2848f0fc56b2a7e3c8dd88cabae86ae786ea217f",
+      "nodes": 522258,
+      "rejected": 37364,
+      "sha256": "50922596e590df3469f3175fcf4cf7154c94a2b94f15210baa80e003acd374ea",
       "source_files": [
         "uk/index.aff",
         "uk/index.dic",
         "uk/license",
         "uk/readme.md"
       ],
-      "terms": 75082
+      "terms": 260024
     }
   },
   "overrides": {

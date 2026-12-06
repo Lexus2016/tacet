@@ -102,6 +102,9 @@ struct KeyboardWord: Equatable, Sendable {
     let trailing: String
     let previous: String?
     let contextWords: [String]
+    /// Up to six preceding words back to the nearest punctuation: the clause a subject can come from.
+    /// До шести попередніх слів до найближчого розділового знака — речення, з якого береться підмет.
+    let clauseWords: [String]
 
     init?(before: String?, after: String?, selection: String?) {
         if let selection, !selection.isEmpty {
@@ -115,6 +118,7 @@ struct KeyboardWord: Equatable, Sendable {
             addsSpace = false
             previous = Self.precedingWord(in: before ?? "")
             contextWords = Self.precedingWords(in: before ?? "")
+            clauseWords = Self.precedingWords(in: before ?? "", count: 6)
             return
         }
         let reversed = (before ?? "").reversed().prefix(49).prefix(while: Self.isWordCharacter)
@@ -128,6 +132,7 @@ struct KeyboardWord: Equatable, Sendable {
         let preceding = String((before ?? "").suffix(160 + reversed.count).dropLast(reversed.count))
         previous = Self.precedingWord(in: preceding)
         contextWords = Self.precedingWords(in: preceding)
+        clauseWords = Self.precedingWords(in: preceding, count: 6)
         if word.isEmpty {
             guard before?.last?.isWhitespace == true, previous != nil,
                   after?.first.map(Self.isWordCharacter) != true else { return nil }
@@ -176,10 +181,10 @@ struct KeyboardWord: Equatable, Sendable {
 
     // Ephemeral two-word context stops at punctuation/newlines; only the last word is learned.
     // Тимчасовий контекст двох слів зупиняється на пунктуації/новому рядку; навчання зберігає лише останнє слово.
-    static func precedingWords(in text: String) -> [String] {
+    static func precedingWords(in text: String, count: Int = 2) -> [String] {
         var remaining = text.suffix(160)
         var words: [String] = []
-        for _ in 0..<2 {
+        for _ in 0..<count {
             while remaining.last == " " || remaining.last == "\t" { remaining.removeLast() }
             guard remaining.last?.isLetter == true else { break }
             let reversed = remaining.reversed().prefix(49).prefix(while: isWordCharacter)
