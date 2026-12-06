@@ -1323,12 +1323,13 @@ final class KeyboardController: UIInputViewController {
         keyPreview.isHidden = true
     }
 
-    /// One typing tap for both the haptic engine and the UIKit fallback (owner: +10% from 0.33).
-    /// Сила дотику під час набору для обох механізмів (за вказівкою власника на 10% більше за 0.33).
-    static let typingIntensity: CGFloat = 0.363
-    /// Lighter tick for held-delete repeats, raised by the same 10% (0.25 → 0.275).
-    /// Легший імпульс для повторів видалення, теж на 10% сильніший.
-    static let repeatIntensity: CGFloat = 0.275
+    /// One typing tap for both the haptic engine and the UIKit fallback (owner: +10% from 0.33,
+    /// then +15% on 2026-12-06: 0.363 → 0.417).
+    /// Сила дотику під час набору для обох механізмів (власник: +10% від 0.33, потім ще +15%).
+    static let typingIntensity: CGFloat = 0.417
+    /// Lighter tick for held-delete repeats, raised by the same steps (0.25 → 0.275 → 0.316).
+    /// Легший імпульс для повторів видалення, посилений на ті самі відсотки.
+    static let repeatIntensity: CGFloat = 0.316
 
     private func prepareTypingPulse() {
         guard CHHapticEngine.capabilitiesForHardware().supportsHaptics,
