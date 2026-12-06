@@ -54,6 +54,16 @@ it (+0,5), pl (+0,1); одруківки там +1…+4,9 п. Злиті сло�
 Other languages (800 held-out words each, budget 150k): cs, de, it, nl, sv and pl gained and use 150k;
 en, es, fr, pt, hi and ru did not and stay at 75k.
 
+Застереження щодо цих вимірів: речення взято з Leipzig 100K, на якому навчена модель узгодження і який
+перетинається з корпусом контексту 1M. Це вимір на знайомому тексті, не на відкладеному.
+Повтор на 2 000 словах (6 грудня 2026, після 1.0.5): виправлення моделі узгодження («відсутнє закінчення —
+невідоме») шкодило всюди: en −0,5 п., fr −0,7 п., ru −0,8 п. і −4 п. форм при поверненні. Його скасовано.
+Без нього: uk 40,5 → 42,9%, ru 40,0 → 40,2%, en без змін.
+
+Caveat: these sentences come from the Leipzig 100K corpus the agreement model was trained on, overlapping
+the 1M context corpus, so they are in-sample. The agreement-model change shipped in 1.0.5 was reverted
+after a 2,000-word rerun showed it hurt en, fr and ru.
+
 ## Ручні доповнення / Authored additions
 
 `keyboard-seeds.json` має ключ мови та поля `words`, `replacements` (помилка → заміна), `contexts` (попереднє слово → наступні слова за пріоритетом). Ручні доповнення позначаються окремо й не видаються за статистику корпусу. Не додавайте сюди особисті повідомлення чи персональні словники користувачів.

@@ -77,11 +77,6 @@ struct KeyboardAgreementModel: Sendable {
     func score(after previous: String, candidate: String) -> Double? {
         guard candidate.unicodeScalars.count >= minimumLength, let table = table(after: previous) else { return nil }
         let ending = Self.tail(candidate, suffixLength)
-        // The builder keeps only each context's most frequent endings, so a missing ending is unknown,
-        // not unseen: scoring it as zero count punished «з реальності» and rewarded «їй передавач».
-        // Збирач зберігає лише найчастіші закінчення контексту, тож відсутнє закінчення невідоме, а не
-        // небачене: нульова частота карала «з реальності» й підносила «їй передавач».
-        guard table.endings[ending] != nil else { return nil }
         let final = Self.tail(candidate, 1)
         let vocabulary = Double(table.endings.count + 50)
         let pair = log((Double(table.endings[ending] ?? 0) + 0.5) / (Double(table.total) + 0.5 * vocabulary))
