@@ -21,7 +21,7 @@
         "words": 600
       },
       "apostrophe_words": 0,
-      "bytes": 4445436,
+      "bytes": 8754374,
       "context": {
         "data_id": "ces_news_2020_1M",
         "file": "context-cs.json",
@@ -30,7 +30,7 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "ba2e6f56633b017580cf1eb8c42eeef0798865f3658a3a729311b3e63f260848",
+        "sha256": "4af09a8f4ad7b04f5a3e7f2bae8765839c0cc6afaba17d5b4476585e55bf5f9e",
         "size": "1M",
         "source_sha256": "45c81daa0f4e5bb88b4c1088be6484ea79fcec064d7116e6d7c570c8ead1b262",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -39,16 +39,16 @@
       },
       "file": "lexicon-cs.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
-      "nodes": 144766,
-      "rejected": 5778,
-      "sha256": "2bdc9c8e06ee4b4b8d766bfc12856a6e686210558c538d91d14afc5fc8ff8ac1",
+      "nodes": 279193,
+      "rejected": 18353,
+      "sha256": "a5d43ec5db1da354390e7dc3fbd84a7d870b9e4c346d7da9207e6f84b6336911",
       "source_files": [
         "cs/index.aff",
         "cs/index.dic",
         "cs/license",
         "cs/readme.md"
       ],
-      "terms": 75042
+      "terms": 150010
     },
     "de": {
       "agreement": {
@@ -64,7 +64,7 @@
         "words": 600
       },
       "apostrophe_words": 0,
-      "bytes": 6425529,
+      "bytes": 13371324,
       "context": {
         "data_id": "deu_news_2021_1M",
         "file": "context-de.json",
@@ -73,7 +73,7 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "76f2df3d625bda863d9343f03eb55aea0c37484aefe65c54c9b4529607f52289",
+        "sha256": "ac5af84d7c821d5b3e685f33ea7fa952abe4b21d1b4dff6b29927a0b452849d6",
         "size": "1M",
         "source_sha256": "dbc5c7248eaf915d9b525ce49c7bea684e4b244a7e3ae489e90a9185f665485f",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -82,16 +82,16 @@
       },
       "file": "lexicon-de.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
-      "nodes": 237474,
-      "rejected": 31816,
-      "sha256": "eeb04d99964404ce69cabf728431b74e9960220ba15d951dcacf38f74f67ab94",
+      "nodes": 492671,
+      "rejected": 102850,
+      "sha256": "1e5fbe3d28565d3c28a173e84d0e7073516b7ff936fdf5b96db253e619fe4ffb",
       "source_files": [
         "de/index.aff",
         "de/index.dic",
         "de/license",
         "de/readme.md"
       ],
-      "terms": 75050
+      "terms": 150049
     },
     "en": {
       "agreement": {
@@ -279,8 +279,8 @@
         "weight": 300,
         "words": 600
       },
-      "apostrophe_words": 3067,
-      "bytes": 5150957,
+      "apostrophe_words": 9226,
+      "bytes": 10230884,
       "context": {
         "data_id": "ita_newscrawl_2020_1M",
         "file": "context-it.json",
@@ -289,7 +289,7 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "2e8b1312032a68b02f1a7ad58e1152d38eb980dad98ec5a90e311a77202a138a",
+        "sha256": "4cb35d7b0aacfe3619ee9d482f00176de53666547bb761f441ac19ebcd75aaf1",
         "size": "1M",
         "source_sha256": "3f7291dc709eb2cccbc9650feaaebe05445eda9b633c339399afbe94c81fbd7c",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -298,16 +298,16 @@
       },
       "file": "lexicon-it.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
-      "nodes": 179255,
-      "rejected": 26208,
-      "sha256": "76e7e5e86ce3408b3ef8b5226090fe5f1ea5a5080c0c9b3516a47f9d4d616991",
+      "nodes": 350245,
+      "rejected": 119346,
+      "sha256": "ee4e8dd53c12a24f46c388ad9abcd5d76be8e1bc157bb37f13da678f8585ccd1",
       "source_files": [
         "it/index.aff",
         "it/index.dic",
         "it/license",
         "it/readme.md"
       ],
-      "terms": 75000
+      "terms": 150000
     },
     "nl": {
       "agreement": {
@@ -322,8 +322,8 @@
         "weight": 0,
         "words": 600
       },
-      "apostrophe_words": 417,
-      "bytes": 6284610,
+      "apostrophe_words": 1180,
+      "bytes": 13315806,
       "context": {
         "data_id": "nld_news_2020_1M",
         "file": "context-nl.json",
@@ -332,7 +332,7 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "9dcb96a507d3eb237e3961fcf7054e7af5f233895cbc5803e08c655464c44611",
+        "sha256": "805eb22b40d3c99bc708040c3bd913d2fac58ffb8e01676f24f5ac5249fe3c56",
         "size": "1M",
         "source_sha256": "1494539090cee20e5b7f235a8bcbc77833fbac224c14550e1c810b977bfab8cd",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -341,16 +341,16 @@
       },
       "file": "lexicon-nl.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
-      "nodes": 235539,
-      "rejected": 20267,
-      "sha256": "1c15fa086b7a1ff03fcc5c4c52efc92b770a926fa5eee5f3a412fa06434515d7",
+      "nodes": 500767,
+      "rejected": 77301,
+      "sha256": "305b952e004ae7f6d9077f0cd550290ce68af5df0f45b0b99a3daf3a5c0c96b2",
       "source_files": [
         "nl/index.aff",
         "nl/index.dic",
         "nl/license",
         "nl/readme.md"
       ],
-      "terms": 75000
+      "terms": 150000
     },
     "pl": {
       "agreement": {
@@ -366,7 +366,7 @@
         "words": 600
       },
       "apostrophe_words": 0,
-      "bytes": 4494359,
+      "bytes": 8871689,
       "context": {
         "data_id": "pol_newscrawl_2021_1M",
         "file": "context-pl.json",
@@ -375,7 +375,7 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "fee0162a031e4f4a72f3ff72bdbae93e6b1ae107d985dc9c94be2fa214ca72a0",
+        "sha256": "6ba0e4e9a1feca4a3a8cb8b3a9ee01e111f7005ecb2cb2c11f3651b441fad4c0",
         "size": "1M",
         "source_sha256": "90612f59922d6c42eeed6a797b88b8f79736af3e4279e6de38ca763340af2e6f",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -384,16 +384,16 @@
       },
       "file": "lexicon-pl.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
-      "nodes": 146943,
-      "rejected": 6707,
-      "sha256": "5cf1766a41c2248d5c01c434f4e2b899a23748b21bc10b261e976e62491bfdd2",
+      "nodes": 284677,
+      "rejected": 22894,
+      "sha256": "424437e10225d6845fcffbf2565411f1a3b0e92067998c7d2ef16da5d4a32dd1",
       "source_files": [
         "pl/index.aff",
         "pl/index.dic",
         "pl/license",
         "pl/readme.md"
       ],
-      "terms": 75009
+      "terms": 150002
     },
     "pt": {
       "agreement": {
@@ -501,8 +501,8 @@
         "weight": 300,
         "words": 600
       },
-      "apostrophe_words": 1,
-      "bytes": 5596041,
+      "apostrophe_words": 2,
+      "bytes": 11795351,
       "context": {
         "data_id": "swe_news_2020_1M",
         "file": "context-sv.json",
@@ -511,7 +511,7 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "8f8029a3635fd9ef9f846604ef702cf58e91feccfb08f4dc4ee849d5bcc67e1c",
+        "sha256": "6acf990456122ece5a62c32ea9a9b57a9e659353e9a71df618a0f1a733530ce8",
         "size": "1M",
         "source_sha256": "1a0017497a0b48e62fbfebf2be3985e2225f13cfb9fa27893625d7cbdc886edf",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
@@ -520,16 +520,16 @@
       },
       "file": "lexicon-sv.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
-      "nodes": 200746,
-      "rejected": 17189,
-      "sha256": "8a2d5768222b2a641dab317333472c5d52460fc3783c4434d5ec3607e93c70f1",
+      "nodes": 424027,
+      "rejected": 55263,
+      "sha256": "450b486b64f918e498a00439888e9db065bd1225d30ab614be9b50f077d7e333",
       "source_files": [
         "sv/index.aff",
         "sv/index.dic",
         "sv/license",
         "sv/readme.md"
       ],
-      "terms": 75001
+      "terms": 150000
     },
     "uk": {
       "agreement": {

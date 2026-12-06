@@ -39,7 +39,7 @@ REVISIONS = {
 # everyday forms such as «нірвану», «зливаєте», «доїдеш» (owner's chat, 2026-12-06). See
 # scripts/keyboard-build-README.md for the held-out measurement behind each value.
 # Флективним мовам потрібно значно більше словоформ, ніж спільний бюджет.
-LANGUAGE_LIMITS = {"uk": 260_000}
+LANGUAGE_LIMITS = {"uk": 260_000, **{code: 150_000 for code in ("pl", "cs", "de", "it", "nl", "sv")}}
 
 
 def normalized(value: str) -> str:

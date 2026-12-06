@@ -45,6 +45,15 @@ The shared budget is 75,000 forms; Ukrainian uses 260,000 (Zipf ≥ 1.5). Rebuil
 parity fixture afterwards. Held-out news (1,500 words): keystroke savings 40.7 → 42.2%, typo recovery
 87.3 → 94.0%; the pack grows 5.3 → 18.0 MB (memory-mapped), test-process memory 42 → 45 MB.
 
+Інші мови виміряно так само (800 відкладених слів новин на мову, бюджет 150 000).
+Бюджет 150 000 мають мови з виграшем: cs (економія натискань +0,9 п.), de (+1,1), nl (+0,7), sv (+0,6),
+it (+0,5), pl (+0,1); одруківки там +1…+4,9 п. Злиті слова в de/nl/sv −3,3…−3,5 п.: більше
+складних слів відомі як цілі. en, es, fr, pt, hi і ru лишились на 75 000: зміна −0,4…+0,2 п., а для ru
+більший словник погіршив форми при поверненні до слова (−4 п.), тоді як виправлення рушія саме дало +3,6 п. одруківок.
+
+Other languages (800 held-out words each, budget 150k): cs, de, it, nl, sv and pl gained and use 150k;
+en, es, fr, pt, hi and ru did not and stay at 75k.
+
 ## Ручні доповнення / Authored additions
 
 `keyboard-seeds.json` має ключ мови та поля `words`, `replacements` (помилка → заміна), `contexts` (попереднє слово → наступні слова за пріоритетом). Ручні доповнення позначаються окремо й не видаються за статистику корпусу. Не додавайте сюди особисті повідомлення чи персональні словники користувачів.
