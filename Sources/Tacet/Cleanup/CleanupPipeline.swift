@@ -59,12 +59,14 @@ final class CleanupPipeline {
         let backup = fallback.flatMap { $0.matches(configuration) ? nil : $0 }
         for attempt in [configuration, backup].compactMap({ $0 }) {
             guard !Task.isCancelled else { break }
-            if let result = await attemptClean(rawText, prompt: prompt, configuration: attempt) { return result }
+            if let result = await attemptClean(rawText, sourceLanguage: source, prompt: prompt,
+                                                configuration: attempt) { return result }
         }
         return .raw(rawText)
     }
 
-    private func attemptClean(_ rawText: String, prompt: String, configuration: CleanupConfiguration) async -> CleanupResult? {
+    private func attemptClean(_ rawText: String, sourceLanguage: String?, prompt: String,
+                              configuration: CleanupConfiguration) async -> CleanupResult? {
         guard let target = configuration.target else { return nil }
         let key = ProviderCatalog.key(for: target.spec)
         if target.spec.requiresKey, key == nil { return nil }
@@ -78,7 +80,7 @@ final class CleanupPipeline {
             return CleanupResult(text: rawText, engine: target.spec.id, changed: false)
         }
         let normalized = CleanupGuard.normalize(candidate)
-        guard CleanupGuard.isAcceptable(input: rawText, output: normalized) else { return nil }
+        guard CleanupGuard.isAcceptable(input: rawText, output: normalized, sourceLanguage: sourceLanguage) else { return nil }
         return CleanupResult(text: normalized, engine: target.spec.id, changed: normalized != rawText)
     }
 
@@ -190,7 +192,11 @@ enum CleanupGuard {
         return text
     }
 
-    static func isAcceptable(input: String, output: String) -> Bool {
+    /// `sourceLanguage` is the language the speech was recognised as. The text detector reads
+    /// raw dictation less surely than cleaned text: «Е-е, прибери те, що, е-е, мусорне на біржі»
+    /// passes for Bulgarian until the fillers go. A result is kept when it is in the language
+    /// detected in the input or in the recognised one; a translation is in neither.
+    static func isAcceptable(input: String, output: String, sourceLanguage: String? = nil) -> Bool {
         let trimmed = output.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return false }
 
@@ -210,7 +216,8 @@ enum CleanupGuard {
         if input.count >= 25,
            let inputLanguage = TextLanguage.detect(input),
            let outputLanguage = TextLanguage.detect(trimmed),
-           inputLanguage != outputLanguage {
+           inputLanguage != outputLanguage,
+           LanguagePolicy.normalize(sourceLanguage) != outputLanguage {
             return false
         }
 

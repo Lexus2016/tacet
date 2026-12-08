@@ -15,6 +15,18 @@ final class CleanupFallbackTests: XCTestCase {
         XCTAssertEqual(fixture.requestCount, 1)
     }
 
+    func testCleanupThatRemovesFillersIsKeptInTheRecognisedLanguage() async {
+        let raw = "Е-е, прибери те, що, е-е, мусорне на біржі."
+        let cleaned = "Прибери те, що мусорне на біржі."
+        let (session, fixture) = fixture([.response(200, cleaned)])
+        defer { session.invalidateAndCancel() }
+        let result = await CleanupPipeline(session: session).clean(raw, sourceLanguage: "uk", configuration: primary)
+        XCTAssertEqual(result.text, cleaned)
+        XCTAssertEqual(result.engine, primary.provider)
+        XCTAssertTrue(result.changed)
+        XCTAssertEqual(fixture.requestCount, 1)
+    }
+
     func testIdenticalResponseWithRefusalPrefixIsStillAValidTranscript() async {
         let text = "I am sorry that we missed the appointment."
         let (session, fixture) = fixture([.response(200, text)])

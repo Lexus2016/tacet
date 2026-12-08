@@ -152,6 +152,24 @@ final class CleanupGuardTests: XCTestCase {
         ))
     }
 
+    func testTranslationWithAKnownSourceIsRejected() {
+        XCTAssertFalse(CleanupGuard.isAcceptable(
+            input: "Привіт, як справи?",
+            output: "Hello, how are you?",
+            sourceLanguage: "uk"
+        ))
+    }
+
+    func testCleanupInTheRecognisedLanguageIsAccepted() {
+        // Recorded 2026-12-08: with the fillers, macOS reads the phrase as Bulgarian and
+        // rejected a correct cleanup of Ukrainian dictation recognised as Ukrainian.
+        XCTAssertTrue(CleanupGuard.isAcceptable(
+            input: "Е-е, прибери те, що, е-е, мусорне на біржі.",
+            output: "Прибери те, що мусорне на біржі.",
+            sourceLanguage: "uk"
+        ))
+    }
+
     func testSameLanguageCleanupIsAccepted() {
         XCTAssertTrue(CleanupGuard.isAcceptable(
             input: "привіт як справи",
