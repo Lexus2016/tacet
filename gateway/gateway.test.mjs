@@ -685,7 +685,7 @@ test('lets the owner choose a model per route and add a backup route with anothe
 
 test('saves each optional transcription model first and uses it on the next audio request', async t => {
   const gateway = await fixture(t, () => Response.json({ text: 'Привіт' }));
-  for (const [id, model] of [['audio-mai', 'microsoft/mai-transcribe-2'], ['audio-nemotron', 'nvidia/nemotron-3.5-transcribe']]) {
+  for (const [id, model] of [['audio-mai', 'microsoft/mai-transcribe-2.5'], ['audio-nemotron', 'nvidia/nemotron-3.5-transcribe']]) {
     const next = await gateway.admin();
     const selected = next.routes.audio.find(item => item.id === id);
     assert.equal(selected.enabled, false);

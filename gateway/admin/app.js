@@ -20,7 +20,7 @@ const connectionNames = { openrouter: 'OpenRouter', groq: 'Groq API', ollama: 'O
 // Published route rates as of 2026-12-02. / Тарифи маршрутів станом на 02.12.2026.
 function modelPrice(route, id) {
   const name = id.split('/').at(-1);
-  if (name === 'mai-transcribe-2') return '$0,100/год';
+  if (name === 'mai-transcribe-2.5') return '$0,100/год';
   if (name === 'nemotron-3.5-transcribe') return '$0,060–0,120/год';
   if (name.startsWith('whisper-large-v3')) {
     const turbo = name.endsWith('-turbo');
