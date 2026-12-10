@@ -108,13 +108,18 @@ final class KeyboardLexiconTests: XCTestCase {
         }
     }
 
-    func testBoundedEditSearchRetainsTwoChangesAndLongWords() throws {
+    func testBoundedEditSearchOffersSingleChangesOnlyAndStillHandlesLongWords() throws {
         let long = String(repeating: "а", count: 48)
         let index = try XCTUnwrap(KeyboardLexiconIndex.personal(["абвгде": 5000, long: 4000]))
-        for (typed, expected, distance) in [("абгвд", "абвгде", 2), ("хабвгдех", "абвгде", 2),
-                                           (String(long.dropLast(2)), long, 2)] {
-            let candidate = try XCTUnwrap(index.corrections(for: typed).first { $0.word == expected })
-            XCTAssertEqual(candidate.distance, distance)
+        // One change away: a missing letter, an extra letter, a swapped pair and a 48-letter word.
+        for (typed, expected) in [("абвгд", "абвгде"), ("абвгдее", "абвгде"), ("абвгед", "абвгде"),
+                                  (String(long.dropLast()), long)] {
+            let candidate = try XCTUnwrap(index.corrections(for: typed).first { $0.word == expected }, typed)
+            XCTAssertEqual(candidate.distance, 1, typed)
+        }
+        // A word with two mistakes is not corrected, however long it is (owner, 2026-12-10).
+        for (typed, expected) in [("абгвд", "абвгде"), ("хабвгдех", "абвгде"), (String(long.dropLast(2)), long)] {
+            XCTAssertNil(index.corrections(for: typed).first { $0.word == expected }, typed)
         }
     }
 

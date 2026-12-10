@@ -256,6 +256,9 @@ final class MobilePurchases: ObservableObject {
             if code == "unauthorized" {
                 throw Failure(message: String(localized: "Sign in to your Tacet account to purchase or restore a subscription."))
             }
+            if code == "email_required" {
+                throw Failure(message: String(localized: "Add your email to subscribe. Open Tacet account and sign in with your email."))
+            }
             throw Failure(message: signed == nil
                 ? String(localized: "Purchases are temporarily unavailable. Your current plan still works.")
                 : String(localized: "Your purchase is safe with Apple. We could not update your Tacet plan. Try restoring purchases shortly."))

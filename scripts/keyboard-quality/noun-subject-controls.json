@@ -1,0 +1,15 @@
+{
+  "description": "Do-no-harm controls for the noun-subject rule, frozen on 2026-12-10 before it was relaxed to nouns whose nominative looks like the accusative: object-first sentences, a subject that is a name, a compound subject, and a pronoun that must still win. Measured against the unchanged commit and the new sources; do not edit the cases to fit the result. / Контролі «не нашкодити» для правила підмета-іменника, зафіксовані 10 грудня 2026 до його пом'якшення для іменників, чий називний схожий на знахідний: речення з додатком попереду, підмет-ім'я, складений підмет і займенник, який має лишатися головним.",
+  "cases": [
+    {"id": "uk-ctl-object-first-name", "language": "uk", "kind": "completion", "before": "Стіл Марія вже зібр", "after": "", "accepted": ["зібрала"]},
+    {"id": "uk-ctl-object-first-name-2", "language": "uk", "kind": "completion", "before": "Хліб Олена вчора купи", "after": "", "accepted": ["купила"]},
+    {"id": "uk-ctl-object-first-pronoun", "language": "uk", "kind": "completion", "before": "Борщ вона вже зварил", "after": "", "accepted": ["зварила"]},
+    {"id": "uk-ctl-compound", "language": "uk", "kind": "completion", "before": "Брат і сестра вчора прийш", "after": "", "accepted": ["прийшли"]},
+    {"id": "uk-ctl-noun-after-object", "language": "uk", "kind": "completion", "before": "Каву брат вже випи", "after": "", "accepted": ["випив"]},
+    {"id": "uk-ctl-object-between", "language": "uk", "kind": "completion", "before": "Двері мама вже зачини", "after": "", "accepted": ["зачинила"]},
+    {"id": "uk-ctl-preposition", "language": "uk", "kind": "completion", "before": "У мене брат вчора прийш", "after": "", "accepted": ["прийшов"]},
+    {"id": "uk-ctl-masc-subject", "language": "uk", "kind": "completion", "before": "Кіт вже все з'ї", "after": "", "accepted": ["з'їв"]},
+    {"id": "uk-ctl-pl-subject", "language": "uk", "kind": "completion", "before": "Діти вже все зроби", "after": "", "accepted": ["зробили"]},
+    {"id": "uk-ctl-protected", "language": "uk", "kind": "protected", "before": "Кіт вже все з'їв", "after": "", "accepted": ["з'їв"]}
+  ]
+}

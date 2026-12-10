@@ -32,6 +32,9 @@ private struct SessionView: View {
     @State private var hasAccess = false
     @State private var checkingAccess = true
     @State private var showingAccess = false
+    /// Why the sign-in sheet was opened by the app itself (for example, the free minutes are used up).
+    /// Чому застосунок сам відкрив лист входу (наприклад, безплатні хвилини закінчилися).
+    @State private var emailNotice: LocalizedStringKey?
     @State private var askingSoloDownload = false
     @ObservedObject private var tour = MobileOnboarding.shared
     @State private var consentGiven = MobileConsent.isGiven
@@ -116,6 +119,7 @@ private struct SessionView: View {
                 page.destination
             }
         }
+        .environment(\.requestEmailSignIn, { emailNotice = nil; showingAccess = true })
         // Sign-in, consent and the tour come before anything else; plain typing needs none of them.
         // Вхід, згода й знайомство йдуть перед усім іншим; для звичайного набору вони не потрібні.
         .fullScreenCover(isPresented: .init(
@@ -126,8 +130,8 @@ private struct SessionView: View {
             if checkingAccess {
                 ProgressView("Checking access…")
             } else if !hasAccess || showingAccess {
-                MobileAccessSheet(allowsClose: hasAccess, requiresSignIn: !hasAccess,
-                                  onClose: { showingAccess = false }) { connected in
+                MobileAccessSheet(allowsClose: hasAccess, requiresSignIn: !hasAccess, notice: emailNotice,
+                                  onClose: { showingAccess = false; emailNotice = nil }) { connected in
                     hasAccess = connected && MobileGateway.isProvisioned
                     if session.deadline != nil { session.end() }
                     if hasAccess, openedFromKeyboard { Task { await session.enableConfigured() } }
@@ -167,12 +171,16 @@ private struct SessionView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { openedFromKeyboard = false }
-            if phase == .active, hasAccess { Task { await MobilePurchases.shared.refreshEntitlements() } }
+            if phase == .active, hasAccess {
+                Task { await MobilePurchases.shared.refreshEntitlements() }
+                Task { await promptForEmailIfFreeMinutesUsed() }
+            }
         }
         // Tacet Solo downloads by itself on Wi-Fi; over mobile data the user is asked once.
         // Tacet Solo завантажується сам через Wi-Fi; через мобільну мережу питаємо користувача один раз.
         .task(id: hasAccess) {
             if hasAccess { Task { await MobilePurchases.shared.refreshEntitlements() } }
+            if hasAccess { await promptForEmailIfFreeMinutesUsed() }
         }
         .task(id: hasAccess ? tour.usedLayouts : nil) {
             guard hasAccess else { return }
@@ -195,6 +203,25 @@ private struct SessionView: View {
             if hasAccess { Task { await session.enableConfigured() } }
             else if !checkingAccess { showingAccess = true }
         }
+    }
+
+    private static let emailPromptedKey = "account.emailPrompted.v1"
+
+    /// A technical account that has used its free minutes is asked once, gently, to add an email: it is
+    /// needed to subscribe and to keep the account on a new phone. Dictation is not blocked (Tacet Solo
+    /// carries on), and the sheet can be closed. The mark lives in UserDefaults, which a reinstall clears,
+    /// so the question returns then: the reinstalled app finds the same account with its minutes spent.
+    /// Технічному акаунту, чиї безплатні хвилини закінчилися, один раз і м'яко пропонуємо додати пошту: вона
+    /// потрібна для підписки й щоб зберегти акаунт на новому телефоні. Диктування не блокується (далі працює
+    /// Tacet Solo), лист можна закрити. Позначка лежить у UserDefaults, які очищає перевстановлення, тож
+    /// питання повертається: перевстановлений застосунок знаходить той самий акаунт із витраченими хвилинами.
+    private func promptForEmailIfFreeMinutesUsed() async {
+        guard hasAccess, !UserDefaults.standard.bool(forKey: Self.emailPromptedKey),
+              let plan = try? await AccountPlansClient.request(), !Task.isCancelled,
+              plan.anonymous == true, plan.hasExhaustedAllowance else { return }
+        UserDefaults.standard.set(true, forKey: Self.emailPromptedKey)
+        emailNotice = "Your free minutes on this iPhone are used up. Sign in with your email to subscribe, or keep dictating with Tacet Solo on this iPhone."
+        showingAccess = true
     }
 
     private var activationButton: some View {

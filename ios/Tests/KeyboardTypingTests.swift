@@ -228,10 +228,50 @@ final class KeyboardTypingTests: XCTestCase {
         XCTAssertEqual(ukrainian.corrections(["привіт", "вітаю", "добридень"]), ["привіт"])
     }
 
+    func testALongWordReducesTheStripToTwoWiderSuggestions() {
+        let tenPerLetter: (Int, String) -> CGFloat = { _, title in CGFloat(title.count) * 10 }
+        // Everything fits one of three slots: all three stay.
+        XCTAssertEqual(KeyboardStripFit.choices(["так", "та", "там"], slotWidth: 100, width: tenPerLetter),
+                       ["так", "та", "там"])
+        // The third word is too long for a slot: the literal and the best suggestion stay.
+        XCTAssertEqual(KeyboardStripFit.choices(["доброго", "добрий", "довгождане"], slotWidth: 90, width: tenPerLetter),
+                       ["доброго", "добрий"])
+        // A long literal is what makes the strip narrow, whichever suggestions follow it.
+        XCTAssertEqual(KeyboardStripFit.choices(["співробітни", "співробітник", "співробітниця"], slotWidth: 100,
+                                                width: tenPerLetter), ["співробітни", "співробітник"])
+        // The quotes around the typed word count towards the first slot.
+        let quoted: (Int, String) -> CGFloat = { index, title in CGFloat(title.count + (index == 0 ? 2 : 0)) * 10 }
+        XCTAssertEqual(KeyboardStripFit.choices(["доброго", "добре", "добро"], slotWidth: 80, width: quoted),
+                       ["доброго", "добре"])
+        XCTAssertEqual(KeyboardStripFit.choices(["добро", "добре", "добра"], slotWidth: 80, width: quoted),
+                       ["добро", "добре", "добра"])
+        // Two choices or an unknown width are never trimmed.
+        XCTAssertEqual(KeyboardStripFit.choices(["a", "довгождане"], slotWidth: 10, width: tenPerLetter), ["a", "довгождане"])
+        XCTAssertEqual(KeyboardStripFit.choices(["a", "b", "довгождане"], slotWidth: 0, width: tenPerLetter),
+                       ["a", "b", "довгождане"])
+    }
+
+    func testAWordWithTwoMistakesGetsNoCorrection() throws {
+        let vocabulary = ["привіт", "привід"].map { Array($0) }
+        // «приваг» differs from «привіт» in two letters; «привіа» in one.
+        let two = try XCTUnwrap(KeyboardWord(before: "приваг", after: "", selection: nil))
+        XCTAssertTrue(two.corrections(["привіт"]).isEmpty)
+        XCTAssertNil(two.correctionDistance(to: "привіт"))
+        XCTAssertTrue(two.nearby(in: vocabulary).isEmpty)
+        let one = try XCTUnwrap(KeyboardWord(before: "привіа", after: "", selection: nil))
+        XCTAssertEqual(one.corrections(["привіт"]), ["привіт"])
+        XCTAssertEqual(one.correctionDistance(to: "привіт"), 1)
+        XCTAssertEqual(one.nearby(in: vocabulary).first, "привіт")
+        // A swapped neighbouring pair is still a single mistake.
+        let swapped = try XCTUnwrap(KeyboardWord(before: "првиіт", after: "", selection: nil))
+        XCTAssertEqual(swapped.correctionDistance(to: "привіт"), 1)
+    }
+
     func testVocabularyCorrectionsFindTheNearestWordsInTheTypedCase() throws {
         let vocabulary = ["привіт", "привід", "приватний", "вітаю", "пора"].map { Array($0) }
         let doubled = try XCTUnwrap(KeyboardWord(before: "Приввіт", after: "", selection: nil))
-        XCTAssertEqual(doubled.nearby(in: vocabulary), ["Привіт", "Привід"])
+        // «Привід» is two changes away from «Приввіт», so only «Привіт» is offered.
+        XCTAssertEqual(doubled.nearby(in: vocabulary), ["Привіт"])
         let middle = try XCTUnwrap(KeyboardWord(before: "прив", after: "віт", selection: nil))
         XCTAssertEqual(middle.nearby(in: vocabulary).first, "привіт")
         let exact = try XCTUnwrap(KeyboardWord(before: "привіт", after: "", selection: nil))

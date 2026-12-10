@@ -213,6 +213,13 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
     if (client?.account) accounts?.guard(client.account);
     return client;
   };
+  // A purchase has to be attached to an account that can be signed in to again, so the technical
+  // account of someone who skipped email buys nothing until an email is added.
+  // Покупка має належати акаунту, до якого можна повернутися, тож технічний акаунт того, хто пропустив
+  // пошту, нічого не купує, доки не додано пошту.
+  const requireEmail = client => {
+    if (client.anonymous) throw new GatewayError(403, 'email_required', 'Sign in with your email to buy a plan');
+  };
   const router = createRouter({ store, credentials, fetchUpstream, now, cooldown, timeouts });
   const sessions = createAdminSessions({ secure: !localAdmin, now, path: join(dirname(configPath), 'admin-sessions.json') });
   const snapshot = () => ({ ...store.get(), health: router.health(), configured, connections, accounts: Boolean(accounts) });
@@ -276,7 +283,18 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
         throw new GatewayError(404,'not_found','Route not found');
       }
 
-      if (login && req.method === 'GET' && path === '/v1/auth/status') return send(res, 200, { enabled: true });
+      // `anonymous` tells a client that it may offer to continue without an email.
+      // `anonymous` повідомляє застосунку, що можна запропонувати продовжити без пошти.
+      if (login && req.method === 'GET' && path === '/v1/auth/status') {
+        return send(res, 200, { enabled: true, anonymous: login.canSkipEmail });
+      }
+      if (login && req.method === 'POST' && path === '/v1/auth/anonymous') {
+        const input = await readJson(req, 1024);
+        const remote = req.socket.remoteAddress ?? '';
+        const forwarded = req.headers['x-real-ip'];
+        const source = trustedLoginProxies.has(remote) && typeof forwarded === 'string' && isIP(forwarded) ? forwarded : remote;
+        return send(res, 200, login.anonymous(input, source));
+      }
       if (login && req.method === 'POST' && path === '/v1/auth/code') {
         const input = await readJson(req, 1024);
         const remote = req.socket.remoteAddress ?? '';
@@ -286,7 +304,7 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
       }
       if (login && req.method === 'POST' && path === '/v1/auth/verify') {
         const input = await readJson(req, 2048);
-        const result = login.verify(input);
+        const result = login.verify(input, login.identify(req.headers.authorization));
         if (result.token && accounts && input?.transition === true && input.platform === 'macos') {
           const client = login.identify(`Bearer ${result.token}`);
           if (client) result.gift = accounts.welcomeBack(client.account, client.device);
@@ -320,6 +338,7 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
         const client = login.identify(req.headers.authorization);
         if (!client) throw new GatewayError(401, 'unauthorized', 'Device sign-in is required');
         accounts.guard(client.account);
+        requireEmail(client);
         const input = await readJson(req, 1024);
         const session = await stripeBilling.session(client, input?.term, path.endsWith('/portal'));
         return send(res, 200, { url: session.url });
@@ -334,6 +353,9 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
         const client = login?.identify(req.headers.authorization);
         if (!client) throw new GatewayError(401, 'unauthorized', 'Device sign-in is required');
         accounts.guard(client.account);
+        // Refused before the catalog, so no purchase starts at Apple for an account that cannot keep it.
+        // Відмова вже на каталозі, щоб оплата в Apple не починалася для акаунта, який її не збереже.
+        requireEmail(client);
         if (!appleBilling) throw new GatewayError(503, 'apple_unavailable', 'Apple purchases are not configured');
         if (req.method === 'GET') return send(res, 200, appleBilling.catalog(client));
         const input = await readJson(req, 40 * 1024);
@@ -352,7 +374,10 @@ export function createGateway({ configPath, registryPath, usagePath, pilotAccoun
       if (path === '/v1/account/plan' && accountPlans && ['GET', 'PUT'].includes(req.method)) {
         const client = identify(req);
         if (!client) throw new GatewayError(401, 'unauthorized', 'Client token required');
-        if (req.method === 'GET') return send(res, 200, { ...accountPlans.get(client), webBilling: stripeBilling?.options(client) });
+        if (req.method === 'GET') {
+          return send(res, 200, { ...accountPlans.get(client), anonymous: client.anonymous === true,
+                                  webBilling: stripeBilling?.options(client) });
+        }
         const input = await readJson(req, 1024);
         return send(res, 200, accountPlans.select(client, input?.plan));
       }

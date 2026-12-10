@@ -42,6 +42,9 @@ export function openAccountAdmin({ path, now = Date.now, refreshPaid }) {
     ) STRICT;
     CREATE INDEX IF NOT EXISTS account_payments_account ON account_payments(account, time);
     CREATE TABLE IF NOT EXISTS transition_gifts (device TEXT PRIMARY KEY, account TEXT NOT NULL, time INTEGER NOT NULL) STRICT;
+    CREATE TABLE IF NOT EXISTS login_anonymous (
+      device TEXT PRIMARY KEY, account TEXT NOT NULL UNIQUE, created INTEGER NOT NULL
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS free_allowance (
       scope TEXT NOT NULL, id TEXT NOT NULL, audio INTEGER NOT NULL DEFAULT 0, text INTEGER NOT NULL DEFAULT 0,
       bonus_audio INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (scope, id)
@@ -109,7 +112,8 @@ export function openAccountAdmin({ path, now = Date.now, refreshPaid }) {
     'DELETE FROM login_tickets WHERE account = ?', 'DELETE FROM login_devices WHERE account = ?',
     'DELETE FROM pilot_account_plan WHERE account = ?', 'DELETE FROM pilot_account_quota WHERE account = ?',
     'DELETE FROM pilot_account_audio_daily WHERE account = ?', 'DELETE FROM usage_daily WHERE account = ?',
-    'DELETE FROM account_state WHERE account = ?', 'DELETE FROM login_accounts WHERE id = ?',
+    'DELETE FROM account_state WHERE account = ?', 'DELETE FROM login_anonymous WHERE account = ?',
+    'DELETE FROM login_accounts WHERE id = ?',
     // Device rows stay: they hold no personal data and stop a deleted account from being
     // re-created for a fresh allowance.
     // Рядки пристроїв лишаються: особистих даних у них немає, і вони не дають відтворити
@@ -416,8 +420,12 @@ export function openAccountAdmin({ path, now = Date.now, refreshPaid }) {
     removeOwn(account, input, beforeErase) {
       const row = find(account);
       const typed = typeof input?.confirm === 'string' ? input.confirm.trim().toLowerCase() : '';
-      if (!row.email || typed !== row.email) {
-        throw new GatewayError(400, 'confirmation_required', 'Type the account email to confirm');
+      // A technical account has no email to type back, so the word "delete" confirms it.
+      // У технічного акаунта немає пошти для підтвердження, тож його підтверджує слово "delete".
+      const technical = !row.email && Boolean(db.prepare('SELECT 1 FROM login_anonymous WHERE account = ?').get(account));
+      if (technical ? typed !== 'delete' : (!row.email || typed !== row.email)) {
+        throw new GatewayError(400, 'confirmation_required',
+          technical ? 'Confirm deleting this account' : 'Type the account email to confirm');
       }
       const remove = () => erase(account, 'Requested by the user in the app');
       return beforeErase ? beforeErase(account, remove) : remove();

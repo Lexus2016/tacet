@@ -7,6 +7,7 @@ struct MobileAccessSheet: View {
     @State private var error: String?
     var allowsClose = true
     var requiresSignIn = false
+    var notice: LocalizedStringKey? = nil
     let onClose: () -> Void
     let onCredentialChanged: (Bool) -> Void
 
@@ -15,7 +16,7 @@ struct MobileAccessSheet: View {
             Form {
                 Section {
                     EmailAccountConnection(offersLegacyAccess: ProviderCatalog.usesPilotGateway || hasLegacyAccess,
-                                           busy: $accountBusy, forceSignIn: requiresSignIn,
+                                           busy: $accountBusy, forceSignIn: requiresSignIn, notice: notice,
                                            onCredentialChanged: didChangeAccount) {
                         legacyAccess
                     }

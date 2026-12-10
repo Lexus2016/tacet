@@ -34,6 +34,9 @@ struct AccountPlan: Decodable, Equatable {
     let available: [Option]
     /// Set for the App Review account only: it may skip the first-run tour. / Лише для акаунта рецензента: він може пропустити знайомство.
     var review: Bool? = nil
+    /// A technical account: the person skipped the email. It cannot buy a plan until an email is added.
+    /// Технічний акаунт: людина пропустила пошту. Тариф купити не може, доки не додано пошту.
+    var anonymous: Bool? = nil
 
     struct WebBilling: Decodable, Equatable {
         let checkout: Bool
@@ -105,8 +108,22 @@ enum AccountPlansClient {
     }
 }
 
+/// How a screen inside a settings page asks the app to open the email sign-in.
+/// Як екран усередині налаштувань просить застосунок відкрити вхід за поштою.
+private struct RequestEmailSignInKey: EnvironmentKey {
+    static let defaultValue: (() -> Void)? = nil
+}
+
+extension EnvironmentValues {
+    var requestEmailSignIn: (() -> Void)? {
+        get { self[RequestEmailSignInKey.self] }
+        set { self[RequestEmailSignInKey.self] = newValue }
+    }
+}
+
 struct AccountPlanView: View {
     @Environment(\.locale) private var locale
+    @Environment(\.requestEmailSignIn) private var requestEmailSignIn
     @State private var info: AccountPlan?
     @State private var pending = false
     #if os(macOS)
@@ -121,6 +138,7 @@ struct AccountPlanView: View {
         VStack(alignment: .leading, spacing: 12) {
             if let info {
                 LabeledContent("Active plan") { Text(planTitle(info)) }
+                if info.anonymous == true { emailNotice }
                 if info.plan == "paused" {
                     Text("Dictation and text processing are paused.").foregroundStyle(.secondary)
                 } else if let limit = info.limits.audioSeconds, limit > 0, let remaining = info.audioRemaining {
@@ -191,9 +209,13 @@ struct AccountPlanView: View {
             if pending { ProgressView().controlSize(.small) }
             if info == nil && !pending { Button("Check now") { select(nil) } }
             #if os(iOS)
-            NavigationLink("Tacet plans") {
-                MobilePurchasesView { Task { await load() } }
-                    .navigationTitle("Tacet plans")
+            // A technical account buys nothing: the purchase must belong to an account that can be signed in to again.
+            // Технічний акаунт нічого не купує: покупка має належати акаунту, до якого можна повернутися.
+            if info?.anonymous != true {
+                NavigationLink("Tacet plans") {
+                    MobilePurchasesView { Task { await load() } }
+                        .navigationTitle("Tacet plans")
+                }
             }
             #endif
             OnDeviceDictationView()
@@ -226,6 +248,15 @@ struct AccountPlanView: View {
                 Button("\(option.title) · \((option.audioSeconds ?? 0) / 60) min") { select(option.id) }
                     .disabled(info.plan == option.id)
             }
+        }
+    }
+
+    @ViewBuilder
+    private var emailNotice: some View {
+        Text("Add your email to keep your account if you reinstall Tacet or change iPhone, and to subscribe. The email is only your account ID: a code arrives right away.")
+            .font(.footnote).foregroundStyle(.secondary)
+        if let requestEmailSignIn {
+            Button("Add email", action: requestEmailSignIn)
         }
     }
 

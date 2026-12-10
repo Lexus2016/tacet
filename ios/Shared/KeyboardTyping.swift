@@ -95,6 +95,23 @@ struct KeyboardPinyinDictionary: Sendable {
     func candidates(for pinyin: String) -> [String] { table[pinyin] ?? [] }
 }
 
+/// How many suggestions the strip shows. Three slots are narrow, so a long word would shrink to fit;
+/// when any of the three would not fit at full size, only the two best are kept, in wider slots.
+/// The literal stays first and the lowest-ranked option is the one dropped (owner, 2026-12-10).
+/// Скільки підказок показує смуга. Три місця вузькі, і довге слово зменшувалося б; якщо якесь із трьох
+/// не вміщується в повний розмір, лишаються дві найкращі в ширших місцях. Літерал лишається першим,
+/// відкидається найнижча за рейтингом підказка (власник, 10.12.2026).
+enum KeyboardStripFit {
+    /// `slotWidth` is the text room of one of three slots; `width` measures what a slot would show.
+    /// Without a known width every choice is kept.
+    static func choices(_ choices: [String], slotWidth: CGFloat,
+                        width: (_ index: Int, _ title: String) -> CGFloat) -> [String] {
+        guard choices.count == 3, slotWidth > 0 else { return choices }
+        let fits = choices.enumerated().allSatisfy { width($0.offset, $0.element) <= slotWidth }
+        return fits ? choices : Array(choices.prefix(2))
+    }
+}
+
 struct KeyboardWord: Equatable, Sendable {
     let text: String
     let addsSpace: Bool
@@ -102,9 +119,10 @@ struct KeyboardWord: Equatable, Sendable {
     let trailing: String
     let previous: String?
     let contextWords: [String]
-    /// Up to six preceding words back to the nearest punctuation: the clause a subject can come from.
-    /// До шести попередніх слів до найближчого розділового знака — речення, з якого береться підмет.
+    /// Up to ten preceding words back to the nearest punctuation: the clause a subject can come from.
+    /// До десяти попередніх слів до найближчого розділового знака — речення, з якого береться підмет.
     let clauseWords: [String]
+    static let clauseLength = 10
 
     init?(before: String?, after: String?, selection: String?) {
         if let selection, !selection.isEmpty {
@@ -118,7 +136,7 @@ struct KeyboardWord: Equatable, Sendable {
             addsSpace = false
             previous = Self.precedingWord(in: before ?? "")
             contextWords = Self.precedingWords(in: before ?? "")
-            clauseWords = Self.precedingWords(in: before ?? "", count: 6)
+            clauseWords = Self.precedingWords(in: before ?? "", count: Self.clauseLength)
             return
         }
         let reversed = (before ?? "").reversed().prefix(49).prefix(while: Self.isWordCharacter)
@@ -132,7 +150,7 @@ struct KeyboardWord: Equatable, Sendable {
         let preceding = String((before ?? "").suffix(160 + reversed.count).dropLast(reversed.count))
         previous = Self.precedingWord(in: preceding)
         contextWords = Self.precedingWords(in: preceding)
-        clauseWords = Self.precedingWords(in: preceding, count: 6)
+        clauseWords = Self.precedingWords(in: preceding, count: Self.clauseLength)
         if word.isEmpty {
             guard before?.last?.isWhitespace == true, previous != nil,
                   after?.first.map(Self.isWordCharacter) != true else { return nil }
@@ -235,10 +253,16 @@ struct KeyboardWord: Equatable, Sendable {
         return result
     }
 
+    /// Most single-letter edits a suggested fix may be away from the typed word. A word with two
+    /// mistakes is not corrected (owner, 2026-12-10); a swapped neighbouring pair counts as one edit.
+    /// Найбільше правок в одну літеру між набраним словом і виправленням. Слово з двома помилками
+    /// не виправляємо (власник, 10.12.2026); перестановка сусідніх літер — одна правка.
+    static let correctionTolerance = 1
+
     func corrections(_ candidates: [String]) -> [String] {
         let original = Array(text.lowercased())
         guard original.count >= 3 else { return [] }
-        let limit = original.count >= 5 ? 2 : 1
+        let limit = Self.correctionTolerance
         let nearby = candidates.prefix(12).filter { candidate in
             let letters = Array(candidate.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
             return !letters.isEmpty && letters.allSatisfy(Self.isWordCharacter)
@@ -250,17 +274,17 @@ struct KeyboardWord: Equatable, Sendable {
     func correctionDistance(to candidate: String) -> Int? {
         let original = Array(completionPrefix)
         guard original.count >= 3 else { return nil }
-        return Self.distance(original, Array(Self.completionKey(candidate)), limit: original.count >= 5 ? 2 : 1)
+        return Self.distance(original, Array(Self.completionKey(candidate)), limit: Self.correctionTolerance)
     }
 
-    /// Vocabulary words one typo away from the typed word (two for words of five letters or more):
-    /// closest first, vocabulary order within the same distance, in the typed word's letter case.
-    /// Слова словника на відстані однієї одруківки від набраного (двох — для слів від п'яти літер):
-    /// спершу найближчі, за однакової відстані — у порядку словника, у регістрі набраного слова.
+    /// Vocabulary words one typo away from the typed word: closest first, vocabulary order within the
+    /// same distance, in the typed word's letter case. Words two typos away are not offered.
+    /// Слова словника на відстані однієї одруківки від набраного: спершу найближчі, за однакової
+    /// відстані — у порядку словника, у регістрі набраного слова. Слова за двох помилок не пропонуємо.
     func nearby(in vocabulary: [[Character]]) -> [String] {
         let original = Array(completionPrefix)
         guard original.count >= 3 else { return [] }
-        let limit = original.count >= 5 ? 2 : 1
+        let limit = Self.correctionTolerance
         var ranked: [(distance: Int, rank: Int, letters: [Character])] = []
         for (rank, candidate) in vocabulary.enumerated() {
             guard let distance = Self.distance(original, candidate, limit: limit), distance > 0 else { continue }

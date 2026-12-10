@@ -113,6 +113,64 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    func testANounSubjectGivesTheVerbItsGenderAndNumberOnlyWhenItIsCertain() async throws {
+        let model = try XCTUnwrap(KeyboardMorphology.bundled(for: .ukrainian))
+        func subject(_ words: [String]) -> String? {
+            switch model.subjectConstraint(in: words) {
+            case .nounSubject(let number, let gender)?: "noun \(number)/\(gender)"
+            case .subject(let person, let number, let gender)?: "pronoun \(person)/\(number)/\(gender)"
+            default: nil
+            }
+        }
+        XCTAssertEqual(subject(["моя", "сестра", "вчора", "мені"]), "noun sg/f")
+        XCTAssertEqual(subject(["мій", "брат", "вчора"]), "noun sg/m")
+        XCTAssertEqual(subject(["мої", "діти", "вчора", "до", "мене"]), "noun pl/")
+        // An adverb the lexicon reads as a noun (зараз) does not take the subject's place.
+        XCTAssertEqual(subject(["діти", "зараз", "у", "дворі"]), "noun pl/")
+        XCTAssertEqual(subject(["зараз", "мій", "брат", "вчора"]), "noun sg/m")
+        XCTAssertNil(subject(["зараз"]))
+        XCTAssertNil(subject(["вчора", "часто", "мені"]))
+        // The subject can stand far back: nine words before the caret.
+        XCTAssertEqual(subject(["моя", "найкраща", "подруга", "з", "університету", "вчора", "ввечері", "до", "мене"]),
+                       "noun sg/f")
+        // A genitive modifier is skipped; the noun it belongs to is the subject.
+        XCTAssertEqual(subject(["сестра", "мого", "друга", "вчора", "мені"]), "noun sg/f")
+        // A pronoun still wins over a nearer noun.
+        XCTAssertEqual(subject(["вона", "мій", "друг", "вчора"]), "pronoun 3/sg/f")
+        // A word a preposition governs is never the subject, even where the lexicon reads it as a nominative.
+        XCTAssertEqual(subject(["мій", "старший", "брат", "з", "Києва", "вчора", "мені"]), "noun sg/m")
+        // A masculine noun after a verb is an object, not the subject.
+        XCTAssertNil(subject(["вчора", "купила", "брат", "мені"]))
+        // Not certain, so nothing is imposed: a nominative that looks like the accusative, a conjunction
+        // in between or before the noun, and a finite verb that already took the subject.
+        XCTAssertNil(subject(["мама", "купила", "стіл", "вчора"]))
+        XCTAssertNil(subject(["мама", "і", "тато", "вчора"]))
+        XCTAssertNil(subject(["мама", "і", "вчора"]))
+        XCTAssertNil(subject(["сестра", "вже", "сказала", "мені"]))
+        // The verb forms that fit are ranked up, the ones that do not are ranked down, without a hard penalty.
+        let feminine = KeyboardMorphology.Constraint.nounSubject(number: "sg", gender: "f")
+        XCTAssertEqual(model.verdict(feminine, for: "сказала"), 1)
+        XCTAssertEqual(model.verdict(feminine, for: "сказав"), -1)
+        XCTAssertEqual(model.verdict(feminine, for: "сказали"), -1)
+        XCTAssertEqual(model.boost(feminine, candidate: "сказав"), -model.weight)
+        let plural = KeyboardMorphology.Constraint.nounSubject(number: "pl", gender: "")
+        XCTAssertEqual(model.verdict(plural, for: "прийшли"), 1)
+        XCTAssertNotEqual(model.verdict(plural, for: "прийшла"), 1)
+    }
+
+    func testTypingOffersTheVerbThatAgreesWithANounSubject() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        for (before, expected) in [("Моя сестра вчора мені сказ", "сказала"),
+                                   ("Мій брат вчора мені сказ", "сказав"),
+                                   ("Моя найкраща подруга з університету вчора ввечері до мене прийш", "прийшла")] {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
+            let visible = await engine.match(for: word, layout: .ukrainian).choices(for: word)
+            XCTAssertTrue(visible.contains(expected), "\(before): \(visible)")
+        }
+        await engine.release()
+    }
+
     func testTypingRanksTheGovernedCaseFirst() async throws {
         let engine = KeyboardCompletionLexicon()
         await engine.prepare(.ukrainian)

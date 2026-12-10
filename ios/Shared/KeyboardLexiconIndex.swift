@@ -166,7 +166,7 @@ struct KeyboardLexiconIndex: Sendable {
     func corrections(for text: String, limit: Int = 8, maximumNodes: Int = 24_000) -> [Candidate] {
         let input = KeyboardWord.completionKey(text).unicodeScalars.map(\.value)
         guard (3...48).contains(input.count), limit > 0, maximumNodes > 0 else { return [] }
-        let tolerance = input.count >= 5 ? 2 : 1
+        let tolerance = KeyboardWord.correctionTolerance
         return data.withUnsafeBytes { bytes in
             let view = view(bytes)
             var found: [Candidate] = []

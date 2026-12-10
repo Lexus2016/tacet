@@ -1,0 +1,66 @@
+# iPhone 1.0.6 (99): keyboard tuning and sign-in without email / Налаштування клавіатури й вхід без пошти
+
+Build 99 keeps the 1.0.6 (98) revert of the agreement-model change and adds the five changes the owner asked for on 2026-12-10.
+Збірка 99 зберігає відкат зміни «agreement-model» із 1.0.6 (98) і додає п'ять змін, яких власник просив 10 грудня 2026.
+
+## What changed / Що змінилося
+
+1. **No fix for a word with two mistakes.** One shared constant `KeyboardWord.correctionTolerance = 1` replaces four copies of "2 for words of five letters" in `KeyboardTyping.swift` and `KeyboardLexiconIndex.swift`. A swapped neighbouring pair is still one mistake. The system spell checker's guesses pass through the same filter. Cost on the 107 frozen cases: only `tommorow → tomorrow` (two mistakes by definition).
+   Слово з двома помилками не виправляємо. Ціна на 107 зафіксованих прикладах: лише `tommorow → tomorrow`.
+2. **Haptics stronger, not longer.** Typing 0.417 → 0.480, held delete 0.316 → 0.363 (+15%, the same step as on 2026-12-06). The pulse stays 8 ms with the same sharpness. Physical feel is **not** verified.
+   Вібрація сильніша, не довша. Фізично на пристрої не перевірено.
+3. **Long word → two wider suggestions.** `KeyboardStripFit` keeps all three slots when every title fits one of them at full font size (21 pt); otherwise the literal and the best suggestion stay and the lowest-ranked one is dropped. Measured with the strip font, the first slot with its quotes. Interpretation of "дати підказку два слова": two suggestions instead of three, so that a long word is not shrunk.
+4. **Gender and number over a longer sentence.** The clause window grows from 6 to 10 words. When no subject pronoun is found, a noun subject sets the verb's gender and number (`Constraint.nounSubject`), with these guards: a word a preposition governs is never the subject; a conjunction between the noun and the caret, or before it, means "not certain"; a finite verb in between ends the search; a noun whose nominative looks like its accusative counts only as the first noun of a fully visible clause; seven adverbs the lexicon reads as nouns (`зараз`, `часто`, `раніше`, `пізніше`, `ось`, `може`, `особливо`) are excluded. A noun subject only ranks forms (±weight); unlike a pronoun it never applies the −4500 penalty. A pronoun still wins.
+5. **Skip email.** See below.
+
+### Measurements / Виміри (same frozen cases, `scripts/keyboard-quality.py --compare`)
+
+| Set | First slot before → after | Visible before → after |
+|---|---|---|
+| `cases` (107) | 105 → 104 | 107 → 106 (`tommorow`, intended) |
+| `validation` (90) | 89 → 89 | 90 → 90 |
+| `context-validation` (27) | 17 → 17 | 22 → 22 |
+| `owner-chat` (12) | 4 → 4 | 6 → 6 |
+| `phrase-forms` (24), `phrase-editing` (72) | unchanged | unchanged |
+| `noun-subject` (12, new, frozen before the change) | 2 → 7 | 7 → 11, no regression |
+| `noun-subject-controls` (10, new, object-first, names, compound subjects; baseline = untouched commit) | 2 → 7 | 7 → 10, no regression |
+
+Warm latency on noun-subject sentences (Mac, ukrainian): p50 0.26 → 0.69 ms, p95 1.66 → 1.25 ms, p99 1.91 → 1.32 ms.
+Plural nouns depend on the lexicon: `друзі` is only `loc|sg` there, `діти` is nominative plural. That is a lexicon gap, not a rule gap.
+
+## Sign-in without email / Вхід без пошти
+
+Decision (peer review by `agy`; `codex` was out of quota): a **technical account** with `email NULL`, bound to the device identifier that the app already keeps in the Keychain (`DeviceIdentity`, survives reinstall; the free allowance was already counted per account **and** per device, the larger figure applies).
+
+Server (`gateway/`):
+- `POST /v1/auth/anonymous {deviceID, deviceName, platform: "ios"}` → the usual `tacet_device_` token. A known device gets a fresh token only within 10 minutes of its creation (a lost first reply); later it gets `409 device_exists` and signs in by email. Limits per source: 20/hour, 60/day; 500/hour for the service.
+- `login_accounts.email` becomes nullable with a partial unique index; databases made before are rebuilt once at start (no foreign keys, rows kept, covered by a test that opens an old-schema file twice).
+- `GET /v1/auth/status` → `{enabled, anonymous}`; `anonymous` is false while an allow-list (`TACET_AUTH_ALLOWED_EMAILS`) is set, and the route then answers `403 anonymous_unavailable`.
+- Verifying an email with the technical token of the same device: a new email takes over the technical account (usage and used free minutes stay, other devices lose the key, a registration is recorded); an email that already has an account signs the device in to it and retires the technical account (no merge).
+- Technical accounts get `403 email_required` on Apple catalog, Apple purchase and Stripe checkout/portal. The catalog is refused too, so nobody pays Apple for something the account cannot keep.
+- `DELETE /v1/account` confirms with the word `delete`; the technical account row and its link are erased with the account.
+- Tests: `gateway/account-login.test.mjs`, 80/80 (75 before).
+
+App:
+- First run: below "Send code", **Continue without email** (iPhone only, only while no credential is stored and the gateway advertises it). Copy now says the email is only the account identifier, nothing to register, the code arrives at once.
+- A technical account shows "You are using Tacet without email", the same email form (it takes over the account) and **Delete account…** without typing an email.
+- Once per install, when a technical account has used its free minutes, a closable sheet suggests adding an email. Dictation is not blocked: Tacet Solo carries on. UserDefaults goes with a reinstall, so the question returns then.
+- The plan screen hides the purchase link for a technical account and offers **Add email**.
+
+## Before this build reaches users / Перед виходом
+
+1. **Deploy the gateway** (additive, with the established backup and rollback): back up `usage.sqlite`; copy the release; the migration runs at start. The reverse proxy config is **not in this repo**, so check on the server that `/v1/auth/anonymous` is forwarded like the other `/v1/auth/*` routes (the old clients never call it, so it may need a new rewrite). Check that `TACET_AUTH_ALLOWED_EMAILS` is not set in the container, then verify `GET /v1/auth/status` shows `"anonymous":true`. The app asks the gateway first, so build 99 is safe to ship before the deploy: the button simply does not appear.
+2. **Privacy policy** (`site/`, 12 locales): the "Account" and "Deleting your account" paragraphs describe email accounts only. Add: continuing without email creates an account with no email bound to the random device identifier; deletion is in the same place.
+3. **App Review notes**: the reviewer account keeps working; mention the new "Continue without email" path.
+4. Physical check on an iPhone: haptics, first run with the button, reinstall with spent minutes, adding an email to a technical account.
+
+## Known gaps / Відомі прогалини
+
+- **Translations:** the new strings exist in `uk` only. `Sources/Tacet/Resources` also has `de`, `es`, `fr`, `hi`, `pt`, `zh-Hans`, and those show the English text for the new strings until translated. The iPhone app target itself has only `uk`.
+- **Retry window:** the peer (`agy`) advised no token re-issue for a known device at all; the 10-minute window for a lost first reply is a deliberate exception. Leaking the Keychain UUID inside that window is the residual risk. The other peer, `codex`, hit its usage limit and gave no opinion.
+- **Not added:** DeviceCheck / App Attest (needs a key from the owner). A client that invents a fresh device identifier each time is stopped only by the per-source and service limits.
+- **Test baseline:** `KeyboardLexiconTests.testSharedDictionaryPersistsExpandsAndClearsOnlyLearning` fails before and after these changes; `MobilePurchaseStateTests.testPurchaseUpgradeDowngradeAndCancellation` failed in the baseline run (StoreKit) and passed in the final one.
+
+## Not verified / Не перевірено
+
+Haptic feel on a device; the first run and the reinstall paths on a device or the simulator UI; the production gateway deployment and migration on the real database; the Apple review.

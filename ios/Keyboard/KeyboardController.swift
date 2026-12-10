@@ -774,8 +774,25 @@ final class KeyboardController: UIInputViewController {
 
     private func suggestions(for context: SuggestionContext, match: KeyboardCompletionLexicon.Match,
                              checker: CheckerResult?) -> Suggestions {
-        Suggestions(context: context, choices: match.choices(for: context.word, checkerWords: checker?.words ?? [],
-                                                           checkerMisspelled: checker?.misspelled == true))
+        let choices = match.choices(for: context.word, checkerWords: checker?.words ?? [],
+                                    checkerMisspelled: checker?.misspelled == true)
+        return Suggestions(context: context, choices: fitToStrip(choices, word: context.word))
+    }
+
+    /// A long word does not fit one of three slots without shrinking its font, so the strip then shows
+    /// the two best suggestions in wider slots. Measured at the strip font, the first slot with the
+    /// quotes it carries around the typed word.
+    /// Довге слово не вміщується в одне з трьох місць без зменшення шрифту, тож смуга показує дві
+    /// найкращі підказки в ширших місцях. Міряємо шрифтом смуги; перше місце — з лапками навколо набраного.
+    private func fitToStrip(_ choices: [String], word: KeyboardWord) -> [String] {
+        let strip = suggestionBar.bounds.width > 0 ? suggestionBar.bounds.width : view.bounds.width - Strip.micWidth
+        let literal = !word.text.isEmpty && choices.first == word.text
+        // The slot title keeps 5 pt of air on each side (SuggestionKey.titleRect).
+        // Назва в місці лишає по 5 пунктів повітря з кожного боку (SuggestionKey.titleRect).
+        return KeyboardStripFit.choices(choices, slotWidth: strip / 3 - 10) { index, title in
+            let shown = index == 0 && literal ? "“" + title + "”" : title
+            return (shown as NSString).size(withAttributes: [.font: Strip.font]).width
+        }
     }
 
     private func checkerResult(for word: KeyboardWord, layout: KeyboardLayout, known: Bool) -> CheckerResult {
@@ -1324,12 +1341,14 @@ final class KeyboardController: UIInputViewController {
     }
 
     /// One typing tap for both the haptic engine and the UIKit fallback (owner: +10% from 0.33,
-    /// then +15% on 2026-12-06: 0.363 → 0.417).
-    /// Сила дотику під час набору для обох механізмів (власник: +10% від 0.33, потім ще +15%).
-    static let typingIntensity: CGFloat = 0.417
-    /// Lighter tick for held-delete repeats, raised by the same steps (0.25 → 0.275 → 0.316).
+    /// +15% on 2026-12-06: 0.363 → 0.417, +15% on 2026-12-10: 0.417 → 0.480). Only the strength
+    /// changes: the pulse stays 8 ms long with the same sharpness, so it is stronger, not longer.
+    /// Сила дотику під час набору для обох механізмів (власник: +10% від 0.33, потім двічі по +15%).
+    /// Змінюється лише сила: імпульс лишається 8 мс з тією самою різкістю — сильніший, а не довший.
+    static let typingIntensity: CGFloat = 0.480
+    /// Lighter tick for held-delete repeats, raised by the same steps (0.25 → 0.275 → 0.316 → 0.363).
     /// Легший імпульс для повторів видалення, посилений на ті самі відсотки.
-    static let repeatIntensity: CGFloat = 0.316
+    static let repeatIntensity: CGFloat = 0.363
 
     private func prepareTypingPulse() {
         guard CHHapticEngine.capabilitiesForHardware().supportsHaptics,

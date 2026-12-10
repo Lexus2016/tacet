@@ -1,0 +1,17 @@
+{
+  "description": "Everyday Ukrainian clauses whose subject is a noun, not a pronoun: gender and number of the verb come from a noun earlier in the sentence. Frozen on 2026-12-10 before the noun-subject change; do not edit the cases to fit the result. / Побутові українські речення з підметом-іменником: рід і число дієслова визначає іменник раніше в реченні. Зафіксовано 10 грудня 2026 до зміни; приклади не підганяти під результат.",
+  "cases": [
+    {"id": "uk-noun-fem-past", "language": "uk", "kind": "completion", "before": "Моя сестра вчора мені сказ", "after": "", "accepted": ["сказала"]},
+    {"id": "uk-noun-masc-past", "language": "uk", "kind": "completion", "before": "Мій брат вчора мені сказ", "after": "", "accepted": ["сказав"]},
+    {"id": "uk-noun-pl-past", "language": "uk", "kind": "completion", "before": "Мої друзі вчора до мене прийш", "after": "", "accepted": ["прийшли"]},
+    {"id": "uk-noun-fem-past-2", "language": "uk", "kind": "completion", "before": "Наша мама вже все зроби", "after": "", "accepted": ["зробила"]},
+    {"id": "uk-noun-fem-present", "language": "uk", "kind": "completion", "before": "Наша мама зараз на кухні готу", "after": "", "accepted": ["готує"]},
+    {"id": "uk-noun-pl-present", "language": "uk", "kind": "completion", "before": "Діти зараз у дворі гра", "after": "", "accepted": ["грають"]},
+    {"id": "uk-noun-far-fem", "language": "uk", "kind": "completion", "before": "Моя найкраща подруга з університету вчора ввечері до мене прийш", "after": "", "accepted": ["прийшла"]},
+    {"id": "uk-noun-far-masc", "language": "uk", "kind": "completion", "before": "Мій старший брат з Києва вчора ввечері мені подзво", "after": "", "accepted": ["подзвонив"]},
+    {"id": "uk-noun-gen-modifier", "language": "uk", "kind": "completion", "before": "Сестра мого друга вчора мені написа", "after": "", "accepted": ["написала"]},
+    {"id": "uk-noun-protected", "language": "uk", "kind": "protected", "before": "Моя сестра вчора мені сказала", "after": "", "accepted": ["сказала"]},
+    {"id": "uk-pronoun-still-wins", "language": "uk", "kind": "completion", "before": "Вона мені вчора сказ", "after": "", "accepted": ["сказала"]},
+    {"id": "uk-compound-subject-untouched", "language": "uk", "kind": "completion", "before": "Мама і тато вчора до нас прийш", "after": "", "accepted": ["прийшли"]}
+  ]
+}

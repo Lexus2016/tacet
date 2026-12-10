@@ -89,7 +89,7 @@ test('measurement HTTP boundary restricts origin, authentication and payload; lo
 
 test('email login joins platforms, shares quota, rejects reuse and restores sessions after a restart', async t => {
   const f = await fixture(t);
-  assert.deepEqual(await f.request('/auth/status'), { status: 200, body: { enabled: true } });
+  assert.deepEqual(await f.request('/auth/status'), { status: 200, body: { enabled: true, anonymous: true } });
   assert.equal((await f.request('/models')).status, 401);
   const mac = f.device();
   const form = { ...await f.challenge(' First@Example.test '), ...mac };
@@ -110,6 +110,169 @@ test('email login joins platforms, shares quota, rejects reuse and restores sess
   assert.equal((await f.request('/chat/completions', { token: macToken,
     data: { max_tokens: 550, messages: [{ role: 'user', content: 'Hello' }] } })).status, 200);
   assert.equal((await f.request('/account/plan', { token: phoneToken })).body.used.textTokens, 15);
+});
+
+const hello = { max_tokens: 550, messages: [{ role: 'user', content: 'Hello' }] };
+
+test('an iPhone can skip email: one technical account per device, usable like any account but unable to buy a plan', async t => {
+  const f = await fixture(t);
+  const phone = f.device('Phone', 'ios');
+  const first = await f.request('/auth/anonymous', { data: phone });
+  assert.equal(first.status, 200);
+  assert.equal(first.body.anonymous, true);
+  const token = first.body.token;
+  assert.equal((await f.request('/models', { token })).status, 200);
+  assert.equal((await f.request('/chat/completions', { token, data: hello })).status, 200);
+  const plan = await f.request('/account/plan', { token });
+  assert.equal(plan.body.anonymous, true);
+  assert.equal(plan.body.used.textTokens, 15);
+  assert.deepEqual(plan.body.limits, { priceCents: 0, audioSeconds: 6000, textTokens: 1_000_000, devices: 2 });
+  // The app learns from the device list that this is a technical account; an email account's list is unchanged.
+  const list = await f.request('/account/devices', { token });
+  assert.equal(list.body.anonymous, true);
+  assert.equal(list.body.devices.length, 1);
+  const emailList = await f.request('/account/devices', { token: (await f.connect('listed@example.test', f.device('Mac'))).body.token });
+  assert.equal(Object.hasOwn(emailList.body, 'anonymous'), false);
+  // A purchase needs an account that can be signed in to again.
+  const purchase = await f.request('/billing/apple/transactions', { token, data: { signedTransaction: 'x' } });
+  assert.equal(purchase.status, 403);
+  assert.equal(purchase.body.error.code, 'email_required');
+  // The catalog is refused too, so no purchase can start at Apple for an account that cannot keep it.
+  const catalog = await f.request('/billing/apple/account', { token });
+  assert.equal(catalog.status, 403);
+  assert.equal(catalog.body.error.code, 'email_required');
+  // Only an iPhone may skip email, and a malformed request is refused.
+  assert.equal((await f.request('/auth/anonymous', { data: f.device('Laptop', 'macos') })).status, 400);
+  assert.equal((await f.request('/auth/anonymous', { data: { deviceID: 'nope' } })).status, 400);
+  // A lost reply to the first request is retried within minutes: a fresh token, the old one stops working.
+  f.advance(5 * 60_000);
+  const retry = await f.request('/auth/anonymous', { data: phone });
+  assert.equal(retry.status, 200);
+  assert.notEqual(retry.body.token, token);
+  assert.equal((await f.request('/models', { token })).status, 401);
+  assert.equal((await f.request('/account/plan', { token: retry.body.token })).body.used.textTokens, 15);
+  // Later the same device is no longer given a token without proof: it signs in by email.
+  f.advance(6 * 60_000);
+  const again = await f.request('/auth/anonymous', { data: phone });
+  assert.equal(again.status, 409);
+  assert.equal(again.body.error.code, 'device_exists');
+  // The owner can delete the technical account with a fixed word, and nothing of it is left behind.
+  assert.equal((await f.request('/account', { method: 'DELETE', token: retry.body.token, data: {} })).body.error.code,
+    'confirmation_required');
+  assert.equal((await f.request('/account', { method: 'DELETE', token: retry.body.token, data: { confirm: 'x' } })).status, 400);
+  assert.deepEqual((await f.request('/account', { method: 'DELETE', token: retry.body.token, data: { confirm: ' Delete ' } })).body,
+    { ok: true });
+  assert.equal((await f.request('/models', { token: retry.body.token })).status, 401);
+  const db = new DatabaseSync(f.usagePath, { readOnly: true });
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM login_anonymous').get().count, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM login_accounts WHERE email IS NULL').get().count, 0);
+  db.close();
+});
+
+test('verifying an email from a technical account turns it into the email account and keeps its usage', async t => {
+  const f = await fixture(t);
+  const phone = f.device('Phone', 'ios');
+  const technical = (await f.request('/auth/anonymous', { data: phone })).body.token;
+  assert.equal((await f.request('/chat/completions', { token: technical, data: hello })).status, 200);
+  const before = new DatabaseSync(f.usagePath, { readOnly: true });
+  const account = before.prepare('SELECT account FROM login_anonymous').get().account;
+  before.close();
+  const upgraded = await f.request('/auth/verify', { token: technical, data: { ...await f.challenge('Person@Example.test'), ...phone } });
+  assert.equal(upgraded.status, 200);
+  const token = upgraded.body.token;
+  const plan = await f.request('/account/plan', { token });
+  assert.equal(plan.body.anonymous, false);
+  assert.equal(plan.body.used.textTokens, 15);
+  assert.equal((await f.request('/models', { token: technical })).status, 401);
+  // The purchase gate is open now, and the email account is deleted with its email as usual.
+  assert.notEqual((await f.request('/billing/apple/transactions', { token, data: { signedTransaction: 'x' } })).status, 403);
+  const db = new DatabaseSync(f.usagePath, { readOnly: true });
+  assert.deepEqual({ ...db.prepare('SELECT id, email FROM login_accounts').get() }, { id: account, email: 'person@example.test' });
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM login_anonymous').get().count, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM login_registrations WHERE account = ?').get(account).count, 1);
+  db.close();
+  assert.equal((await f.request('/account', { method: 'DELETE', token, data: { confirm: 'person@example.test' } })).status, 200);
+  // The same email signs in again on a new account later: nothing of the old one carries over.
+  const again = await f.connect('person@example.test', f.device('Phone 2', 'ios'));
+  assert.equal(again.status, 200);
+  assert.equal((await f.request('/account/plan', { token: again.body.token })).body.used.textTokens, 0);
+});
+
+test('an email that already has an account signs the device in to it, and the technical account is retired', async t => {
+  const f = await fixture(t);
+  const laptop = f.device('Laptop', 'macos');
+  const owner = (await f.connect('owner@example.test', laptop)).body.token;
+  assert.equal((await f.request('/chat/completions', { token: owner, data: hello })).status, 200);
+  const phone = f.device('Phone', 'ios');
+  const technical = (await f.request('/auth/anonymous', { data: phone })).body.token;
+  assert.equal((await f.request('/chat/completions', { token: technical, data: { ...hello, max_tokens: 100 } })).status, 200);
+  f.advance(61_000);
+  const joined = await f.request('/auth/verify', { token: technical, data: { ...await f.challenge('owner@example.test'), ...phone } });
+  assert.equal(joined.status, 200);
+  const plan = await f.request('/account/plan', { token: joined.body.token });
+  assert.equal(plan.body.anonymous, false);
+  assert.equal(plan.body.used.textTokens, 15, 'the existing account keeps its own usage; the technical one is not merged');
+  assert.equal((await f.request('/models', { token: technical })).status, 401);
+  const db = new DatabaseSync(f.usagePath, { readOnly: true });
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM login_anonymous').get().count, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS count FROM login_devices WHERE id = ?').get(phone.deviceID).count, 1);
+  db.close();
+  // Someone else's technical token cannot be used to claim an email from a different device.
+  const stranger = f.device('Other phone', 'ios');
+  const strangerToken = (await f.request('/auth/anonymous', { data: stranger })).body.token;
+  const elsewhere = await f.request('/auth/verify', { token: strangerToken,
+    data: { ...await f.challenge('third@example.test'), ...f.device('Third', 'ios') } });
+  assert.equal(elsewhere.status, 200);
+  const db2 = new DatabaseSync(f.usagePath, { readOnly: true });
+  assert.equal(db2.prepare('SELECT COUNT(*) AS count FROM login_anonymous').get().count, 1, 'the stranger device keeps its own technical account');
+  db2.close();
+});
+
+test('technical accounts are created within limits and are unavailable during an allow-listed pilot', async t => {
+  const f = await fixture(t);
+  for (let index = 0; index < 20; index += 1) {
+    assert.equal((await f.request('/auth/anonymous', { data: f.device(`Phone ${index}`, 'ios') })).status, 200);
+  }
+  const limited = await f.request('/auth/anonymous', { data: f.device('Phone 21', 'ios') });
+  assert.equal(limited.status, 429);
+  assert.equal(limited.body.error.code, 'anonymous_rate_limit');
+  f.advance(61 * 60_000);
+  assert.equal((await f.request('/auth/anonymous', { data: f.device('Phone 22', 'ios') })).status, 200);
+
+  const pilot = await fixture(t, { allowedEmails: ['pilot@example.test'] });
+  assert.deepEqual(await pilot.request('/auth/status'), { status: 200, body: { enabled: true, anonymous: false } });
+  const refused = await pilot.request('/auth/anonymous', { data: pilot.device('Phone', 'ios') });
+  assert.equal(refused.status, 403);
+  assert.equal(refused.body.error.code, 'anonymous_unavailable');
+});
+
+test('a database made before technical accounts is rebuilt once without losing a row or the unique email', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'tacet-migrate-'));
+  const usagePath = join(root, 'usage.sqlite');
+  const old = new DatabaseSync(usagePath);
+  old.exec(`CREATE TABLE login_accounts (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE) STRICT;
+    INSERT INTO login_accounts VALUES ('acct_old', 'old@example.test');`);
+  old.close();
+  const sent = [];
+  const open = () => createGateway({ configPath: join(root, 'routes.json'), usagePath, adminToken: 'test-administrator-key-only',
+    apiKey: 'substitute-only', fetchUpstream: async () => Response.json({}),
+    emailLogin: { secret: 'fixture only - at least thirty-two characters', sendCode: async message => { sent.push(message); } } });
+  for (const round of [1, 2]) {
+    const server = open();
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    await new Promise(resolve => server.close(resolve));
+    const db = new DatabaseSync(usagePath, { readOnly: true });
+    const column = db.prepare("SELECT \"notnull\" AS required FROM pragma_table_info('login_accounts') WHERE name = 'email'").get();
+    assert.equal(column.required, 0, `round ${round}: the email column accepts no email`);
+    assert.deepEqual({ ...db.prepare('SELECT id, email FROM login_accounts').get() }, { id: 'acct_old', email: 'old@example.test' });
+    db.close();
+  }
+  const db = new DatabaseSync(usagePath);
+  db.exec("INSERT INTO login_accounts VALUES ('acct_a', NULL), ('acct_b', NULL)");
+  assert.throws(() => db.exec("INSERT INTO login_accounts VALUES ('acct_c', 'old@example.test')"), /UNIQUE/);
+  db.close();
+  await rm(root, { recursive: true, force: true });
 });
 
 test('an account owner can delete the account from the app, and a deleted account cannot be used or re-created for free minutes', async t => {

@@ -6,6 +6,16 @@ import { GatewayError } from './routing.mjs';
 const minute = 60_000;
 const hour = 60 * minute;
 const day = 24 * hour;
+// Technical accounts (a person who skipped email sign-in). Creation is limited per source address
+// and, as the real circuit breaker against cost, for the whole service; carrier networks share
+// addresses, so the per-source figures are generous.
+// Технічні акаунти (людина пропустила вхід за поштою). Створення обмежене для адреси джерела й, як
+// справжній запобіжник витрат, для всього сервісу; мобільні мережі ділять адреси, тож ліміт щедрий.
+const technicalPerSourceHour = 20;
+const technicalPerSourceDay = 60;
+const technicalPerServiceHour = 500;
+// A lost reply to the very first request is retried within seconds; later a known device signs in by email.
+const technicalRetryWindow = 10 * minute;
 const opaque = () => randomBytes(32).toString('base64url');
 const digest = value => createHash('sha256').update(value).digest('hex');
 const isOpaque = value => typeof value === 'string' && /^[A-Za-z0-9_-]{43}$/.test(value);
@@ -44,11 +54,12 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
   const review = reviewer && /^\d{6}$/.test(String(reviewer.code))
     ? { email: emailAddress(reviewer.email), code: String(reviewer.code) } : undefined;
   const allowed = allowedEmails?.length ? new Set(allowedEmails.map(emailAddress)) : undefined;
-  const eligible = email => !allowed || allowed.has(email);
+  // An account without an email is never on a pilot allow-list. / Акаунта без пошти немає в списку пілота.
+  const eligible = email => !allowed || (email != null && allowed.has(email));
   const db = new DatabaseSync(path);
   db.exec(`
     PRAGMA busy_timeout = 3000;
-    CREATE TABLE IF NOT EXISTS login_accounts (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE) STRICT;
+    CREATE TABLE IF NOT EXISTS login_accounts (id TEXT PRIMARY KEY, email TEXT) STRICT;
     CREATE TABLE IF NOT EXISTS login_registrations (
       account TEXT PRIMARY KEY, device TEXT NOT NULL, created INTEGER NOT NULL, review INTEGER NOT NULL
     ) STRICT;
@@ -69,7 +80,33 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
     CREATE INDEX IF NOT EXISTS login_sends_time ON login_sends(time);
     CREATE INDEX IF NOT EXISTS login_sends_email ON login_sends(email, time);
     CREATE INDEX IF NOT EXISTS login_sends_source ON login_sends(source, time);
+    CREATE TABLE IF NOT EXISTS login_anonymous (
+      device TEXT PRIMARY KEY, account TEXT NOT NULL UNIQUE, created INTEGER NOT NULL
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS login_anonymous_creations (source TEXT NOT NULL, time INTEGER NOT NULL) STRICT;
+    CREATE INDEX IF NOT EXISTS login_anonymous_creations_source ON login_anonymous_creations(source, time);
+    CREATE INDEX IF NOT EXISTS login_anonymous_creations_time ON login_anonymous_creations(time);
   `);
+  // Databases made before technical accounts keep `email TEXT NOT NULL UNIQUE`; rebuild the table once so
+  // an account may have no email. Nothing references it by foreign key, and the copy keeps every row.
+  // Бази, створені до технічних акаунтів, мають `email NOT NULL UNIQUE`; один раз перебудовуємо таблицю,
+  // щоб акаунт міг не мати пошти. Зовнішніх ключів на неї немає, а копія зберігає всі рядки.
+  if (db.prepare(`SELECT "notnull" AS required FROM pragma_table_info('login_accounts') WHERE name = 'email'`).get()?.required) {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.exec(`
+        CREATE TABLE login_accounts_rebuilt (id TEXT PRIMARY KEY, email TEXT) STRICT;
+        INSERT INTO login_accounts_rebuilt (id, email) SELECT id, email FROM login_accounts;
+        DROP TABLE login_accounts;
+        ALTER TABLE login_accounts_rebuilt RENAME TO login_accounts;
+      `);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS login_accounts_email ON login_accounts(email) WHERE email IS NOT NULL');
 
   const removeExpiredCodes = db.prepare('DELETE FROM login_codes WHERE expires <= ?');
   const removeExpiredTickets = db.prepare('DELETE FROM login_tickets WHERE expires <= ?');
@@ -99,6 +136,19 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
   const addTicket = db.prepare('INSERT INTO login_tickets VALUES (?, ?, ?, ?, ?, ?)');
   const findTicket = db.prepare('SELECT * FROM login_tickets WHERE id = ? AND expires > ?');
   const removeTicket = db.prepare('DELETE FROM login_tickets WHERE id = ?');
+  const findTechnical = db.prepare('SELECT account, created FROM login_anonymous WHERE device = ?');
+  const isTechnical = db.prepare('SELECT 1 FROM login_anonymous WHERE account = ?');
+  const addTechnical = db.prepare('INSERT INTO login_anonymous VALUES (?, ?, ?)');
+  const removeTechnical = db.prepare('DELETE FROM login_anonymous WHERE account = ?');
+  const addTechnicalAccount = db.prepare('INSERT INTO login_accounts (id, email) VALUES (?, NULL)');
+  const claimEmail = db.prepare('UPDATE login_accounts SET email = ? WHERE id = ? AND email IS NULL');
+  const removeOtherDevices = db.prepare('DELETE FROM login_devices WHERE account = ? AND id <> ?');
+  const removeAllDevices = db.prepare('DELETE FROM login_devices WHERE account = ?');
+  const addRegistration = db.prepare('INSERT INTO login_registrations VALUES (?, ?, ?, ?)');
+  const removeOldCreations = db.prepare('DELETE FROM login_anonymous_creations WHERE time <= ?');
+  const creationsFromSource = db.prepare('SELECT COUNT(*) AS count FROM login_anonymous_creations WHERE source = ? AND time > ?');
+  const creationsInTotal = db.prepare('SELECT COUNT(*) AS count FROM login_anonymous_creations WHERE time > ?');
+  const addCreation = db.prepare('INSERT INTO login_anonymous_creations VALUES (?, ?)');
 
   function transaction(work) {
     db.exec('BEGIN IMMEDIATE');
@@ -173,7 +223,11 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
       return { challengeID };
     },
 
-    verify(input) {
+    // `caller` is the client holding the bearer token of this request, if any. When it is the technical
+    // account of this very device, verifying an email turns that account into the email account.
+    // `caller` — клієнт із токеном цього запиту, якщо він є. Якщо це технічний акаунт самого цього
+    // пристрою, підтвердження пошти перетворює його на акаунт із поштою.
+    verify(input, caller) {
       if (!isOpaque(input?.challengeID) || typeof input.code !== 'string' || !/^\d{6}$/.test(input.code)) throw badCode();
       const device = deviceFields(input);
       const time = now();
@@ -182,11 +236,29 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
         if (!challenge || !eligible(challenge.email) || !timingSafeEqual(Buffer.from(challenge.code, 'hex'),
           Buffer.from(codeDigest(input.challengeID, challenge.email, input.code), 'hex'))) return undefined;
         removeCode.run(input.challengeID);
+        const technical = caller?.anonymous && caller.device === device.id && isTechnical.get(caller.account)
+          ? caller.account : undefined;
         let account = findAccount.get(challenge.email)?.id;
-        if (!account) {
+        if (!account && technical) {
+          // The email becomes the identifier of the technical account: its usage and used free allowance
+          // stay with it, and no other device keeps a key to it.
+          // Пошта стає ідентифікатором технічного акаунта: його використання й витрачений безплатний запас
+          // лишаються з ним, а інші пристрої ключа до нього не мають.
+          claimEmail.run(challenge.email, technical);
+          removeTechnical.run(technical);
+          removeOtherDevices.run(technical, device.id);
+          addRegistration.run(technical, device.id, time, Number(challenge.email === review?.email));
+          account = technical;
+        } else if (!account) {
           account = `acct_${randomUUID()}`;
           addAccount.run(account, challenge.email);
-          db.prepare('INSERT INTO login_registrations VALUES (?,?,?,?)').run(account,device.id,time,Number(challenge.email === review?.email));
+          addRegistration.run(account, device.id, time, Number(challenge.email === review?.email));
+        } else if (technical) {
+          // The email already has an account: this device joins it, and the technical account is retired
+          // so it cannot be signed in to again.
+          // Пошта вже має акаунт: пристрій приєднується до нього, а технічний акаунт закривається.
+          removeAllDevices.run(technical);
+          removeTechnical.run(technical);
         }
         // A blocked account gets no new device keys. / Заблокований акаунт не отримує нових ключів пристроїв.
         if (isBlocked(account)) throw blockedAccount();
@@ -198,6 +270,45 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
       });
       if (!result) throw badCode();
       return result;
+    },
+
+    // First run without an email: a technical account bound to this installation's device identifier.
+    // The same token format as email sign-in, so plans, usage and routing need no change. A device that
+    // already has one is signed in by email instead, except for a retry of the very first request.
+    // Перший запуск без пошти: технічний акаунт, прив'язаний до ідентифікатора пристрою цього
+    // встановлення. Той самий формат токена, що й для входу за поштою, тож тарифи, облік і маршрутизація
+    // не змінюються. Пристрій, який уже має такий акаунт, входить за поштою, окрім повтору першого запиту.
+    anonymous(input, source) {
+      // A pilot allow-list names the addresses that may sign in; there is nobody to admit without one.
+      // Список дозволених адрес пілота називає тих, кому можна входити; без пошти пускати нікого.
+      if (allowed) throw new GatewayError(403, 'anonymous_unavailable', 'Sign in with your email');
+      const device = deviceFields(input);
+      if (device.platform !== 'ios') {
+        throw new GatewayError(400, 'invalid_device', 'Only the iPhone app can continue without an email');
+      }
+      const time = now();
+      const sourceKey = digest(typeof source === 'string' ? source : '');
+      return transaction(() => {
+        const known = findTechnical.get(device.id);
+        if (known) {
+          if (time - known.created > technicalRetryWindow) {
+            throw new GatewayError(409, 'device_exists', 'This device already has a Tacet account. Sign in with your email.');
+          }
+          if (isBlocked(known.account)) throw blockedAccount();
+          return { ...connect(known.account, device, time), anonymous: true };
+        }
+        removeOldCreations.run(time - day);
+        if (creationsFromSource.get(sourceKey, time - hour).count >= technicalPerSourceHour ||
+            creationsFromSource.get(sourceKey, time - day).count >= technicalPerSourceDay ||
+            creationsInTotal.get(time - hour).count >= technicalPerServiceHour) {
+          throw new GatewayError(429, 'anonymous_rate_limit', 'Wait before starting again', { retryAfter: minute });
+        }
+        addCreation.run(sourceKey, time);
+        const account = `acct_${randomUUID()}`;
+        addTechnicalAccount.run(account);
+        addTechnical.run(device.id, account, time);
+        return { ...connect(account, device, time), anonymous: true };
+      });
     },
 
     replace(input) {
@@ -232,11 +343,19 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
       // Акаунт рецензента App Review позначено, щоб застосунки могли дати йому шлях повз знайомство.
       if (row && eligible(row.email)) {
         return { account: row.account, platform: row.platform, device: row.device, managed: true,
+                 // No email: the technical account of someone who skipped sign-in; it cannot buy a plan.
+                 // Без пошти: технічний акаунт того, хто пропустив вхід; тариф він купити не може.
+                 ...(row.email === null && { anonymous: true }),
                  ...(review && row.email === review.email && { review: true }) };
       }
     },
 
-    devices: client => ({ devices: devices(client.account, client.device) }),
+    /** Whether a person may continue without an email (not during a pilot with an allow-list). */
+    canSkipEmail: !allowed,
+
+    // `anonymous` is present only for a technical account, so the answer for an ordinary one is unchanged.
+    // `anonymous` є лише для технічного акаунта, тож відповідь для звичайного не змінюється.
+    devices: client => ({ devices: devices(client.account, client.device), ...(client.anonymous && { anonymous: true }) }),
 
     revoke(client, device) {
       if (!isUUID(device) || !removeDevice.run(client.account, device.toLowerCase()).changes) throw unknownDevice();

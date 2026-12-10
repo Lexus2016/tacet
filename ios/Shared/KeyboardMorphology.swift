@@ -26,7 +26,19 @@ struct KeyboardMorphology: Sendable {
     enum Constraint: Sendable {
         case governedCases(Set<String>)
         case subject(person: String, number: String, gender: String)
+        /// A noun subject: third person, with the noun's number and (singular) gender. It only ranks
+        /// forms; unlike a pronoun it never pushes a contradicting verb below context.
+        /// Іменник-підмет: третя особа, число й (в однині) рід іменника. Лише впорядковує форми й,
+        /// на відміну від займенника, не опускає невідповідне дієслово нижче контексту.
+        case nounSubject(number: String, gender: String)
         case modifier([Tag])
+
+        var isSubject: Bool {
+            switch self {
+            case .subject, .nounSubject: true
+            case .governedCases, .modifier: false
+            }
+        }
     }
 
     private struct Slot: Sendable { let ending: String; let tag: Int }
@@ -174,21 +186,129 @@ struct KeyboardMorphology: Sendable {
         return .modifier(readings.map(\.tag))
     }
 
-    /// The subject pronoun of the clause being typed: the nearest of up to six preceding words, unless
-    /// a finite verb stands between it and the caret (that verb already took the subject). Lets «ви вже
-    /// зроби» and «ви в нірвану зливає» prefer the forms that agree with «ви».
-    /// Займенник-підмет речення: найближчий серед шести попередніх слів, якщо між ним і курсором немає
-    /// дієслова в особовій формі (воно вже узгоджене з підметом).
+    /// The subject of the clause being typed, read from up to ten preceding words. A subject pronoun
+    /// wins; without one, a noun that is unambiguously nominative gives the verb its gender and number.
+    /// Lets «ви вже зроби» and «ви в нірвану зливає» prefer the forms that agree with «ви», and
+    /// «моя сестра вчора мені сказ» prefer «сказала».
+    /// Підмет речення, прочитаний з до десяти попередніх слів. Займенник-підмет має перевагу; без нього
+    /// іменник, що однозначно стоїть у називному, задає дієслову рід і число.
     func subjectConstraint(in clause: [String]) -> Constraint? {
+        pronounSubject(in: clause) ?? nounSubject(in: clause)
+    }
+
+    /// The nearest subject pronoun, unless a finite verb stands between it and the caret (that verb
+    /// already took the subject).
+    /// Найближчий займенник-підмет, якщо між ним і курсором немає дієслова в особовій формі
+    /// (воно вже узгоджене з підметом).
+    private func pronounSubject(in clause: [String]) -> Constraint? {
         for word in clause.reversed() {
             let key = Self.key(word)
             if let subject = subjects[key] { return .subject(person: subject.0, number: subject.1, gender: subject.2) }
+            if Self.isFiniteVerb(analyse(key)) { return nil }
+        }
+        return nil
+    }
+
+    /// Conjunctions that can join two subjects or start a new clause without a comma.
+    /// Сполучники, що можуть з'єднувати два підмети або починати нове речення без коми.
+    private static let coordinators: Set<String> = ["і", "й", "та", "або", "чи", "и", "или"]
+
+    /// The nearest noun whose every reading is the same nominative, as the clause's subject. It is
+    /// conservative on purpose: a noun whose nominative looks like another case (стіл, сестри), a
+    /// conjunction between the noun and the caret, a noun joined to another by a conjunction, or a finite
+    /// verb in between all mean the subject is not certain, so nothing is imposed.
+    /// Найближчий іменник, усі розбори якого — той самий називний, як підмет. Свідомо обережно: іменник,
+    /// чий називний збігається з іншим відмінком (стіл, сестри), сполучник між іменником і курсором,
+    /// іменник, з'єднаний з іншим сполучником, або дієслово між ними означають, що підмет не певний.
+    /// Common adverbs and particles the lexicon also reads as nouns (checked on about fifty frequent ones);
+    /// they are never a subject, and they do not stand in the way of one.
+    /// Поширені прислівники й частки, які лексикон читає ще й як іменники (перевірено близько п'ятдесяти
+    /// частих); вони ніколи не підмет і не заважають підмету.
+    private static let readAsNounsByMistake: Set<String> =
+        ["зараз", "часто", "раніше", "пізніше", "ось", "може", "особливо"]
+
+    private func nounSubject(in clause: [String]) -> Constraint? {
+        let words = clause.map(Self.key)
+        for index in words.indices.reversed() {
+            let key = words[index]
+            if Self.coordinators.contains(key) { return nil }
+            if Self.readAsNounsByMistake.contains(key) { continue }
             let readings = analyse(key)
-            if !readings.isEmpty, readings.allSatisfy({ $0.tag.pos == "V" && !$0.tag.tense.isEmpty && $0.tag.tense != "inf" }) {
-                return nil
+            if Self.isFiniteVerb(readings) { return nil }
+            // A word a preposition governs (з Києва, у моїй сумці) is not in the nominative, whatever the
+            // lexicon's guess says of a form like «Києва».
+            // Слово, кероване прийменником (з Києва, у моїй сумці), не в називному, що б не вгадав лексикон.
+            if isGoverned(words, at: index) { continue }
+            if let tag = Self.unambiguousNominative(readings) {
+                if index > 0, Self.coordinators.contains(words[index - 1]) { return nil }
+                return .nounSubject(number: tag.number, gender: tag.number == "sg" ? tag.gender : "")
+            }
+            // Masculine and plural nouns read the same in the nominative and the accusative. Such a noun is
+            // taken as the subject only at the start of a clause that is fully in view, as its first noun:
+            // nothing before it but modifiers, adverbs and the like. That keeps an adverb the lexicon reads
+            // as a noun (зараз) from taking the place of the real subject (діти зараз …).
+            // Чоловічі та множинні іменники однакові в називному й знахідному. Такий іменник — підмет лише
+            // на початку речення, видимого повністю, і як його перший іменник: перед ним лише означення,
+            // прислівники тощо. Так прислівник, який лексикон читає як іменник (зараз), не займе місце
+            // справжнього підмета (діти зараз …).
+            if let tag = Self.nominativeOrAccusative(readings), clause.count < KeyboardWord.clauseLength,
+               startsClause(words, before: index) {
+                if index > 0, Self.coordinators.contains(words[index - 1]) { return nil }
+                return .nounSubject(number: tag.number, gender: tag.number == "sg" ? tag.gender : "")
             }
         }
         return nil
+    }
+
+    /// Whether a preposition governs the word: it stands right after one, or after adjectives that do.
+    /// Чи керує словом прийменник: той стоїть просто перед ним або перед прикметниками, що його супроводжують.
+    private func isGoverned(_ words: [String], at index: Int) -> Bool {
+        var position = index - 1
+        while position >= 0, Self.isAdjectiveOnly(analyse(words[position])) { position -= 1 }
+        return position >= 0 && government[words[position]] != nil
+    }
+
+    /// Nothing before the word is a verb, a preposition, a conjunction or a noun that could itself be the
+    /// subject, and at most three words precede it.
+    /// Перед словом немає дієслова, прийменника, сполучника чи іменника, який сам міг би бути підметом,
+    /// і слів перед ним не більше трьох.
+    private func startsClause(_ words: [String], before index: Int) -> Bool {
+        index <= 3 && words[..<index].allSatisfy { word in
+            if Self.coordinators.contains(word) || government[word] != nil { return false }
+            if Self.readAsNounsByMistake.contains(word) { return true }
+            let readings = analyse(word)
+            return !Self.isFiniteVerb(readings)
+                && !readings.contains { $0.tag.pos == "N" && $0.tag.grammaticalCase == "nom" }
+        }
+    }
+
+    private static func isAdjectiveOnly(_ readings: [Reading]) -> Bool {
+        !readings.isEmpty && readings.allSatisfy { $0.tag.pos == "A" }
+    }
+
+    /// The nominative reading of a noun whose readings are only nominative and accusative of one number
+    /// and gender, with at least one nominative.
+    /// Називний розбір іменника, усі розбори якого — лише називний і знахідний одного числа й роду.
+    private static func nominativeOrAccusative(_ readings: [Reading]) -> Tag? {
+        guard let first = readings.first(where: { $0.tag.grammaticalCase == "nom" })?.tag, first.pos == "N" else { return nil }
+        let same = readings.allSatisfy {
+            $0.tag.pos == "N" && ["nom", "acc"].contains($0.tag.grammaticalCase) && $0.tag.number == first.number
+                && $0.tag.gender == first.gender
+        }
+        return same ? first : nil
+    }
+
+    private static func isFiniteVerb(_ readings: [Reading]) -> Bool {
+        !readings.isEmpty && readings.allSatisfy { $0.tag.pos == "V" && !$0.tag.tense.isEmpty && $0.tag.tense != "inf" }
+    }
+
+    private static func unambiguousNominative(_ readings: [Reading]) -> Tag? {
+        guard let first = readings.first?.tag, first.pos == "N", first.grammaticalCase == "nom" else { return nil }
+        let same = readings.allSatisfy {
+            $0.tag.pos == "N" && $0.tag.grammaticalCase == "nom" && $0.tag.number == first.number
+                && $0.tag.gender == first.gender
+        }
+        return same ? first : nil
     }
 
     /// Forms of the word's lemmas that satisfy the constraint, for a word that does not.
@@ -215,7 +335,7 @@ struct KeyboardMorphology: Sendable {
         // subject pronoun it is not a reading worth protecting.
         // Розмовний короткий інфінітив (робить) збігається з формами 3-ї особи на -ть; поруч із
         // займенником-підметом це прочитання не варто захищати.
-        if case .subject = constraint, readings.contains(where: { $0.tag.pos == "V" && $0.tag.tense != "inf" }) {
+        if constraint.isSubject, readings.contains(where: { $0.tag.pos == "V" && $0.tag.tense != "inf" }) {
             readings.removeAll { $0.tag.pos == "V" && $0.tag.tense == "inf" }
         }
         guard !readings.isEmpty else { return 0 }
@@ -246,7 +366,7 @@ struct KeyboardMorphology: Sendable {
     private static func isRelevant(_ tag: Tag, to constraint: Constraint) -> Bool {
         switch constraint {
         case .governedCases: ["N", "A", "P"].contains(tag.pos) && !tag.grammaticalCase.isEmpty
-        case .subject: tag.pos == "V" && ["pres", "fut", "past"].contains(tag.tense)
+        case .subject, .nounSubject: tag.pos == "V" && ["pres", "fut", "past"].contains(tag.tense)
         case .modifier: ["N", "A"].contains(tag.pos) && !tag.grammaticalCase.isEmpty
         }
     }
@@ -260,6 +380,11 @@ struct KeyboardMorphology: Sendable {
                 return tag.number == number && (number == "pl" || gender.isEmpty || tag.gender == gender)
             }
             return tag.person == person && tag.number == number
+        case .nounSubject(let number, let gender):
+            if tag.tense == "past" {
+                return tag.number == number && (number == "pl" || gender.isEmpty || tag.gender == gender)
+            }
+            return tag.person == "3" && tag.number == number
         case .modifier(let modifiers):
             // Nouns agree in case and number; adjectives in the singular also agree in gender.
             // Іменник узгоджується у відмінку й числі; прикметник в однині — ще й у роді.
