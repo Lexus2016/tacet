@@ -1,0 +1,25 @@
+Tacet 1.0.6 (99) — review instructions
+
+Tacet includes a full iPhone keyboard and voice typing. The main app UI is English/Ukrainian. Fourteen keyboard language extensions are available in Settings > General > Keyboard > Keyboards > Add New Keyboard > Tacet. Use the system globe key to switch languages.
+
+To test translation while dictating, open Keyboard in Tacet and enable “Translate to the keyboard language”. In a new message, select the Spanish Tacet keyboard with the globe, tap its microphone and say “I’ll be there in ten minutes”; Spanish text should be inserted. This uses Ensemble and needs internet. Turn the option off to dictate in the spoken language.
+
+Ordinary typing, suggestions and spelling correction work locally without account sign-in, internet or Full Access. Chinese uses Pinyin composition/candidates; spelling-correction availability varies by language.
+
+Voice features require sign-in, microphone permission, Full Access and the in-app data-processing consent. Ensemble requires internet and uses plan minutes. Solo uses on-device language resources downloaded before offline use; Chinese requires an additional model and Hindi requires iOS 26 or later and system language resources. Solo does not use Ensemble minutes.
+
+If no voice session is ready, tapping the keyboard microphone opens the Tacet app to enable it. Return with standard iOS navigation and tap the microphone again; there is no automatic return to another app, and the keyboard opens no unrelated app or website. Alternatives: the in-app Enable action or the Enable Tacet dictation Action Button shortcut.
+
+Session readiness defaults to 60 minutes (15/30/60 selectable). The microphone stays active during readiness; audio received while idle is discarded, not stored or transmitted. Audio is recorded only while explicitly dictating. A visible session can be ended at any time.
+
+Subscriptions: Basic 600 Ensemble minutes/month on up to 3 devices; Pro 2,000/month on up to 8; annual plans refresh minutes monthly. Use the in-app plan chooser for Apple's localized prices, purchase and Restore Purchases; with an active plan, subscription management changes plans through Apple. The introductory 100 minutes is a one-time grant: neither account nor device may claim it again. Restore creates no subscription if none was purchased.
+
+Use the demo account in the App Review sign-in fields. If it asks you to choose a device to disconnect, select one listed demo device and continue. You can skip the introductory tour. To try the practice flow, return from Settings and choose the keyboard language in Tacet.
+
+The store screenshots use fictional text with the actual build 84 keyboard extension. The previews use build 85’s practice screen and keyboard. A prerecorded speech sample was supplied to Solo and its actual transcript inserted into the practice field in a simulator capture harness.
+
+Privacy: https://lexus2016.github.io/tacet/privacy.html
+Terms: https://lexus2016.github.io/tacet/terms.html
+Support: https://lexus2016.github.io/tacet/support.html
+
+What changed in 1.0.6: fixes the 1.0.5 suggestion regression; better correction of words with two typos; two wider suggestions for long words; slightly stronger haptics. New: “Continue without email” (iPhone, first launch) makes a free account tied to a random Keychain identifier, with the same one-time 100 minutes. It cannot buy a plan (“Add email” is shown); adding an email keeps the account. Delete it under “You are using Tacet without email” > “Delete account…”. Install measurement: The app asks for App Tracking Transparency once on a new installation; declining keeps all features. With permission, the Meta SDK sends one activation that may include the advertising identifier; without it, the activation is sent without the identifier, for Aggregated Event Measurement only (no tracking). Updated installations send nothing. Keyboard extensions contain no Meta SDK. Recordings and keyboard text are never sent to Meta.
