@@ -1,5 +1,10 @@
 # iPhone 1.0.6 (99): keyboard tuning and sign-in without email / Налаштування клавіатури й вхід без пошти
 
+# Status 2026-12-10, 14:25 Europe/Madrid: SUBMITTED / Подано
+
+iPhone 1.0.6 (99) is **Waiting for Review** (App Store Connect: submission `c4ed8c1e-6837-4cf7-abf7-7dff88ed1b6d`, 1 item, automatic release after approval, to all users at once). Source commit `0cae67b5`, archive `.build/meta99/Tacet-1.0.6-99.xcarchive`. Done in this order: policy pushed and live, gateway deployed (container `tacet-plan-anon-20261210`, nginx switched, rollback = restore `backups/pre-anonymous-20261210/tacetapi.murable.ai`), build uploaded, What's New in 12 languages (`marketing/app-store84/whats-new-1.0.6.json`) and review notes (`review-notes-1.0.6-99.txt`) saved and re-read after a reload, build 99 attached, submitted. Still open: physical iPhone checks (haptics, first run, reinstall, backup restore onto a second iPhone), App Attest decision, trigram reranker for 1.0.7.
+
+
 Build 99 keeps the 1.0.6 (98) revert of the agreement-model change and adds the five changes the owner asked for on 2026-12-10.
 Збірка 99 зберігає відкат зміни «agreement-model» із 1.0.6 (98) і додає п'ять змін, яких власник просив 10 грудня 2026.
 
