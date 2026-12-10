@@ -181,6 +181,19 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
     return { token };
   }
 
+  // The hashed source addresses of both limiters are dropped after a day whether or not anyone signs in
+  // again: at start and then every hour. The privacy policy says "about a day".
+  // Хеші адрес джерела обох лімітів зникають через добу, навіть якщо ніхто більше не входить:
+  // при запуску й далі щогодини. Політика приватності каже «приблизно добу».
+  function purgeSources() {
+    const cutoff = now() - day;
+    removeOldSends.run(cutoff);
+    removeOldCreations.run(cutoff);
+  }
+  purgeSources();
+  const purgeTimer = setInterval(purgeSources, hour);
+  purgeTimer.unref?.();
+
   return {
     async start(value, source) {
       const email = emailAddress(value);
@@ -362,6 +375,6 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
       return { ok: true };
     },
 
-    close: () => db.close(),
+    close: () => { clearInterval(purgeTimer); db.close(); },
   };
 }

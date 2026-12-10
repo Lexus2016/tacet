@@ -193,6 +193,36 @@ test('deleting a technical account does not give its device a new free allowance
   db.close();
 });
 
+test('hashed source addresses of both limiters are dropped after a day even when nobody signs in again', async t => {
+  const f = await fixture(t);
+  assert.equal((await f.request('/auth/anonymous', { data: f.device('iPhone', 'ios') })).status, 200);
+  await f.challenge('person@example.test');
+  const count = table => {
+    const db = new DatabaseSync(f.usagePath, { readOnly: true });
+    try { return db.prepare(`SELECT COUNT(*) AS count FROM ${table}`).get().count; } finally { db.close(); }
+  };
+  assert.equal(count('login_anonymous_creations'), 1);
+  assert.equal(count('login_sends'), 1);
+  f.advance(25 * 60 * 60_000);
+  await f.restart();
+  assert.equal(count('login_anonymous_creations'), 0);
+  assert.equal(count('login_sends'), 0);
+});
+
+test('the creation limit counts the forwarded address behind a trusted proxy and ignores the header otherwise', async t => {
+  const create = async (f, ip) => (await fetch(`${f.origin}/v1/auth/anonymous`, {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': ip },
+    body: JSON.stringify(f.device('iPhone', 'ios')),
+  })).status;
+  const behind = await fixture(t, { trustedProxies: ['127.0.0.1', '::1', '::ffff:127.0.0.1'] });
+  for (let i = 0; i < 20; i += 1) assert.equal(await create(behind, '203.0.113.7'), 200);
+  assert.equal(await create(behind, '203.0.113.7'), 429);
+  assert.equal(await create(behind, '198.51.100.9'), 200, 'another visitor behind the same proxy is not affected');
+  const open = await fixture(t);
+  for (let i = 0; i < 20; i += 1) assert.equal(await create(open, `203.0.113.${i + 1}`), 200);
+  assert.equal(await create(open, '198.51.100.9'), 429, 'a peer that is not a trusted proxy cannot choose its own source');
+});
+
 test('verifying an email from a technical account turns it into the email account and keeps its usage', async t => {
   const f = await fixture(t);
   const phone = f.device('Phone', 'ios');
