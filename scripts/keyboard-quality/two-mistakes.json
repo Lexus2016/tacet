@@ -1,0 +1,10005 @@
+{
+ "description": "Generated probe: two-mistake typos with one-mistake controls, frozen 2026-12-10 / Згенерована перевірка: двопомилкові одруківки з однопомилковими контролями",
+ "cases": [
+  {
+   "id": "uk-two-0",
+   "language": "uk",
+   "kind": "correction",
+   "before": "темлметрів",
+   "after": " next.",
+   "accepted": [
+    "термометрів"
+   ]
+  },
+  {
+   "id": "uk-one-0",
+   "language": "uk",
+   "kind": "correction",
+   "before": "термметрів",
+   "after": " next.",
+   "accepted": [
+    "термометрів"
+   ]
+  },
+  {
+   "id": "uk-two-1",
+   "language": "uk",
+   "kind": "correction",
+   "before": "змсьбом",
+   "after": " next.",
+   "accepted": [
+    "засобом"
+   ]
+  },
+  {
+   "id": "uk-one-1",
+   "language": "uk",
+   "kind": "correction",
+   "before": "засолом",
+   "after": " next.",
+   "accepted": [
+    "засобом"
+   ]
+  },
+  {
+   "id": "uk-two-2",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кахїну",
+   "after": " next.",
+   "accepted": [
+    "країну"
+   ]
+  },
+  {
+   "id": "uk-one-2",
+   "language": "uk",
+   "kind": "correction",
+   "before": "карїну",
+   "after": " next.",
+   "accepted": [
+    "країну"
+   ]
+  },
+  {
+   "id": "uk-two-3",
+   "language": "uk",
+   "kind": "correction",
+   "before": "чеимпіонців",
+   "after": " next.",
+   "accepted": [
+    "чемпіонів"
+   ]
+  },
+  {
+   "id": "uk-one-3",
+   "language": "uk",
+   "kind": "correction",
+   "before": "чемпіонців",
+   "after": " next.",
+   "accepted": [
+    "чемпіонів"
+   ]
+  },
+  {
+   "id": "uk-two-4",
+   "language": "uk",
+   "kind": "correction",
+   "before": "оргманчізму",
+   "after": " next.",
+   "accepted": [
+    "організму"
+   ]
+  },
+  {
+   "id": "uk-one-4",
+   "language": "uk",
+   "kind": "correction",
+   "before": "органзму",
+   "after": " next.",
+   "accepted": [
+    "організму"
+   ]
+  },
+  {
+   "id": "uk-two-5",
+   "language": "uk",
+   "kind": "correction",
+   "before": "джнел",
+   "after": " next.",
+   "accepted": [
+    "джерел"
+   ]
+  },
+  {
+   "id": "uk-one-5",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дежрел",
+   "after": " next.",
+   "accepted": [
+    "джерел"
+   ]
+  },
+  {
+   "id": "uk-two-6",
+   "language": "uk",
+   "kind": "correction",
+   "before": "правидал",
+   "after": " next.",
+   "accepted": [
+    "правила"
+   ]
+  },
+  {
+   "id": "uk-one-6",
+   "language": "uk",
+   "kind": "correction",
+   "before": "парвила",
+   "after": " next.",
+   "accepted": [
+    "правила"
+   ]
+  },
+  {
+   "id": "uk-two-7",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зиалад",
+   "after": " next.",
+   "accepted": [
+    "заклад"
+   ]
+  },
+  {
+   "id": "uk-one-7",
+   "language": "uk",
+   "kind": "correction",
+   "before": "заклда",
+   "after": " next.",
+   "accepted": [
+    "заклад"
+   ]
+  },
+  {
+   "id": "uk-two-8",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тніварів",
+   "after": " next.",
+   "accepted": [
+    "товарів"
+   ]
+  },
+  {
+   "id": "uk-one-8",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тоцварів",
+   "after": " next.",
+   "accepted": [
+    "товарів"
+   ]
+  },
+  {
+   "id": "uk-two-9",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ааарту",
+   "after": " next.",
+   "accepted": [
+    "апарату"
+   ]
+  },
+  {
+   "id": "uk-one-9",
+   "language": "uk",
+   "kind": "correction",
+   "before": "апварату",
+   "after": " next.",
+   "accepted": [
+    "апарату"
+   ]
+  },
+  {
+   "id": "uk-two-10",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кшуу",
+   "after": " next.",
+   "accepted": [
+    "клубу"
+   ]
+  },
+  {
+   "id": "uk-one-10",
+   "language": "uk",
+   "kind": "correction",
+   "before": "клбуу",
+   "after": " next.",
+   "accepted": [
+    "клубу"
+   ]
+  },
+  {
+   "id": "uk-two-11",
+   "language": "uk",
+   "kind": "correction",
+   "before": "нвам",
+   "after": " next.",
+   "accepted": [
+    "новим"
+   ]
+  },
+  {
+   "id": "uk-one-11",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ноим",
+   "after": " next.",
+   "accepted": [
+    "новим"
+   ]
+  },
+  {
+   "id": "uk-two-12",
+   "language": "uk",
+   "kind": "correction",
+   "before": "карантниих",
+   "after": " next.",
+   "accepted": [
+    "карантинних"
+   ]
+  },
+  {
+   "id": "uk-one-12",
+   "language": "uk",
+   "kind": "correction",
+   "before": "крантинних",
+   "after": " next.",
+   "accepted": [
+    "карантинних"
+   ]
+  },
+  {
+   "id": "uk-two-13",
+   "language": "uk",
+   "kind": "correction",
+   "before": "перебчогм",
+   "after": " next.",
+   "accepted": [
+    "перебігом"
+   ]
+  },
+  {
+   "id": "uk-one-13",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пперебігом",
+   "after": " next.",
+   "accepted": [
+    "перебігом"
+   ]
+  },
+  {
+   "id": "uk-two-14",
+   "language": "uk",
+   "kind": "correction",
+   "before": "лющднй",
+   "after": " next.",
+   "accepted": [
+    "людей"
+   ]
+  },
+  {
+   "id": "uk-one-14",
+   "language": "uk",
+   "kind": "correction",
+   "before": "люшдей",
+   "after": " next.",
+   "accepted": [
+    "людей"
+   ]
+  },
+  {
+   "id": "uk-two-15",
+   "language": "uk",
+   "kind": "correction",
+   "before": "повіжоммили",
+   "after": " next.",
+   "accepted": [
+    "повідомили"
+   ]
+  },
+  {
+   "id": "uk-one-15",
+   "language": "uk",
+   "kind": "correction",
+   "before": "повідгмили",
+   "after": " next.",
+   "accepted": [
+    "повідомили"
+   ]
+  },
+  {
+   "id": "uk-two-16",
+   "language": "uk",
+   "kind": "correction",
+   "before": "поазадло",
+   "after": " next.",
+   "accepted": [
+    "показало"
+   ]
+  },
+  {
+   "id": "uk-one-16",
+   "language": "uk",
+   "kind": "correction",
+   "before": "покуазало",
+   "after": " next.",
+   "accepted": [
+    "показало"
+   ]
+  },
+  {
+   "id": "uk-two-17",
+   "language": "uk",
+   "kind": "correction",
+   "before": "німчнчини",
+   "after": " next.",
+   "accepted": [
+    "німеччини"
+   ]
+  },
+  {
+   "id": "uk-one-17",
+   "language": "uk",
+   "kind": "correction",
+   "before": "німеччии",
+   "after": " next.",
+   "accepted": [
+    "німеччини"
+   ]
+  },
+  {
+   "id": "uk-two-18",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сопрні",
+   "after": " next.",
+   "accepted": [
+    "сотні"
+   ]
+  },
+  {
+   "id": "uk-one-18",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сорні",
+   "after": " next.",
+   "accepted": [
+    "сотні"
+   ]
+  },
+  {
+   "id": "uk-two-19",
+   "language": "uk",
+   "kind": "correction",
+   "before": "віськоцого",
+   "after": " next.",
+   "accepted": [
+    "військового"
+   ]
+  },
+  {
+   "id": "uk-one-19",
+   "language": "uk",
+   "kind": "correction",
+   "before": "війчькового",
+   "after": " next.",
+   "accepted": [
+    "військового"
+   ]
+  },
+  {
+   "id": "uk-two-20",
+   "language": "uk",
+   "kind": "correction",
+   "before": "бацйен",
+   "after": " next.",
+   "accepted": [
+    "байден"
+   ]
+  },
+  {
+   "id": "uk-one-20",
+   "language": "uk",
+   "kind": "correction",
+   "before": "байжен",
+   "after": " next.",
+   "accepted": [
+    "байден"
+   ]
+  },
+  {
+   "id": "uk-two-21",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мільфйн",
+   "after": " next.",
+   "accepted": [
+    "мільйон"
+   ]
+  },
+  {
+   "id": "uk-one-21",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мльйон",
+   "after": " next.",
+   "accepted": [
+    "мільйон"
+   ]
+  },
+  {
+   "id": "uk-two-22",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пробеому",
+   "after": " next.",
+   "accepted": [
+    "проблему"
+   ]
+  },
+  {
+   "id": "uk-one-22",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прболему",
+   "after": " next.",
+   "accepted": [
+    "проблему"
+   ]
+  },
+  {
+   "id": "uk-two-23",
+   "language": "uk",
+   "kind": "correction",
+   "before": "нйааанці",
+   "after": " next.",
+   "accepted": [
+    "найманці"
+   ]
+  },
+  {
+   "id": "uk-one-23",
+   "language": "uk",
+   "kind": "correction",
+   "before": "нафйманці",
+   "after": " next.",
+   "accepted": [
+    "найманці"
+   ]
+  },
+  {
+   "id": "uk-two-24",
+   "language": "uk",
+   "kind": "correction",
+   "before": "меімсі",
+   "after": " next.",
+   "accepted": [
+    "мессі"
+   ]
+  },
+  {
+   "id": "uk-one-24",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мкссі",
+   "after": " next.",
+   "accepted": [
+    "мессі"
+   ]
+  },
+  {
+   "id": "uk-two-25",
+   "language": "uk",
+   "kind": "correction",
+   "before": "силмси",
+   "after": " next.",
+   "accepted": [
+    "силами"
+   ]
+  },
+  {
+   "id": "uk-one-25",
+   "language": "uk",
+   "kind": "correction",
+   "before": "силаии",
+   "after": " next.",
+   "accepted": [
+    "силами"
+   ]
+  },
+  {
+   "id": "uk-two-26",
+   "language": "uk",
+   "kind": "correction",
+   "before": "српва",
+   "after": " next.",
+   "accepted": [
+    "справ"
+   ]
+  },
+  {
+   "id": "uk-one-26",
+   "language": "uk",
+   "kind": "correction",
+   "before": "спорав",
+   "after": " next.",
+   "accepted": [
+    "справ"
+   ]
+  },
+  {
+   "id": "uk-two-27",
+   "language": "uk",
+   "kind": "correction",
+   "before": "малюсак",
+   "after": " next.",
+   "accepted": [
+    "малюська"
+   ]
+  },
+  {
+   "id": "uk-one-27",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мулюська",
+   "after": " next.",
+   "accepted": [
+    "малюська"
+   ]
+  },
+  {
+   "id": "uk-two-28",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пеій",
+   "after": " next.",
+   "accepted": [
+    "пенсій"
+   ]
+  },
+  {
+   "id": "uk-one-28",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пегсій",
+   "after": " next.",
+   "accepted": [
+    "пенсій"
+   ]
+  },
+  {
+   "id": "uk-two-29",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вдса",
+   "after": " next.",
+   "accepted": [
+    "вдома"
+   ]
+  },
+  {
+   "id": "uk-one-29",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вдмоа",
+   "after": " next.",
+   "accepted": [
+    "вдома"
+   ]
+  },
+  {
+   "id": "uk-two-30",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пкереврезення",
+   "after": " next.",
+   "accepted": [
+    "перевезення"
+   ]
+  },
+  {
+   "id": "uk-one-30",
+   "language": "uk",
+   "kind": "correction",
+   "before": "перевезеня",
+   "after": " next.",
+   "accepted": [
+    "перевезення"
+   ]
+  },
+  {
+   "id": "uk-two-31",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зааржненя",
+   "after": " next.",
+   "accepted": [
+    "зараження"
+   ]
+  },
+  {
+   "id": "uk-one-31",
+   "language": "uk",
+   "kind": "correction",
+   "before": "заращення",
+   "after": " next.",
+   "accepted": [
+    "зараження"
+   ]
+  },
+  {
+   "id": "uk-two-32",
+   "language": "uk",
+   "kind": "correction",
+   "before": "генйо",
+   "after": " next.",
+   "accepted": [
+    "герой"
+   ]
+  },
+  {
+   "id": "uk-one-32",
+   "language": "uk",
+   "kind": "correction",
+   "before": "геой",
+   "after": " next.",
+   "accepted": [
+    "герой"
+   ]
+  },
+  {
+   "id": "uk-two-33",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мосв",
+   "after": " next.",
+   "accepted": [
+    "морів"
+   ]
+  },
+  {
+   "id": "uk-one-33",
+   "language": "uk",
+   "kind": "correction",
+   "before": "морфв",
+   "after": " next.",
+   "accepted": [
+    "морів"
+   ]
+  },
+  {
+   "id": "uk-two-34",
+   "language": "uk",
+   "kind": "correction",
+   "before": "коеюги",
+   "after": " next.",
+   "accepted": [
+    "колеги"
+   ]
+  },
+  {
+   "id": "uk-one-34",
+   "language": "uk",
+   "kind": "correction",
+   "before": "колги",
+   "after": " next.",
+   "accepted": [
+    "колеги"
+   ]
+  },
+  {
+   "id": "uk-two-35",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пдпивсав",
+   "after": " next.",
+   "accepted": [
+    "підписав"
+   ]
+  },
+  {
+   "id": "uk-one-35",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пдіписав",
+   "after": " next.",
+   "accepted": [
+    "підписав"
+   ]
+  },
+  {
+   "id": "uk-two-36",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кнотрает",
+   "after": " next.",
+   "accepted": [
+    "контракт"
+   ]
+  },
+  {
+   "id": "uk-one-36",
+   "language": "uk",
+   "kind": "correction",
+   "before": "контраут",
+   "after": " next.",
+   "accepted": [
+    "контракт"
+   ]
+  },
+  {
+   "id": "uk-two-37",
+   "language": "uk",
+   "kind": "correction",
+   "before": "доузів",
+   "after": " next.",
+   "accepted": [
+    "доказів"
+   ]
+  },
+  {
+   "id": "uk-one-37",
+   "language": "uk",
+   "kind": "correction",
+   "before": "докаізв",
+   "after": " next.",
+   "accepted": [
+    "доказів"
+   ]
+  },
+  {
+   "id": "uk-two-38",
+   "language": "uk",
+   "kind": "correction",
+   "before": "поппуч",
+   "after": " next.",
+   "accepted": [
+    "поруч"
+   ]
+  },
+  {
+   "id": "uk-one-38",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пруч",
+   "after": " next.",
+   "accepted": [
+    "поруч"
+   ]
+  },
+  {
+   "id": "uk-two-39",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пзено",
+   "after": " next.",
+   "accepted": [
+    "пізно"
+   ]
+  },
+  {
+   "id": "uk-one-39",
+   "language": "uk",
+   "kind": "correction",
+   "before": "піщзно",
+   "after": " next.",
+   "accepted": [
+    "пізно"
+   ]
+  },
+  {
+   "id": "uk-two-40",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зврненгня",
+   "after": " next.",
+   "accepted": [
+    "звернення"
+   ]
+  },
+  {
+   "id": "uk-one-40",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зверненгя",
+   "after": " next.",
+   "accepted": [
+    "звернення"
+   ]
+  },
+  {
+   "id": "uk-two-41",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зоичну",
+   "after": " next.",
+   "accepted": [
+    "злочину"
+   ]
+  },
+  {
+   "id": "uk-one-41",
+   "language": "uk",
+   "kind": "correction",
+   "before": "злоину",
+   "after": " next.",
+   "accepted": [
+    "злочину"
+   ]
+  },
+  {
+   "id": "uk-two-42",
+   "language": "uk",
+   "kind": "correction",
+   "before": "окнаену",
+   "after": " next.",
+   "accepted": [
+    "океану"
+   ]
+  },
+  {
+   "id": "uk-one-42",
+   "language": "uk",
+   "kind": "correction",
+   "before": "окану",
+   "after": " next.",
+   "accepted": [
+    "океану"
+   ]
+  },
+  {
+   "id": "uk-two-43",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прновоидти",
+   "after": " next.",
+   "accepted": [
+    "проводити"
+   ]
+  },
+  {
+   "id": "uk-one-43",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пнроводити",
+   "after": " next.",
+   "accepted": [
+    "проводити"
+   ]
+  },
+  {
+   "id": "uk-two-44",
+   "language": "uk",
+   "kind": "correction",
+   "before": "відкриіли",
+   "after": " next.",
+   "accepted": [
+    "відкривали"
+   ]
+  },
+  {
+   "id": "uk-one-44",
+   "language": "uk",
+   "kind": "correction",
+   "before": "відаривали",
+   "after": " next.",
+   "accepted": [
+    "відкривали"
+   ]
+  },
+  {
+   "id": "uk-two-45",
+   "language": "uk",
+   "kind": "correction",
+   "before": "спом",
+   "after": " next.",
+   "accepted": [
+    "сином"
+   ]
+  },
+  {
+   "id": "uk-one-45",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сиом",
+   "after": " next.",
+   "accepted": [
+    "сином"
+   ]
+  },
+  {
+   "id": "uk-two-46",
+   "language": "uk",
+   "kind": "correction",
+   "before": "заелаикав",
+   "after": " next.",
+   "accepted": [
+    "закликав"
+   ]
+  },
+  {
+   "id": "uk-one-46",
+   "language": "uk",
+   "kind": "correction",
+   "before": "заакликав",
+   "after": " next.",
+   "accepted": [
+    "закликав"
+   ]
+  },
+  {
+   "id": "uk-two-47",
+   "language": "uk",
+   "kind": "correction",
+   "before": "подіолилпся",
+   "after": " next.",
+   "accepted": [
+    "поділилася"
+   ]
+  },
+  {
+   "id": "uk-one-47",
+   "language": "uk",
+   "kind": "correction",
+   "before": "подцлилася",
+   "after": " next.",
+   "accepted": [
+    "поділилася"
+   ]
+  },
+  {
+   "id": "uk-two-48",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ексеерат",
+   "after": " next.",
+   "accepted": [
+    "експерта"
+   ]
+  },
+  {
+   "id": "uk-one-48",
+   "language": "uk",
+   "kind": "correction",
+   "before": "есперта",
+   "after": " next.",
+   "accepted": [
+    "експерта"
+   ]
+  },
+  {
+   "id": "uk-two-49",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сиалау",
+   "after": " next.",
+   "accepted": [
+    "спалаху"
+   ]
+  },
+  {
+   "id": "uk-one-49",
+   "language": "uk",
+   "kind": "correction",
+   "before": "саалаху",
+   "after": " next.",
+   "accepted": [
+    "спалаху"
+   ]
+  },
+  {
+   "id": "uk-two-50",
+   "language": "uk",
+   "kind": "correction",
+   "before": "обфцчяють",
+   "after": " next.",
+   "accepted": [
+    "обіцяють"
+   ]
+  },
+  {
+   "id": "uk-one-50",
+   "language": "uk",
+   "kind": "correction",
+   "before": "обіцяюьт",
+   "after": " next.",
+   "accepted": [
+    "обіцяють"
+   ]
+  },
+  {
+   "id": "uk-two-51",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прщиденти",
+   "after": " next.",
+   "accepted": [
+    "президенти"
+   ]
+  },
+  {
+   "id": "uk-one-51",
+   "language": "uk",
+   "kind": "correction",
+   "before": "перзиденти",
+   "after": " next.",
+   "accepted": [
+    "президенти"
+   ]
+  },
+  {
+   "id": "uk-two-52",
+   "language": "uk",
+   "kind": "correction",
+   "before": "знвків",
+   "after": " next.",
+   "accepted": [
+    "знімків"
+   ]
+  },
+  {
+   "id": "uk-one-52",
+   "language": "uk",
+   "kind": "correction",
+   "before": "знівків",
+   "after": " next.",
+   "accepted": [
+    "знімків"
+   ]
+  },
+  {
+   "id": "uk-two-53",
+   "language": "uk",
+   "kind": "correction",
+   "before": "стоблітия",
+   "after": " next.",
+   "accepted": [
+    "століття"
+   ]
+  },
+  {
+   "id": "uk-one-53",
+   "language": "uk",
+   "kind": "correction",
+   "before": "соліття",
+   "after": " next.",
+   "accepted": [
+    "століття"
+   ]
+  },
+  {
+   "id": "uk-two-54",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пртооклл",
+   "after": " next.",
+   "accepted": [
+    "протокол"
+   ]
+  },
+  {
+   "id": "uk-one-54",
+   "language": "uk",
+   "kind": "correction",
+   "before": "протокьл",
+   "after": " next.",
+   "accepted": [
+    "протокол"
+   ]
+  },
+  {
+   "id": "uk-two-55",
+   "language": "uk",
+   "kind": "correction",
+   "before": "свякуюиь",
+   "after": " next.",
+   "accepted": [
+    "святкують"
+   ]
+  },
+  {
+   "id": "uk-one-55",
+   "language": "uk",
+   "kind": "correction",
+   "before": "свфткують",
+   "after": " next.",
+   "accepted": [
+    "святкують"
+   ]
+  },
+  {
+   "id": "uk-two-56",
+   "language": "uk",
+   "kind": "correction",
+   "before": "подловаинку",
+   "after": " next.",
+   "accepted": [
+    "половинку"
+   ]
+  },
+  {
+   "id": "uk-one-56",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пболовинку",
+   "after": " next.",
+   "accepted": [
+    "половинку"
+   ]
+  },
+  {
+   "id": "uk-two-57",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вкгликати",
+   "after": " next.",
+   "accepted": [
+    "викликати"
+   ]
+  },
+  {
+   "id": "uk-one-57",
+   "language": "uk",
+   "kind": "correction",
+   "before": "виклтикати",
+   "after": " next.",
+   "accepted": [
+    "викликати"
+   ]
+  },
+  {
+   "id": "uk-two-58",
+   "language": "uk",
+   "kind": "correction",
+   "before": "росційськго",
+   "after": " next.",
+   "accepted": [
+    "російського"
+   ]
+  },
+  {
+   "id": "uk-one-58",
+   "language": "uk",
+   "kind": "correction",
+   "before": "російсбького",
+   "after": " next.",
+   "accepted": [
+    "російського"
+   ]
+  },
+  {
+   "id": "uk-two-59",
+   "language": "uk",
+   "kind": "correction",
+   "before": "піютверили",
+   "after": " next.",
+   "accepted": [
+    "підтвердили"
+   ]
+  },
+  {
+   "id": "uk-one-59",
+   "language": "uk",
+   "kind": "correction",
+   "before": "підтвепрдили",
+   "after": " next.",
+   "accepted": [
+    "підтвердили"
+   ]
+  },
+  {
+   "id": "uk-two-60",
+   "language": "uk",
+   "kind": "correction",
+   "before": "внерсєію",
+   "after": " next.",
+   "accepted": [
+    "версією"
+   ]
+  },
+  {
+   "id": "uk-one-60",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вресією",
+   "after": " next.",
+   "accepted": [
+    "версією"
+   ]
+  },
+  {
+   "id": "uk-two-61",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дортиамння",
+   "after": " next.",
+   "accepted": [
+    "дотримання"
+   ]
+  },
+  {
+   "id": "uk-one-61",
+   "language": "uk",
+   "kind": "correction",
+   "before": "доттимання",
+   "after": " next.",
+   "accepted": [
+    "дотримання"
+   ]
+  },
+  {
+   "id": "uk-two-62",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сптвормити",
+   "after": " next.",
+   "accepted": [
+    "створити"
+   ]
+  },
+  {
+   "id": "uk-one-62",
+   "language": "uk",
+   "kind": "correction",
+   "before": "створмити",
+   "after": " next.",
+   "accepted": [
+    "створити"
+   ]
+  },
+  {
+   "id": "uk-two-63",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гшоину",
+   "after": " next.",
+   "accepted": [
+    "годину"
+   ]
+  },
+  {
+   "id": "uk-one-63",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гдину",
+   "after": " next.",
+   "accepted": [
+    "годину"
+   ]
+  },
+  {
+   "id": "uk-two-64",
+   "language": "uk",
+   "kind": "correction",
+   "before": "намивборіт",
+   "after": " next.",
+   "accepted": [
+    "навиворіт"
+   ]
+  },
+  {
+   "id": "uk-one-64",
+   "language": "uk",
+   "kind": "correction",
+   "before": "навиворцт",
+   "after": " next.",
+   "accepted": [
+    "навиворіт"
+   ]
+  },
+  {
+   "id": "uk-two-65",
+   "language": "uk",
+   "kind": "correction",
+   "before": "поринйято",
+   "after": " next.",
+   "accepted": [
+    "прийнято"
+   ]
+  },
+  {
+   "id": "uk-one-65",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пийнято",
+   "after": " next.",
+   "accepted": [
+    "прийнято"
+   ]
+  },
+  {
+   "id": "uk-two-66",
+   "language": "uk",
+   "kind": "correction",
+   "before": "грнатоета",
+   "after": " next.",
+   "accepted": [
+    "гранатомета"
+   ]
+  },
+  {
+   "id": "uk-one-66",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гранатмоета",
+   "after": " next.",
+   "accepted": [
+    "гранатомета"
+   ]
+  },
+  {
+   "id": "uk-two-67",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вилбоир",
+   "after": " next.",
+   "accepted": [
+    "вибори"
+   ]
+  },
+  {
+   "id": "uk-one-67",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вибнори",
+   "after": " next.",
+   "accepted": [
+    "вибори"
+   ]
+  },
+  {
+   "id": "uk-two-68",
+   "language": "uk",
+   "kind": "correction",
+   "before": "одали",
+   "after": " next.",
+   "accepted": [
+    "одужали"
+   ]
+  },
+  {
+   "id": "uk-one-68",
+   "language": "uk",
+   "kind": "correction",
+   "before": "одвжали",
+   "after": " next.",
+   "accepted": [
+    "одужали"
+   ]
+  },
+  {
+   "id": "uk-two-69",
+   "language": "uk",
+   "kind": "correction",
+   "before": "нвоошго",
+   "after": " next.",
+   "accepted": [
+    "нового"
+   ]
+  },
+  {
+   "id": "uk-one-69",
+   "language": "uk",
+   "kind": "correction",
+   "before": "новного",
+   "after": " next.",
+   "accepted": [
+    "нового"
+   ]
+  },
+  {
+   "id": "uk-two-70",
+   "language": "uk",
+   "kind": "correction",
+   "before": "здєтьчя",
+   "after": " next.",
+   "accepted": [
+    "здається"
+   ]
+  },
+  {
+   "id": "uk-one-70",
+   "language": "uk",
+   "kind": "correction",
+   "before": "здаєтьяс",
+   "after": " next.",
+   "accepted": [
+    "здається"
+   ]
+  },
+  {
+   "id": "uk-two-71",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мвісяйці",
+   "after": " next.",
+   "accepted": [
+    "місяці"
+   ]
+  },
+  {
+   "id": "uk-one-71",
+   "language": "uk",
+   "kind": "correction",
+   "before": "місцяі",
+   "after": " next.",
+   "accepted": [
+    "місяці"
+   ]
+  },
+  {
+   "id": "uk-two-72",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дкгис",
+   "after": " next.",
+   "accepted": [
+    "денис"
+   ]
+  },
+  {
+   "id": "uk-one-72",
+   "language": "uk",
+   "kind": "correction",
+   "before": "денпис",
+   "after": " next.",
+   "accepted": [
+    "денис"
+   ]
+  },
+  {
+   "id": "uk-two-73",
+   "language": "uk",
+   "kind": "correction",
+   "before": "питуіна",
+   "after": " next.",
+   "accepted": [
+    "путіна"
+   ]
+  },
+  {
+   "id": "uk-one-73",
+   "language": "uk",
+   "kind": "correction",
+   "before": "путігна",
+   "after": " next.",
+   "accepted": [
+    "путіна"
+   ]
+  },
+  {
+   "id": "uk-two-74",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ченості",
+   "after": " next.",
+   "accepted": [
+    "чинності"
+   ]
+  },
+  {
+   "id": "uk-one-74",
+   "language": "uk",
+   "kind": "correction",
+   "before": "чинновсті",
+   "after": " next.",
+   "accepted": [
+    "чинності"
+   ]
+  },
+  {
+   "id": "uk-two-75",
+   "language": "uk",
+   "kind": "correction",
+   "before": "бфлтше",
+   "after": " next.",
+   "accepted": [
+    "більше"
+   ]
+  },
+  {
+   "id": "uk-one-75",
+   "language": "uk",
+   "kind": "correction",
+   "before": "бцільше",
+   "after": " next.",
+   "accepted": [
+    "більше"
+   ]
+  },
+  {
+   "id": "uk-two-76",
+   "language": "uk",
+   "kind": "correction",
+   "before": "римсткьий",
+   "after": " next.",
+   "accepted": [
+    "римський"
+   ]
+  },
+  {
+   "id": "uk-one-76",
+   "language": "uk",
+   "kind": "correction",
+   "before": "римьский",
+   "after": " next.",
+   "accepted": [
+    "римський"
+   ]
+  },
+  {
+   "id": "uk-two-77",
+   "language": "uk",
+   "kind": "correction",
+   "before": "еіур",
+   "after": " next.",
+   "accepted": [
+    "ефіру"
+   ]
+  },
+  {
+   "id": "uk-one-77",
+   "language": "uk",
+   "kind": "correction",
+   "before": "еіру",
+   "after": " next.",
+   "accepted": [
+    "ефіру"
+   ]
+  },
+  {
+   "id": "uk-two-78",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мсаал",
+   "after": " next.",
+   "accepted": [
+    "масла"
+   ]
+  },
+  {
+   "id": "uk-one-78",
+   "language": "uk",
+   "kind": "correction",
+   "before": "маіла",
+   "after": " next.",
+   "accepted": [
+    "масла"
+   ]
+  },
+  {
+   "id": "uk-two-79",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пдокатку",
+   "after": " next.",
+   "accepted": [
+    "податку"
+   ]
+  },
+  {
+   "id": "uk-one-79",
+   "language": "uk",
+   "kind": "correction",
+   "before": "податпу",
+   "after": " next.",
+   "accepted": [
+    "податку"
+   ]
+  },
+  {
+   "id": "uk-two-80",
+   "language": "uk",
+   "kind": "correction",
+   "before": "грдусв",
+   "after": " next.",
+   "accepted": [
+    "градусів"
+   ]
+  },
+  {
+   "id": "uk-one-80",
+   "language": "uk",
+   "kind": "correction",
+   "before": "грвдусів",
+   "after": " next.",
+   "accepted": [
+    "градусів"
+   ]
+  },
+  {
+   "id": "uk-two-81",
+   "language": "uk",
+   "kind": "correction",
+   "before": "внеоике",
+   "after": " next.",
+   "accepted": [
+    "велике"
+   ]
+  },
+  {
+   "id": "uk-one-81",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ведике",
+   "after": " next.",
+   "accepted": [
+    "велике"
+   ]
+  },
+  {
+   "id": "uk-two-82",
+   "language": "uk",
+   "kind": "correction",
+   "before": "співсака",
+   "after": " next.",
+   "accepted": [
+    "співачка"
+   ]
+  },
+  {
+   "id": "uk-one-82",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сівачка",
+   "after": " next.",
+   "accepted": [
+    "співачка"
+   ]
+  },
+  {
+   "id": "uk-two-83",
+   "language": "uk",
+   "kind": "correction",
+   "before": "іноо",
+   "after": " next.",
+   "accepted": [
+    "іншого"
+   ]
+  },
+  {
+   "id": "uk-one-83",
+   "language": "uk",
+   "kind": "correction",
+   "before": "іншго",
+   "after": " next.",
+   "accepted": [
+    "іншого"
+   ]
+  },
+  {
+   "id": "uk-two-84",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кварбаасі",
+   "after": " next.",
+   "accepted": [
+    "карабасі"
+   ]
+  },
+  {
+   "id": "uk-one-84",
+   "language": "uk",
+   "kind": "correction",
+   "before": "карбасі",
+   "after": " next.",
+   "accepted": [
+    "карабасі"
+   ]
+  },
+  {
+   "id": "uk-two-85",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вифявлрння",
+   "after": " next.",
+   "accepted": [
+    "виявлення"
+   ]
+  },
+  {
+   "id": "uk-one-85",
+   "language": "uk",
+   "kind": "correction",
+   "before": "виявленоя",
+   "after": " next.",
+   "accepted": [
+    "виявлення"
+   ]
+  },
+  {
+   "id": "uk-two-86",
+   "language": "uk",
+   "kind": "correction",
+   "before": "твриств",
+   "after": " next.",
+   "accepted": [
+    "туристів"
+   ]
+  },
+  {
+   "id": "uk-one-86",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тунистів",
+   "after": " next.",
+   "accepted": [
+    "туристів"
+   ]
+  },
+  {
+   "id": "uk-two-87",
+   "language": "uk",
+   "kind": "correction",
+   "before": "трпини",
+   "after": " next.",
+   "accepted": [
+    "третини"
+   ]
+  },
+  {
+   "id": "uk-one-87",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тртини",
+   "after": " next.",
+   "accepted": [
+    "третини"
+   ]
+  },
+  {
+   "id": "uk-two-88",
+   "language": "uk",
+   "kind": "correction",
+   "before": "аівіаліінй",
+   "after": " next.",
+   "accepted": [
+    "авіаліній"
+   ]
+  },
+  {
+   "id": "uk-one-88",
+   "language": "uk",
+   "kind": "correction",
+   "before": "авіалінчій",
+   "after": " next.",
+   "accepted": [
+    "авіаліній"
+   ]
+  },
+  {
+   "id": "uk-two-89",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рвадціо",
+   "after": " next.",
+   "accepted": [
+    "радіо"
+   ]
+  },
+  {
+   "id": "uk-one-89",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рдіо",
+   "after": " next.",
+   "accepted": [
+    "радіо"
+   ]
+  },
+  {
+   "id": "uk-two-90",
+   "language": "uk",
+   "kind": "correction",
+   "before": "стрккьтур",
+   "after": " next.",
+   "accepted": [
+    "структур"
+   ]
+  },
+  {
+   "id": "uk-one-90",
+   "language": "uk",
+   "kind": "correction",
+   "before": "струтур",
+   "after": " next.",
+   "accepted": [
+    "структур"
+   ]
+  },
+  {
+   "id": "uk-two-91",
+   "language": "uk",
+   "kind": "correction",
+   "before": "повроввжень",
+   "after": " next.",
+   "accepted": [
+    "повноважень"
+   ]
+  },
+  {
+   "id": "uk-one-91",
+   "language": "uk",
+   "kind": "correction",
+   "before": "повноаажень",
+   "after": " next.",
+   "accepted": [
+    "повноважень"
+   ]
+  },
+  {
+   "id": "uk-two-92",
+   "language": "uk",
+   "kind": "correction",
+   "before": "аахаамія",
+   "after": " next.",
+   "accepted": [
+    "арахамія"
+   ]
+  },
+  {
+   "id": "uk-one-92",
+   "language": "uk",
+   "kind": "correction",
+   "before": "арахаія",
+   "after": " next.",
+   "accepted": [
+    "арахамія"
+   ]
+  },
+  {
+   "id": "uk-two-93",
+   "language": "uk",
+   "kind": "correction",
+   "before": "проураутра",
+   "after": " next.",
+   "accepted": [
+    "прокуратура"
+   ]
+  },
+  {
+   "id": "uk-one-93",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прокуртура",
+   "after": " next.",
+   "accepted": [
+    "прокуратура"
+   ]
+  },
+  {
+   "id": "uk-two-94",
+   "language": "uk",
+   "kind": "correction",
+   "before": "конфліккт",
+   "after": " next.",
+   "accepted": [
+    "конфлікту"
+   ]
+  },
+  {
+   "id": "uk-one-94",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кофлікту",
+   "after": " next.",
+   "accepted": [
+    "конфлікту"
+   ]
+  },
+  {
+   "id": "uk-two-95",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ігнтнресів",
+   "after": " next.",
+   "accepted": [
+    "інтересів"
+   ]
+  },
+  {
+   "id": "uk-one-95",
+   "language": "uk",
+   "kind": "correction",
+   "before": "інптересів",
+   "after": " next.",
+   "accepted": [
+    "інтересів"
+   ]
+  },
+  {
+   "id": "uk-two-96",
+   "language": "uk",
+   "kind": "correction",
+   "before": "щонайвменлше",
+   "after": " next.",
+   "accepted": [
+    "щонайменше"
+   ]
+  },
+  {
+   "id": "uk-one-96",
+   "language": "uk",
+   "kind": "correction",
+   "before": "щнайменше",
+   "after": " next.",
+   "accepted": [
+    "щонайменше"
+   ]
+  },
+  {
+   "id": "uk-two-97",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гирвнь",
+   "after": " next.",
+   "accepted": [
+    "гривень"
+   ]
+  },
+  {
+   "id": "uk-one-97",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гривеь",
+   "after": " next.",
+   "accepted": [
+    "гривень"
+   ]
+  },
+  {
+   "id": "uk-two-98",
+   "language": "uk",
+   "kind": "correction",
+   "before": "блихоких",
+   "after": " next.",
+   "accepted": [
+    "близьких"
+   ]
+  },
+  {
+   "id": "uk-one-98",
+   "language": "uk",
+   "kind": "correction",
+   "before": "близькмих",
+   "after": " next.",
+   "accepted": [
+    "близьких"
+   ]
+  },
+  {
+   "id": "uk-two-99",
+   "language": "uk",
+   "kind": "correction",
+   "before": "лінїс",
+   "after": " next.",
+   "accepted": [
+    "лінії"
+   ]
+  },
+  {
+   "id": "uk-one-99",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ліонії",
+   "after": " next.",
+   "accepted": [
+    "лінії"
+   ]
+  },
+  {
+   "id": "uk-two-100",
+   "language": "uk",
+   "kind": "correction",
+   "before": "визхнвання",
+   "after": " next.",
+   "accepted": [
+    "виховання"
+   ]
+  },
+  {
+   "id": "uk-one-100",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вихоування",
+   "after": " next.",
+   "accepted": [
+    "виховання"
+   ]
+  },
+  {
+   "id": "uk-two-101",
+   "language": "uk",
+   "kind": "correction",
+   "before": "корктии",
+   "after": " next.",
+   "accepted": [
+    "корективи"
+   ]
+  },
+  {
+   "id": "uk-one-101",
+   "language": "uk",
+   "kind": "correction",
+   "before": "коректиив",
+   "after": " next.",
+   "accepted": [
+    "корективи"
+   ]
+  },
+  {
+   "id": "uk-two-102",
+   "language": "uk",
+   "kind": "correction",
+   "before": "удкоджненя",
+   "after": " next.",
+   "accepted": [
+    "ушкодження"
+   ]
+  },
+  {
+   "id": "uk-one-102",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ушколження",
+   "after": " next.",
+   "accepted": [
+    "ушкодження"
+   ]
+  },
+  {
+   "id": "uk-two-103",
+   "language": "uk",
+   "kind": "correction",
+   "before": "серенюього",
+   "after": " next.",
+   "accepted": [
+    "середнього"
+   ]
+  },
+  {
+   "id": "uk-one-103",
+   "language": "uk",
+   "kind": "correction",
+   "before": "срееднього",
+   "after": " next.",
+   "accepted": [
+    "середнього"
+   ]
+  },
+  {
+   "id": "uk-two-104",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пероемг",
+   "after": " next.",
+   "accepted": [
+    "перемог"
+   ]
+  },
+  {
+   "id": "uk-one-104",
+   "language": "uk",
+   "kind": "correction",
+   "before": "перпмог",
+   "after": " next.",
+   "accepted": [
+    "перемог"
+   ]
+  },
+  {
+   "id": "uk-two-105",
+   "language": "uk",
+   "kind": "correction",
+   "before": "навмати",
+   "after": " next.",
+   "accepted": [
+    "назвати"
+   ]
+  },
+  {
+   "id": "uk-one-105",
+   "language": "uk",
+   "kind": "correction",
+   "before": "назваит",
+   "after": " next.",
+   "accepted": [
+    "назвати"
+   ]
+  },
+  {
+   "id": "uk-two-106",
+   "language": "uk",
+   "kind": "correction",
+   "before": "телфоен",
+   "after": " next.",
+   "accepted": [
+    "телефон"
+   ]
+  },
+  {
+   "id": "uk-one-106",
+   "language": "uk",
+   "kind": "correction",
+   "before": "телеіфон",
+   "after": " next.",
+   "accepted": [
+    "телефон"
+   ]
+  },
+  {
+   "id": "uk-two-107",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зреладії",
+   "after": " next.",
+   "accepted": [
+    "зеландії"
+   ]
+  },
+  {
+   "id": "uk-one-107",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зеладнії",
+   "after": " next.",
+   "accepted": [
+    "зеландії"
+   ]
+  },
+  {
+   "id": "uk-two-108",
+   "language": "uk",
+   "kind": "correction",
+   "before": "позтииуний",
+   "after": " next.",
+   "accepted": [
+    "позитивний"
+   ]
+  },
+  {
+   "id": "uk-one-108",
+   "language": "uk",
+   "kind": "correction",
+   "before": "позитивнпй",
+   "after": " next.",
+   "accepted": [
+    "позитивний"
+   ]
+  },
+  {
+   "id": "uk-two-109",
+   "language": "uk",
+   "kind": "correction",
+   "before": "віфйги",
+   "after": " next.",
+   "accepted": [
+    "війни"
+   ]
+  },
+  {
+   "id": "uk-one-109",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вчйни",
+   "after": " next.",
+   "accepted": [
+    "війни"
+   ]
+  },
+  {
+   "id": "uk-two-110",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сунд",
+   "after": " next.",
+   "accepted": [
+    "секунд"
+   ]
+  },
+  {
+   "id": "uk-one-110",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сеукнд",
+   "after": " next.",
+   "accepted": [
+    "секунд"
+   ]
+  },
+  {
+   "id": "uk-two-111",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мцнвімуму",
+   "after": " next.",
+   "accepted": [
+    "мінімуму"
+   ]
+  },
+  {
+   "id": "uk-one-111",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мінімуву",
+   "after": " next.",
+   "accepted": [
+    "мінімуму"
+   ]
+  },
+  {
+   "id": "uk-two-112",
+   "language": "uk",
+   "kind": "correction",
+   "before": "бюівлі",
+   "after": " next.",
+   "accepted": [
+    "будівлі"
+   ]
+  },
+  {
+   "id": "uk-one-112",
+   "language": "uk",
+   "kind": "correction",
+   "before": "будвілі",
+   "after": " next.",
+   "accepted": [
+    "будівлі"
+   ]
+  },
+  {
+   "id": "uk-two-113",
+   "language": "uk",
+   "kind": "correction",
+   "before": "обилчяч",
+   "after": " next.",
+   "accepted": [
+    "обличчя"
+   ]
+  },
+  {
+   "id": "uk-one-113",
+   "language": "uk",
+   "kind": "correction",
+   "before": "обдличчя",
+   "after": " next.",
+   "accepted": [
+    "обличчя"
+   ]
+  },
+  {
+   "id": "uk-two-114",
+   "language": "uk",
+   "kind": "correction",
+   "before": "наггощди",
+   "after": " next.",
+   "accepted": [
+    "нагоди"
+   ]
+  },
+  {
+   "id": "uk-one-114",
+   "language": "uk",
+   "kind": "correction",
+   "before": "нгоди",
+   "after": " next.",
+   "accepted": [
+    "нагоди"
+   ]
+  },
+  {
+   "id": "uk-two-115",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прмична",
+   "after": " next.",
+   "accepted": [
+    "причина"
+   ]
+  },
+  {
+   "id": "uk-one-115",
+   "language": "uk",
+   "kind": "correction",
+   "before": "причниа",
+   "after": " next.",
+   "accepted": [
+    "причина"
+   ]
+  },
+  {
+   "id": "uk-two-116",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тьроих",
+   "after": " next.",
+   "accepted": [
+    "трохи"
+   ]
+  },
+  {
+   "id": "uk-one-116",
+   "language": "uk",
+   "kind": "correction",
+   "before": "трхои",
+   "after": " next.",
+   "accepted": [
+    "трохи"
+   ]
+  },
+  {
+   "id": "uk-two-117",
+   "language": "uk",
+   "kind": "correction",
+   "before": "нвароджпння",
+   "after": " next.",
+   "accepted": [
+    "народження"
+   ]
+  },
+  {
+   "id": "uk-one-117",
+   "language": "uk",
+   "kind": "correction",
+   "before": "наьодження",
+   "after": " next.",
+   "accepted": [
+    "народження"
+   ]
+  },
+  {
+   "id": "uk-two-118",
+   "language": "uk",
+   "kind": "correction",
+   "before": "проавдзенні",
+   "after": " next.",
+   "accepted": [
+    "провадженні"
+   ]
+  },
+  {
+   "id": "uk-one-118",
+   "language": "uk",
+   "kind": "correction",
+   "before": "проваджеені",
+   "after": " next.",
+   "accepted": [
+    "провадженні"
+   ]
+  },
+  {
+   "id": "uk-two-119",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пизцій",
+   "after": " next.",
+   "accepted": [
+    "позицій"
+   ]
+  },
+  {
+   "id": "uk-one-119",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пзоицій",
+   "after": " next.",
+   "accepted": [
+    "позицій"
+   ]
+  },
+  {
+   "id": "uk-two-120",
+   "language": "uk",
+   "kind": "correction",
+   "before": "праувлніня",
+   "after": " next.",
+   "accepted": [
+    "правління"
+   ]
+  },
+  {
+   "id": "uk-one-120",
+   "language": "uk",
+   "kind": "correction",
+   "before": "првління",
+   "after": " next.",
+   "accepted": [
+    "правління"
+   ]
+  },
+  {
+   "id": "uk-two-121",
+   "language": "uk",
+   "kind": "correction",
+   "before": "овсанню",
+   "after": " next.",
+   "accepted": [
+    "останню"
+   ]
+  },
+  {
+   "id": "uk-one-121",
+   "language": "uk",
+   "kind": "correction",
+   "before": "осьанню",
+   "after": " next.",
+   "accepted": [
+    "останню"
+   ]
+  },
+  {
+   "id": "uk-two-122",
+   "language": "uk",
+   "kind": "correction",
+   "before": "асвтомолбіля",
+   "after": " next.",
+   "accepted": [
+    "автомобіля"
+   ]
+  },
+  {
+   "id": "uk-one-122",
+   "language": "uk",
+   "kind": "correction",
+   "before": "асвтомобіля",
+   "after": " next.",
+   "accepted": [
+    "автомобіля"
+   ]
+  },
+  {
+   "id": "uk-two-123",
+   "language": "uk",
+   "kind": "correction",
+   "before": "свчфта",
+   "after": " next.",
+   "accepted": [
+    "свята"
+   ]
+  },
+  {
+   "id": "uk-one-123",
+   "language": "uk",
+   "kind": "correction",
+   "before": "свярта",
+   "after": " next.",
+   "accepted": [
+    "свята"
+   ]
+  },
+  {
+   "id": "uk-two-124",
+   "language": "uk",
+   "kind": "correction",
+   "before": "цоьвму",
+   "after": " next.",
+   "accepted": [
+    "цьому"
+   ]
+  },
+  {
+   "id": "uk-one-124",
+   "language": "uk",
+   "kind": "correction",
+   "before": "цьовму",
+   "after": " next.",
+   "accepted": [
+    "цьому"
+   ]
+  },
+  {
+   "id": "uk-two-125",
+   "language": "uk",
+   "kind": "correction",
+   "before": "плтерб",
+   "after": " next.",
+   "accepted": [
+    "потреб"
+   ]
+  },
+  {
+   "id": "uk-one-125",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пореб",
+   "after": " next.",
+   "accepted": [
+    "потреб"
+   ]
+  },
+  {
+   "id": "uk-two-126",
+   "language": "uk",
+   "kind": "correction",
+   "before": "віцін",
+   "after": " next.",
+   "accepted": [
+    "війні"
+   ]
+  },
+  {
+   "id": "uk-one-126",
+   "language": "uk",
+   "kind": "correction",
+   "before": "віійні",
+   "after": " next.",
+   "accepted": [
+    "війні"
+   ]
+  },
+  {
+   "id": "uk-two-127",
+   "language": "uk",
+   "kind": "correction",
+   "before": "навфчальнаих",
+   "after": " next.",
+   "accepted": [
+    "навчальних"
+   ]
+  },
+  {
+   "id": "uk-one-127",
+   "language": "uk",
+   "kind": "correction",
+   "before": "навчлаьних",
+   "after": " next.",
+   "accepted": [
+    "навчальних"
+   ]
+  },
+  {
+   "id": "uk-two-128",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тераепїі",
+   "after": " next.",
+   "accepted": [
+    "терапії"
+   ]
+  },
+  {
+   "id": "uk-one-128",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тераіпї",
+   "after": " next.",
+   "accepted": [
+    "терапії"
+   ]
+  },
+  {
+   "id": "uk-two-129",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ліакакра",
+   "after": " next.",
+   "accepted": [
+    "лікарка"
+   ]
+  },
+  {
+   "id": "uk-one-129",
+   "language": "uk",
+   "kind": "correction",
+   "before": "лікарпа",
+   "after": " next.",
+   "accepted": [
+    "лікарка"
+   ]
+  },
+  {
+   "id": "uk-two-130",
+   "language": "uk",
+   "kind": "correction",
+   "before": "льмасенка",
+   "after": " next.",
+   "accepted": [
+    "ломаченка"
+   ]
+  },
+  {
+   "id": "uk-one-130",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ломачека",
+   "after": " next.",
+   "accepted": [
+    "ломаченка"
+   ]
+  },
+  {
+   "id": "uk-two-131",
+   "language": "uk",
+   "kind": "correction",
+   "before": "грууп",
+   "after": " next.",
+   "accepted": [
+    "група"
+   ]
+  },
+  {
+   "id": "uk-one-131",
+   "language": "uk",
+   "kind": "correction",
+   "before": "грпа",
+   "after": " next.",
+   "accepted": [
+    "група"
+   ]
+  },
+  {
+   "id": "uk-two-132",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зуфіксуваги",
+   "after": " next.",
+   "accepted": [
+    "зафіксували"
+   ]
+  },
+  {
+   "id": "uk-one-132",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зафіксвували",
+   "after": " next.",
+   "accepted": [
+    "зафіксували"
+   ]
+  },
+  {
+   "id": "uk-two-133",
+   "language": "uk",
+   "kind": "correction",
+   "before": "задбовільоий",
+   "after": " next.",
+   "accepted": [
+    "задовільний"
+   ]
+  },
+  {
+   "id": "uk-one-133",
+   "language": "uk",
+   "kind": "correction",
+   "before": "залдовільний",
+   "after": " next.",
+   "accepted": [
+    "задовільний"
+   ]
+  },
+  {
+   "id": "uk-two-134",
+   "language": "uk",
+   "kind": "correction",
+   "before": "шути",
+   "after": " next.",
+   "accepted": [
+    "штати"
+   ]
+  },
+  {
+   "id": "uk-one-134",
+   "language": "uk",
+   "kind": "correction",
+   "before": "шттаи",
+   "after": " next.",
+   "accepted": [
+    "штати"
+   ]
+  },
+  {
+   "id": "uk-two-135",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пинні",
+   "after": " next.",
+   "accepted": [
+    "повинні"
+   ]
+  },
+  {
+   "id": "uk-one-135",
+   "language": "uk",
+   "kind": "correction",
+   "before": "повиноі",
+   "after": " next.",
+   "accepted": [
+    "повинні"
+   ]
+  },
+  {
+   "id": "uk-two-136",
+   "language": "uk",
+   "kind": "correction",
+   "before": "хочцпь",
+   "after": " next.",
+   "accepted": [
+    "хочуть"
+   ]
+  },
+  {
+   "id": "uk-one-136",
+   "language": "uk",
+   "kind": "correction",
+   "before": "хочуиь",
+   "after": " next.",
+   "accepted": [
+    "хочуть"
+   ]
+  },
+  {
+   "id": "uk-two-137",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прьопоицію",
+   "after": " next.",
+   "accepted": [
+    "пропозицію"
+   ]
+  },
+  {
+   "id": "uk-one-137",
+   "language": "uk",
+   "kind": "correction",
+   "before": "проопзицію",
+   "after": " next.",
+   "accepted": [
+    "пропозицію"
+   ]
+  },
+  {
+   "id": "uk-two-138",
+   "language": "uk",
+   "kind": "correction",
+   "before": "слівдтво",
+   "after": " next.",
+   "accepted": [
+    "слідство"
+   ]
+  },
+  {
+   "id": "uk-one-138",
+   "language": "uk",
+   "kind": "correction",
+   "before": "слідітво",
+   "after": " next.",
+   "accepted": [
+    "слідство"
+   ]
+  },
+  {
+   "id": "uk-two-139",
+   "language": "uk",
+   "kind": "correction",
+   "before": "долна",
+   "after": " next.",
+   "accepted": [
+    "долар"
+   ]
+  },
+  {
+   "id": "uk-one-139",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дблар",
+   "after": " next.",
+   "accepted": [
+    "долар"
+   ]
+  },
+  {
+   "id": "uk-two-140",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рзултату",
+   "after": " next.",
+   "accepted": [
+    "результату"
+   ]
+  },
+  {
+   "id": "uk-one-140",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рзультату",
+   "after": " next.",
+   "accepted": [
+    "результату"
+   ]
+  },
+  {
+   "id": "uk-two-141",
+   "language": "uk",
+   "kind": "correction",
+   "before": "маом",
+   "after": " next.",
+   "accepted": [
+    "маємо"
+   ]
+  },
+  {
+   "id": "uk-one-141",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мамєо",
+   "after": " next.",
+   "accepted": [
+    "маємо"
+   ]
+  },
+  {
+   "id": "uk-two-142",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дваінлов",
+   "after": " next.",
+   "accepted": [
+    "данілов"
+   ]
+  },
+  {
+   "id": "uk-one-142",
+   "language": "uk",
+   "kind": "correction",
+   "before": "днаілов",
+   "after": " next.",
+   "accepted": [
+    "данілов"
+   ]
+  },
+  {
+   "id": "uk-two-143",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сьторрони",
+   "after": " next.",
+   "accepted": [
+    "сторони"
+   ]
+  },
+  {
+   "id": "uk-one-143",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сотрони",
+   "after": " next.",
+   "accepted": [
+    "сторони"
+   ]
+  },
+  {
+   "id": "uk-two-144",
+   "language": "uk",
+   "kind": "correction",
+   "before": "діьлнць",
+   "after": " next.",
+   "accepted": [
+    "дільниць"
+   ]
+  },
+  {
+   "id": "uk-one-144",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дільнць",
+   "after": " next.",
+   "accepted": [
+    "дільниць"
+   ]
+  },
+  {
+   "id": "uk-two-145",
+   "language": "uk",
+   "kind": "correction",
+   "before": "реогінів",
+   "after": " next.",
+   "accepted": [
+    "регіонів"
+   ]
+  },
+  {
+   "id": "uk-one-145",
+   "language": "uk",
+   "kind": "correction",
+   "before": "регонів",
+   "after": " next.",
+   "accepted": [
+    "регіонів"
+   ]
+  },
+  {
+   "id": "uk-two-146",
+   "language": "uk",
+   "kind": "correction",
+   "before": "чоловікапим",
+   "after": " next.",
+   "accepted": [
+    "чоловіками"
+   ]
+  },
+  {
+   "id": "uk-one-146",
+   "language": "uk",
+   "kind": "correction",
+   "before": "чооловіками",
+   "after": " next.",
+   "accepted": [
+    "чоловіками"
+   ]
+  },
+  {
+   "id": "uk-two-147",
+   "language": "uk",
+   "kind": "correction",
+   "before": "раіогі",
+   "after": " next.",
+   "accepted": [
+    "районі"
+   ]
+  },
+  {
+   "id": "uk-one-147",
+   "language": "uk",
+   "kind": "correction",
+   "before": "райогі",
+   "after": " next.",
+   "accepted": [
+    "районі"
+   ]
+  },
+  {
+   "id": "uk-two-148",
+   "language": "uk",
+   "kind": "correction",
+   "before": "покузнтиком",
+   "after": " next.",
+   "accepted": [
+    "показником"
+   ]
+  },
+  {
+   "id": "uk-one-148",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пкоазником",
+   "after": " next.",
+   "accepted": [
+    "показником"
+   ]
+  },
+  {
+   "id": "uk-two-149",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мваогазинів",
+   "after": " next.",
+   "accepted": [
+    "магазинів"
+   ]
+  },
+  {
+   "id": "uk-one-149",
+   "language": "uk",
+   "kind": "correction",
+   "before": "магазиів",
+   "after": " next.",
+   "accepted": [
+    "магазинів"
+   ]
+  },
+  {
+   "id": "uk-two-150",
+   "language": "uk",
+   "kind": "correction",
+   "before": "раіоу",
+   "after": " next.",
+   "accepted": [
+    "району"
+   ]
+  },
+  {
+   "id": "uk-one-150",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рйаону",
+   "after": " next.",
+   "accepted": [
+    "району"
+   ]
+  },
+  {
+   "id": "uk-two-151",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пнброшенко",
+   "after": " next.",
+   "accepted": [
+    "порошенко"
+   ]
+  },
+  {
+   "id": "uk-one-151",
+   "language": "uk",
+   "kind": "correction",
+   "before": "поошенко",
+   "after": " next.",
+   "accepted": [
+    "порошенко"
+   ]
+  },
+  {
+   "id": "uk-two-152",
+   "language": "uk",
+   "kind": "correction",
+   "before": "терни",
+   "after": " next.",
+   "accepted": [
+    "терміни"
+   ]
+  },
+  {
+   "id": "uk-one-152",
+   "language": "uk",
+   "kind": "correction",
+   "before": "терімни",
+   "after": " next.",
+   "accepted": [
+    "терміни"
+   ]
+  },
+  {
+   "id": "uk-two-153",
+   "language": "uk",
+   "kind": "correction",
+   "before": "повсиалнням",
+   "after": " next.",
+   "accepted": [
+    "посиланням"
+   ]
+  },
+  {
+   "id": "uk-one-153",
+   "language": "uk",
+   "kind": "correction",
+   "before": "посиланянм",
+   "after": " next.",
+   "accepted": [
+    "посиланням"
+   ]
+  },
+  {
+   "id": "uk-two-154",
+   "language": "uk",
+   "kind": "correction",
+   "before": "клоши",
+   "after": " next.",
+   "accepted": [
+    "кошти"
+   ]
+  },
+  {
+   "id": "uk-one-154",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кшти",
+   "after": " next.",
+   "accepted": [
+    "кошти"
+   ]
+  },
+  {
+   "id": "uk-two-155",
+   "language": "uk",
+   "kind": "correction",
+   "before": "птраіц",
+   "after": " next.",
+   "accepted": [
+    "праці"
+   ]
+  },
+  {
+   "id": "uk-one-155",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пьраці",
+   "after": " next.",
+   "accepted": [
+    "праці"
+   ]
+  },
+  {
+   "id": "uk-two-156",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сулба",
+   "after": " next.",
+   "accepted": [
+    "служба"
+   ]
+  },
+  {
+   "id": "uk-one-156",
+   "language": "uk",
+   "kind": "correction",
+   "before": "слубжа",
+   "after": " next.",
+   "accepted": [
+    "служба"
+   ]
+  },
+  {
+   "id": "uk-two-157",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рлісї",
+   "after": " next.",
+   "accepted": [
+    "росії"
+   ]
+  },
+  {
+   "id": "uk-one-157",
+   "language": "uk",
+   "kind": "correction",
+   "before": "росчї",
+   "after": " next.",
+   "accepted": [
+    "росії"
+   ]
+  },
+  {
+   "id": "uk-two-158",
+   "language": "uk",
+   "kind": "correction",
+   "before": "свфчто",
+   "after": " next.",
+   "accepted": [
+    "свято"
+   ]
+  },
+  {
+   "id": "uk-one-158",
+   "language": "uk",
+   "kind": "correction",
+   "before": "свто",
+   "after": " next.",
+   "accepted": [
+    "свято"
+   ]
+  },
+  {
+   "id": "uk-two-159",
+   "language": "uk",
+   "kind": "correction",
+   "before": "глайіи",
+   "after": " next.",
+   "accepted": [
+    "глави"
+   ]
+  },
+  {
+   "id": "uk-one-159",
+   "language": "uk",
+   "kind": "correction",
+   "before": "глаив",
+   "after": " next.",
+   "accepted": [
+    "глави"
+   ]
+  },
+  {
+   "id": "uk-two-160",
+   "language": "uk",
+   "kind": "correction",
+   "before": "плорушегння",
+   "after": " next.",
+   "accepted": [
+    "порушення"
+   ]
+  },
+  {
+   "id": "uk-one-160",
+   "language": "uk",
+   "kind": "correction",
+   "before": "поерушення",
+   "after": " next.",
+   "accepted": [
+    "порушення"
+   ]
+  },
+  {
+   "id": "uk-two-161",
+   "language": "uk",
+   "kind": "correction",
+   "before": "легей",
+   "after": " next.",
+   "accepted": [
+    "легкій"
+   ]
+  },
+  {
+   "id": "uk-one-161",
+   "language": "uk",
+   "kind": "correction",
+   "before": "лрегкій",
+   "after": " next.",
+   "accepted": [
+    "легкій"
+   ]
+  },
+  {
+   "id": "uk-two-162",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рдкжеп",
+   "after": " next.",
+   "accepted": [
+    "реджеп"
+   ]
+  },
+  {
+   "id": "uk-one-162",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рджеп",
+   "after": " next.",
+   "accepted": [
+    "реджеп"
+   ]
+  },
+  {
+   "id": "uk-two-163",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сіовій",
+   "after": " next.",
+   "accepted": [
+    "світовій"
+   ]
+  },
+  {
+   "id": "uk-one-163",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сцітовій",
+   "after": " next.",
+   "accepted": [
+    "світовій"
+   ]
+  },
+  {
+   "id": "uk-two-164",
+   "language": "uk",
+   "kind": "correction",
+   "before": "аршут",
+   "after": " next.",
+   "accepted": [
+    "арешту"
+   ]
+  },
+  {
+   "id": "uk-one-164",
+   "language": "uk",
+   "kind": "correction",
+   "before": "арету",
+   "after": " next.",
+   "accepted": [
+    "арешту"
+   ]
+  },
+  {
+   "id": "uk-two-165",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сажії",
+   "after": " next.",
+   "accepted": [
+    "стадії"
+   ]
+  },
+  {
+   "id": "uk-one-165",
+   "language": "uk",
+   "kind": "correction",
+   "before": "стаюії",
+   "after": " next.",
+   "accepted": [
+    "стадії"
+   ]
+  },
+  {
+   "id": "uk-two-166",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тиханочька",
+   "after": " next.",
+   "accepted": [
+    "тихановська"
+   ]
+  },
+  {
+   "id": "uk-one-166",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тиїхановська",
+   "after": " next.",
+   "accepted": [
+    "тихановська"
+   ]
+  },
+  {
+   "id": "uk-two-167",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кавпртирі",
+   "after": " next.",
+   "accepted": [
+    "квартирі"
+   ]
+  },
+  {
+   "id": "uk-one-167",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кварьирі",
+   "after": " next.",
+   "accepted": [
+    "квартирі"
+   ]
+  },
+  {
+   "id": "uk-two-168",
+   "language": "uk",
+   "kind": "correction",
+   "before": "відбуждутся",
+   "after": " next.",
+   "accepted": [
+    "відбудуться"
+   ]
+  },
+  {
+   "id": "uk-one-168",
+   "language": "uk",
+   "kind": "correction",
+   "before": "відбцудуться",
+   "after": " next.",
+   "accepted": [
+    "відбудуться"
+   ]
+  },
+  {
+   "id": "uk-two-169",
+   "language": "uk",
+   "kind": "correction",
+   "before": "укрїансьий",
+   "after": " next.",
+   "accepted": [
+    "український"
+   ]
+  },
+  {
+   "id": "uk-one-169",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ураїнський",
+   "after": " next.",
+   "accepted": [
+    "український"
+   ]
+  },
+  {
+   "id": "uk-two-170",
+   "language": "uk",
+   "kind": "correction",
+   "before": "сарли",
+   "after": " next.",
+   "accepted": [
+    "стали"
+   ]
+  },
+  {
+   "id": "uk-one-170",
+   "language": "uk",
+   "kind": "correction",
+   "before": "спали",
+   "after": " next.",
+   "accepted": [
+    "стали"
+   ]
+  },
+  {
+   "id": "uk-two-171",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ттравву",
+   "after": " next.",
+   "accepted": [
+    "травму"
+   ]
+  },
+  {
+   "id": "uk-one-171",
+   "language": "uk",
+   "kind": "correction",
+   "before": "трпавму",
+   "after": " next.",
+   "accepted": [
+    "травму"
+   ]
+  },
+  {
+   "id": "uk-two-172",
+   "language": "uk",
+   "kind": "correction",
+   "before": "маупрон",
+   "after": " next.",
+   "accepted": [
+    "макрон"
+   ]
+  },
+  {
+   "id": "uk-one-172",
+   "language": "uk",
+   "kind": "correction",
+   "before": "макрно",
+   "after": " next.",
+   "accepted": [
+    "макрон"
+   ]
+  },
+  {
+   "id": "uk-two-173",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тебьиторію",
+   "after": " next.",
+   "accepted": [
+    "територію"
+   ]
+  },
+  {
+   "id": "uk-one-173",
+   "language": "uk",
+   "kind": "correction",
+   "before": "триторію",
+   "after": " next.",
+   "accepted": [
+    "територію"
+   ]
+  },
+  {
+   "id": "uk-two-174",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рлонй",
+   "after": " next.",
+   "accepted": [
+    "ролей"
+   ]
+  },
+  {
+   "id": "uk-one-174",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ролйе",
+   "after": " next.",
+   "accepted": [
+    "ролей"
+   ]
+  },
+  {
+   "id": "uk-two-175",
+   "language": "uk",
+   "kind": "correction",
+   "before": "холоидлоник",
+   "after": " next.",
+   "accepted": [
+    "холодильник"
+   ]
+  },
+  {
+   "id": "uk-one-175",
+   "language": "uk",
+   "kind": "correction",
+   "before": "холодильнаик",
+   "after": " next.",
+   "accepted": [
+    "холодильник"
+   ]
+  },
+  {
+   "id": "uk-two-176",
+   "language": "uk",
+   "kind": "correction",
+   "before": "поросьо",
+   "after": " next.",
+   "accepted": [
+    "просто"
+   ]
+  },
+  {
+   "id": "uk-one-176",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прсото",
+   "after": " next.",
+   "accepted": [
+    "просто"
+   ]
+  },
+  {
+   "id": "uk-two-177",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гуоур",
+   "after": " next.",
+   "accepted": [
+    "гумору"
+   ]
+  },
+  {
+   "id": "uk-one-177",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гмору",
+   "after": " next.",
+   "accepted": [
+    "гумору"
+   ]
+  },
+  {
+   "id": "uk-two-178",
+   "language": "uk",
+   "kind": "correction",
+   "before": "міміць",
+   "after": " next.",
+   "accepted": [
+    "місць"
+   ]
+  },
+  {
+   "id": "uk-one-178",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мсісць",
+   "after": " next.",
+   "accepted": [
+    "місць"
+   ]
+  },
+  {
+   "id": "uk-two-179",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вьавства",
+   "after": " next.",
+   "accepted": [
+    "вбивства"
+   ]
+  },
+  {
+   "id": "uk-one-179",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вбивстмва",
+   "after": " next.",
+   "accepted": [
+    "вбивства"
+   ]
+  },
+  {
+   "id": "uk-two-180",
+   "language": "uk",
+   "kind": "correction",
+   "before": "трансфрое",
+   "after": " next.",
+   "accepted": [
+    "трансферне"
+   ]
+  },
+  {
+   "id": "uk-one-180",
+   "language": "uk",
+   "kind": "correction",
+   "before": "трансфпрне",
+   "after": " next.",
+   "accepted": [
+    "трансферне"
+   ]
+  },
+  {
+   "id": "uk-two-181",
+   "language": "uk",
+   "kind": "correction",
+   "before": "нмадших",
+   "after": " next.",
+   "accepted": [
+    "наших"
+   ]
+  },
+  {
+   "id": "uk-one-181",
+   "language": "uk",
+   "kind": "correction",
+   "before": "наштих",
+   "after": " next.",
+   "accepted": [
+    "наших"
+   ]
+  },
+  {
+   "id": "uk-two-182",
+   "language": "uk",
+   "kind": "correction",
+   "before": "найкрамх",
+   "after": " next.",
+   "accepted": [
+    "найкращих"
+   ]
+  },
+  {
+   "id": "uk-one-182",
+   "language": "uk",
+   "kind": "correction",
+   "before": "найкраих",
+   "after": " next.",
+   "accepted": [
+    "найкращих"
+   ]
+  },
+  {
+   "id": "uk-two-183",
+   "language": "uk",
+   "kind": "correction",
+   "before": "будтпнків",
+   "after": " next.",
+   "accepted": [
+    "будинків"
+   ]
+  },
+  {
+   "id": "uk-one-183",
+   "language": "uk",
+   "kind": "correction",
+   "before": "бущинків",
+   "after": " next.",
+   "accepted": [
+    "будинків"
+   ]
+  },
+  {
+   "id": "uk-two-184",
+   "language": "uk",
+   "kind": "correction",
+   "before": "каіи",
+   "after": " next.",
+   "accepted": [
+    "краси"
+   ]
+  },
+  {
+   "id": "uk-one-184",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кеаси",
+   "after": " next.",
+   "accepted": [
+    "краси"
+   ]
+  },
+  {
+   "id": "uk-two-185",
+   "language": "uk",
+   "kind": "correction",
+   "before": "підсмук",
+   "after": " next.",
+   "accepted": [
+    "підсумку"
+   ]
+  },
+  {
+   "id": "uk-one-185",
+   "language": "uk",
+   "kind": "correction",
+   "before": "підсуку",
+   "after": " next.",
+   "accepted": [
+    "підсумку"
+   ]
+  },
+  {
+   "id": "uk-two-186",
+   "language": "uk",
+   "kind": "correction",
+   "before": "навсаьного",
+   "after": " next.",
+   "accepted": [
+    "навчального"
+   ]
+  },
+  {
+   "id": "uk-one-186",
+   "language": "uk",
+   "kind": "correction",
+   "before": "навчвального",
+   "after": " next.",
+   "accepted": [
+    "навчального"
+   ]
+  },
+  {
+   "id": "uk-two-187",
+   "language": "uk",
+   "kind": "correction",
+   "before": "покази",
+   "after": " next.",
+   "accepted": [
+    "показали"
+   ]
+  },
+  {
+   "id": "uk-one-187",
+   "language": "uk",
+   "kind": "correction",
+   "before": "показли",
+   "after": " next.",
+   "accepted": [
+    "показали"
+   ]
+  },
+  {
+   "id": "uk-two-188",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тчжкосі",
+   "after": " next.",
+   "accepted": [
+    "тяжкості"
+   ]
+  },
+  {
+   "id": "uk-one-188",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тяжуості",
+   "after": " next.",
+   "accepted": [
+    "тяжкості"
+   ]
+  },
+  {
+   "id": "uk-two-189",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зашинлуи",
+   "after": " next.",
+   "accepted": [
+    "загинули"
+   ]
+  },
+  {
+   "id": "uk-one-189",
+   "language": "uk",
+   "kind": "correction",
+   "before": "заинули",
+   "after": " next.",
+   "accepted": [
+    "загинули"
+   ]
+  },
+  {
+   "id": "uk-two-190",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вваазти",
+   "after": " next.",
+   "accepted": [
+    "вважати"
+   ]
+  },
+  {
+   "id": "uk-one-190",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вважапти",
+   "after": " next.",
+   "accepted": [
+    "вважати"
+   ]
+  },
+  {
+   "id": "uk-two-191",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вмигяді",
+   "after": " next.",
+   "accepted": [
+    "вигляді"
+   ]
+  },
+  {
+   "id": "uk-one-191",
+   "language": "uk",
+   "kind": "correction",
+   "before": "виглфді",
+   "after": " next.",
+   "accepted": [
+    "вигляді"
+   ]
+  },
+  {
+   "id": "uk-two-192",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мппколая",
+   "after": " next.",
+   "accepted": [
+    "миколая"
+   ]
+  },
+  {
+   "id": "uk-one-192",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мтиколая",
+   "after": " next.",
+   "accepted": [
+    "миколая"
+   ]
+  },
+  {
+   "id": "uk-two-193",
+   "language": "uk",
+   "kind": "correction",
+   "before": "втклпикали",
+   "after": " next.",
+   "accepted": [
+    "викликали"
+   ]
+  },
+  {
+   "id": "uk-one-193",
+   "language": "uk",
+   "kind": "correction",
+   "before": "викликли",
+   "after": " next.",
+   "accepted": [
+    "викликали"
+   ]
+  },
+  {
+   "id": "uk-two-194",
+   "language": "uk",
+   "kind": "correction",
+   "before": "оячевидів",
+   "after": " next.",
+   "accepted": [
+    "очевидців"
+   ]
+  },
+  {
+   "id": "uk-one-194",
+   "language": "uk",
+   "kind": "correction",
+   "before": "очевидцчв",
+   "after": " next.",
+   "accepted": [
+    "очевидців"
+   ]
+  },
+  {
+   "id": "uk-two-195",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пжожеа",
+   "after": " next.",
+   "accepted": [
+    "пожежа"
+   ]
+  },
+  {
+   "id": "uk-one-195",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пожкежа",
+   "after": " next.",
+   "accepted": [
+    "пожежа"
+   ]
+  },
+  {
+   "id": "uk-two-196",
+   "language": "uk",
+   "kind": "correction",
+   "before": "автомоліі",
+   "after": " next.",
+   "accepted": [
+    "автомобілі"
+   ]
+  },
+  {
+   "id": "uk-one-196",
+   "language": "uk",
+   "kind": "correction",
+   "before": "автомоблі",
+   "after": " next.",
+   "accepted": [
+    "автомобілі"
+   ]
+  },
+  {
+   "id": "uk-two-197",
+   "language": "uk",
+   "kind": "correction",
+   "before": "морлощзу",
+   "after": " next.",
+   "accepted": [
+    "морозу"
+   ]
+  },
+  {
+   "id": "uk-one-197",
+   "language": "uk",
+   "kind": "correction",
+   "before": "мроозу",
+   "after": " next.",
+   "accepted": [
+    "морозу"
+   ]
+  },
+  {
+   "id": "uk-two-198",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ямоу",
+   "after": " next.",
+   "accepted": [
+    "якому"
+   ]
+  },
+  {
+   "id": "uk-one-198",
+   "language": "uk",
+   "kind": "correction",
+   "before": "якному",
+   "after": " next.",
+   "accepted": [
+    "якому"
+   ]
+  },
+  {
+   "id": "uk-two-199",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кнісію",
+   "after": " next.",
+   "accepted": [
+    "комісію"
+   ]
+  },
+  {
+   "id": "uk-one-199",
+   "language": "uk",
+   "kind": "correction",
+   "before": "коімсію",
+   "after": " next.",
+   "accepted": [
+    "комісію"
+   ]
+  },
+  {
+   "id": "uk-two-200",
+   "language": "uk",
+   "kind": "correction",
+   "before": "голосувманя",
+   "after": " next.",
+   "accepted": [
+    "голосування"
+   ]
+  },
+  {
+   "id": "uk-one-200",
+   "language": "uk",
+   "kind": "correction",
+   "before": "голосуваоня",
+   "after": " next.",
+   "accepted": [
+    "голосування"
+   ]
+  },
+  {
+   "id": "uk-two-201",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тнертиорії",
+   "after": " next.",
+   "accepted": [
+    "території"
+   ]
+  },
+  {
+   "id": "uk-one-201",
+   "language": "uk",
+   "kind": "correction",
+   "before": "територвії",
+   "after": " next.",
+   "accepted": [
+    "території"
+   ]
+  },
+  {
+   "id": "uk-two-202",
+   "language": "uk",
+   "kind": "correction",
+   "before": "васпия",
+   "after": " next.",
+   "accepted": [
+    "василя"
+   ]
+  },
+  {
+   "id": "uk-one-202",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ваісиля",
+   "after": " next.",
+   "accepted": [
+    "василя"
+   ]
+  },
+  {
+   "id": "uk-two-203",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прауцівнкии",
+   "after": " next.",
+   "accepted": [
+    "працівники"
+   ]
+  },
+  {
+   "id": "uk-one-203",
+   "language": "uk",
+   "kind": "correction",
+   "before": "парцівники",
+   "after": " next.",
+   "accepted": [
+    "працівники"
+   ]
+  },
+  {
+   "id": "uk-two-204",
+   "language": "uk",
+   "kind": "correction",
+   "before": "києамі",
+   "after": " next.",
+   "accepted": [
+    "києві"
+   ]
+  },
+  {
+   "id": "uk-one-204",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кизєві",
+   "after": " next.",
+   "accepted": [
+    "києві"
+   ]
+  },
+  {
+   "id": "uk-two-205",
+   "language": "uk",
+   "kind": "correction",
+   "before": "керінвицтава",
+   "after": " next.",
+   "accepted": [
+    "керівництва"
+   ]
+  },
+  {
+   "id": "uk-one-205",
+   "language": "uk",
+   "kind": "correction",
+   "before": "керівницва",
+   "after": " next.",
+   "accepted": [
+    "керівництва"
+   ]
+  },
+  {
+   "id": "uk-two-206",
+   "language": "uk",
+   "kind": "correction",
+   "before": "змрав",
+   "after": " next.",
+   "accepted": [
+    "забрав"
+   ]
+  },
+  {
+   "id": "uk-one-206",
+   "language": "uk",
+   "kind": "correction",
+   "before": "заьрав",
+   "after": " next.",
+   "accepted": [
+    "забрав"
+   ]
+  },
+  {
+   "id": "uk-two-207",
+   "language": "uk",
+   "kind": "correction",
+   "before": "темратури",
+   "after": " next.",
+   "accepted": [
+    "температури"
+   ]
+  },
+  {
+   "id": "uk-one-207",
+   "language": "uk",
+   "kind": "correction",
+   "before": "темпераутри",
+   "after": " next.",
+   "accepted": [
+    "температури"
+   ]
+  },
+  {
+   "id": "uk-two-208",
+   "language": "uk",
+   "kind": "correction",
+   "before": "венедсіктлова",
+   "after": " next.",
+   "accepted": [
+    "венедіктова"
+   ]
+  },
+  {
+   "id": "uk-one-208",
+   "language": "uk",
+   "kind": "correction",
+   "before": "венедкітова",
+   "after": " next.",
+   "accepted": [
+    "венедіктова"
+   ]
+  },
+  {
+   "id": "uk-two-209",
+   "language": "uk",
+   "kind": "correction",
+   "before": "розмаиток",
+   "after": " next.",
+   "accepted": [
+    "розвиток"
+   ]
+  },
+  {
+   "id": "uk-one-209",
+   "language": "uk",
+   "kind": "correction",
+   "before": "рзовиток",
+   "after": " next.",
+   "accepted": [
+    "розвиток"
+   ]
+  },
+  {
+   "id": "uk-two-210",
+   "language": "uk",
+   "kind": "correction",
+   "before": "учпать",
+   "after": " next.",
+   "accepted": [
+    "участь"
+   ]
+  },
+  {
+   "id": "uk-one-210",
+   "language": "uk",
+   "kind": "correction",
+   "before": "уячасть",
+   "after": " next.",
+   "accepted": [
+    "участь"
+   ]
+  },
+  {
+   "id": "uk-two-211",
+   "language": "uk",
+   "kind": "correction",
+   "before": "атві",
+   "after": " next.",
+   "accepted": [
+    "актів"
+   ]
+  },
+  {
+   "id": "uk-one-211",
+   "language": "uk",
+   "kind": "correction",
+   "before": "акрів",
+   "after": " next.",
+   "accepted": [
+    "актів"
+   ]
+  },
+  {
+   "id": "uk-two-212",
+   "language": "uk",
+   "kind": "correction",
+   "before": "іформція",
+   "after": " next.",
+   "accepted": [
+    "інформація"
+   ]
+  },
+  {
+   "id": "uk-one-212",
+   "language": "uk",
+   "kind": "correction",
+   "before": "інфорамція",
+   "after": " next.",
+   "accepted": [
+    "інформація"
+   ]
+  },
+  {
+   "id": "uk-two-213",
+   "language": "uk",
+   "kind": "correction",
+   "before": "медом",
+   "after": " next.",
+   "accepted": [
+    "методом"
+   ]
+  },
+  {
+   "id": "uk-one-213",
+   "language": "uk",
+   "kind": "correction",
+   "before": "методном",
+   "after": " next.",
+   "accepted": [
+    "методом"
+   ]
+  },
+  {
+   "id": "uk-two-214",
+   "language": "uk",
+   "kind": "correction",
+   "before": "київчьакої",
+   "after": " next.",
+   "accepted": [
+    "київської"
+   ]
+  },
+  {
+   "id": "uk-one-214",
+   "language": "uk",
+   "kind": "correction",
+   "before": "київскьої",
+   "after": " next.",
+   "accepted": [
+    "київської"
+   ]
+  },
+  {
+   "id": "uk-two-215",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кмлфбру",
+   "after": " next.",
+   "accepted": [
+    "калібру"
+   ]
+  },
+  {
+   "id": "uk-one-215",
+   "language": "uk",
+   "kind": "correction",
+   "before": "квалібру",
+   "after": " next.",
+   "accepted": [
+    "калібру"
+   ]
+  },
+  {
+   "id": "uk-two-216",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тоеенером",
+   "after": " next.",
+   "accepted": [
+    "тренером"
+   ]
+  },
+  {
+   "id": "uk-one-216",
+   "language": "uk",
+   "kind": "correction",
+   "before": "треоером",
+   "after": " next.",
+   "accepted": [
+    "тренером"
+   ]
+  },
+  {
+   "id": "uk-two-217",
+   "language": "uk",
+   "kind": "correction",
+   "before": "людтирну",
+   "after": " next.",
+   "accepted": [
+    "людину"
+   ]
+  },
+  {
+   "id": "uk-one-217",
+   "language": "uk",
+   "kind": "correction",
+   "before": "людниу",
+   "after": " next.",
+   "accepted": [
+    "людину"
+   ]
+  },
+  {
+   "id": "uk-two-218",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пацда",
+   "after": " next.",
+   "accepted": [
+    "правда"
+   ]
+  },
+  {
+   "id": "uk-one-218",
+   "language": "uk",
+   "kind": "correction",
+   "before": "прамда",
+   "after": " next.",
+   "accepted": [
+    "правда"
+   ]
+  },
+  {
+   "id": "uk-two-219",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зьорзуміло",
+   "after": " next.",
+   "accepted": [
+    "зрозуміло"
+   ]
+  },
+  {
+   "id": "uk-one-219",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зрозуиіло",
+   "after": " next.",
+   "accepted": [
+    "зрозуміло"
+   ]
+  },
+  {
+   "id": "uk-two-220",
+   "language": "uk",
+   "kind": "correction",
+   "before": "лкганскої",
+   "after": " next.",
+   "accepted": [
+    "луганської"
+   ]
+  },
+  {
+   "id": "uk-one-220",
+   "language": "uk",
+   "kind": "correction",
+   "before": "лгуанської",
+   "after": " next.",
+   "accepted": [
+    "луганської"
+   ]
+  },
+  {
+   "id": "uk-two-221",
+   "language": "uk",
+   "kind": "correction",
+   "before": "бизькм",
+   "after": " next.",
+   "accepted": [
+    "близьким"
+   ]
+  },
+  {
+   "id": "uk-one-221",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ближьким",
+   "after": " next.",
+   "accepted": [
+    "близьким"
+   ]
+  },
+  {
+   "id": "uk-two-222",
+   "language": "uk",
+   "kind": "correction",
+   "before": "закінчпня",
+   "after": " next.",
+   "accepted": [
+    "закінчення"
+   ]
+  },
+  {
+   "id": "uk-one-222",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зкаінчення",
+   "after": " next.",
+   "accepted": [
+    "закінчення"
+   ]
+  },
+  {
+   "id": "uk-two-223",
+   "language": "uk",
+   "kind": "correction",
+   "before": "біьшш",
+   "after": " next.",
+   "accepted": [
+    "більш"
+   ]
+  },
+  {
+   "id": "uk-one-223",
+   "language": "uk",
+   "kind": "correction",
+   "before": "біьш",
+   "after": " next.",
+   "accepted": [
+    "більш"
+   ]
+  },
+  {
+   "id": "uk-two-224",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пово",
+   "after": " next.",
+   "accepted": [
+    "позов"
+   ]
+  },
+  {
+   "id": "uk-one-224",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пзоов",
+   "after": " next.",
+   "accepted": [
+    "позов"
+   ]
+  },
+  {
+   "id": "uk-two-225",
+   "language": "uk",
+   "kind": "correction",
+   "before": "путнкі",
+   "after": " next.",
+   "accepted": [
+    "пункті"
+   ]
+  },
+  {
+   "id": "uk-one-225",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пунпті",
+   "after": " next.",
+   "accepted": [
+    "пункті"
+   ]
+  },
+  {
+   "id": "uk-two-226",
+   "language": "uk",
+   "kind": "correction",
+   "before": "ангюліймської",
+   "after": " next.",
+   "accepted": [
+    "англійської"
+   ]
+  },
+  {
+   "id": "uk-one-226",
+   "language": "uk",
+   "kind": "correction",
+   "before": "англіфської",
+   "after": " next.",
+   "accepted": [
+    "англійської"
+   ]
+  },
+  {
+   "id": "uk-two-227",
+   "language": "uk",
+   "kind": "correction",
+   "before": "камнеьских",
+   "after": " next.",
+   "accepted": [
+    "каменських"
+   ]
+  },
+  {
+   "id": "uk-one-227",
+   "language": "uk",
+   "kind": "correction",
+   "before": "каменськхи",
+   "after": " next.",
+   "accepted": [
+    "каменських"
+   ]
+  },
+  {
+   "id": "uk-two-228",
+   "language": "uk",
+   "kind": "correction",
+   "before": "зоалу",
+   "after": " next.",
+   "accepted": [
+    "загалу"
+   ]
+  },
+  {
+   "id": "uk-one-228",
+   "language": "uk",
+   "kind": "correction",
+   "before": "залгалу",
+   "after": " next.",
+   "accepted": [
+    "загалу"
+   ]
+  },
+  {
+   "id": "uk-two-229",
+   "language": "uk",
+   "kind": "correction",
+   "before": "укаїнськаих",
+   "after": " next.",
+   "accepted": [
+    "українських"
+   ]
+  },
+  {
+   "id": "uk-one-229",
+   "language": "uk",
+   "kind": "correction",
+   "before": "українськх",
+   "after": " next.",
+   "accepted": [
+    "українських"
+   ]
+  },
+  {
+   "id": "uk-two-230",
+   "language": "uk",
+   "kind": "correction",
+   "before": "голвио",
+   "after": " next.",
+   "accepted": [
+    "голови"
+   ]
+  },
+  {
+   "id": "uk-one-230",
+   "language": "uk",
+   "kind": "correction",
+   "before": "голоуви",
+   "after": " next.",
+   "accepted": [
+    "голови"
+   ]
+  },
+  {
+   "id": "uk-two-231",
+   "language": "uk",
+   "kind": "correction",
+   "before": "імстррію",
+   "after": " next.",
+   "accepted": [
+    "історію"
+   ]
+  },
+  {
+   "id": "uk-one-231",
+   "language": "uk",
+   "kind": "correction",
+   "before": "істонрію",
+   "after": " next.",
+   "accepted": [
+    "історію"
+   ]
+  },
+  {
+   "id": "uk-two-232",
+   "language": "uk",
+   "kind": "correction",
+   "before": "всиннні",
+   "after": " next.",
+   "accepted": [
+    "вчиненні"
+   ]
+  },
+  {
+   "id": "uk-one-232",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вчиненін",
+   "after": " next.",
+   "accepted": [
+    "вчиненні"
+   ]
+  },
+  {
+   "id": "uk-two-233",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дини",
+   "after": " next.",
+   "accepted": [
+    "дитини"
+   ]
+  },
+  {
+   "id": "uk-one-233",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дитнии",
+   "after": " next.",
+   "accepted": [
+    "дитини"
+   ]
+  },
+  {
+   "id": "uk-two-234",
+   "language": "uk",
+   "kind": "correction",
+   "before": "пнидьати",
+   "after": " next.",
+   "accepted": [
+    "придбати"
+   ]
+  },
+  {
+   "id": "uk-one-234",
+   "language": "uk",
+   "kind": "correction",
+   "before": "придбаит",
+   "after": " next.",
+   "accepted": [
+    "придбати"
+   ]
+  },
+  {
+   "id": "uk-two-235",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дпражві",
+   "after": " next.",
+   "accepted": [
+    "державі"
+   ]
+  },
+  {
+   "id": "uk-one-235",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дрежаві",
+   "after": " next.",
+   "accepted": [
+    "державі"
+   ]
+  },
+  {
+   "id": "uk-two-236",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гооирмо",
+   "after": " next.",
+   "accepted": [
+    "говоримо"
+   ]
+  },
+  {
+   "id": "uk-one-236",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гьворимо",
+   "after": " next.",
+   "accepted": [
+    "говоримо"
+   ]
+  },
+  {
+   "id": "uk-two-237",
+   "language": "uk",
+   "kind": "correction",
+   "before": "срьатусу",
+   "after": " next.",
+   "accepted": [
+    "статусу"
+   ]
+  },
+  {
+   "id": "uk-one-237",
+   "language": "uk",
+   "kind": "correction",
+   "before": "статсу",
+   "after": " next.",
+   "accepted": [
+    "статусу"
+   ]
+  },
+  {
+   "id": "uk-two-238",
+   "language": "uk",
+   "kind": "correction",
+   "before": "хмаррсіть",
+   "after": " next.",
+   "accepted": [
+    "хмарність"
+   ]
+  },
+  {
+   "id": "uk-one-238",
+   "language": "uk",
+   "kind": "correction",
+   "before": "хмарнісь",
+   "after": " next.",
+   "accepted": [
+    "хмарність"
+   ]
+  },
+  {
+   "id": "uk-two-239",
+   "language": "uk",
+   "kind": "correction",
+   "before": "доораа",
+   "after": " next.",
+   "accepted": [
+    "долара"
+   ]
+  },
+  {
+   "id": "uk-one-239",
+   "language": "uk",
+   "kind": "correction",
+   "before": "долаар",
+   "after": " next.",
+   "accepted": [
+    "долара"
+   ]
+  },
+  {
+   "id": "uk-two-240",
+   "language": "uk",
+   "kind": "correction",
+   "before": "діяльеііть",
+   "after": " next.",
+   "accepted": [
+    "діяльність"
+   ]
+  },
+  {
+   "id": "uk-one-240",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дсіяльність",
+   "after": " next.",
+   "accepted": [
+    "діяльність"
+   ]
+  },
+  {
+   "id": "uk-two-241",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дішенако",
+   "after": " next.",
+   "accepted": [
+    "діденко"
+   ]
+  },
+  {
+   "id": "uk-one-241",
+   "language": "uk",
+   "kind": "correction",
+   "before": "дйіденко",
+   "after": " next.",
+   "accepted": [
+    "діденко"
+   ]
+  },
+  {
+   "id": "uk-two-242",
+   "language": "uk",
+   "kind": "correction",
+   "before": "підозбрють",
+   "after": " next.",
+   "accepted": [
+    "підозрюють"
+   ]
+  },
+  {
+   "id": "uk-one-242",
+   "language": "uk",
+   "kind": "correction",
+   "before": "підозпрюють",
+   "after": " next.",
+   "accepted": [
+    "підозрюють"
+   ]
+  },
+  {
+   "id": "uk-two-243",
+   "language": "uk",
+   "kind": "correction",
+   "before": "кмпелкс",
+   "after": " next.",
+   "accepted": [
+    "комплекс"
+   ]
+  },
+  {
+   "id": "uk-one-243",
+   "language": "uk",
+   "kind": "correction",
+   "before": "комрплекс",
+   "after": " next.",
+   "accepted": [
+    "комплекс"
+   ]
+  },
+  {
+   "id": "uk-two-244",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вртти",
+   "after": " next.",
+   "accepted": [
+    "втрати"
+   ]
+  },
+  {
+   "id": "uk-one-244",
+   "language": "uk",
+   "kind": "correction",
+   "before": "втраити",
+   "after": " next.",
+   "accepted": [
+    "втрати"
+   ]
+  },
+  {
+   "id": "uk-two-245",
+   "language": "uk",
+   "kind": "correction",
+   "before": "можлсмво",
+   "after": " next.",
+   "accepted": [
+    "можливо"
+   ]
+  },
+  {
+   "id": "uk-one-245",
+   "language": "uk",
+   "kind": "correction",
+   "before": "моливо",
+   "after": " next.",
+   "accepted": [
+    "можливо"
+   ]
+  },
+  {
+   "id": "uk-two-246",
+   "language": "uk",
+   "kind": "correction",
+   "before": "вішдпоинок",
+   "after": " next.",
+   "accepted": [
+    "відпочинок"
+   ]
+  },
+  {
+   "id": "uk-one-246",
+   "language": "uk",
+   "kind": "correction",
+   "before": "відпочиньок",
+   "after": " next.",
+   "accepted": [
+    "відпочинок"
+   ]
+  },
+  {
+   "id": "uk-two-247",
+   "language": "uk",
+   "kind": "correction",
+   "before": "тиирул",
+   "after": " next.",
+   "accepted": [
+    "титул"
+   ]
+  },
+  {
+   "id": "uk-one-247",
+   "language": "uk",
+   "kind": "correction",
+   "before": "таитул",
+   "after": " next.",
+   "accepted": [
+    "титул"
+   ]
+  },
+  {
+   "id": "uk-two-248",
+   "language": "uk",
+   "kind": "correction",
+   "before": "гтва",
+   "after": " next.",
+   "accepted": [
+    "готова"
+   ]
+  },
+  {
+   "id": "uk-one-248",
+   "language": "uk",
+   "kind": "correction",
+   "before": "готбва",
+   "after": " next.",
+   "accepted": [
+    "готова"
+   ]
+  },
+  {
+   "id": "uk-two-249",
+   "language": "uk",
+   "kind": "correction",
+   "before": "депутвом",
+   "after": " next.",
+   "accepted": [
+    "депутатом"
+   ]
+  },
+  {
+   "id": "uk-one-249",
+   "language": "uk",
+   "kind": "correction",
+   "before": "депцутатом",
+   "after": " next.",
+   "accepted": [
+    "депутатом"
+   ]
+  },
+  {
+   "id": "en-two-0",
+   "language": "en",
+   "kind": "correction",
+   "before": "polqace",
+   "after": " next.",
+   "accepted": [
+    "place"
+   ]
+  },
+  {
+   "id": "en-one-0",
+   "language": "en",
+   "kind": "correction",
+   "before": "plae",
+   "after": " next.",
+   "accepted": [
+    "place"
+   ]
+  },
+  {
+   "id": "en-two-1",
+   "language": "en",
+   "kind": "correction",
+   "before": "heargnig",
+   "after": " next.",
+   "accepted": [
+    "hearing"
+   ]
+  },
+  {
+   "id": "en-one-1",
+   "language": "en",
+   "kind": "correction",
+   "before": "haring",
+   "after": " next.",
+   "accepted": [
+    "hearing"
+   ]
+  },
+  {
+   "id": "en-two-2",
+   "language": "en",
+   "kind": "correction",
+   "before": "rxarings",
+   "after": " next.",
+   "accepted": [
+    "ratings"
+   ]
+  },
+  {
+   "id": "en-one-2",
+   "language": "en",
+   "kind": "correction",
+   "before": "rtaings",
+   "after": " next.",
+   "accepted": [
+    "ratings"
+   ]
+  },
+  {
+   "id": "en-two-3",
+   "language": "en",
+   "kind": "correction",
+   "before": "eanig",
+   "after": " next.",
+   "accepted": [
+    "easing"
+   ]
+  },
+  {
+   "id": "en-one-3",
+   "language": "en",
+   "kind": "correction",
+   "before": "ezsing",
+   "after": " next.",
+   "accepted": [
+    "easing"
+   ]
+  },
+  {
+   "id": "en-two-4",
+   "language": "en",
+   "kind": "correction",
+   "before": "cqsuse",
+   "after": " next.",
+   "accepted": [
+    "cause"
+   ]
+  },
+  {
+   "id": "en-one-4",
+   "language": "en",
+   "kind": "correction",
+   "before": "cajse",
+   "after": " next.",
+   "accepted": [
+    "cause"
+   ]
+  },
+  {
+   "id": "en-two-5",
+   "language": "en",
+   "kind": "correction",
+   "before": "kndn",
+   "after": " next.",
+   "accepted": [
+    "known"
+   ]
+  },
+  {
+   "id": "en-one-5",
+   "language": "en",
+   "kind": "correction",
+   "before": "knlwn",
+   "after": " next.",
+   "accepted": [
+    "known"
+   ]
+  },
+  {
+   "id": "en-two-6",
+   "language": "en",
+   "kind": "correction",
+   "before": "hoor",
+   "after": " next.",
+   "accepted": [
+    "horror"
+   ]
+  },
+  {
+   "id": "en-one-6",
+   "language": "en",
+   "kind": "correction",
+   "before": "horrpor",
+   "after": " next.",
+   "accepted": [
+    "horror"
+   ]
+  },
+  {
+   "id": "en-two-7",
+   "language": "en",
+   "kind": "correction",
+   "before": "creemoyn",
+   "after": " next.",
+   "accepted": [
+    "ceremony"
+   ]
+  },
+  {
+   "id": "en-one-7",
+   "language": "en",
+   "kind": "correction",
+   "before": "cereony",
+   "after": " next.",
+   "accepted": [
+    "ceremony"
+   ]
+  },
+  {
+   "id": "en-two-8",
+   "language": "en",
+   "kind": "correction",
+   "before": "objectcie",
+   "after": " next.",
+   "accepted": [
+    "objective"
+   ]
+  },
+  {
+   "id": "en-one-8",
+   "language": "en",
+   "kind": "correction",
+   "before": "obective",
+   "after": " next.",
+   "accepted": [
+    "objective"
+   ]
+  },
+  {
+   "id": "en-two-9",
+   "language": "en",
+   "kind": "correction",
+   "before": "bsir",
+   "after": " next.",
+   "accepted": [
+    "blair"
+   ]
+  },
+  {
+   "id": "en-one-9",
+   "language": "en",
+   "kind": "correction",
+   "before": "blsair",
+   "after": " next.",
+   "accepted": [
+    "blair"
+   ]
+  },
+  {
+   "id": "en-two-10",
+   "language": "en",
+   "kind": "correction",
+   "before": "reluations",
+   "after": " next.",
+   "accepted": [
+    "regulations"
+   ]
+  },
+  {
+   "id": "en-one-10",
+   "language": "en",
+   "kind": "correction",
+   "before": "regulqtions",
+   "after": " next.",
+   "accepted": [
+    "regulations"
+   ]
+  },
+  {
+   "id": "en-two-11",
+   "language": "en",
+   "kind": "correction",
+   "before": "switdsh",
+   "after": " next.",
+   "accepted": [
+    "switch"
+   ]
+  },
+  {
+   "id": "en-one-11",
+   "language": "en",
+   "kind": "correction",
+   "before": "swkitch",
+   "after": " next.",
+   "accepted": [
+    "switch"
+   ]
+  },
+  {
+   "id": "en-two-12",
+   "language": "en",
+   "kind": "correction",
+   "before": "mulgiole",
+   "after": " next.",
+   "accepted": [
+    "multiple"
+   ]
+  },
+  {
+   "id": "en-one-12",
+   "language": "en",
+   "kind": "correction",
+   "before": "multipe",
+   "after": " next.",
+   "accepted": [
+    "multiple"
+   ]
+  },
+  {
+   "id": "en-two-13",
+   "language": "en",
+   "kind": "correction",
+   "before": "fiold",
+   "after": " next.",
+   "accepted": [
+    "filed"
+   ]
+  },
+  {
+   "id": "en-one-13",
+   "language": "en",
+   "kind": "correction",
+   "before": "fioed",
+   "after": " next.",
+   "accepted": [
+    "filed"
+   ]
+  },
+  {
+   "id": "en-two-14",
+   "language": "en",
+   "kind": "correction",
+   "before": "librtirs",
+   "after": " next.",
+   "accepted": [
+    "liberties"
+   ]
+  },
+  {
+   "id": "en-one-14",
+   "language": "en",
+   "kind": "correction",
+   "before": "libetrties",
+   "after": " next.",
+   "accepted": [
+    "liberties"
+   ]
+  },
+  {
+   "id": "en-two-15",
+   "language": "en",
+   "kind": "correction",
+   "before": "rkuning",
+   "after": " next.",
+   "accepted": [
+    "running"
+   ]
+  },
+  {
+   "id": "en-one-15",
+   "language": "en",
+   "kind": "correction",
+   "before": "runnng",
+   "after": " next.",
+   "accepted": [
+    "running"
+   ]
+  },
+  {
+   "id": "en-two-16",
+   "language": "en",
+   "kind": "correction",
+   "before": "rceivr",
+   "after": " next.",
+   "accepted": [
+    "receiver"
+   ]
+  },
+  {
+   "id": "en-one-16",
+   "language": "en",
+   "kind": "correction",
+   "before": "receuiver",
+   "after": " next.",
+   "accepted": [
+    "receiver"
+   ]
+  },
+  {
+   "id": "en-two-17",
+   "language": "en",
+   "kind": "correction",
+   "before": "aubesd",
+   "after": " next.",
+   "accepted": [
+    "abused"
+   ]
+  },
+  {
+   "id": "en-one-17",
+   "language": "en",
+   "kind": "correction",
+   "before": "absued",
+   "after": " next.",
+   "accepted": [
+    "abused"
+   ]
+  },
+  {
+   "id": "en-two-18",
+   "language": "en",
+   "kind": "correction",
+   "before": "fesial",
+   "after": " next.",
+   "accepted": [
+    "festival"
+   ]
+  },
+  {
+   "id": "en-one-18",
+   "language": "en",
+   "kind": "correction",
+   "before": "fexstival",
+   "after": " next.",
+   "accepted": [
+    "festival"
+   ]
+  },
+  {
+   "id": "en-two-19",
+   "language": "en",
+   "kind": "correction",
+   "before": "trive",
+   "after": " next.",
+   "accepted": [
+    "tried"
+   ]
+  },
+  {
+   "id": "en-one-19",
+   "language": "en",
+   "kind": "correction",
+   "before": "trid",
+   "after": " next.",
+   "accepted": [
+    "tried"
+   ]
+  },
+  {
+   "id": "en-two-20",
+   "language": "en",
+   "kind": "correction",
+   "before": "resooutin",
+   "after": " next.",
+   "accepted": [
+    "resolution"
+   ]
+  },
+  {
+   "id": "en-one-20",
+   "language": "en",
+   "kind": "correction",
+   "before": "resoluiton",
+   "after": " next.",
+   "accepted": [
+    "resolution"
+   ]
+  },
+  {
+   "id": "en-two-21",
+   "language": "en",
+   "kind": "correction",
+   "before": "mdird",
+   "after": " next.",
+   "accepted": [
+    "madrid"
+   ]
+  },
+  {
+   "id": "en-one-21",
+   "language": "en",
+   "kind": "correction",
+   "before": "mardid",
+   "after": " next.",
+   "accepted": [
+    "madrid"
+   ]
+  },
+  {
+   "id": "en-two-22",
+   "language": "en",
+   "kind": "correction",
+   "before": "sixzds",
+   "after": " next.",
+   "accepted": [
+    "sizes"
+   ]
+  },
+  {
+   "id": "en-one-22",
+   "language": "en",
+   "kind": "correction",
+   "before": "suizes",
+   "after": " next.",
+   "accepted": [
+    "sizes"
+   ]
+  },
+  {
+   "id": "en-two-23",
+   "language": "en",
+   "kind": "correction",
+   "before": "venyfes",
+   "after": " next.",
+   "accepted": [
+    "venues"
+   ]
+  },
+  {
+   "id": "en-one-23",
+   "language": "en",
+   "kind": "correction",
+   "before": "venes",
+   "after": " next.",
+   "accepted": [
+    "venues"
+   ]
+  },
+  {
+   "id": "en-two-24",
+   "language": "en",
+   "kind": "correction",
+   "before": "coblett",
+   "after": " next.",
+   "accepted": [
+    "colbert"
+   ]
+  },
+  {
+   "id": "en-one-24",
+   "language": "en",
+   "kind": "correction",
+   "before": "clbert",
+   "after": " next.",
+   "accepted": [
+    "colbert"
+   ]
+  },
+  {
+   "id": "en-two-25",
+   "language": "en",
+   "kind": "correction",
+   "before": "condrn",
+   "after": " next.",
+   "accepted": [
+    "concern"
+   ]
+  },
+  {
+   "id": "en-one-25",
+   "language": "en",
+   "kind": "correction",
+   "before": "cnocern",
+   "after": " next.",
+   "accepted": [
+    "concern"
+   ]
+  },
+  {
+   "id": "en-two-26",
+   "language": "en",
+   "kind": "correction",
+   "before": "sihng",
+   "after": " next.",
+   "accepted": [
+    "swing"
+   ]
+  },
+  {
+   "id": "en-one-26",
+   "language": "en",
+   "kind": "correction",
+   "before": "swkng",
+   "after": " next.",
+   "accepted": [
+    "swing"
+   ]
+  },
+  {
+   "id": "en-two-27",
+   "language": "en",
+   "kind": "correction",
+   "before": "letttre",
+   "after": " next.",
+   "accepted": [
+    "letter"
+   ]
+  },
+  {
+   "id": "en-one-27",
+   "language": "en",
+   "kind": "correction",
+   "before": "lettwer",
+   "after": " next.",
+   "accepted": [
+    "letter"
+   ]
+  },
+  {
+   "id": "en-two-28",
+   "language": "en",
+   "kind": "correction",
+   "before": "nvda",
+   "after": " next.",
+   "accepted": [
+    "nevada"
+   ]
+  },
+  {
+   "id": "en-one-28",
+   "language": "en",
+   "kind": "correction",
+   "before": "nevafda",
+   "after": " next.",
+   "accepted": [
+    "nevada"
+   ]
+  },
+  {
+   "id": "en-two-29",
+   "language": "en",
+   "kind": "correction",
+   "before": "muies",
+   "after": " next.",
+   "accepted": [
+    "miles"
+   ]
+  },
+  {
+   "id": "en-one-29",
+   "language": "en",
+   "kind": "correction",
+   "before": "milrs",
+   "after": " next.",
+   "accepted": [
+    "miles"
+   ]
+  },
+  {
+   "id": "en-two-30",
+   "language": "en",
+   "kind": "correction",
+   "before": "mivyhigan",
+   "after": " next.",
+   "accepted": [
+    "michigan"
+   ]
+  },
+  {
+   "id": "en-one-30",
+   "language": "en",
+   "kind": "correction",
+   "before": "michiban",
+   "after": " next.",
+   "accepted": [
+    "michigan"
+   ]
+  },
+  {
+   "id": "en-two-31",
+   "language": "en",
+   "kind": "correction",
+   "before": "swttlehment",
+   "after": " next.",
+   "accepted": [
+    "settlement"
+   ]
+  },
+  {
+   "id": "en-one-31",
+   "language": "en",
+   "kind": "correction",
+   "before": "sttlement",
+   "after": " next.",
+   "accepted": [
+    "settlement"
+   ]
+  },
+  {
+   "id": "en-two-32",
+   "language": "en",
+   "kind": "correction",
+   "before": "boajys",
+   "after": " next.",
+   "accepted": [
+    "boats"
+   ]
+  },
+  {
+   "id": "en-one-32",
+   "language": "en",
+   "kind": "correction",
+   "before": "botas",
+   "after": " next.",
+   "accepted": [
+    "boats"
+   ]
+  },
+  {
+   "id": "en-two-33",
+   "language": "en",
+   "kind": "correction",
+   "before": "mrhc",
+   "after": " next.",
+   "accepted": [
+    "march"
+   ]
+  },
+  {
+   "id": "en-one-33",
+   "language": "en",
+   "kind": "correction",
+   "before": "mafrch",
+   "after": " next.",
+   "accepted": [
+    "march"
+   ]
+  },
+  {
+   "id": "en-two-34",
+   "language": "en",
+   "kind": "correction",
+   "before": "deraam",
+   "after": " next.",
+   "accepted": [
+    "drama"
+   ]
+  },
+  {
+   "id": "en-one-34",
+   "language": "en",
+   "kind": "correction",
+   "before": "drmaa",
+   "after": " next.",
+   "accepted": [
+    "drama"
+   ]
+  },
+  {
+   "id": "en-two-35",
+   "language": "en",
+   "kind": "correction",
+   "before": "abort",
+   "after": " next.",
+   "accepted": [
+    "abbott"
+   ]
+  },
+  {
+   "id": "en-one-35",
+   "language": "en",
+   "kind": "correction",
+   "before": "abbltt",
+   "after": " next.",
+   "accepted": [
+    "abbott"
+   ]
+  },
+  {
+   "id": "en-two-36",
+   "language": "en",
+   "kind": "correction",
+   "before": "sokiutions",
+   "after": " next.",
+   "accepted": [
+    "solutions"
+   ]
+  },
+  {
+   "id": "en-one-36",
+   "language": "en",
+   "kind": "correction",
+   "before": "solutios",
+   "after": " next.",
+   "accepted": [
+    "solutions"
+   ]
+  },
+  {
+   "id": "en-two-37",
+   "language": "en",
+   "kind": "correction",
+   "before": "aptl",
+   "after": " next.",
+   "accepted": [
+    "april"
+   ]
+  },
+  {
+   "id": "en-one-37",
+   "language": "en",
+   "kind": "correction",
+   "before": "aprl",
+   "after": " next.",
+   "accepted": [
+    "april"
+   ]
+  },
+  {
+   "id": "en-two-38",
+   "language": "en",
+   "kind": "correction",
+   "before": "clopmanies",
+   "after": " next.",
+   "accepted": [
+    "companies"
+   ]
+  },
+  {
+   "id": "en-one-38",
+   "language": "en",
+   "kind": "correction",
+   "before": "conmpanies",
+   "after": " next.",
+   "accepted": [
+    "companies"
+   ]
+  },
+  {
+   "id": "en-two-39",
+   "language": "en",
+   "kind": "correction",
+   "before": "tyile",
+   "after": " next.",
+   "accepted": [
+    "title"
+   ]
+  },
+  {
+   "id": "en-one-39",
+   "language": "en",
+   "kind": "correction",
+   "before": "ttile",
+   "after": " next.",
+   "accepted": [
+    "title"
+   ]
+  },
+  {
+   "id": "en-two-40",
+   "language": "en",
+   "kind": "correction",
+   "before": "compliznace",
+   "after": " next.",
+   "accepted": [
+    "compliance"
+   ]
+  },
+  {
+   "id": "en-one-40",
+   "language": "en",
+   "kind": "correction",
+   "before": "clompliance",
+   "after": " next.",
+   "accepted": [
+    "compliance"
+   ]
+  },
+  {
+   "id": "en-two-41",
+   "language": "en",
+   "kind": "correction",
+   "before": "angrwla",
+   "after": " next.",
+   "accepted": [
+    "angela"
+   ]
+  },
+  {
+   "id": "en-one-41",
+   "language": "en",
+   "kind": "correction",
+   "before": "angeia",
+   "after": " next.",
+   "accepted": [
+    "angela"
+   ]
+  },
+  {
+   "id": "en-two-42",
+   "language": "en",
+   "kind": "correction",
+   "before": "tecsgted",
+   "after": " next.",
+   "accepted": [
+    "tested"
+   ]
+  },
+  {
+   "id": "en-one-42",
+   "language": "en",
+   "kind": "correction",
+   "before": "tfested",
+   "after": " next.",
+   "accepted": [
+    "tested"
+   ]
+  },
+  {
+   "id": "en-two-43",
+   "language": "en",
+   "kind": "correction",
+   "before": "lloczl",
+   "after": " next.",
+   "accepted": [
+    "local"
+   ]
+  },
+  {
+   "id": "en-one-43",
+   "language": "en",
+   "kind": "correction",
+   "before": "loal",
+   "after": " next.",
+   "accepted": [
+    "local"
+   ]
+  },
+  {
+   "id": "en-two-44",
+   "language": "en",
+   "kind": "correction",
+   "before": "rsidenrs",
+   "after": " next.",
+   "accepted": [
+    "residents"
+   ]
+  },
+  {
+   "id": "en-one-44",
+   "language": "en",
+   "kind": "correction",
+   "before": "residebnts",
+   "after": " next.",
+   "accepted": [
+    "residents"
+   ]
+  },
+  {
+   "id": "en-two-45",
+   "language": "en",
+   "kind": "correction",
+   "before": "btgidge",
+   "after": " next.",
+   "accepted": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "en-one-45",
+   "language": "en",
+   "kind": "correction",
+   "before": "bfidge",
+   "after": " next.",
+   "accepted": [
+    "bridge"
+   ]
+  },
+  {
+   "id": "en-two-46",
+   "language": "en",
+   "kind": "correction",
+   "before": "msisils",
+   "after": " next.",
+   "accepted": [
+    "missiles"
+   ]
+  },
+  {
+   "id": "en-one-46",
+   "language": "en",
+   "kind": "correction",
+   "before": "miscsiles",
+   "after": " next.",
+   "accepted": [
+    "missiles"
+   ]
+  },
+  {
+   "id": "en-two-47",
+   "language": "en",
+   "kind": "correction",
+   "before": "agemnceis",
+   "after": " next.",
+   "accepted": [
+    "agencies"
+   ]
+  },
+  {
+   "id": "en-one-47",
+   "language": "en",
+   "kind": "correction",
+   "before": "agenxcies",
+   "after": " next.",
+   "accepted": [
+    "agencies"
+   ]
+  },
+  {
+   "id": "en-two-48",
+   "language": "en",
+   "kind": "correction",
+   "before": "mole",
+   "after": " next.",
+   "accepted": [
+    "model"
+   ]
+  },
+  {
+   "id": "en-one-48",
+   "language": "en",
+   "kind": "correction",
+   "before": "mdel",
+   "after": " next.",
+   "accepted": [
+    "model"
+   ]
+  },
+  {
+   "id": "en-two-49",
+   "language": "en",
+   "kind": "correction",
+   "before": "gqrbs",
+   "after": " next.",
+   "accepted": [
+    "grabs"
+   ]
+  },
+  {
+   "id": "en-one-49",
+   "language": "en",
+   "kind": "correction",
+   "before": "gtrabs",
+   "after": " next.",
+   "accepted": [
+    "grabs"
+   ]
+  },
+  {
+   "id": "en-two-50",
+   "language": "en",
+   "kind": "correction",
+   "before": "conflt",
+   "after": " next.",
+   "accepted": [
+    "conflict"
+   ]
+  },
+  {
+   "id": "en-one-50",
+   "language": "en",
+   "kind": "correction",
+   "before": "confict",
+   "after": " next.",
+   "accepted": [
+    "conflict"
+   ]
+  },
+  {
+   "id": "en-two-51",
+   "language": "en",
+   "kind": "correction",
+   "before": "suhis",
+   "after": " next.",
+   "accepted": [
+    "suits"
+   ]
+  },
+  {
+   "id": "en-one-51",
+   "language": "en",
+   "kind": "correction",
+   "before": "suoits",
+   "after": " next.",
+   "accepted": [
+    "suits"
+   ]
+  },
+  {
+   "id": "en-two-52",
+   "language": "en",
+   "kind": "correction",
+   "before": "ferucon",
+   "after": " next.",
+   "accepted": [
+    "ferguson"
+   ]
+  },
+  {
+   "id": "en-one-52",
+   "language": "en",
+   "kind": "correction",
+   "before": "fergsuon",
+   "after": " next.",
+   "accepted": [
+    "ferguson"
+   ]
+  },
+  {
+   "id": "en-two-53",
+   "language": "en",
+   "kind": "correction",
+   "before": "agfgncy",
+   "after": " next.",
+   "accepted": [
+    "agency"
+   ]
+  },
+  {
+   "id": "en-one-53",
+   "language": "en",
+   "kind": "correction",
+   "before": "agnecy",
+   "after": " next.",
+   "accepted": [
+    "agency"
+   ]
+  },
+  {
+   "id": "en-two-54",
+   "language": "en",
+   "kind": "correction",
+   "before": "cuogt",
+   "after": " next.",
+   "accepted": [
+    "count"
+   ]
+  },
+  {
+   "id": "en-one-54",
+   "language": "en",
+   "kind": "correction",
+   "before": "coumnt",
+   "after": " next.",
+   "accepted": [
+    "count"
+   ]
+  },
+  {
+   "id": "en-two-55",
+   "language": "en",
+   "kind": "correction",
+   "before": "udnr",
+   "after": " next.",
+   "accepted": [
+    "under"
+   ]
+  },
+  {
+   "id": "en-one-55",
+   "language": "en",
+   "kind": "correction",
+   "before": "undrr",
+   "after": " next.",
+   "accepted": [
+    "under"
+   ]
+  },
+  {
+   "id": "en-two-56",
+   "language": "en",
+   "kind": "correction",
+   "before": "proutc",
+   "after": " next.",
+   "accepted": [
+    "product"
+   ]
+  },
+  {
+   "id": "en-one-56",
+   "language": "en",
+   "kind": "correction",
+   "before": "proudct",
+   "after": " next.",
+   "accepted": [
+    "product"
+   ]
+  },
+  {
+   "id": "en-two-57",
+   "language": "en",
+   "kind": "correction",
+   "before": "lzawmaiers",
+   "after": " next.",
+   "accepted": [
+    "lawmakers"
+   ]
+  },
+  {
+   "id": "en-one-57",
+   "language": "en",
+   "kind": "correction",
+   "before": "lawmakrs",
+   "after": " next.",
+   "accepted": [
+    "lawmakers"
+   ]
+  },
+  {
+   "id": "en-two-58",
+   "language": "en",
+   "kind": "correction",
+   "before": "graaeg",
+   "after": " next.",
+   "accepted": [
+    "garage"
+   ]
+  },
+  {
+   "id": "en-one-58",
+   "language": "en",
+   "kind": "correction",
+   "before": "grage",
+   "after": " next.",
+   "accepted": [
+    "garage"
+   ]
+  },
+  {
+   "id": "en-two-59",
+   "language": "en",
+   "kind": "correction",
+   "before": "permer",
+   "after": " next.",
+   "accepted": [
+    "premier"
+   ]
+  },
+  {
+   "id": "en-one-59",
+   "language": "en",
+   "kind": "correction",
+   "before": "prejmier",
+   "after": " next.",
+   "accepted": [
+    "premier"
+   ]
+  },
+  {
+   "id": "en-two-60",
+   "language": "en",
+   "kind": "correction",
+   "before": "athletrres",
+   "after": " next.",
+   "accepted": [
+    "athletes"
+   ]
+  },
+  {
+   "id": "en-one-60",
+   "language": "en",
+   "kind": "correction",
+   "before": "aghletes",
+   "after": " next.",
+   "accepted": [
+    "athletes"
+   ]
+  },
+  {
+   "id": "en-two-61",
+   "language": "en",
+   "kind": "correction",
+   "before": "gmnle",
+   "after": " next.",
+   "accepted": [
+    "gamble"
+   ]
+  },
+  {
+   "id": "en-one-61",
+   "language": "en",
+   "kind": "correction",
+   "before": "gzamble",
+   "after": " next.",
+   "accepted": [
+    "gamble"
+   ]
+  },
+  {
+   "id": "en-two-62",
+   "language": "en",
+   "kind": "correction",
+   "before": "telory",
+   "after": " next.",
+   "accepted": [
+    "theory"
+   ]
+  },
+  {
+   "id": "en-one-62",
+   "language": "en",
+   "kind": "correction",
+   "before": "teory",
+   "after": " next.",
+   "accepted": [
+    "theory"
+   ]
+  },
+  {
+   "id": "en-two-63",
+   "language": "en",
+   "kind": "correction",
+   "before": "craxehd",
+   "after": " next.",
+   "accepted": [
+    "crashed"
+   ]
+  },
+  {
+   "id": "en-one-63",
+   "language": "en",
+   "kind": "correction",
+   "before": "crshed",
+   "after": " next.",
+   "accepted": [
+    "crashed"
+   ]
+  },
+  {
+   "id": "en-two-64",
+   "language": "en",
+   "kind": "correction",
+   "before": "pgrepagred",
+   "after": " next.",
+   "accepted": [
+    "prepared"
+   ]
+  },
+  {
+   "id": "en-one-64",
+   "language": "en",
+   "kind": "correction",
+   "before": "prpared",
+   "after": " next.",
+   "accepted": [
+    "prepared"
+   ]
+  },
+  {
+   "id": "en-two-65",
+   "language": "en",
+   "kind": "correction",
+   "before": "ewtaet",
+   "after": " next.",
+   "accepted": [
+    "estate"
+   ]
+  },
+  {
+   "id": "en-one-65",
+   "language": "en",
+   "kind": "correction",
+   "before": "estste",
+   "after": " next.",
+   "accepted": [
+    "estate"
+   ]
+  },
+  {
+   "id": "en-two-66",
+   "language": "en",
+   "kind": "correction",
+   "before": "afgroica",
+   "after": " next.",
+   "accepted": [
+    "africa"
+   ]
+  },
+  {
+   "id": "en-one-66",
+   "language": "en",
+   "kind": "correction",
+   "before": "afrca",
+   "after": " next.",
+   "accepted": [
+    "africa"
+   ]
+  },
+  {
+   "id": "en-two-67",
+   "language": "en",
+   "kind": "correction",
+   "before": "rapytrs",
+   "after": " next.",
+   "accepted": [
+    "raptors"
+   ]
+  },
+  {
+   "id": "en-one-67",
+   "language": "en",
+   "kind": "correction",
+   "before": "raotors",
+   "after": " next.",
+   "accepted": [
+    "raptors"
+   ]
+  },
+  {
+   "id": "en-two-68",
+   "language": "en",
+   "kind": "correction",
+   "before": "stefvdn",
+   "after": " next.",
+   "accepted": [
+    "steven"
+   ]
+  },
+  {
+   "id": "en-one-68",
+   "language": "en",
+   "kind": "correction",
+   "before": "stveen",
+   "after": " next.",
+   "accepted": [
+    "steven"
+   ]
+  },
+  {
+   "id": "en-two-69",
+   "language": "en",
+   "kind": "correction",
+   "before": "ddebzate",
+   "after": " next.",
+   "accepted": [
+    "debate"
+   ]
+  },
+  {
+   "id": "en-one-69",
+   "language": "en",
+   "kind": "correction",
+   "before": "dbate",
+   "after": " next.",
+   "accepted": [
+    "debate"
+   ]
+  },
+  {
+   "id": "en-two-70",
+   "language": "en",
+   "kind": "correction",
+   "before": "glottn",
+   "after": " next.",
+   "accepted": [
+    "gotten"
+   ]
+  },
+  {
+   "id": "en-one-70",
+   "language": "en",
+   "kind": "correction",
+   "before": "gtten",
+   "after": " next.",
+   "accepted": [
+    "gotten"
+   ]
+  },
+  {
+   "id": "en-two-71",
+   "language": "en",
+   "kind": "correction",
+   "before": "wsrfrants",
+   "after": " next.",
+   "accepted": [
+    "warrants"
+   ]
+  },
+  {
+   "id": "en-one-71",
+   "language": "en",
+   "kind": "correction",
+   "before": "warrans",
+   "after": " next.",
+   "accepted": [
+    "warrants"
+   ]
+  },
+  {
+   "id": "en-two-72",
+   "language": "en",
+   "kind": "correction",
+   "before": "apext",
+   "after": " next.",
+   "accepted": [
+    "aspect"
+   ]
+  },
+  {
+   "id": "en-one-72",
+   "language": "en",
+   "kind": "correction",
+   "before": "apsect",
+   "after": " next.",
+   "accepted": [
+    "aspect"
+   ]
+  },
+  {
+   "id": "en-two-73",
+   "language": "en",
+   "kind": "correction",
+   "before": "trakecr",
+   "after": " next.",
+   "accepted": [
+    "tracker"
+   ]
+  },
+  {
+   "id": "en-one-73",
+   "language": "en",
+   "kind": "correction",
+   "before": "tracuer",
+   "after": " next.",
+   "accepted": [
+    "tracker"
+   ]
+  },
+  {
+   "id": "en-two-74",
+   "language": "en",
+   "kind": "correction",
+   "before": "lnkes",
+   "after": " next.",
+   "accepted": [
+    "lines"
+   ]
+  },
+  {
+   "id": "en-one-74",
+   "language": "en",
+   "kind": "correction",
+   "before": "linds",
+   "after": " next.",
+   "accepted": [
+    "lines"
+   ]
+  },
+  {
+   "id": "en-two-75",
+   "language": "en",
+   "kind": "correction",
+   "before": "ingtefrest",
+   "after": " next.",
+   "accepted": [
+    "interest"
+   ]
+  },
+  {
+   "id": "en-one-75",
+   "language": "en",
+   "kind": "correction",
+   "before": "interet",
+   "after": " next.",
+   "accepted": [
+    "interest"
+   ]
+  },
+  {
+   "id": "en-two-76",
+   "language": "en",
+   "kind": "correction",
+   "before": "cmoparws",
+   "after": " next.",
+   "accepted": [
+    "compares"
+   ]
+  },
+  {
+   "id": "en-one-76",
+   "language": "en",
+   "kind": "correction",
+   "before": "compaes",
+   "after": " next.",
+   "accepted": [
+    "compares"
+   ]
+  },
+  {
+   "id": "en-two-77",
+   "language": "en",
+   "kind": "correction",
+   "before": "pofti",
+   "after": " next.",
+   "accepted": [
+    "profit"
+   ]
+  },
+  {
+   "id": "en-one-77",
+   "language": "en",
+   "kind": "correction",
+   "before": "profti",
+   "after": " next.",
+   "accepted": [
+    "profit"
+   ]
+  },
+  {
+   "id": "en-two-78",
+   "language": "en",
+   "kind": "correction",
+   "before": "ingegarted",
+   "after": " next.",
+   "accepted": [
+    "integrated"
+   ]
+  },
+  {
+   "id": "en-one-78",
+   "language": "en",
+   "kind": "correction",
+   "before": "intergated",
+   "after": " next.",
+   "accepted": [
+    "integrated"
+   ]
+  },
+  {
+   "id": "en-two-79",
+   "language": "en",
+   "kind": "correction",
+   "before": "pubici",
+   "after": " next.",
+   "accepted": [
+    "public"
+   ]
+  },
+  {
+   "id": "en-one-79",
+   "language": "en",
+   "kind": "correction",
+   "before": "pubkic",
+   "after": " next.",
+   "accepted": [
+    "public"
+   ]
+  },
+  {
+   "id": "en-two-80",
+   "language": "en",
+   "kind": "correction",
+   "before": "bios",
+   "after": " next.",
+   "accepted": [
+    "books"
+   ]
+  },
+  {
+   "id": "en-one-80",
+   "language": "en",
+   "kind": "correction",
+   "before": "boos",
+   "after": " next.",
+   "accepted": [
+    "books"
+   ]
+  },
+  {
+   "id": "en-two-81",
+   "language": "en",
+   "kind": "correction",
+   "before": "thikhing",
+   "after": " next.",
+   "accepted": [
+    "thinking"
+   ]
+  },
+  {
+   "id": "en-one-81",
+   "language": "en",
+   "kind": "correction",
+   "before": "thiking",
+   "after": " next.",
+   "accepted": [
+    "thinking"
+   ]
+  },
+  {
+   "id": "en-two-82",
+   "language": "en",
+   "kind": "correction",
+   "before": "tranxsitipon",
+   "after": " next.",
+   "accepted": [
+    "transition"
+   ]
+  },
+  {
+   "id": "en-one-82",
+   "language": "en",
+   "kind": "correction",
+   "before": "transitin",
+   "after": " next.",
+   "accepted": [
+    "transition"
+   ]
+  },
+  {
+   "id": "en-two-83",
+   "language": "en",
+   "kind": "correction",
+   "before": "magrkest",
+   "after": " next.",
+   "accepted": [
+    "markets"
+   ]
+  },
+  {
+   "id": "en-one-83",
+   "language": "en",
+   "kind": "correction",
+   "before": "matrkets",
+   "after": " next.",
+   "accepted": [
+    "markets"
+   ]
+  },
+  {
+   "id": "en-two-84",
+   "language": "en",
+   "kind": "correction",
+   "before": "opytins",
+   "after": " next.",
+   "accepted": [
+    "options"
+   ]
+  },
+  {
+   "id": "en-one-84",
+   "language": "en",
+   "kind": "correction",
+   "before": "optons",
+   "after": " next.",
+   "accepted": [
+    "options"
+   ]
+  },
+  {
+   "id": "en-two-85",
+   "language": "en",
+   "kind": "correction",
+   "before": "mohivxted",
+   "after": " next.",
+   "accepted": [
+    "motivated"
+   ]
+  },
+  {
+   "id": "en-one-85",
+   "language": "en",
+   "kind": "correction",
+   "before": "motivatfed",
+   "after": " next.",
+   "accepted": [
+    "motivated"
+   ]
+  },
+  {
+   "id": "en-two-86",
+   "language": "en",
+   "kind": "correction",
+   "before": "materkaly",
+   "after": " next.",
+   "accepted": [
+    "materially"
+   ]
+  },
+  {
+   "id": "en-one-86",
+   "language": "en",
+   "kind": "correction",
+   "before": "mqterially",
+   "after": " next.",
+   "accepted": [
+    "materially"
+   ]
+  },
+  {
+   "id": "en-two-87",
+   "language": "en",
+   "kind": "correction",
+   "before": "tgeat",
+   "after": " next.",
+   "accepted": [
+    "threat"
+   ]
+  },
+  {
+   "id": "en-one-87",
+   "language": "en",
+   "kind": "correction",
+   "before": "threzt",
+   "after": " next.",
+   "accepted": [
+    "threat"
+   ]
+  },
+  {
+   "id": "en-two-88",
+   "language": "en",
+   "kind": "correction",
+   "before": "rtafs",
+   "after": " next.",
+   "accepted": [
+    "rates"
+   ]
+  },
+  {
+   "id": "en-one-88",
+   "language": "en",
+   "kind": "correction",
+   "before": "ratdes",
+   "after": " next.",
+   "accepted": [
+    "rates"
+   ]
+  },
+  {
+   "id": "en-two-89",
+   "language": "en",
+   "kind": "correction",
+   "before": "styhots",
+   "after": " next.",
+   "accepted": [
+    "shots"
+   ]
+  },
+  {
+   "id": "en-one-89",
+   "language": "en",
+   "kind": "correction",
+   "before": "shtos",
+   "after": " next.",
+   "accepted": [
+    "shots"
+   ]
+  },
+  {
+   "id": "en-two-90",
+   "language": "en",
+   "kind": "correction",
+   "before": "lagnjage",
+   "after": " next.",
+   "accepted": [
+    "language"
+   ]
+  },
+  {
+   "id": "en-one-90",
+   "language": "en",
+   "kind": "correction",
+   "before": "languae",
+   "after": " next.",
+   "accepted": [
+    "language"
+   ]
+  },
+  {
+   "id": "en-two-91",
+   "language": "en",
+   "kind": "correction",
+   "before": "rodhgees",
+   "after": " next.",
+   "accepted": [
+    "rodgers"
+   ]
+  },
+  {
+   "id": "en-one-91",
+   "language": "en",
+   "kind": "correction",
+   "before": "rodegrs",
+   "after": " next.",
+   "accepted": [
+    "rodgers"
+   ]
+  },
+  {
+   "id": "en-two-92",
+   "language": "en",
+   "kind": "correction",
+   "before": "brxvy",
+   "after": " next.",
+   "accepted": [
+    "brady"
+   ]
+  },
+  {
+   "id": "en-one-92",
+   "language": "en",
+   "kind": "correction",
+   "before": "brasy",
+   "after": " next.",
+   "accepted": [
+    "brady"
+   ]
+  },
+  {
+   "id": "en-two-93",
+   "language": "en",
+   "kind": "correction",
+   "before": "flrxce",
+   "after": " next.",
+   "accepted": [
+    "force"
+   ]
+  },
+  {
+   "id": "en-one-93",
+   "language": "en",
+   "kind": "correction",
+   "before": "forde",
+   "after": " next.",
+   "accepted": [
+    "force"
+   ]
+  },
+  {
+   "id": "en-two-94",
+   "language": "en",
+   "kind": "correction",
+   "before": "plss",
+   "after": " next.",
+   "accepted": [
+    "plans"
+   ]
+  },
+  {
+   "id": "en-one-94",
+   "language": "en",
+   "kind": "correction",
+   "before": "plahns",
+   "after": " next.",
+   "accepted": [
+    "plans"
+   ]
+  },
+  {
+   "id": "en-two-95",
+   "language": "en",
+   "kind": "correction",
+   "before": "srwss",
+   "after": " next.",
+   "accepted": [
+    "stress"
+   ]
+  },
+  {
+   "id": "en-one-95",
+   "language": "en",
+   "kind": "correction",
+   "before": "srtess",
+   "after": " next.",
+   "accepted": [
+    "stress"
+   ]
+  },
+  {
+   "id": "en-two-96",
+   "language": "en",
+   "kind": "correction",
+   "before": "srevlice",
+   "after": " next.",
+   "accepted": [
+    "service"
+   ]
+  },
+  {
+   "id": "en-one-96",
+   "language": "en",
+   "kind": "correction",
+   "before": "sefrvice",
+   "after": " next.",
+   "accepted": [
+    "service"
+   ]
+  },
+  {
+   "id": "en-two-97",
+   "language": "en",
+   "kind": "correction",
+   "before": "dwblrah",
+   "after": " next.",
+   "accepted": [
+    "deborah"
+   ]
+  },
+  {
+   "id": "en-one-97",
+   "language": "en",
+   "kind": "correction",
+   "before": "debograh",
+   "after": " next.",
+   "accepted": [
+    "deborah"
+   ]
+  },
+  {
+   "id": "en-two-98",
+   "language": "en",
+   "kind": "correction",
+   "before": "injutidce",
+   "after": " next.",
+   "accepted": [
+    "injustice"
+   ]
+  },
+  {
+   "id": "en-one-98",
+   "language": "en",
+   "kind": "correction",
+   "before": "injusitce",
+   "after": " next.",
+   "accepted": [
+    "injustice"
+   ]
+  },
+  {
+   "id": "en-two-99",
+   "language": "en",
+   "kind": "correction",
+   "before": "cuhxk",
+   "after": " next.",
+   "accepted": [
+    "chuck"
+   ]
+  },
+  {
+   "id": "en-one-99",
+   "language": "en",
+   "kind": "correction",
+   "before": "cuhck",
+   "after": " next.",
+   "accepted": [
+    "chuck"
+   ]
+  },
+  {
+   "id": "en-two-100",
+   "language": "en",
+   "kind": "correction",
+   "before": "dfrnse",
+   "after": " next.",
+   "accepted": [
+    "defense"
+   ]
+  },
+  {
+   "id": "en-one-100",
+   "language": "en",
+   "kind": "correction",
+   "before": "defenqe",
+   "after": " next.",
+   "accepted": [
+    "defense"
+   ]
+  },
+  {
+   "id": "en-two-101",
+   "language": "en",
+   "kind": "correction",
+   "before": "monitoeking",
+   "after": " next.",
+   "accepted": [
+    "monitoring"
+   ]
+  },
+  {
+   "id": "en-one-101",
+   "language": "en",
+   "kind": "correction",
+   "before": "mnoitoring",
+   "after": " next.",
+   "accepted": [
+    "monitoring"
+   ]
+  },
+  {
+   "id": "en-two-102",
+   "language": "en",
+   "kind": "correction",
+   "before": "nuwes",
+   "after": " next.",
+   "accepted": [
+    "nurses"
+   ]
+  },
+  {
+   "id": "en-one-102",
+   "language": "en",
+   "kind": "correction",
+   "before": "nuress",
+   "after": " next.",
+   "accepted": [
+    "nurses"
+   ]
+  },
+  {
+   "id": "en-two-103",
+   "language": "en",
+   "kind": "correction",
+   "before": "anailytss",
+   "after": " next.",
+   "accepted": [
+    "analysts"
+   ]
+  },
+  {
+   "id": "en-one-103",
+   "language": "en",
+   "kind": "correction",
+   "before": "analyts",
+   "after": " next.",
+   "accepted": [
+    "analysts"
+   ]
+  },
+  {
+   "id": "en-two-104",
+   "language": "en",
+   "kind": "correction",
+   "before": "pxtick",
+   "after": " next.",
+   "accepted": [
+    "patrick"
+   ]
+  },
+  {
+   "id": "en-one-104",
+   "language": "en",
+   "kind": "correction",
+   "before": "pagrick",
+   "after": " next.",
+   "accepted": [
+    "patrick"
+   ]
+  },
+  {
+   "id": "en-two-105",
+   "language": "en",
+   "kind": "correction",
+   "before": "hrroson",
+   "after": " next.",
+   "accepted": [
+    "harrison"
+   ]
+  },
+  {
+   "id": "en-one-105",
+   "language": "en",
+   "kind": "correction",
+   "before": "harrisn",
+   "after": " next.",
+   "accepted": [
+    "harrison"
+   ]
+  },
+  {
+   "id": "en-two-106",
+   "language": "en",
+   "kind": "correction",
+   "before": "durve",
+   "after": " next.",
+   "accepted": [
+    "drive"
+   ]
+  },
+  {
+   "id": "en-one-106",
+   "language": "en",
+   "kind": "correction",
+   "before": "drife",
+   "after": " next.",
+   "accepted": [
+    "drive"
+   ]
+  },
+  {
+   "id": "en-two-107",
+   "language": "en",
+   "kind": "correction",
+   "before": "ruets",
+   "after": " next.",
+   "accepted": [
+    "rulers"
+   ]
+  },
+  {
+   "id": "en-one-107",
+   "language": "en",
+   "kind": "correction",
+   "before": "ruleers",
+   "after": " next.",
+   "accepted": [
+    "rulers"
+   ]
+  },
+  {
+   "id": "en-two-108",
+   "language": "en",
+   "kind": "correction",
+   "before": "pfrcwnt",
+   "after": " next.",
+   "accepted": [
+    "percent"
+   ]
+  },
+  {
+   "id": "en-one-108",
+   "language": "en",
+   "kind": "correction",
+   "before": "percet",
+   "after": " next.",
+   "accepted": [
+    "percent"
+   ]
+  },
+  {
+   "id": "en-two-109",
+   "language": "en",
+   "kind": "correction",
+   "before": "poibnst",
+   "after": " next.",
+   "accepted": [
+    "points"
+   ]
+  },
+  {
+   "id": "en-one-109",
+   "language": "en",
+   "kind": "correction",
+   "before": "ppoints",
+   "after": " next.",
+   "accepted": [
+    "points"
+   ]
+  },
+  {
+   "id": "en-two-110",
+   "language": "en",
+   "kind": "correction",
+   "before": "fprjs",
+   "after": " next.",
+   "accepted": [
+    "forms"
+   ]
+  },
+  {
+   "id": "en-one-110",
+   "language": "en",
+   "kind": "correction",
+   "before": "fporms",
+   "after": " next.",
+   "accepted": [
+    "forms"
+   ]
+  },
+  {
+   "id": "en-two-111",
+   "language": "en",
+   "kind": "correction",
+   "before": "pzernts",
+   "after": " next.",
+   "accepted": [
+    "parents"
+   ]
+  },
+  {
+   "id": "en-one-111",
+   "language": "en",
+   "kind": "correction",
+   "before": "pafents",
+   "after": " next.",
+   "accepted": [
+    "parents"
+   ]
+  },
+  {
+   "id": "en-two-112",
+   "language": "en",
+   "kind": "correction",
+   "before": "condpolehces",
+   "after": " next.",
+   "accepted": [
+    "condolences"
+   ]
+  },
+  {
+   "id": "en-one-112",
+   "language": "en",
+   "kind": "correction",
+   "before": "conedolences",
+   "after": " next.",
+   "accepted": [
+    "condolences"
+   ]
+  },
+  {
+   "id": "en-two-113",
+   "language": "en",
+   "kind": "correction",
+   "before": "gacs",
+   "after": " next.",
+   "accepted": [
+    "gases"
+   ]
+  },
+  {
+   "id": "en-one-113",
+   "language": "en",
+   "kind": "correction",
+   "before": "gaess",
+   "after": " next.",
+   "accepted": [
+    "gases"
+   ]
+  },
+  {
+   "id": "en-two-114",
+   "language": "en",
+   "kind": "correction",
+   "before": "lunig",
+   "after": " next.",
+   "accepted": [
+    "lining"
+   ]
+  },
+  {
+   "id": "en-one-114",
+   "language": "en",
+   "kind": "correction",
+   "before": "liing",
+   "after": " next.",
+   "accepted": [
+    "lining"
+   ]
+  },
+  {
+   "id": "en-two-115",
+   "language": "en",
+   "kind": "correction",
+   "before": "labaedor",
+   "after": " next.",
+   "accepted": [
+    "labrador"
+   ]
+  },
+  {
+   "id": "en-one-115",
+   "language": "en",
+   "kind": "correction",
+   "before": "labradir",
+   "after": " next.",
+   "accepted": [
+    "labrador"
+   ]
+  },
+  {
+   "id": "en-two-116",
+   "language": "en",
+   "kind": "correction",
+   "before": "eratyhs",
+   "after": " next.",
+   "accepted": [
+    "earths"
+   ]
+  },
+  {
+   "id": "en-one-116",
+   "language": "en",
+   "kind": "correction",
+   "before": "eaerths",
+   "after": " next.",
+   "accepted": [
+    "earths"
+   ]
+  },
+  {
+   "id": "en-two-117",
+   "language": "en",
+   "kind": "correction",
+   "before": "muinnedota",
+   "after": " next.",
+   "accepted": [
+    "minnesota"
+   ]
+  },
+  {
+   "id": "en-one-117",
+   "language": "en",
+   "kind": "correction",
+   "before": "minnesogta",
+   "after": " next.",
+   "accepted": [
+    "minnesota"
+   ]
+  },
+  {
+   "id": "en-two-118",
+   "language": "en",
+   "kind": "correction",
+   "before": "monwtayr",
+   "after": " next.",
+   "accepted": [
+    "monetary"
+   ]
+  },
+  {
+   "id": "en-one-118",
+   "language": "en",
+   "kind": "correction",
+   "before": "monertary",
+   "after": " next.",
+   "accepted": [
+    "monetary"
+   ]
+  },
+  {
+   "id": "en-two-119",
+   "language": "en",
+   "kind": "correction",
+   "before": "laugxh",
+   "after": " next.",
+   "accepted": [
+    "launch"
+   ]
+  },
+  {
+   "id": "en-one-119",
+   "language": "en",
+   "kind": "correction",
+   "before": "lqunch",
+   "after": " next.",
+   "accepted": [
+    "launch"
+   ]
+  },
+  {
+   "id": "en-two-120",
+   "language": "en",
+   "kind": "correction",
+   "before": "caer",
+   "after": " next.",
+   "accepted": [
+    "clear"
+   ]
+  },
+  {
+   "id": "en-one-120",
+   "language": "en",
+   "kind": "correction",
+   "before": "clera",
+   "after": " next.",
+   "accepted": [
+    "clear"
+   ]
+  },
+  {
+   "id": "en-two-121",
+   "language": "en",
+   "kind": "correction",
+   "before": "ligenmen",
+   "after": " next.",
+   "accepted": [
+    "linemen"
+   ]
+  },
+  {
+   "id": "en-one-121",
+   "language": "en",
+   "kind": "correction",
+   "before": "linemdn",
+   "after": " next.",
+   "accepted": [
+    "linemen"
+   ]
+  },
+  {
+   "id": "en-two-122",
+   "language": "en",
+   "kind": "correction",
+   "before": "easekr",
+   "after": " next.",
+   "accepted": [
+    "easier"
+   ]
+  },
+  {
+   "id": "en-one-122",
+   "language": "en",
+   "kind": "correction",
+   "before": "eaiser",
+   "after": " next.",
+   "accepted": [
+    "easier"
+   ]
+  },
+  {
+   "id": "en-two-123",
+   "language": "en",
+   "kind": "correction",
+   "before": "panwemc",
+   "after": " next.",
+   "accepted": [
+    "pandemic"
+   ]
+  },
+  {
+   "id": "en-one-123",
+   "language": "en",
+   "kind": "correction",
+   "before": "pnademic",
+   "after": " next.",
+   "accepted": [
+    "pandemic"
+   ]
+  },
+  {
+   "id": "en-two-124",
+   "language": "en",
+   "kind": "correction",
+   "before": "cforss",
+   "after": " next.",
+   "accepted": [
+    "cross"
+   ]
+  },
+  {
+   "id": "en-one-124",
+   "language": "en",
+   "kind": "correction",
+   "before": "crsos",
+   "after": " next.",
+   "accepted": [
+    "cross"
+   ]
+  },
+  {
+   "id": "en-two-125",
+   "language": "en",
+   "kind": "correction",
+   "before": "recteatuon",
+   "after": " next.",
+   "accepted": [
+    "recreation"
+   ]
+  },
+  {
+   "id": "en-one-125",
+   "language": "en",
+   "kind": "correction",
+   "before": "recreaton",
+   "after": " next.",
+   "accepted": [
+    "recreation"
+   ]
+  },
+  {
+   "id": "en-two-126",
+   "language": "en",
+   "kind": "correction",
+   "before": "foari",
+   "after": " next.",
+   "accepted": [
+    "flair"
+   ]
+  },
+  {
+   "id": "en-one-126",
+   "language": "en",
+   "kind": "correction",
+   "before": "fiair",
+   "after": " next.",
+   "accepted": [
+    "flair"
+   ]
+  },
+  {
+   "id": "en-two-127",
+   "language": "en",
+   "kind": "correction",
+   "before": "nolide",
+   "after": " next.",
+   "accepted": [
+    "noise"
+   ]
+  },
+  {
+   "id": "en-one-127",
+   "language": "en",
+   "kind": "correction",
+   "before": "nooise",
+   "after": " next.",
+   "accepted": [
+    "noise"
+   ]
+  },
+  {
+   "id": "en-two-128",
+   "language": "en",
+   "kind": "correction",
+   "before": "otenr",
+   "after": " next.",
+   "accepted": [
+    "other"
+   ]
+  },
+  {
+   "id": "en-one-128",
+   "language": "en",
+   "kind": "correction",
+   "before": "othrer",
+   "after": " next.",
+   "accepted": [
+    "other"
+   ]
+  },
+  {
+   "id": "en-two-129",
+   "language": "en",
+   "kind": "correction",
+   "before": "hwealthcaer",
+   "after": " next.",
+   "accepted": [
+    "healthcare"
+   ]
+  },
+  {
+   "id": "en-one-129",
+   "language": "en",
+   "kind": "correction",
+   "before": "healtyhcare",
+   "after": " next.",
+   "accepted": [
+    "healthcare"
+   ]
+  },
+  {
+   "id": "en-two-130",
+   "language": "en",
+   "kind": "correction",
+   "before": "cstomesr",
+   "after": " next.",
+   "accepted": [
+    "customers"
+   ]
+  },
+  {
+   "id": "en-one-130",
+   "language": "en",
+   "kind": "correction",
+   "before": "customrrs",
+   "after": " next.",
+   "accepted": [
+    "customers"
+   ]
+  },
+  {
+   "id": "en-two-131",
+   "language": "en",
+   "kind": "correction",
+   "before": "supremacoits",
+   "after": " next.",
+   "accepted": [
+    "supremacist"
+   ]
+  },
+  {
+   "id": "en-one-131",
+   "language": "en",
+   "kind": "correction",
+   "before": "suoremacist",
+   "after": " next.",
+   "accepted": [
+    "supremacist"
+   ]
+  },
+  {
+   "id": "en-two-132",
+   "language": "en",
+   "kind": "correction",
+   "before": "oren",
+   "after": " next.",
+   "accepted": [
+    "often"
+   ]
+  },
+  {
+   "id": "en-one-132",
+   "language": "en",
+   "kind": "correction",
+   "before": "oeten",
+   "after": " next.",
+   "accepted": [
+    "often"
+   ]
+  },
+  {
+   "id": "en-two-133",
+   "language": "en",
+   "kind": "correction",
+   "before": "prorgxm",
+   "after": " next.",
+   "accepted": [
+    "program"
+   ]
+  },
+  {
+   "id": "en-one-133",
+   "language": "en",
+   "kind": "correction",
+   "before": "progarm",
+   "after": " next.",
+   "accepted": [
+    "program"
+   ]
+  },
+  {
+   "id": "en-two-134",
+   "language": "en",
+   "kind": "correction",
+   "before": "pkigates",
+   "after": " next.",
+   "accepted": [
+    "pirates"
+   ]
+  },
+  {
+   "id": "en-one-134",
+   "language": "en",
+   "kind": "correction",
+   "before": "pitates",
+   "after": " next.",
+   "accepted": [
+    "pirates"
+   ]
+  },
+  {
+   "id": "en-two-135",
+   "language": "en",
+   "kind": "correction",
+   "before": "raolays",
+   "after": " next.",
+   "accepted": [
+    "railways"
+   ]
+  },
+  {
+   "id": "en-one-135",
+   "language": "en",
+   "kind": "correction",
+   "before": "raileays",
+   "after": " next.",
+   "accepted": [
+    "railways"
+   ]
+  },
+  {
+   "id": "en-two-136",
+   "language": "en",
+   "kind": "correction",
+   "before": "usser",
+   "after": " next.",
+   "accepted": [
+    "users"
+   ]
+  },
+  {
+   "id": "en-one-136",
+   "language": "en",
+   "kind": "correction",
+   "before": "uses",
+   "after": " next.",
+   "accepted": [
+    "users"
+   ]
+  },
+  {
+   "id": "en-two-137",
+   "language": "en",
+   "kind": "correction",
+   "before": "cxbkinet",
+   "after": " next.",
+   "accepted": [
+    "cabinet"
+   ]
+  },
+  {
+   "id": "en-one-137",
+   "language": "en",
+   "kind": "correction",
+   "before": "cabiet",
+   "after": " next.",
+   "accepted": [
+    "cabinet"
+   ]
+  },
+  {
+   "id": "en-two-138",
+   "language": "en",
+   "kind": "correction",
+   "before": "namyc",
+   "after": " next.",
+   "accepted": [
+    "nancy"
+   ]
+  },
+  {
+   "id": "en-one-138",
+   "language": "en",
+   "kind": "correction",
+   "before": "nsncy",
+   "after": " next.",
+   "accepted": [
+    "nancy"
+   ]
+  },
+  {
+   "id": "en-two-139",
+   "language": "en",
+   "kind": "correction",
+   "before": "stilklre",
+   "after": " next.",
+   "accepted": [
+    "stiller"
+   ]
+  },
+  {
+   "id": "en-one-139",
+   "language": "en",
+   "kind": "correction",
+   "before": "stillwer",
+   "after": " next.",
+   "accepted": [
+    "stiller"
+   ]
+  },
+  {
+   "id": "en-two-140",
+   "language": "en",
+   "kind": "correction",
+   "before": "memvre",
+   "after": " next.",
+   "accepted": [
+    "member"
+   ]
+  },
+  {
+   "id": "en-one-140",
+   "language": "en",
+   "kind": "correction",
+   "before": "membfr",
+   "after": " next.",
+   "accepted": [
+    "member"
+   ]
+  },
+  {
+   "id": "en-two-141",
+   "language": "en",
+   "kind": "correction",
+   "before": "scugrity",
+   "after": " next.",
+   "accepted": [
+    "security"
+   ]
+  },
+  {
+   "id": "en-one-141",
+   "language": "en",
+   "kind": "correction",
+   "before": "scurity",
+   "after": " next.",
+   "accepted": [
+    "security"
+   ]
+  },
+  {
+   "id": "en-two-142",
+   "language": "en",
+   "kind": "correction",
+   "before": "affdr",
+   "after": " next.",
+   "accepted": [
+    "afford"
+   ]
+  },
+  {
+   "id": "en-one-142",
+   "language": "en",
+   "kind": "correction",
+   "before": "afofrd",
+   "after": " next.",
+   "accepted": [
+    "afford"
+   ]
+  },
+  {
+   "id": "en-two-143",
+   "language": "en",
+   "kind": "correction",
+   "before": "wondw",
+   "after": " next.",
+   "accepted": [
+    "window"
+   ]
+  },
+  {
+   "id": "en-one-143",
+   "language": "en",
+   "kind": "correction",
+   "before": "widnow",
+   "after": " next.",
+   "accepted": [
+    "window"
+   ]
+  },
+  {
+   "id": "en-two-144",
+   "language": "en",
+   "kind": "correction",
+   "before": "frakjud",
+   "after": " next.",
+   "accepted": [
+    "fraud"
+   ]
+  },
+  {
+   "id": "en-one-144",
+   "language": "en",
+   "kind": "correction",
+   "before": "frzud",
+   "after": " next.",
+   "accepted": [
+    "fraud"
+   ]
+  },
+  {
+   "id": "en-two-145",
+   "language": "en",
+   "kind": "correction",
+   "before": "accioutnable",
+   "after": " next.",
+   "accepted": [
+    "accountable"
+   ]
+  },
+  {
+   "id": "en-one-145",
+   "language": "en",
+   "kind": "correction",
+   "before": "accountabel",
+   "after": " next.",
+   "accepted": [
+    "accountable"
+   ]
+  },
+  {
+   "id": "en-two-146",
+   "language": "en",
+   "kind": "correction",
+   "before": "soary",
+   "after": " next.",
+   "accepted": [
+    "spray"
+   ]
+  },
+  {
+   "id": "en-one-146",
+   "language": "en",
+   "kind": "correction",
+   "before": "sprya",
+   "after": " next.",
+   "accepted": [
+    "spray"
+   ]
+  },
+  {
+   "id": "en-two-147",
+   "language": "en",
+   "kind": "correction",
+   "before": "diretirate",
+   "after": " next.",
+   "accepted": [
+    "directorate"
+   ]
+  },
+  {
+   "id": "en-one-147",
+   "language": "en",
+   "kind": "correction",
+   "before": "directorayte",
+   "after": " next.",
+   "accepted": [
+    "directorate"
+   ]
+  },
+  {
+   "id": "en-two-148",
+   "language": "en",
+   "kind": "correction",
+   "before": "ranbng",
+   "after": " next.",
+   "accepted": [
+    "ranging"
+   ]
+  },
+  {
+   "id": "en-one-148",
+   "language": "en",
+   "kind": "correction",
+   "before": "rangimng",
+   "after": " next.",
+   "accepted": [
+    "ranging"
+   ]
+  },
+  {
+   "id": "en-two-149",
+   "language": "en",
+   "kind": "correction",
+   "before": "ferngdo",
+   "after": " next.",
+   "accepted": [
+    "fernando"
+   ]
+  },
+  {
+   "id": "en-one-149",
+   "language": "en",
+   "kind": "correction",
+   "before": "fernamndo",
+   "after": " next.",
+   "accepted": [
+    "fernando"
+   ]
+  },
+  {
+   "id": "en-two-150",
+   "language": "en",
+   "kind": "correction",
+   "before": "sjuccews",
+   "after": " next.",
+   "accepted": [
+    "success"
+   ]
+  },
+  {
+   "id": "en-one-150",
+   "language": "en",
+   "kind": "correction",
+   "before": "succecs",
+   "after": " next.",
+   "accepted": [
+    "success"
+   ]
+  },
+  {
+   "id": "en-two-151",
+   "language": "en",
+   "kind": "correction",
+   "before": "skiqster",
+   "after": " next.",
+   "accepted": [
+    "sister"
+   ]
+  },
+  {
+   "id": "en-one-151",
+   "language": "en",
+   "kind": "correction",
+   "before": "sistrr",
+   "after": " next.",
+   "accepted": [
+    "sister"
+   ]
+  },
+  {
+   "id": "en-two-152",
+   "language": "en",
+   "kind": "correction",
+   "before": "mzergin",
+   "after": " next.",
+   "accepted": [
+    "margin"
+   ]
+  },
+  {
+   "id": "en-one-152",
+   "language": "en",
+   "kind": "correction",
+   "before": "margkin",
+   "after": " next.",
+   "accepted": [
+    "margin"
+   ]
+  },
+  {
+   "id": "en-two-153",
+   "language": "en",
+   "kind": "correction",
+   "before": "chelmcals",
+   "after": " next.",
+   "accepted": [
+    "chemicals"
+   ]
+  },
+  {
+   "id": "en-one-153",
+   "language": "en",
+   "kind": "correction",
+   "before": "chemicxls",
+   "after": " next.",
+   "accepted": [
+    "chemicals"
+   ]
+  },
+  {
+   "id": "en-two-154",
+   "language": "en",
+   "kind": "correction",
+   "before": "tnrs",
+   "after": " next.",
+   "accepted": [
+    "turns"
+   ]
+  },
+  {
+   "id": "en-one-154",
+   "language": "en",
+   "kind": "correction",
+   "before": "tugrns",
+   "after": " next.",
+   "accepted": [
+    "turns"
+   ]
+  },
+  {
+   "id": "en-two-155",
+   "language": "en",
+   "kind": "correction",
+   "before": "esteni",
+   "after": " next.",
+   "accepted": [
+    "epstein"
+   ]
+  },
+  {
+   "id": "en-one-155",
+   "language": "en",
+   "kind": "correction",
+   "before": "epstwin",
+   "after": " next.",
+   "accepted": [
+    "epstein"
+   ]
+  },
+  {
+   "id": "en-two-156",
+   "language": "en",
+   "kind": "correction",
+   "before": "piscuup",
+   "after": " next.",
+   "accepted": [
+    "pickup"
+   ]
+  },
+  {
+   "id": "en-one-156",
+   "language": "en",
+   "kind": "correction",
+   "before": "picup",
+   "after": " next.",
+   "accepted": [
+    "pickup"
+   ]
+  },
+  {
+   "id": "en-two-157",
+   "language": "en",
+   "kind": "correction",
+   "before": "dixoied",
+   "after": " next.",
+   "accepted": [
+    "dioxide"
+   ]
+  },
+  {
+   "id": "en-one-157",
+   "language": "en",
+   "kind": "correction",
+   "before": "dilxide",
+   "after": " next.",
+   "accepted": [
+    "dioxide"
+   ]
+  },
+  {
+   "id": "en-two-158",
+   "language": "en",
+   "kind": "correction",
+   "before": "inewqkality",
+   "after": " next.",
+   "accepted": [
+    "inequality"
+   ]
+  },
+  {
+   "id": "en-one-158",
+   "language": "en",
+   "kind": "correction",
+   "before": "inrquality",
+   "after": " next.",
+   "accepted": [
+    "inequality"
+   ]
+  },
+  {
+   "id": "en-two-159",
+   "language": "en",
+   "kind": "correction",
+   "before": "foilwed",
+   "after": " next.",
+   "accepted": [
+    "followed"
+   ]
+  },
+  {
+   "id": "en-one-159",
+   "language": "en",
+   "kind": "correction",
+   "before": "fokllowed",
+   "after": " next.",
+   "accepted": [
+    "followed"
+   ]
+  },
+  {
+   "id": "en-two-160",
+   "language": "en",
+   "kind": "correction",
+   "before": "cardtr",
+   "after": " next.",
+   "accepted": [
+    "carter"
+   ]
+  },
+  {
+   "id": "en-one-160",
+   "language": "en",
+   "kind": "correction",
+   "before": "carger",
+   "after": " next.",
+   "accepted": [
+    "carter"
+   ]
+  },
+  {
+   "id": "en-two-161",
+   "language": "en",
+   "kind": "correction",
+   "before": "berks",
+   "after": " next.",
+   "accepted": [
+    "breaks"
+   ]
+  },
+  {
+   "id": "en-one-161",
+   "language": "en",
+   "kind": "correction",
+   "before": "breas",
+   "after": " next.",
+   "accepted": [
+    "breaks"
+   ]
+  },
+  {
+   "id": "en-two-162",
+   "language": "en",
+   "kind": "correction",
+   "before": "mzarrid",
+   "after": " next.",
+   "accepted": [
+    "married"
+   ]
+  },
+  {
+   "id": "en-one-162",
+   "language": "en",
+   "kind": "correction",
+   "before": "marred",
+   "after": " next.",
+   "accepted": [
+    "married"
+   ]
+  },
+  {
+   "id": "en-two-163",
+   "language": "en",
+   "kind": "correction",
+   "before": "tooc",
+   "after": " next.",
+   "accepted": [
+    "topic"
+   ]
+  },
+  {
+   "id": "en-one-163",
+   "language": "en",
+   "kind": "correction",
+   "before": "topuc",
+   "after": " next.",
+   "accepted": [
+    "topic"
+   ]
+  },
+  {
+   "id": "en-two-164",
+   "language": "en",
+   "kind": "correction",
+   "before": "puboihsed",
+   "after": " next.",
+   "accepted": [
+    "published"
+   ]
+  },
+  {
+   "id": "en-one-164",
+   "language": "en",
+   "kind": "correction",
+   "before": "pugblished",
+   "after": " next.",
+   "accepted": [
+    "published"
+   ]
+  },
+  {
+   "id": "en-two-165",
+   "language": "en",
+   "kind": "correction",
+   "before": "sdectoin",
+   "after": " next.",
+   "accepted": [
+    "section"
+   ]
+  },
+  {
+   "id": "en-one-165",
+   "language": "en",
+   "kind": "correction",
+   "before": "sectoin",
+   "after": " next.",
+   "accepted": [
+    "section"
+   ]
+  },
+  {
+   "id": "en-two-166",
+   "language": "en",
+   "kind": "correction",
+   "before": "preefdict",
+   "after": " next.",
+   "accepted": [
+    "predict"
+   ]
+  },
+  {
+   "id": "en-one-166",
+   "language": "en",
+   "kind": "correction",
+   "before": "prevdict",
+   "after": " next.",
+   "accepted": [
+    "predict"
+   ]
+  },
+  {
+   "id": "en-two-167",
+   "language": "en",
+   "kind": "correction",
+   "before": "mxnqged",
+   "after": " next.",
+   "accepted": [
+    "managed"
+   ]
+  },
+  {
+   "id": "en-one-167",
+   "language": "en",
+   "kind": "correction",
+   "before": "maaged",
+   "after": " next.",
+   "accepted": [
+    "managed"
+   ]
+  },
+  {
+   "id": "en-two-168",
+   "language": "en",
+   "kind": "correction",
+   "before": "cemtders",
+   "after": " next.",
+   "accepted": [
+    "centers"
+   ]
+  },
+  {
+   "id": "en-one-168",
+   "language": "en",
+   "kind": "correction",
+   "before": "cemters",
+   "after": " next.",
+   "accepted": [
+    "centers"
+   ]
+  },
+  {
+   "id": "en-two-169",
+   "language": "en",
+   "kind": "correction",
+   "before": "buqsness",
+   "after": " next.",
+   "accepted": [
+    "business"
+   ]
+  },
+  {
+   "id": "en-one-169",
+   "language": "en",
+   "kind": "correction",
+   "before": "bjsiness",
+   "after": " next.",
+   "accepted": [
+    "business"
+   ]
+  },
+  {
+   "id": "en-two-170",
+   "language": "en",
+   "kind": "correction",
+   "before": "thgogh",
+   "after": " next.",
+   "accepted": [
+    "through"
+   ]
+  },
+  {
+   "id": "en-one-170",
+   "language": "en",
+   "kind": "correction",
+   "before": "thruogh",
+   "after": " next.",
+   "accepted": [
+    "through"
+   ]
+  },
+  {
+   "id": "en-two-171",
+   "language": "en",
+   "kind": "correction",
+   "before": "percenteag",
+   "after": " next.",
+   "accepted": [
+    "percentage"
+   ]
+  },
+  {
+   "id": "en-one-171",
+   "language": "en",
+   "kind": "correction",
+   "before": "percnetage",
+   "after": " next.",
+   "accepted": [
+    "percentage"
+   ]
+  },
+  {
+   "id": "en-two-172",
+   "language": "en",
+   "kind": "correction",
+   "before": "renoyunds",
+   "after": " next.",
+   "accepted": [
+    "rebounds"
+   ]
+  },
+  {
+   "id": "en-one-172",
+   "language": "en",
+   "kind": "correction",
+   "before": "rebonds",
+   "after": " next.",
+   "accepted": [
+    "rebounds"
+   ]
+  },
+  {
+   "id": "en-two-173",
+   "language": "en",
+   "kind": "correction",
+   "before": "kindm",
+   "after": " next.",
+   "accepted": [
+    "kingdom"
+   ]
+  },
+  {
+   "id": "en-one-173",
+   "language": "en",
+   "kind": "correction",
+   "before": "klngdom",
+   "after": " next.",
+   "accepted": [
+    "kingdom"
+   ]
+  },
+  {
+   "id": "en-two-174",
+   "language": "en",
+   "kind": "correction",
+   "before": "cmraacters",
+   "after": " next.",
+   "accepted": [
+    "characters"
+   ]
+  },
+  {
+   "id": "en-one-174",
+   "language": "en",
+   "kind": "correction",
+   "before": "charactfrs",
+   "after": " next.",
+   "accepted": [
+    "characters"
+   ]
+  },
+  {
+   "id": "en-two-175",
+   "language": "en",
+   "kind": "correction",
+   "before": "beaitgn",
+   "after": " next.",
+   "accepted": [
+    "beating"
+   ]
+  },
+  {
+   "id": "en-one-175",
+   "language": "en",
+   "kind": "correction",
+   "before": "beatibng",
+   "after": " next.",
+   "accepted": [
+    "beating"
+   ]
+  },
+  {
+   "id": "en-two-176",
+   "language": "en",
+   "kind": "correction",
+   "before": "rockddt",
+   "after": " next.",
+   "accepted": [
+    "rocket"
+   ]
+  },
+  {
+   "id": "en-one-176",
+   "language": "en",
+   "kind": "correction",
+   "before": "rokcet",
+   "after": " next.",
+   "accepted": [
+    "rocket"
+   ]
+  },
+  {
+   "id": "en-two-177",
+   "language": "en",
+   "kind": "correction",
+   "before": "atund",
+   "after": " next.",
+   "accepted": [
+    "around"
+   ]
+  },
+  {
+   "id": "en-one-177",
+   "language": "en",
+   "kind": "correction",
+   "before": "arojund",
+   "after": " next.",
+   "accepted": [
+    "around"
+   ]
+  },
+  {
+   "id": "en-two-178",
+   "language": "en",
+   "kind": "correction",
+   "before": "reopter",
+   "after": " next.",
+   "accepted": [
+    "reporter"
+   ]
+  },
+  {
+   "id": "en-one-178",
+   "language": "en",
+   "kind": "correction",
+   "before": "reorter",
+   "after": " next.",
+   "accepted": [
+    "reporter"
+   ]
+  },
+  {
+   "id": "en-two-179",
+   "language": "en",
+   "kind": "correction",
+   "before": "mlobvies",
+   "after": " next.",
+   "accepted": [
+    "movies"
+   ]
+  },
+  {
+   "id": "en-one-179",
+   "language": "en",
+   "kind": "correction",
+   "before": "movifs",
+   "after": " next.",
+   "accepted": [
+    "movies"
+   ]
+  },
+  {
+   "id": "en-two-180",
+   "language": "en",
+   "kind": "correction",
+   "before": "mqbnsion",
+   "after": " next.",
+   "accepted": [
+    "mansion"
+   ]
+  },
+  {
+   "id": "en-one-180",
+   "language": "en",
+   "kind": "correction",
+   "before": "masion",
+   "after": " next.",
+   "accepted": [
+    "mansion"
+   ]
+  },
+  {
+   "id": "en-two-181",
+   "language": "en",
+   "kind": "correction",
+   "before": "aitcipate",
+   "after": " next.",
+   "accepted": [
+    "anticipate"
+   ]
+  },
+  {
+   "id": "en-one-181",
+   "language": "en",
+   "kind": "correction",
+   "before": "antickpate",
+   "after": " next.",
+   "accepted": [
+    "anticipate"
+   ]
+  },
+  {
+   "id": "en-two-182",
+   "language": "en",
+   "kind": "correction",
+   "before": "evwts",
+   "after": " next.",
+   "accepted": [
+    "events"
+   ]
+  },
+  {
+   "id": "en-one-182",
+   "language": "en",
+   "kind": "correction",
+   "before": "evetns",
+   "after": " next.",
+   "accepted": [
+    "events"
+   ]
+  },
+  {
+   "id": "en-two-183",
+   "language": "en",
+   "kind": "correction",
+   "before": "boufgt",
+   "after": " next.",
+   "accepted": [
+    "bought"
+   ]
+  },
+  {
+   "id": "en-one-183",
+   "language": "en",
+   "kind": "correction",
+   "before": "bouhht",
+   "after": " next.",
+   "accepted": [
+    "bought"
+   ]
+  },
+  {
+   "id": "en-two-184",
+   "language": "en",
+   "kind": "correction",
+   "before": "msanedate",
+   "after": " next.",
+   "accepted": [
+    "mandate"
+   ]
+  },
+  {
+   "id": "en-one-184",
+   "language": "en",
+   "kind": "correction",
+   "before": "mandae",
+   "after": " next.",
+   "accepted": [
+    "mandate"
+   ]
+  },
+  {
+   "id": "en-two-185",
+   "language": "en",
+   "kind": "correction",
+   "before": "mnyh",
+   "after": " next.",
+   "accepted": [
+    "month"
+   ]
+  },
+  {
+   "id": "en-one-185",
+   "language": "en",
+   "kind": "correction",
+   "before": "mionth",
+   "after": " next.",
+   "accepted": [
+    "month"
+   ]
+  },
+  {
+   "id": "en-two-186",
+   "language": "en",
+   "kind": "correction",
+   "before": "imoortatn",
+   "after": " next.",
+   "accepted": [
+    "important"
+   ]
+  },
+  {
+   "id": "en-one-186",
+   "language": "en",
+   "kind": "correction",
+   "before": "impotrant",
+   "after": " next.",
+   "accepted": [
+    "important"
+   ]
+  },
+  {
+   "id": "en-two-187",
+   "language": "en",
+   "kind": "correction",
+   "before": "rfiile",
+   "after": " next.",
+   "accepted": [
+    "rifle"
+   ]
+  },
+  {
+   "id": "en-one-187",
+   "language": "en",
+   "kind": "correction",
+   "before": "rifie",
+   "after": " next.",
+   "accepted": [
+    "rifle"
+   ]
+  },
+  {
+   "id": "en-two-188",
+   "language": "en",
+   "kind": "correction",
+   "before": "suspicukon",
+   "after": " next.",
+   "accepted": [
+    "suspicion"
+   ]
+  },
+  {
+   "id": "en-one-188",
+   "language": "en",
+   "kind": "correction",
+   "before": "suspicipon",
+   "after": " next.",
+   "accepted": [
+    "suspicion"
+   ]
+  },
+  {
+   "id": "en-two-189",
+   "language": "en",
+   "kind": "correction",
+   "before": "jrfrome",
+   "after": " next.",
+   "accepted": [
+    "jerome"
+   ]
+  },
+  {
+   "id": "en-one-189",
+   "language": "en",
+   "kind": "correction",
+   "before": "jerohe",
+   "after": " next.",
+   "accepted": [
+    "jerome"
+   ]
+  },
+  {
+   "id": "en-two-190",
+   "language": "en",
+   "kind": "correction",
+   "before": "ugderstnad",
+   "after": " next.",
+   "accepted": [
+    "understand"
+   ]
+  },
+  {
+   "id": "en-one-190",
+   "language": "en",
+   "kind": "correction",
+   "before": "undersyand",
+   "after": " next.",
+   "accepted": [
+    "understand"
+   ]
+  },
+  {
+   "id": "en-two-191",
+   "language": "en",
+   "kind": "correction",
+   "before": "stpok",
+   "after": " next.",
+   "accepted": [
+    "stock"
+   ]
+  },
+  {
+   "id": "en-one-191",
+   "language": "en",
+   "kind": "correction",
+   "before": "sytock",
+   "after": " next.",
+   "accepted": [
+    "stock"
+   ]
+  },
+  {
+   "id": "en-two-192",
+   "language": "en",
+   "kind": "correction",
+   "before": "gpovernnace",
+   "after": " next.",
+   "accepted": [
+    "governance"
+   ]
+  },
+  {
+   "id": "en-one-192",
+   "language": "en",
+   "kind": "correction",
+   "before": "govrnance",
+   "after": " next.",
+   "accepted": [
+    "governance"
+   ]
+  },
+  {
+   "id": "en-two-193",
+   "language": "en",
+   "kind": "correction",
+   "before": "tlourosts",
+   "after": " next.",
+   "accepted": [
+    "tourists"
+   ]
+  },
+  {
+   "id": "en-one-193",
+   "language": "en",
+   "kind": "correction",
+   "before": "tourits",
+   "after": " next.",
+   "accepted": [
+    "tourists"
+   ]
+  },
+  {
+   "id": "en-two-194",
+   "language": "en",
+   "kind": "correction",
+   "before": "prilsn",
+   "after": " next.",
+   "accepted": [
+    "prison"
+   ]
+  },
+  {
+   "id": "en-one-194",
+   "language": "en",
+   "kind": "correction",
+   "before": "pricon",
+   "after": " next.",
+   "accepted": [
+    "prison"
+   ]
+  },
+  {
+   "id": "en-two-195",
+   "language": "en",
+   "kind": "correction",
+   "before": "bruotn",
+   "after": " next.",
+   "accepted": [
+    "burton"
+   ]
+  },
+  {
+   "id": "en-one-195",
+   "language": "en",
+   "kind": "correction",
+   "before": "bugton",
+   "after": " next.",
+   "accepted": [
+    "burton"
+   ]
+  },
+  {
+   "id": "en-two-196",
+   "language": "en",
+   "kind": "correction",
+   "before": "sllion",
+   "after": " next.",
+   "accepted": [
+    "stallion"
+   ]
+  },
+  {
+   "id": "en-one-196",
+   "language": "en",
+   "kind": "correction",
+   "before": "stalllion",
+   "after": " next.",
+   "accepted": [
+    "stallion"
+   ]
+  },
+  {
+   "id": "en-two-197",
+   "language": "en",
+   "kind": "correction",
+   "before": "tocuhdosns",
+   "after": " next.",
+   "accepted": [
+    "touchdowns"
+   ]
+  },
+  {
+   "id": "en-one-197",
+   "language": "en",
+   "kind": "correction",
+   "before": "tuochdowns",
+   "after": " next.",
+   "accepted": [
+    "touchdowns"
+   ]
+  },
+  {
+   "id": "en-two-198",
+   "language": "en",
+   "kind": "correction",
+   "before": "natgal",
+   "after": " next.",
+   "accepted": [
+    "natural"
+   ]
+  },
+  {
+   "id": "en-one-198",
+   "language": "en",
+   "kind": "correction",
+   "before": "natuarl",
+   "after": " next.",
+   "accepted": [
+    "natural"
+   ]
+  },
+  {
+   "id": "en-two-199",
+   "language": "en",
+   "kind": "correction",
+   "before": "muahmad",
+   "after": " next.",
+   "accepted": [
+    "muhammad"
+   ]
+  },
+  {
+   "id": "en-one-199",
+   "language": "en",
+   "kind": "correction",
+   "before": "muhmamad",
+   "after": " next.",
+   "accepted": [
+    "muhammad"
+   ]
+  },
+  {
+   "id": "en-two-200",
+   "language": "en",
+   "kind": "correction",
+   "before": "consunptoion",
+   "after": " next.",
+   "accepted": [
+    "consumption"
+   ]
+  },
+  {
+   "id": "en-one-200",
+   "language": "en",
+   "kind": "correction",
+   "before": "cohnsumption",
+   "after": " next.",
+   "accepted": [
+    "consumption"
+   ]
+  },
+  {
+   "id": "en-two-201",
+   "language": "en",
+   "kind": "correction",
+   "before": "woincs",
+   "after": " next.",
+   "accepted": [
+    "winds"
+   ]
+  },
+  {
+   "id": "en-one-201",
+   "language": "en",
+   "kind": "correction",
+   "before": "widns",
+   "after": " next.",
+   "accepted": [
+    "winds"
+   ]
+  },
+  {
+   "id": "en-two-202",
+   "language": "en",
+   "kind": "correction",
+   "before": "jognal",
+   "after": " next.",
+   "accepted": [
+    "journal"
+   ]
+  },
+  {
+   "id": "en-one-202",
+   "language": "en",
+   "kind": "correction",
+   "before": "jougnal",
+   "after": " next.",
+   "accepted": [
+    "journal"
+   ]
+  },
+  {
+   "id": "en-two-203",
+   "language": "en",
+   "kind": "correction",
+   "before": "boduikly",
+   "after": " next.",
+   "accepted": [
+    "bodily"
+   ]
+  },
+  {
+   "id": "en-one-203",
+   "language": "en",
+   "kind": "correction",
+   "before": "bodiiy",
+   "after": " next.",
+   "accepted": [
+    "bodily"
+   ]
+  },
+  {
+   "id": "en-two-204",
+   "language": "en",
+   "kind": "correction",
+   "before": "ffrukit",
+   "after": " next.",
+   "accepted": [
+    "fruit"
+   ]
+  },
+  {
+   "id": "en-one-204",
+   "language": "en",
+   "kind": "correction",
+   "before": "fuit",
+   "after": " next.",
+   "accepted": [
+    "fruit"
+   ]
+  },
+  {
+   "id": "en-two-205",
+   "language": "en",
+   "kind": "correction",
+   "before": "runlig",
+   "after": " next.",
+   "accepted": [
+    "ruling"
+   ]
+  },
+  {
+   "id": "en-one-205",
+   "language": "en",
+   "kind": "correction",
+   "before": "ruing",
+   "after": " next.",
+   "accepted": [
+    "ruling"
+   ]
+  },
+  {
+   "id": "en-two-206",
+   "language": "en",
+   "kind": "correction",
+   "before": "wisocbnsin",
+   "after": " next.",
+   "accepted": [
+    "wisconsin"
+   ]
+  },
+  {
+   "id": "en-one-206",
+   "language": "en",
+   "kind": "correction",
+   "before": "wiscomsin",
+   "after": " next.",
+   "accepted": [
+    "wisconsin"
+   ]
+  },
+  {
+   "id": "en-two-207",
+   "language": "en",
+   "kind": "correction",
+   "before": "peotedtion",
+   "after": " next.",
+   "accepted": [
+    "protection"
+   ]
+  },
+  {
+   "id": "en-one-207",
+   "language": "en",
+   "kind": "correction",
+   "before": "protectkon",
+   "after": " next.",
+   "accepted": [
+    "protection"
+   ]
+  },
+  {
+   "id": "en-two-208",
+   "language": "en",
+   "kind": "correction",
+   "before": "aagihst",
+   "after": " next.",
+   "accepted": [
+    "against"
+   ]
+  },
+  {
+   "id": "en-one-208",
+   "language": "en",
+   "kind": "correction",
+   "before": "aganst",
+   "after": " next.",
+   "accepted": [
+    "against"
+   ]
+  },
+  {
+   "id": "en-two-209",
+   "language": "en",
+   "kind": "correction",
+   "before": "galdus",
+   "after": " next.",
+   "accepted": [
+    "gladys"
+   ]
+  },
+  {
+   "id": "en-one-209",
+   "language": "en",
+   "kind": "correction",
+   "before": "galdys",
+   "after": " next.",
+   "accepted": [
+    "gladys"
+   ]
+  },
+  {
+   "id": "en-two-210",
+   "language": "en",
+   "kind": "correction",
+   "before": "jowha",
+   "after": " next.",
+   "accepted": [
+    "joshua"
+   ]
+  },
+  {
+   "id": "en-one-210",
+   "language": "en",
+   "kind": "correction",
+   "before": "joshia",
+   "after": " next.",
+   "accepted": [
+    "joshua"
+   ]
+  },
+  {
+   "id": "en-two-211",
+   "language": "en",
+   "kind": "correction",
+   "before": "hagbro",
+   "after": " next.",
+   "accepted": [
+    "harbor"
+   ]
+  },
+  {
+   "id": "en-one-211",
+   "language": "en",
+   "kind": "correction",
+   "before": "harbro",
+   "after": " next.",
+   "accepted": [
+    "harbor"
+   ]
+  },
+  {
+   "id": "en-two-212",
+   "language": "en",
+   "kind": "correction",
+   "before": "passtred",
+   "after": " next.",
+   "accepted": [
+    "passed"
+   ]
+  },
+  {
+   "id": "en-one-212",
+   "language": "en",
+   "kind": "correction",
+   "before": "passd",
+   "after": " next.",
+   "accepted": [
+    "passed"
+   ]
+  },
+  {
+   "id": "en-two-213",
+   "language": "en",
+   "kind": "correction",
+   "before": "candidas",
+   "after": " next.",
+   "accepted": [
+    "candidates"
+   ]
+  },
+  {
+   "id": "en-one-213",
+   "language": "en",
+   "kind": "correction",
+   "before": "cadidates",
+   "after": " next.",
+   "accepted": [
+    "candidates"
+   ]
+  },
+  {
+   "id": "en-two-214",
+   "language": "en",
+   "kind": "correction",
+   "before": "suesx",
+   "after": " next.",
+   "accepted": [
+    "sussex"
+   ]
+  },
+  {
+   "id": "en-one-214",
+   "language": "en",
+   "kind": "correction",
+   "before": "susex",
+   "after": " next.",
+   "accepted": [
+    "sussex"
+   ]
+  },
+  {
+   "id": "en-two-215",
+   "language": "en",
+   "kind": "correction",
+   "before": "feme",
+   "after": " next.",
+   "accepted": [
+    "female"
+   ]
+  },
+  {
+   "id": "en-one-215",
+   "language": "en",
+   "kind": "correction",
+   "before": "femaie",
+   "after": " next.",
+   "accepted": [
+    "female"
+   ]
+  },
+  {
+   "id": "en-two-216",
+   "language": "en",
+   "kind": "correction",
+   "before": "compuigg",
+   "after": " next.",
+   "accepted": [
+    "computing"
+   ]
+  },
+  {
+   "id": "en-one-216",
+   "language": "en",
+   "kind": "correction",
+   "before": "compugting",
+   "after": " next.",
+   "accepted": [
+    "computing"
+   ]
+  },
+  {
+   "id": "en-two-217",
+   "language": "en",
+   "kind": "correction",
+   "before": "sturgelion",
+   "after": " next.",
+   "accepted": [
+    "sturgeon"
+   ]
+  },
+  {
+   "id": "en-one-217",
+   "language": "en",
+   "kind": "correction",
+   "before": "sutrgeon",
+   "after": " next.",
+   "accepted": [
+    "sturgeon"
+   ]
+  },
+  {
+   "id": "en-two-218",
+   "language": "en",
+   "kind": "correction",
+   "before": "rexsohns",
+   "after": " next.",
+   "accepted": [
+    "reasons"
+   ]
+  },
+  {
+   "id": "en-one-218",
+   "language": "en",
+   "kind": "correction",
+   "before": "resons",
+   "after": " next.",
+   "accepted": [
+    "reasons"
+   ]
+  },
+  {
+   "id": "en-two-219",
+   "language": "en",
+   "kind": "correction",
+   "before": "vqahlalla",
+   "after": " next.",
+   "accepted": [
+    "valhalla"
+   ]
+  },
+  {
+   "id": "en-one-219",
+   "language": "en",
+   "kind": "correction",
+   "before": "vaolhalla",
+   "after": " next.",
+   "accepted": [
+    "valhalla"
+   ]
+  },
+  {
+   "id": "en-two-220",
+   "language": "en",
+   "kind": "correction",
+   "before": "igqiry",
+   "after": " next.",
+   "accepted": [
+    "inquiry"
+   ]
+  },
+  {
+   "id": "en-one-220",
+   "language": "en",
+   "kind": "correction",
+   "before": "inqury",
+   "after": " next.",
+   "accepted": [
+    "inquiry"
+   ]
+  },
+  {
+   "id": "en-two-221",
+   "language": "en",
+   "kind": "correction",
+   "before": "haelht",
+   "after": " next.",
+   "accepted": [
+    "health"
+   ]
+  },
+  {
+   "id": "en-one-221",
+   "language": "en",
+   "kind": "correction",
+   "before": "healht",
+   "after": " next.",
+   "accepted": [
+    "health"
+   ]
+  },
+  {
+   "id": "en-two-222",
+   "language": "en",
+   "kind": "correction",
+   "before": "kwntiucky",
+   "after": " next.",
+   "accepted": [
+    "kentucky"
+   ]
+  },
+  {
+   "id": "en-one-222",
+   "language": "en",
+   "kind": "correction",
+   "before": "kentuxcky",
+   "after": " next.",
+   "accepted": [
+    "kentucky"
+   ]
+  },
+  {
+   "id": "en-two-223",
+   "language": "en",
+   "kind": "correction",
+   "before": "rombny",
+   "after": " next.",
+   "accepted": [
+    "romney"
+   ]
+  },
+  {
+   "id": "en-one-223",
+   "language": "en",
+   "kind": "correction",
+   "before": "rlomney",
+   "after": " next.",
+   "accepted": [
+    "romney"
+   ]
+  },
+  {
+   "id": "en-two-224",
+   "language": "en",
+   "kind": "correction",
+   "before": "camapgin",
+   "after": " next.",
+   "accepted": [
+    "campaign"
+   ]
+  },
+  {
+   "id": "en-one-224",
+   "language": "en",
+   "kind": "correction",
+   "before": "campaing",
+   "after": " next.",
+   "accepted": [
+    "campaign"
+   ]
+  },
+  {
+   "id": "en-two-225",
+   "language": "en",
+   "kind": "correction",
+   "before": "haassmnet",
+   "after": " next.",
+   "accepted": [
+    "harassment"
+   ]
+  },
+  {
+   "id": "en-one-225",
+   "language": "en",
+   "kind": "correction",
+   "before": "harassmemt",
+   "after": " next.",
+   "accepted": [
+    "harassment"
+   ]
+  },
+  {
+   "id": "en-two-226",
+   "language": "en",
+   "kind": "correction",
+   "before": "hnadlng",
+   "after": " next.",
+   "accepted": [
+    "handling"
+   ]
+  },
+  {
+   "id": "en-one-226",
+   "language": "en",
+   "kind": "correction",
+   "before": "hqndling",
+   "after": " next.",
+   "accepted": [
+    "handling"
+   ]
+  },
+  {
+   "id": "en-two-227",
+   "language": "en",
+   "kind": "correction",
+   "before": "ciohtest",
+   "after": " next.",
+   "accepted": [
+    "contest"
+   ]
+  },
+  {
+   "id": "en-one-227",
+   "language": "en",
+   "kind": "correction",
+   "before": "cpontest",
+   "after": " next.",
+   "accepted": [
+    "contest"
+   ]
+  },
+  {
+   "id": "en-two-228",
+   "language": "en",
+   "kind": "correction",
+   "before": "bregal",
+   "after": " next.",
+   "accepted": [
+    "bengal"
+   ]
+  },
+  {
+   "id": "en-one-228",
+   "language": "en",
+   "kind": "correction",
+   "before": "begal",
+   "after": " next.",
+   "accepted": [
+    "bengal"
+   ]
+  },
+  {
+   "id": "en-two-229",
+   "language": "en",
+   "kind": "correction",
+   "before": "sduent",
+   "after": " next.",
+   "accepted": [
+    "student"
+   ]
+  },
+  {
+   "id": "en-one-229",
+   "language": "en",
+   "kind": "correction",
+   "before": "stiudent",
+   "after": " next.",
+   "accepted": [
+    "student"
+   ]
+  },
+  {
+   "id": "en-two-230",
+   "language": "en",
+   "kind": "correction",
+   "before": "flolwers",
+   "after": " next.",
+   "accepted": [
+    "followers"
+   ]
+  },
+  {
+   "id": "en-one-230",
+   "language": "en",
+   "kind": "correction",
+   "before": "followefs",
+   "after": " next.",
+   "accepted": [
+    "followers"
+   ]
+  },
+  {
+   "id": "en-two-231",
+   "language": "en",
+   "kind": "correction",
+   "before": "cxess",
+   "after": " next.",
+   "accepted": [
+    "cases"
+   ]
+  },
+  {
+   "id": "en-one-231",
+   "language": "en",
+   "kind": "correction",
+   "before": "casse",
+   "after": " next.",
+   "accepted": [
+    "cases"
+   ]
+  },
+  {
+   "id": "en-two-232",
+   "language": "en",
+   "kind": "correction",
+   "before": "tnacther",
+   "after": " next.",
+   "accepted": [
+    "thatcher"
+   ]
+  },
+  {
+   "id": "en-one-232",
+   "language": "en",
+   "kind": "correction",
+   "before": "tatcher",
+   "after": " next.",
+   "accepted": [
+    "thatcher"
+   ]
+  },
+  {
+   "id": "en-two-233",
+   "language": "en",
+   "kind": "correction",
+   "before": "whoish",
+   "after": " next.",
+   "accepted": [
+    "which"
+   ]
+  },
+  {
+   "id": "en-one-233",
+   "language": "en",
+   "kind": "correction",
+   "before": "wich",
+   "after": " next.",
+   "accepted": [
+    "which"
+   ]
+  },
+  {
+   "id": "en-two-234",
+   "language": "en",
+   "kind": "correction",
+   "before": "rigghs",
+   "after": " next.",
+   "accepted": [
+    "rights"
+   ]
+  },
+  {
+   "id": "en-one-234",
+   "language": "en",
+   "kind": "correction",
+   "before": "righs",
+   "after": " next.",
+   "accepted": [
+    "rights"
+   ]
+  },
+  {
+   "id": "en-two-235",
+   "language": "en",
+   "kind": "correction",
+   "before": "vika",
+   "after": " next.",
+   "accepted": [
+    "villa"
+   ]
+  },
+  {
+   "id": "en-one-235",
+   "language": "en",
+   "kind": "correction",
+   "before": "vlila",
+   "after": " next.",
+   "accepted": [
+    "villa"
+   ]
+  },
+  {
+   "id": "en-two-236",
+   "language": "en",
+   "kind": "correction",
+   "before": "cmamnd",
+   "after": " next.",
+   "accepted": [
+    "command"
+   ]
+  },
+  {
+   "id": "en-one-236",
+   "language": "en",
+   "kind": "correction",
+   "before": "cpmmand",
+   "after": " next.",
+   "accepted": [
+    "command"
+   ]
+  },
+  {
+   "id": "en-two-237",
+   "language": "en",
+   "kind": "correction",
+   "before": "sudspened",
+   "after": " next.",
+   "accepted": [
+    "suspended"
+   ]
+  },
+  {
+   "id": "en-one-237",
+   "language": "en",
+   "kind": "correction",
+   "before": "suqpended",
+   "after": " next.",
+   "accepted": [
+    "suspended"
+   ]
+  },
+  {
+   "id": "en-two-238",
+   "language": "en",
+   "kind": "correction",
+   "before": "avxademy",
+   "after": " next.",
+   "accepted": [
+    "academy"
+   ]
+  },
+  {
+   "id": "en-one-238",
+   "language": "en",
+   "kind": "correction",
+   "before": "acadeny",
+   "after": " next.",
+   "accepted": [
+    "academy"
+   ]
+  },
+  {
+   "id": "en-two-239",
+   "language": "en",
+   "kind": "correction",
+   "before": "resopct",
+   "after": " next.",
+   "accepted": [
+    "respect"
+   ]
+  },
+  {
+   "id": "en-one-239",
+   "language": "en",
+   "kind": "correction",
+   "before": "respct",
+   "after": " next.",
+   "accepted": [
+    "respect"
+   ]
+  },
+  {
+   "id": "en-two-240",
+   "language": "en",
+   "kind": "correction",
+   "before": "wifrship",
+   "after": " next.",
+   "accepted": [
+    "worship"
+   ]
+  },
+  {
+   "id": "en-one-240",
+   "language": "en",
+   "kind": "correction",
+   "before": "worsihp",
+   "after": " next.",
+   "accepted": [
+    "worship"
+   ]
+  },
+  {
+   "id": "en-two-241",
+   "language": "en",
+   "kind": "correction",
+   "before": "spzk",
+   "after": " next.",
+   "accepted": [
+    "speak"
+   ]
+  },
+  {
+   "id": "en-one-241",
+   "language": "en",
+   "kind": "correction",
+   "before": "spak",
+   "after": " next.",
+   "accepted": [
+    "speak"
+   ]
+  },
+  {
+   "id": "en-two-242",
+   "language": "en",
+   "kind": "correction",
+   "before": "ekuroe",
+   "after": " next.",
+   "accepted": [
+    "europe"
+   ]
+  },
+  {
+   "id": "en-one-242",
+   "language": "en",
+   "kind": "correction",
+   "before": "eurpoe",
+   "after": " next.",
+   "accepted": [
+    "europe"
+   ]
+  },
+  {
+   "id": "en-two-243",
+   "language": "en",
+   "kind": "correction",
+   "before": "coisc",
+   "after": " next.",
+   "accepted": [
+    "comics"
+   ]
+  },
+  {
+   "id": "en-one-243",
+   "language": "en",
+   "kind": "correction",
+   "before": "coimcs",
+   "after": " next.",
+   "accepted": [
+    "comics"
+   ]
+  },
+  {
+   "id": "en-two-244",
+   "language": "en",
+   "kind": "correction",
+   "before": "cpooer",
+   "after": " next.",
+   "accepted": [
+    "cooper"
+   ]
+  },
+  {
+   "id": "en-one-244",
+   "language": "en",
+   "kind": "correction",
+   "before": "cloper",
+   "after": " next.",
+   "accepted": [
+    "cooper"
+   ]
+  },
+  {
+   "id": "en-two-245",
+   "language": "en",
+   "kind": "correction",
+   "before": "lietraly",
+   "after": " next.",
+   "accepted": [
+    "literally"
+   ]
+  },
+  {
+   "id": "en-one-245",
+   "language": "en",
+   "kind": "correction",
+   "before": "ligterally",
+   "after": " next.",
+   "accepted": [
+    "literally"
+   ]
+  },
+  {
+   "id": "en-two-246",
+   "language": "en",
+   "kind": "correction",
+   "before": "invddtment",
+   "after": " next.",
+   "accepted": [
+    "investment"
+   ]
+  },
+  {
+   "id": "en-one-246",
+   "language": "en",
+   "kind": "correction",
+   "before": "invecstment",
+   "after": " next.",
+   "accepted": [
+    "investment"
+   ]
+  },
+  {
+   "id": "en-two-247",
+   "language": "en",
+   "kind": "correction",
+   "before": "tzalis",
+   "after": " next.",
+   "accepted": [
+    "talks"
+   ]
+  },
+  {
+   "id": "en-one-247",
+   "language": "en",
+   "kind": "correction",
+   "before": "takls",
+   "after": " next.",
+   "accepted": [
+    "talks"
+   ]
+  },
+  {
+   "id": "en-two-248",
+   "language": "en",
+   "kind": "correction",
+   "before": "congrrxs",
+   "after": " next.",
+   "accepted": [
+    "congress"
+   ]
+  },
+  {
+   "id": "en-one-248",
+   "language": "en",
+   "kind": "correction",
+   "before": "conrgess",
+   "after": " next.",
+   "accepted": [
+    "congress"
+   ]
+  },
+  {
+   "id": "en-two-249",
+   "language": "en",
+   "kind": "correction",
+   "before": "beilfeve",
+   "after": " next.",
+   "accepted": [
+    "believe"
+   ]
+  },
+  {
+   "id": "en-one-249",
+   "language": "en",
+   "kind": "correction",
+   "before": "beleive",
+   "after": " next.",
+   "accepted": [
+    "believe"
+   ]
+  }
+ ]
+}

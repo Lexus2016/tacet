@@ -251,17 +251,21 @@ final class KeyboardTypingTests: XCTestCase {
                        ["a", "b", "довгождане"])
     }
 
-    func testAWordWithTwoMistakesGetsNoCorrection() throws {
-        let vocabulary = ["привіт", "привід"].map { Array($0) }
-        // «приваг» differs from «привіт» in two letters; «привіа» in one.
+    func testAWordWithTwoMistakesIsCorrectedFromFourLetters() throws {
+        let vocabulary = ["привіт", "привід", "слово"].map { Array($0) }
+        // «приваг» differs from «привіт» in two letters (owner, 2026-12-10: such words must be fixed).
         let two = try XCTUnwrap(KeyboardWord(before: "приваг", after: "", selection: nil))
-        XCTAssertTrue(two.corrections(["привіт"]).isEmpty)
-        XCTAssertNil(two.correctionDistance(to: "привіт"))
-        XCTAssertTrue(two.nearby(in: vocabulary).isEmpty)
-        let one = try XCTUnwrap(KeyboardWord(before: "привіа", after: "", selection: nil))
-        XCTAssertEqual(one.corrections(["привіт"]), ["привіт"])
-        XCTAssertEqual(one.correctionDistance(to: "привіт"), 1)
-        XCTAssertEqual(one.nearby(in: vocabulary).first, "привіт")
+        XCTAssertEqual(two.corrections(["привіт"]), ["привіт"])
+        XCTAssertEqual(two.correctionDistance(to: "привіт"), 2)
+        XCTAssertEqual(two.nearby(in: vocabulary).first, "привіт")
+        // Four typed letters are enough for two changes («сліо» → «слово»: one letter replaced, one added) …
+        let four = try XCTUnwrap(KeyboardWord(before: "сліо", after: "", selection: nil))
+        XCTAssertEqual(four.correctionDistance(to: "слово"), 2)
+        XCTAssertEqual(four.nearby(in: vocabulary), ["слово"])
+        // … a word of three letters is still fixed one change at a time, never two.
+        let three = try XCTUnwrap(KeyboardWord(before: "сіо", after: "", selection: nil))
+        XCTAssertNil(three.correctionDistance(to: "слово"))
+        XCTAssertTrue(three.nearby(in: vocabulary).isEmpty)
         // A swapped neighbouring pair is still a single mistake.
         let swapped = try XCTUnwrap(KeyboardWord(before: "првиіт", after: "", selection: nil))
         XCTAssertEqual(swapped.correctionDistance(to: "привіт"), 1)
@@ -270,8 +274,7 @@ final class KeyboardTypingTests: XCTestCase {
     func testVocabularyCorrectionsFindTheNearestWordsInTheTypedCase() throws {
         let vocabulary = ["привіт", "привід", "приватний", "вітаю", "пора"].map { Array($0) }
         let doubled = try XCTUnwrap(KeyboardWord(before: "Приввіт", after: "", selection: nil))
-        // «Привід» is two changes away from «Приввіт», so only «Привіт» is offered.
-        XCTAssertEqual(doubled.nearby(in: vocabulary), ["Привіт"])
+        XCTAssertEqual(doubled.nearby(in: vocabulary), ["Привіт", "Привід"])
         let middle = try XCTUnwrap(KeyboardWord(before: "прив", after: "віт", selection: nil))
         XCTAssertEqual(middle.nearby(in: vocabulary).first, "привіт")
         let exact = try XCTUnwrap(KeyboardWord(before: "привіт", after: "", selection: nil))

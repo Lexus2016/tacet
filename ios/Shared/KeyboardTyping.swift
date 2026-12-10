@@ -253,16 +253,18 @@ struct KeyboardWord: Equatable, Sendable {
         return result
     }
 
-    /// Most single-letter edits a suggested fix may be away from the typed word. A word with two
-    /// mistakes is not corrected (owner, 2026-12-10); a swapped neighbouring pair counts as one edit.
-    /// Найбільше правок в одну літеру між набраним словом і виправленням. Слово з двома помилками
-    /// не виправляємо (власник, 10.12.2026); перестановка сусідніх літер — одна правка.
-    static let correctionTolerance = 1
+    /// Most single-letter edits a suggested fix may be away from a typed word of `length` letters: two from
+    /// five letters on, one for shorter words. A swapped neighbouring pair counts as one edit. A word with
+    /// two mistakes must be corrected (owner, 2026-12-10).
+    /// Найбільше правок в одну літеру між набраним словом із `length` літер і виправленням: дві від п'яти
+    /// літер, одна для коротших. Перестановка сусідніх літер — одна правка. Слово з двома помилками
+    /// має виправлятися (власник, 10.12.2026).
+    static func correctionTolerance(typedLength length: Int) -> Int { length >= 4 ? 2 : 1 }
 
     func corrections(_ candidates: [String]) -> [String] {
         let original = Array(text.lowercased())
         guard original.count >= 3 else { return [] }
-        let limit = Self.correctionTolerance
+        let limit = Self.correctionTolerance(typedLength: original.count)
         let nearby = candidates.prefix(12).filter { candidate in
             let letters = Array(candidate.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())
             return !letters.isEmpty && letters.allSatisfy(Self.isWordCharacter)
@@ -274,17 +276,17 @@ struct KeyboardWord: Equatable, Sendable {
     func correctionDistance(to candidate: String) -> Int? {
         let original = Array(completionPrefix)
         guard original.count >= 3 else { return nil }
-        return Self.distance(original, Array(Self.completionKey(candidate)), limit: Self.correctionTolerance)
+        return Self.distance(original, Array(Self.completionKey(candidate)), limit: Self.correctionTolerance(typedLength: original.count))
     }
 
-    /// Vocabulary words one typo away from the typed word: closest first, vocabulary order within the
-    /// same distance, in the typed word's letter case. Words two typos away are not offered.
-    /// Слова словника на відстані однієї одруківки від набраного: спершу найближчі, за однакової
-    /// відстані — у порядку словника, у регістрі набраного слова. Слова за двох помилок не пропонуємо.
+    /// Vocabulary words one typo away from the typed word (two for words of five letters or more):
+    /// closest first, vocabulary order within the same distance, in the typed word's letter case.
+    /// Слова словника на відстані однієї одруківки від набраного (двох — для слів від п'яти літер):
+    /// спершу найближчі, за однакової відстані — у порядку словника, у регістрі набраного слова.
     func nearby(in vocabulary: [[Character]]) -> [String] {
         let original = Array(completionPrefix)
         guard original.count >= 3 else { return [] }
-        let limit = Self.correctionTolerance
+        let limit = Self.correctionTolerance(typedLength: original.count)
         var ranked: [(distance: Int, rank: Int, letters: [Character])] = []
         for (rank, candidate) in vocabulary.enumerated() {
             guard let distance = Self.distance(original, candidate, limit: limit), distance > 0 else { continue }

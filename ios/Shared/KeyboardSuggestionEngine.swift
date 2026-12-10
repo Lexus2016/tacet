@@ -288,8 +288,22 @@ actor KeyboardCompletionLexicon {
                 scores[candidate.word] = max(scores[candidate.word] ?? 0,
                     rank(candidate) + vocabulary.typoModel.bonus(for: prefix, candidate: candidate.word))
             }
+            // A word the preceding words predict competes one edit closer: «wellness cneer» is «center»
+            // (two edits, expected after «wellness») before «cheer» (one edit, not expected). Only the order
+            // changes; the distance itself stays what it is for every other rule below.
+            // Слово, яке передбачають попередні слова, конкурує на одну правку ближче: «wellness cneer» —
+            // це «center» (дві правки, очікуване після «wellness»), а не «cheer» (одна правка, неочікуване).
+            // Змінюється лише порядок; сама відстань для всіх інших правил нижче лишається справжньою.
+            let predicted = Set(contextual.map(\.word))
+            // A shorter word is not lifted: the frequent short words (the, to, car) follow almost any word.
+            // Коротше слово не піднімаємо: часті короткі слова (the, to, car) стоять майже після будь-якого.
+            let typedLength = prefix.unicodeScalars.count
+            func orderingDistance(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
+                predicted.contains(candidate.word) && candidate.word.unicodeScalars.count >= typedLength
+                    ? max(1, candidate.distance - 1) : candidate.distance
+            }
             let rankedCorrections = correctionCandidates.sorted {
-                if $0.distance != $1.distance { return $0.distance < $1.distance }
+                if orderingDistance($0) != orderingDistance($1) { return orderingDistance($0) < orderingDistance($1) }
                 let a = scores[$0.word] ?? 0, b = scores[$1.word] ?? 0
                 return a == b ? $0.word < $1.word : a > b
             }

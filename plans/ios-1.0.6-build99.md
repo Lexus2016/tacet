@@ -5,8 +5,11 @@ Build 99 keeps the 1.0.6 (98) revert of the agreement-model change and adds the 
 
 ## What changed / Що змінилося
 
-1. **No fix for a word with two mistakes.** One shared constant `KeyboardWord.correctionTolerance = 1` replaces four copies of "2 for words of five letters" in `KeyboardTyping.swift` and `KeyboardLexiconIndex.swift`. A swapped neighbouring pair is still one mistake. The system spell checker's guesses pass through the same filter. Cost on the 107 frozen cases: only `tommorow → tomorrow` (two mistakes by definition).
-   Слово з двома помилками не виправляємо. Ціна на 107 зафіксованих прикладах: лише `tommorow → tomorrow`.
+1. **A word with two mistakes must be fixed.** The first reading of the request was backwards: eccc0353 *removed* two-mistake fixes. Corrected on 2026-12-11 by restoring the old limit (two edits from five typed letters) and improving what was measurably weak, on two generated probes (`scripts/keyboard-quality/two-mistakes.json`, 500 cases, and `two-mistakes-context.json`, 500 cases with a preceding word; each two-mistake case has a one-mistake control for the same word; typos are neighbour-key substitutions, strays, deletions and swaps, so they are synthetic):
+   - **Limit of two edits from four typed letters** (was five). Short words typed with two slips (`kndn` → `known`, `mrhc` → `march`) were not corrected at all; the limit applies in `KeyboardWord` and `KeyboardLexiconIndex.corrections`. Three typed letters stay at one edit: two edits there reach almost any word.
+   - **A word the preceding words predict competes one edit closer** (`KeyboardSuggestionEngine`, `orderingDistance`): «wellness cneer» → *center* (two edits, expected after «wellness») before *cheer* (one edit, not expected). Only the order changes; every other rule still sees the true distance. A word shorter than the typed one is never lifted, because the, to, car follow almost any word.
+   - Tried and dropped: a bigger trie node budget (identical results) and a layout-weighted typo bonus inside one distance (+1 point, noise).
+   - With a preceding word, first slot for two-mistake words: en 50.8% → 76.4%, uk 81.2% → 92.0%; visible en 56.8% → 81.2%, uk 85.2% → 94.4%. One-mistake controls lose the first slot in 6 of 500 cases (the right word stays visible, second). Without a preceding word the gain is about one point: there is nothing to tell two candidates apart.
 2. **Haptics stronger, not longer.** Typing 0.417 → 0.480, held delete 0.316 → 0.363 (+15%, the same step as on 2026-12-06). The pulse stays 8 ms with the same sharpness. Physical feel is **not** verified.
    Вібрація сильніша, не довша. Фізично на пристрої не перевірено.
 3. **Long word → two wider suggestions.** `KeyboardStripFit` keeps all three slots when every title fits one of them at full font size (21 pt); otherwise the literal and the best suggestion stay and the lowest-ranked one is dropped. Measured with the strip font, the first slot with its quotes. Interpretation of "дати підказку два слова": two suggestions instead of three, so that a long word is not shrunk.
@@ -17,7 +20,7 @@ Build 99 keeps the 1.0.6 (98) revert of the agreement-model change and adds the 
 
 | Set | First slot before → after | Visible before → after |
 |---|---|---|
-| `cases` (107) | 105 → 104 | 107 → 106 (`tommorow`, intended) |
+| `cases` (107) | 105 → 105 | 107 → 107 |
 | `validation` (90) | 89 → 89 | 90 → 90 |
 | `context-validation` (27) | 17 → 17 | 22 → 22 |
 | `owner-chat` (12) | 4 → 4 | 6 → 6 |
@@ -25,7 +28,7 @@ Build 99 keeps the 1.0.6 (98) revert of the agreement-model change and adds the 
 | `noun-subject` (12, new, frozen before the change) | 2 → 7 | 7 → 11, no regression |
 | `noun-subject-controls` (10, new, object-first, names, compound subjects; baseline = untouched commit) | 2 → 7 | 7 → 10, no regression |
 
-Warm latency on noun-subject sentences (Mac, ukrainian): p50 0.26 → 0.69 ms, p95 1.66 → 1.25 ms, p99 1.91 → 1.32 ms.
+Warm latency on noun-subject sentences (Mac, ukrainian): p50 0.26 → 0.69 ms, p95 1.66 → 1.25 ms, p99 1.91 → 1.32 ms. On the two-mistake context probe: uk p95 1.79 → 1.90 ms, en p95 0.80 → 0.98 ms.
 Plural nouns depend on the lexicon: `друзі` is only `loc|sg` there, `діти` is nominative plural. That is a lexicon gap, not a rule gap.
 
 ## Sign-in without email / Вхід без пошти
