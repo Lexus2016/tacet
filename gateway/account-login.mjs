@@ -99,7 +99,12 @@ export function openAccountLogin({ path, sendCode, secret, now = Date.now, allow
         INSERT INTO login_accounts_rebuilt (id, email) SELECT id, email FROM login_accounts;
         DROP TABLE login_accounts;
         ALTER TABLE login_accounts_rebuilt RENAME TO login_accounts;
+        CREATE UNIQUE INDEX login_accounts_email ON login_accounts(email) WHERE email IS NOT NULL;
       `);
+      // The unique index is part of the same commit: another process on the same file (an older
+      // container still running) must never see the table without it.
+      // Унікальний індекс входить у той самий коміт: інший процес на цьому файлі (старий контейнер,
+      // що ще працює) не має бачити таблицю без нього.
       db.exec('COMMIT');
     } catch (error) {
       db.exec('ROLLBACK');
