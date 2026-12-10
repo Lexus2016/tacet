@@ -169,6 +169,30 @@ test('an iPhone can skip email: one technical account per device, usable like an
   db.close();
 });
 
+test('deleting a technical account does not give its device a new free allowance, and the source hash is kept about a day', async t => {
+  const f = await fixture(t);
+  const phone = f.device('iPhone', 'ios');
+  const first = (await f.request('/auth/anonymous', { data: phone })).body.token;
+  assert.equal((await f.request('/chat/completions', { token: first, data: { ...hello, max_tokens: 100 } })).status, 200);
+  assert.equal((await f.request('/account/plan', { token: first })).body.used.textTokens, 15);
+  assert.equal((await f.request('/account', { method: 'DELETE', token: first, data: { confirm: 'delete' } })).status, 200);
+  // The app offers "Continue without email" again after a deletion; the device brings its used minutes along.
+  const second = await f.request('/auth/anonymous', { data: phone });
+  assert.equal(second.status, 200);
+  assert.notEqual(second.body.token, first);
+  assert.equal((await f.request('/account/plan', { token: second.body.token })).body.used.textTokens, 15);
+  // Only a one-way hash of the source is stored for the creation limit, and it is dropped after a day.
+  const db = new DatabaseSync(f.usagePath, { readOnly: true });
+  const rows = db.prepare('SELECT source, time FROM login_anonymous_creations').all();
+  assert.equal(rows.length, 2);
+  assert.ok(rows.every(row => /^[0-9a-f]{64}$/.test(row.source)));
+  f.advance(25 * 60 * 60_000);
+  assert.equal((await f.request('/auth/anonymous', { data: f.device('Another iPhone', 'ios') })).status, 200);
+  const later = db.prepare('SELECT time FROM login_anonymous_creations').all();
+  assert.equal(later.length, 1, 'creations older than a day are removed');
+  db.close();
+});
+
 test('verifying an email from a technical account turns it into the email account and keeps its usage', async t => {
   const f = await fixture(t);
   const phone = f.device('Phone', 'ios');
