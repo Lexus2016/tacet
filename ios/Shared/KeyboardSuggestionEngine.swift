@@ -289,22 +289,33 @@ actor KeyboardCompletionLexicon {
                     rank(candidate) + vocabulary.typoModel.bonus(for: prefix, candidate: candidate.word))
             }
             // A word the preceding words predict competes one edit closer: «wellness cneer» is «center»
-            // (two edits, expected after «wellness») before «cheer» (one edit, not expected). Only the order
-            // changes; the distance itself stays what it is for every other rule below.
+            // (two edits, expected after «wellness») before «cheer» (one edit, not expected). It pays
+            // `predictedCorrectionPenalty` rank points for it, so a one-edit word that is nearly as likely
+            // keeps its place (measured on unseen text, see plans/keyboard-small-models.md: without the
+            // penalty one-mistake typos lost 1.3 points of first places). Only the order changes; the
+            // distance itself stays what it is for every other rule below.
             // Слово, яке передбачають попередні слова, конкурує на одну правку ближче: «wellness cneer» —
             // це «center» (дві правки, очікуване після «wellness»), а не «cheer» (одна правка, неочікуване).
-            // Змінюється лише порядок; сама відстань для всіх інших правил нижче лишається справжньою.
+            // За це воно віддає `predictedCorrectionPenalty` пунктів рейтингу, тож слово з однією правкою,
+            // майже таке саме ймовірне, лишається на місці. Змінюється лише порядок; відстань для всіх
+            // інших правил нижче лишається справжньою.
             let predicted = Set(contextual.map(\.word))
             // A shorter word is not lifted: the frequent short words (the, to, car) follow almost any word.
             // Коротше слово не піднімаємо: часті короткі слова (the, to, car) стоять майже після будь-якого.
             let typedLength = prefix.unicodeScalars.count
+            func lifted(_ candidate: KeyboardLexiconIndex.Candidate) -> Bool {
+                candidate.distance > 1 && predicted.contains(candidate.word)
+                    && candidate.word.unicodeScalars.count >= typedLength
+            }
             func orderingDistance(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
-                predicted.contains(candidate.word) && candidate.word.unicodeScalars.count >= typedLength
-                    ? max(1, candidate.distance - 1) : candidate.distance
+                lifted(candidate) ? candidate.distance - 1 : candidate.distance
+            }
+            func orderingScore(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
+                (scores[candidate.word] ?? 0) - (lifted(candidate) ? Self.predictedCorrectionPenalty : 0)
             }
             let rankedCorrections = correctionCandidates.sorted {
                 if orderingDistance($0) != orderingDistance($1) { return orderingDistance($0) < orderingDistance($1) }
-                let a = scores[$0.word] ?? 0, b = scores[$1.word] ?? 0
+                let a = orderingScore($0), b = orderingScore($1)
                 return a == b ? $0.word < $1.word : a > b
             }
             bestCorrection = rankedCorrections.first
@@ -381,6 +392,14 @@ actor KeyboardCompletionLexicon {
     /// margins add no fixes but cost keystroke savings (uk 34.4% at 1000, 33.7% at 0).
     /// Наскільки виправлення однієї літери може поступатися першому доповненню й усе ж посісти друге місце.
     static let correctionMargin = 1_000
+
+    /// What a two-edit word, lifted to one edit because the preceding words predict it, pays in rank points.
+    /// Chosen on the dev half of unseen news (uk, en): 3,500 keeps one-mistake first places within 0.4 points
+    /// while two-mistake first places gain 3.5 (uk) and 5.5 (en); 0 gains 4.5 / 6.4 but loses 1.2 / 1.8.
+    /// Скільки пунктів рейтингу віддає слово з двома правками, підняте на одну, бо його передбачають попередні слова.
+    /// Обрано на половині «dev» незнайомих новин (uk, en): 3 500 тримає перші місця однопомилкових у межах 0,4 п.,
+    /// а двопомилкових додає 3,5 (uk) і 5,5 (en); за 0 було б 4,5 / 6,4, але втрата 1,2 / 1,8.
+    static let predictedCorrectionPenalty = 3_500
 
     /// How far below its leading sibling an inherited fitting form starts, before grammar boosts.
     /// На скільки нижче за провідну форму стартує успадкована пасовна форма до граматичних бонусів.
