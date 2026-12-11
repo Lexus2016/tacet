@@ -306,6 +306,8 @@ final class KeyboardController: UIInputViewController {
     private var pinyinRefresh: Task<Void, Never>?
     private var touchedKeys: Set<ObjectIdentifier> = []
     private var lastEdit = ContinuousClock.now - .seconds(1)
+    private var proxyCheckAfter = ContinuousClock.now
+    private var proxyCheckInterval = Duration.milliseconds(160)
     private var deleteRepeat: Task<Void, Never>?
     private var deletedOnTouchDown = false
     private var heldLetters: [UIButton] = []
@@ -347,6 +349,8 @@ final class KeyboardController: UIInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         visible = true
+        proxyCheckInterval = .milliseconds(160)
+        proxyCheckAfter = .now
         spaceLanguageUntil = nil
         primaryLanguage = layout.speechLocale
         supplementaryRequested = false
@@ -1748,9 +1752,22 @@ final class KeyboardController: UIInputViewController {
         // that the word at the caret is no longer the one the strip shows.
         // Не кожен застосунок повідомляє клавіатурі про рух курсора (дотик до слова), тож і тут
         // помічаємо, що слово біля курсора вже не те, яке показує смуга.
+        // Reading the text proxy is a synchronous round trip to the host app. When the host is slow to
+        // answer (a busy chat, a long session), every read stalls this thread and the next tap or haptic
+        // arrives late, so a slow read doubles the pause before the next one (up to ~1.3 s); a fast read
+        // restores the normal 160 ms.
+        // Читання текстового посередника — синхронний запит до застосунку-хазяїна. Якщо той відповідає
+        // повільно, кожне читання гальмує цей потік, а наступний дотик чи хаптик запізнюється, тож
+        // повільне читання подвоює паузу до наступного (до ~1,3 с); швидке повертає звичайні 160 мс.
         if canShowSuggestions, touchedKeys.isEmpty, .now - lastEdit >= .milliseconds(280),
-           suggestionContext(in: textDocumentProxy) != suggestions?.context {
-            scheduleSuggestions()
+           .now >= proxyCheckAfter {
+            let started = ContinuousClock.now
+            let current = suggestionContext(in: textDocumentProxy)
+            let cost = ContinuousClock.now - started
+            proxyCheckInterval = cost > .milliseconds(12) ? min(proxyCheckInterval * 2, .milliseconds(1_280))
+                : .milliseconds(160)
+            proxyCheckAfter = .now + proxyCheckInterval
+            if current != suggestions?.context { scheduleSuggestions() }
         }
         if pending == nil, Self.wakeRequest == nil,
            (!touchedKeys.isEmpty || trackpad != nil || deleteRepeat != nil || .now - lastEdit < .milliseconds(280)) {
