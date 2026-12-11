@@ -287,6 +287,7 @@ final class KeyboardController: UIInputViewController {
     private var feedback: UIImpactFeedbackGenerator?
     private var typingEngine: CHHapticEngine?
     private var typingPulse: CHHapticPatternPlayer?
+    private var typingPulseRetryAfter = ContinuousClock.now
     private lazy var checker = UITextChecker()
     private let lexicon = KeyboardCompletionLexicon()
     private let pinyinLexicon = KeyboardPinyinLexicon()
@@ -388,9 +389,7 @@ final class KeyboardController: UIInputViewController {
         spaceLanguageTask?.cancel()
         spaceLanguageLabel?.removeFromSuperview()
         clearPinyin()
-        typingPulse = nil
-        typingEngine?.stop(completionHandler: nil)
-        typingEngine = nil
+        discardTypingEngine()
         feedback = nil
         pollTask?.cancel()
         pollTask = nil
@@ -1350,10 +1349,48 @@ final class KeyboardController: UIInputViewController {
     /// Легший імпульс для повторів видалення, посилений на ті самі відсотки.
     static let repeatIntensity: CGFloat = 0.363
 
+    /// iOS stops a haptic engine without telling the keyboard (the host app is suspended, the system
+    /// resets the haptics service). Without a handler the pulse then fails for the rest of the process
+    /// and every tap falls back to the UIKit impact, whose longer tail feels heavy. Rebuild instead,
+    /// at most once every two seconds so a broken service cannot cause a loop.
+    /// iOS зупиняє двигун хаптики без повідомлення клавіатурі (застосунок призупинено, служба скинута).
+    /// Без обробника імпульс далі не спрацьовує, а кожен дотик іде через довший хвіст UIKit, який
+    /// відчувається важчим. Тому перебудовуємо двигун не частіше за раз на дві секунди.
+    private func recoverTypingPulse() {
+        guard visible, ContinuousClock.now >= typingPulseRetryAfter else { return }
+        typingPulseRetryAfter = .now + .seconds(2)
+        prepareTypingPulse()
+    }
+
+    private func discardTypingEngine() {
+        typingPulse = nil
+        // The handlers are not optional: silence them so a deliberate stop does not trigger a rebuild.
+        // Обробники не опціональні: глушимо їх, щоб навмисна зупинка не запускала перебудову.
+        typingEngine?.stoppedHandler = { _ in }
+        typingEngine?.resetHandler = {}
+        typingEngine?.stop(completionHandler: nil)
+        typingEngine = nil
+    }
+
     private func prepareTypingPulse() {
+        discardTypingEngine()
         guard CHHapticEngine.capabilitiesForHardware().supportsHaptics,
               let engine = try? CHHapticEngine() else { return }
         engine.playsHapticsOnly = true
+        engine.stoppedHandler = { [weak self, weak engine] _ in
+            Task { @MainActor in
+                guard let self, let engine, self.typingEngine === engine else { return }
+                self.typingPulse = nil
+                self.recoverTypingPulse()
+            }
+        }
+        engine.resetHandler = { [weak self, weak engine] in
+            Task { @MainActor in
+                guard let self, let engine, self.typingEngine === engine else { return }
+                self.typingPulse = nil
+                self.recoverTypingPulse()
+            }
+        }
         let event = CHHapticEvent(eventType: .hapticContinuous, parameters: [
             .init(parameterID: .hapticIntensity, value: Float(Self.typingIntensity)),
             .init(parameterID: .hapticSharpness, value: 0.9)
@@ -1376,6 +1413,7 @@ final class KeyboardController: UIInputViewController {
                 return
             } catch {
                 self.typingPulse = nil
+                recoverTypingPulse()
             }
         }
         impact(intensity: Self.typingIntensity)
