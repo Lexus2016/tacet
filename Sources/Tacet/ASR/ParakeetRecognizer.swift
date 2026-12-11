@@ -79,6 +79,11 @@ actor ParakeetRecognizer: SpeechRecognizer {
     func unload() async {
         await SenseVoiceEngine.shared.unload()
         guard loadTask == nil else { return }
+        // Dropping the reference is not enough: cleanup() releases the CoreML models and empties
+        // FluidAudio's process-wide array cache, which otherwise lives until the app is killed.
+        // Одного скидання посилання замало: cleanup() звільняє моделі CoreML і спорожнює глобальний
+        // кеш масивів FluidAudio, який інакше живе, доки застосунок не закриють.
+        await manager?.cleanup()
         manager = nil
     }
 
@@ -96,6 +101,7 @@ actor ParakeetRecognizer: SpeechRecognizer {
         AppleDictationEngine.forget()
         loadTask?.cancel()
         loadTask = nil
+        await manager?.cleanup()
         manager = nil
         try? FileManager.default.removeItem(at: modelDirectory)
     }
