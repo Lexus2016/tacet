@@ -157,6 +157,23 @@ struct GlassSurface<S: InsettableShape>: View {
     }
 }
 
+/// The widest shadow has radius 16 pt and sits 6 pt lower. SwiftUI's shadow radius is the standard
+/// deviation of a Gaussian blur, which is invisible only past three of them (measured: two radii
+/// still left 2 to 4 percent opacity on the panel edge). So the clear margin around the capsule is
+/// 48 pt on the sides, 42 pt on top (the shadow is shifted down) and 54 pt below.
+/// Радіус найширшої тіні — 16 пт, зсув 6 пт донизу. Радіус тіні в SwiftUI — це стандартне
+/// відхилення розмиття за Гаусом, яке зникає лише за три такі відстані (виміряно: два радіуси ще
+/// лишали 2–4% непрозорості на краю). Тому прозоре поле навколо таблетки — 48 пт з боків, 42 зверху
+/// (тінь зсунута вниз) і 54 знизу.
+enum HUDMetrics {
+    static let sideInset: CGFloat = 48
+    static let topInset: CGFloat = 42
+    static let bottomInset: CGFloat = 54
+    /// Distance from the usable screen edge to the capsule itself (10 pt panel gap + 5 pt margin before).
+    /// Відстань від робочого краю екрана до самої таблетки.
+    static let edgeGap: CGFloat = 15
+}
+
 struct IndicatorView: View {
     @ObservedObject var model: HUDModel
 
@@ -204,10 +221,12 @@ private struct IslandIndicator: View {
         .background {
             GlassSurface(shape: Capsule(style: .continuous), tint: model.tint, theme: model.theme)
         }
-        // The panel boundary surrounds the entire glass surface and its border.
-        // Межа вікна охоплює всю скляну поверхню разом з обводкою.
-        .padding(.horizontal, 8)
-        .padding(.vertical, 5)
+        // The panel is transparent and larger than the capsule, so the capsule's shadows fade out
+        // completely before the panel edge; otherwise the edge cuts them into a visible rectangle.
+        // Вікно прозоре й більше за таблетку, тож її тіні повністю згасають до краю вікна; інакше
+        // край обрізає їх у помітний прямокутник.
+        .padding(EdgeInsets(top: HUDMetrics.topInset, leading: HUDMetrics.sideInset,
+                            bottom: HUDMetrics.bottomInset, trailing: HUDMetrics.sideInset))
         .fixedSize()
     }
 
@@ -475,9 +494,11 @@ final class HUDController {
     private func position(_ panel: NSPanel, on screen: NSScreen) {
         let visible = screen.visibleFrame
         let size = panel.frame.size
+        // Keep the capsule where it was: only the transparent margin around it grew.
+        // Таблетка лишається на місці: виросло лише прозоре поле навколо неї.
         let y = AppSettings.shared.indicatorPosition == "top"
-            ? visible.maxY - size.height - 10
-            : visible.minY + 10
+            ? visible.maxY - HUDMetrics.edgeGap + HUDMetrics.topInset - size.height
+            : visible.minY + HUDMetrics.edgeGap - HUDMetrics.bottomInset
         panel.setFrameOrigin(NSPoint(x: visible.midX - size.width / 2, y: y))
     }
 }

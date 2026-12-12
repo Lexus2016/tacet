@@ -1,5 +1,6 @@
 import XCTest
 import AppKit
+import SwiftUI
 import Carbon.HIToolbox
 @testable import Tacet
 
@@ -493,6 +494,38 @@ final class AppPresentationTests: XCTestCase {
         XCTAssertLessThan(waveform.heights.max() ?? 1, 2.0 / 22.0)
         waveform.stop()
         XCTAssertTrue(waveform.heights.allSatisfy { $0 == 0 })
+    }
+
+    /// The panel is transparent, so any shadow still visible at its edge is cut into a rectangle
+    /// (a pale box around the capsule on a light desktop). Every pixel on the border must be clear.
+    @MainActor
+    func testIndicatorShadowFadesOutBeforeThePanelEdge() throws {
+        for theme in IndicatorTheme.allCases {
+            let model = HUDModel()
+            model.title = "Not transcribed, recording kept"
+            model.symbol = "exclamationmark.triangle.fill"
+            model.tint = .orange
+            model.theme = theme
+            let hosting = NSHostingView(rootView: IndicatorView(model: model))
+            hosting.appearance = NSAppearance(named: theme == .light ? .aqua : .darkAqua)
+            hosting.frame = NSRect(origin: .zero, size: hosting.fittingSize)
+            hosting.layoutSubtreeIfNeeded()
+            let bitmap = try XCTUnwrap(hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds))
+            hosting.cacheDisplay(in: hosting.bounds, to: bitmap)
+
+            var strongest = 0.0
+            for x in 0..<bitmap.pixelsWide {
+                for y in [0, bitmap.pixelsHigh - 1] {
+                    strongest = max(strongest, Double(bitmap.colorAt(x: x, y: y)?.alphaComponent ?? 0))
+                }
+            }
+            for y in 0..<bitmap.pixelsHigh {
+                for x in [0, bitmap.pixelsWide - 1] {
+                    strongest = max(strongest, Double(bitmap.colorAt(x: x, y: y)?.alphaComponent ?? 0))
+                }
+            }
+            XCTAssertLessThan(strongest, 0.01, "\(theme.title): shadow is still visible at the panel edge")
+        }
     }
 
     func testProcessingIndicatorClosesImmediatelyOnSuccessAndStaysVisibleOnError() {
