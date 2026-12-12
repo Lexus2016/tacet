@@ -528,6 +528,39 @@ final class AppPresentationTests: XCTestCase {
         }
     }
 
+    /// The panel is larger than the capsule and sticks out past the usable screen area, so this checks
+    /// on a real window that AppKit does not push it back and the capsule keeps its 15 pt gap to the edge.
+    @MainActor
+    func testIndicatorCapsuleKeepsItsGapToTheScreenEdgeAtBothPositions() throws {
+        let settings = AppSettings.shared
+        let hud = HUDController.shared
+        let original = settings.indicatorPosition
+        defer {
+            settings.indicatorPosition = original
+            hud.hide()
+        }
+        for position in ["top", "bottom"] {
+            settings.indicatorPosition = position
+            hud.hide()
+            hud.showProcessing(theme: .glass)
+            XCTAssertFalse(hud.panels.isEmpty, "\(position): no indicator panel was created")
+            for (displayID, panel) in hud.panels {
+                let screen = try XCTUnwrap(NSScreen.screens.first {
+                    ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value == displayID
+                })
+                let visible = screen.visibleFrame
+                if position == "top" {
+                    XCTAssertEqual(panel.frame.maxY - HUDMetrics.topInset, visible.maxY - HUDMetrics.edgeGap,
+                                   accuracy: 0.5, "top: the capsule moved")
+                } else {
+                    XCTAssertEqual(panel.frame.minY + HUDMetrics.bottomInset, visible.minY + HUDMetrics.edgeGap,
+                                   accuracy: 0.5, "bottom: the capsule moved")
+                }
+                XCTAssertEqual(panel.frame.midX, visible.midX, accuracy: 0.5, "\(position): not centred")
+            }
+        }
+    }
+
     func testProcessingIndicatorClosesImmediatelyOnSuccessAndStaysVisibleOnError() {
         let hud = HUDController.shared
         defer { hud.hide() }
