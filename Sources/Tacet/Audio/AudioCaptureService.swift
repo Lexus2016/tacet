@@ -1,15 +1,20 @@
+import AudioToolbox
 import AVFoundation
+import CoreAudio
 import Foundation
 
 /// Captures the default input device into a 16 kHz mono WAV file.
 ///
-/// Real-time rules followed here:
-/// - the audio callback only converts, copies and meters; disk writes go to a
-///   serial background queue so a slow disk can never stall the microphone;
-/// - the sample buffer is reserved up front and grows by doubling, so a long
-///   dictation does not reallocate on the audio thread;
-/// - loudness is accumulated incrementally, so there is no post-pass over the
-///   recording when you stop.
+/// An audio queue, not AVAudioEngine: measured on a MacBook Pro, the first sound arrives about 80 ms
+/// after the start instead of 300 to 500 ms, so the first word is not lost, and the main thread is
+/// not blocked meanwhile. The queue also delivers 16 kHz mono by itself.
+/// Аудіочерга, а не AVAudioEngine: за виміром на MacBook Pro перший звук надходить приблизно через
+/// 80 мс після старту замість 300–500 мс, тож перше слово не губиться, а головний потік тим часом
+/// не заблокований. Черга також сама віддає 16 кГц моно.
+///
+/// - buffers are copied and metered on their own queue; disk writes go to another serial queue so a
+///   slow disk can never stall the microphone;
+/// - loudness is accumulated incrementally, so there is no post-pass over the recording when you stop.
 final class AudioCaptureService {
     struct Result {
         let url: URL
@@ -21,32 +26,52 @@ final class AudioCaptureService {
 
     enum CaptureError: LocalizedError {
         case noInput
+        case noSound
         case engineStart(String)
         case tooShort
         case writeFailed(String)
 
         var errorDescription: String? {
             switch self {
-            case .noInput: return "No microphone is available."
-            case .engineStart(let reason): return "The microphone could not start: \(reason)"
-            case .tooShort: return "The recording was too short."
-            case .writeFailed(let reason): return "The recording could not be saved: \(reason)"
+            case .noInput: return String(localized: "No microphone is available.")
+            case .noSound: return String(localized: "The microphone gave no sound. Check the input device.")
+            case .engineStart(let reason): return String(localized: "The microphone could not start: \(reason)")
+            case .tooShort: return String(localized: "The recording was too short.")
+            case .writeFailed(let reason): return String(localized: "The recording could not be saved: \(reason)")
             }
         }
     }
 
     static let sampleRate: Double = 16_000
+    /// Speech services refuse anything shorter than 0.3 s. / Служби розпізнавання відхиляють усе, що коротше за 0,3 с.
+    static let minimumDuration: TimeInterval = 0.35
+    private static let maximumReconnects = 8
 
-    /// A fresh engine per recording: after a call app (Meet, Zoom) has used the
-    /// microphone, a long-lived engine can stay bound to a dead device. Building
-    /// one per dictation and releasing it afterwards is what keeps capture
-    /// working without restarting the app.
-    private var engine: AVAudioEngine?
+    /// The file belongs to the write queue alone, so closing it can never race with a late buffer.
+    /// Файл належить лише черзі запису, тож його закриття не зіткнеться із запізнілим буфером.
+    private final class Sink {
+        var file: AVAudioFile?
+        init(file: AVAudioFile) { self.file = file }
+    }
+
+    /// 20 ms per buffer: a short buffer is also a short loss when the recording stops.
+    /// 20 мс на буфер: короткий буфер — це й коротка втрата, коли запис зупиняється.
+    private static let bufferFrames = 320
+    private static let bufferCount = 8
+    /// A running microphone that goes silent for this long has lost its device.
+    /// Увімкнений мікрофон, що мовчить так довго, втратив свій пристрій.
+    private static let stall: TimeInterval = 0.8
+
+    /// A fresh queue per recording, so a device a call app left behind is never reused.
+    /// Нова черга на кожен запис, щоб не використати пристрій, який лишив по собі застосунок для дзвінків.
+    private var input: AudioQueueRef?
+    private let inputQueue = DispatchQueue(label: "ua.rawira.tacet.microphone", qos: .userInteractive)
+    private var watchdog: Timer?
+    private var deviceListener: AudioObjectPropertyListenerBlock?
     private let writeQueue = DispatchQueue(label: "ua.rawira.tacet.wav-writer", qos: .utility)
 
-    private var file: AVAudioFile?
-    private var converter: AVAudioConverter?
-    private var targetFormat: AVAudioFormat?
+    private var sink: Sink?
+    private var reconnects = 0
     private var collected: [Float] = []
     private var fileURL: URL?
     private var startedAt: Date?
@@ -57,48 +82,21 @@ final class AudioCaptureService {
     /// Guards `collected`, `squareSum` and `sampleCount`: the audio thread
     /// appends, the main thread drains on stop.
     private let bufferLock = NSLock()
+    private var lastSoundAt: TimeInterval = 0
 
     private(set) var isRecording = false
 
     /// Called on an audio thread with a 0...1 level. Keep the handler cheap.
     var levelHandler: ((Float) -> Void)?
-    /// Called when the input device changes underneath a running recording.
+    /// Called when the input device is gone for good during a recording.
     var configurationChangeHandler: (() -> Void)?
 
-    private var observer: NSObjectProtocol?
-
-    init() {}
-
-    deinit {
-        if let observer { NotificationCenter.default.removeObserver(observer) }
-    }
+    deinit { disconnect() }
 
     // MARK: Control
 
     func start() throws {
         guard !isRecording else { return }
-
-        let engine = AVAudioEngine()
-        self.engine = engine
-        let input = engine.inputNode
-        let hardwareFormat = input.outputFormat(forBus: 0)
-        guard hardwareFormat.sampleRate > 0, hardwareFormat.channelCount > 0 else {
-            throw CaptureError.noInput
-        }
-
-        guard let target = AVAudioFormat(
-            commonFormat: .pcmFormatFloat32,
-            sampleRate: Self.sampleRate,
-            channels: 1,
-            interleaved: false
-        ) else {
-            throw CaptureError.noInput
-        }
-
-        guard let converter = AVAudioConverter(from: hardwareFormat, to: target) else {
-            throw CaptureError.engineStart("unsupported input format")
-        }
-        converter.sampleRateConverterQuality = AVAudioQuality.medium.rawValue
 
         let url = AudioStore.makeRecordingURL()
         let settings: [String: Any] = [
@@ -111,19 +109,13 @@ final class AudioCaptureService {
             AVLinearPCMIsNonInterleaved: false,
         ]
 
+        let sink: Sink
         do {
-            file = try AVAudioFile(
-                forWriting: url,
-                settings: settings,
-                commonFormat: .pcmFormatFloat32,
-                interleaved: false
-            )
+            sink = Sink(file: try AVAudioFile(forWriting: url, settings: settings,
+                                              commonFormat: .pcmFormatFloat32, interleaved: false))
         } catch {
             throw CaptureError.writeFailed(error.localizedDescription)
         }
-
-        self.converter = converter
-        self.targetFormat = target
 
         bufferLock.lock()
         collected = []
@@ -132,46 +124,130 @@ final class AudioCaptureService {
         sampleCount = 0
         bufferLock.unlock()
 
-        self.fileURL = url
-        self.startedAt = Date()
-
-        input.installTap(onBus: 0, bufferSize: 4096, format: hardwareFormat) { [weak self] buffer, _ in
-            self?.process(buffer)
-        }
-
-        engine.prepare()
         do {
-            try engine.start()
+            try connect(to: sink)
         } catch {
-            input.removeTap(onBus: 0)
-            file = nil
-            self.converter = nil
-            self.engine = nil
+            writeQueue.sync { sink.file = nil }
             try? FileManager.default.removeItem(at: url)
-            throw CaptureError.engineStart(error.localizedDescription)
+            throw error
         }
-
+        self.sink = sink
+        fileURL = url
+        startedAt = Date()
+        reconnects = 0
         isRecording = true
-        installObserver(for: engine)
     }
 
-    private func installObserver(for engine: AVAudioEngine) {
-        removeObserver()
-        observer = NotificationCenter.default.addObserver(
-            forName: .AVAudioEngineConfigurationChange,
-            object: engine,
-            queue: .main
-        ) { [weak self] _ in
-            guard let self, self.isRecording else { return }
-            self.configurationChangeHandler?()
+    /// Opens the current input device and feeds it into the recording.
+    /// Відкриває поточний вхідний пристрій і спрямовує його в запис.
+    private func connect(to sink: Sink) throws {
+        var format = AudioStreamBasicDescription(
+            mSampleRate: Self.sampleRate, mFormatID: kAudioFormatLinearPCM,
+            mFormatFlags: kLinearPCMFormatFlagIsFloat | kLinearPCMFormatFlagIsPacked,
+            mBytesPerPacket: 4, mFramesPerPacket: 1, mBytesPerFrame: 4,
+            mChannelsPerFrame: 1, mBitsPerChannel: 32, mReserved: 0
+        )
+        var created: AudioQueueRef?
+        let status = AudioQueueNewInputWithDispatchQueue(&created, &format, 0, inputQueue) { [weak self] queue, buffer, _, _, _ in
+            let count = Int(buffer.pointee.mAudioDataByteSize) / MemoryLayout<Float>.size
+            if count > 0 {
+                let samples = buffer.pointee.mAudioData.assumingMemoryBound(to: Float.self)
+                self?.process(Array(UnsafeBufferPointer(start: samples, count: count)), sink: sink)
+            }
+            AudioQueueEnqueueBuffer(queue, buffer, 0, nil)
+        }
+        guard status == noErr, let queue = created else { throw CaptureError.noInput }
+
+        for _ in 0..<Self.bufferCount {
+            var buffer: AudioQueueBufferRef?
+            guard AudioQueueAllocateBuffer(queue, UInt32(Self.bufferFrames * MemoryLayout<Float>.size), &buffer) == noErr,
+                  let buffer, AudioQueueEnqueueBuffer(queue, buffer, 0, nil) == noErr
+            else {
+                AudioQueueDispose(queue, true)
+                throw CaptureError.noInput
+            }
+        }
+        let started = AudioQueueStart(queue, nil)
+        guard started == noErr else {
+            AudioQueueDispose(queue, true)
+            throw CaptureError.engineStart("\(started)")
+        }
+        input = queue
+        // Wireless microphones need a second or two before their first sound.
+        // Бездротовим мікрофонам потрібна секунда-дві до першого звуку.
+        bufferLock.withLock { self.lastSoundAt = ProcessInfo.processInfo.systemUptime + 3 }
+        watchInput()
+    }
+
+    private func disconnect() {
+        watchdog?.invalidate()
+        watchdog = nil
+        if let deviceListener {
+            var address = Self.defaultInputAddress
+            AudioObjectRemovePropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &address, .main, deviceListener)
+            self.deviceListener = nil
+        }
+        if let input {
+            AudioQueueStop(input, true)
+            AudioQueueDispose(input, true)
+            self.input = nil
+            // A buffer already being handled still belongs to this recording.
+            // Буфер, який саме обробляється, ще належить цьому запису.
+            inputQueue.sync {}
         }
     }
 
-    private func removeObserver() {
-        if let observer {
-            NotificationCenter.default.removeObserver(observer)
-            self.observer = nil
+    private static var defaultInputAddress: AudioObjectPropertyAddress {
+        AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultInputDevice,
+                                   mScope: kAudioObjectPropertyScopeGlobal,
+                                   mElement: kAudioObjectPropertyElementMain)
+    }
+
+    /// Follows the default microphone, and notices a device that simply stopped delivering.
+    /// Стежить за типовим мікрофоном і помічає пристрій, який просто перестав віддавати звук.
+    private func watchInput() {
+        var address = Self.defaultInputAddress
+        let listener: AudioObjectPropertyListenerBlock = { [weak self] _, _ in self?.inputChanged() }
+        if AudioObjectAddPropertyListenerBlock(AudioObjectID(kAudioObjectSystemObject), &address, .main, listener) == noErr {
+            deviceListener = listener
         }
+        let timer = Timer(timeInterval: 0.25, repeats: true) { [weak self] _ in
+            guard let self, isRecording else { return }
+            let last = bufferLock.withLock { self.lastSoundAt }
+            if ProcessInfo.processInfo.systemUptime - last > Self.stall { inputChanged() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        watchdog = timer
+    }
+
+    /// Headphones connected or removed mid-sentence stop the microphone. Continue the same recording on
+    /// the new device; only when that fails for good is what was said so far handed over.
+    /// Під'єднані чи від'єднані посеред речення навушники зупиняють мікрофон. Продовжуємо той самий
+    /// запис на новому пристрої; лише коли це остаточно не вдалося, віддаємо вже сказане.
+    private func inputChanged(attempt: Int = 0) {
+        guard isRecording, let sink else { return }
+        if attempt == 0 { reconnects += 1 }
+        guard reconnects <= Self.maximumReconnects, attempt < 5 else {
+            configurationChangeHandler?()
+            return
+        }
+        disconnect()
+        do {
+            try connect(to: sink)
+        } catch {
+            // The new device needs a moment to appear. / Новому пристрою потрібна мить, щоб з'явитися.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+                guard self?.sink === sink else { return }
+                self?.inputChanged(attempt: attempt + 1)
+            }
+        }
+    }
+
+    /// Flushes the writer, then closes the file. / Дописуємо чергу, тоді закриваємо файл.
+    private func closeFile() {
+        let sink = sink
+        writeQueue.sync { sink?.file = nil }
+        self.sink = nil
     }
 
     /// Stops capture and returns what was recorded. Audio written before a
@@ -181,16 +257,8 @@ final class AudioCaptureService {
         guard isRecording else { return nil }
         isRecording = false
 
-        engine?.inputNode.removeTap(onBus: 0)
-        engine?.stop()
-        engine = nil
-        removeObserver()
-
-        // Flush the writer before closing the file.
-        writeQueue.sync {}
-        file = nil
-        converter = nil
-        targetFormat = nil
+        disconnect()
+        closeFile()
 
         guard let url = fileURL else { return nil }
         fileURL = nil
@@ -204,9 +272,12 @@ final class AudioCaptureService {
         bufferLock.unlock()
 
         let duration = Double(samples.count) / Self.sampleRate
-        guard duration >= 0.25, !samples.isEmpty else {
+        guard duration >= Self.minimumDuration, !samples.isEmpty else {
             try? FileManager.default.removeItem(at: url)
-            throw CaptureError.tooShort
+            // A long press that produced no samples is a dead microphone, not a short phrase.
+            // Довге натискання без жодного звуку — це німий мікрофон, а не коротка фраза.
+            let elapsed = startedAt.map { Date().timeIntervalSince($0) } ?? 0
+            throw elapsed > 1.5 ? CaptureError.noSound : CaptureError.tooShort
         }
 
         var peak: Float = 0
@@ -221,14 +292,8 @@ final class AudioCaptureService {
     func cancel() {
         guard isRecording else { return }
         isRecording = false
-        engine?.inputNode.removeTap(onBus: 0)
-        engine?.stop()
-        engine = nil
-        removeObserver()
-        writeQueue.sync {}
-        file = nil
-        converter = nil
-        targetFormat = nil
+        disconnect()
+        closeFile()
         if let url = fileURL { try? FileManager.default.removeItem(at: url) }
         fileURL = nil
 
@@ -239,40 +304,20 @@ final class AudioCaptureService {
         bufferLock.unlock()
     }
 
+    #if DEBUG
+    /// What losing the input device looks like to the recorder. / Так запис бачить втрату вхідного пристрою.
+    func loseInputForTesting() {
+        if let input { AudioQueueStop(input, true) }
+    }
+    #endif
+
     // MARK: Audio thread
 
-    private func process(_ buffer: AVAudioPCMBuffer) {
-        guard let converter, let target = targetFormat, let file else { return }
-
-        let ratio = target.sampleRate / buffer.format.sampleRate
-        let capacity = AVAudioFrameCount(Double(buffer.frameLength) * ratio) + 2048
-        guard let output = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: capacity) else { return }
-
-        var supplied = false
-        var conversionError: NSError?
-        let status = converter.convert(to: output, error: &conversionError) { _, outStatus in
-            if supplied {
-                outStatus.pointee = .noDataNow
-                return nil
-            }
-            supplied = true
-            outStatus.pointee = .haveData
-            return buffer
-        }
-
-        guard status != .error, output.frameLength > 0,
-              let channel = output.floatChannelData?[0]
-        else { return }
-
-        let count = Int(output.frameLength)
-        let chunk = Array(UnsafeBufferPointer(start: channel, count: count))
-
+    private func process(_ chunk: [Float], sink: Sink) {
         var peak: Float = 0
         var squares: Double = 0
-        for index in 0..<count {
-            let value = chunk[index]
-            let magnitude = abs(value)
-            if magnitude > peak { peak = magnitude }
+        for value in chunk {
+            peak = max(peak, abs(value))
             squares += Double(value * value)
         }
         levelHandler?(Self.meterLevel(forPeak: peak))
@@ -280,14 +325,19 @@ final class AudioCaptureService {
         bufferLock.lock()
         collected.append(contentsOf: chunk)
         squareSum += squares
-        sampleCount += count
+        sampleCount += chunk.count
+        lastSoundAt = ProcessInfo.processInfo.systemUptime
         bufferLock.unlock()
 
-        // The engine reuses its buffer as soon as this callback returns, so the
-        // writer gets its own copy and never touches the audio thread again.
-        guard let copy = Self.copy(output) else { return }
         writeQueue.async {
-            try? file.write(from: copy)
+            guard let file = sink.file,
+                  let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(chunk.count)),
+                  let channel = buffer.floatChannelData?[0] else { return }
+            buffer.frameLength = buffer.frameCapacity
+            chunk.withUnsafeBufferPointer { source in
+                if let base = source.baseAddress { channel.update(from: base, count: chunk.count) }
+            }
+            try? file.write(from: buffer)
         }
     }
 
@@ -297,19 +347,5 @@ final class AudioCaptureService {
         let ceiling: Float = -6
         let decibels = 20 * log10(peak)
         return min(1, max(0, (decibels - floor) / (ceiling - floor)))
-    }
-
-    private static func copy(_ buffer: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
-        guard let copy = AVAudioPCMBuffer(pcmFormat: buffer.format, frameCapacity: buffer.frameLength),
-              let source = buffer.floatChannelData,
-              let destination = copy.floatChannelData
-        else { return nil }
-
-        copy.frameLength = buffer.frameLength
-        let frames = Int(buffer.frameLength)
-        for channel in 0..<Int(buffer.format.channelCount) {
-            destination[channel].update(from: source[channel], count: frames)
-        }
-        return copy
     }
 }

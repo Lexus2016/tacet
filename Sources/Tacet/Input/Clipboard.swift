@@ -60,6 +60,20 @@ private final class TemporaryPasteText: NSObject, NSPasteboardItemDataProvider {
 @MainActor
 enum TemporaryClipboard {
     private static var inUse = false
+
+    /// A paste and a selection read may meet when dictations follow each other closely: wait instead of failing.
+    /// Вставлення й читання виділення можуть збігтися, коли диктування йдуть одне за одним: чекаємо, а не відмовляємо.
+    private static func acquire() async -> Bool {
+        let clock = ContinuousClock()
+        let deadline = clock.now + .milliseconds(1_500)
+        while inUse {
+            guard clock.now < deadline, (try? await Task.sleep(for: .milliseconds(15))) != nil else { return false }
+        }
+        guard !Task.isCancelled else { return false }
+        inUse = true
+        return true
+    }
+
     enum SelectionCopy: Equatable {
         case unchanged
         case text(String, metadata: Data? = nil)
@@ -67,9 +81,9 @@ enum TemporaryClipboard {
     }
 
     static func paste(_ text: String, on pasteboard: NSPasteboard, send: () -> Bool) async -> Bool {
-        guard !inUse, !Task.isCancelled, let snapshot = ClipboardSnapshot(pasteboard) else { return false }
-        inUse = true
+        guard await acquire() else { return false }
         defer { inUse = false }
+        guard let snapshot = ClipboardSnapshot(pasteboard) else { return false }
 
         let provider = TemporaryPasteText(text)
         let item = NSPasteboardItem()
@@ -107,10 +121,10 @@ enum TemporaryClipboard {
 
     static func readSelection(on pasteboard: NSPasteboard, metadataType: NSPasteboard.PasteboardType? = nil,
                               send: () -> Bool) async -> SelectionCopy {
-        guard !inUse, !Task.isCancelled, let snapshot = ClipboardSnapshot(pasteboard),
-              pasteboard.changeCount == snapshot.changeCount else { return .unavailable }
-        inUse = true
+        guard await acquire() else { return .unavailable }
         defer { inUse = false }
+        guard let snapshot = ClipboardSnapshot(pasteboard),
+              pasteboard.changeCount == snapshot.changeCount else { return .unavailable }
         guard send() else { return .unavailable }
 
         let clock = ContinuousClock()

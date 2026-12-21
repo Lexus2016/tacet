@@ -13,6 +13,7 @@ struct HotkeyRecorder: View {
     @State private var isRecording = false
     @State private var monitor: Any?
     @State private var capture = HotkeyCapture()
+    @State private var refused = false
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 4) {
@@ -33,7 +34,12 @@ struct HotkeyRecorder: View {
             }
             .buttonStyle(SoftButtonStyle())
 
-            if isRecording {
+            if isRecording, refused {
+                Text("Apps need that shortcut. Add ⌃ or ⌥.")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Theme.warning)
+                    .multilineTextAlignment(.trailing)
+            } else if isRecording {
                 Text("Release a modifier on its own, or hold it and press another key. Esc cancels.")
                     .font(.system(size: 10))
                     .foregroundStyle(.secondary)
@@ -51,6 +57,7 @@ struct HotkeyRecorder: View {
     private func start() {
         guard !isRecording else { return }
         capture = HotkeyCapture()
+        refused = false
         isRecording = true
         onRecordingChange(true)
 
@@ -63,7 +70,11 @@ struct HotkeyRecorder: View {
 
             let choice = capture.handle(event.type, keyCode: code, modifiers: HotkeyFormat.carbon(event.modifierFlags),
                                         label: event.type == .keyDown ? HotkeyFormat.label(for: event) : "")
-            if let choice {
+            if let choice, !HotkeyFormat.isModifierKeyCode(choice.keyCode),
+               !HotkeyFormat.isSafe(keyCode: choice.keyCode, modifiers: choice.modifiers) {
+                refused = true
+                capture = HotkeyCapture()
+            } else if let choice {
                 keyCode = choice.keyCode
                 modifiers = choice.modifiers
                 label = choice.label
@@ -112,7 +123,7 @@ struct HotkeyCapture {
             }
         case .keyDown:
             single = nil
-            if chord == nil, modifiers != 0 {
+            if chord == nil, modifiers != 0 || HotkeyFormat.functionKeys.contains(keyCode) {
                 chord = Choice(keyCode: keyCode, modifiers: modifiers, label: label)
             }
         case .keyUp:
@@ -125,6 +136,23 @@ struct HotkeyCapture {
 }
 
 enum HotkeyFormat {
+    /// F1 to F20 in order: their key codes are not consecutive. / F1–F20 по порядку: їхні коди йдуть не підряд.
+    static let functionKeys = [
+        kVK_F1, kVK_F2, kVK_F3, kVK_F4, kVK_F5, kVK_F6, kVK_F7, kVK_F8, kVK_F9, kVK_F10,
+        kVK_F11, kVK_F12, kVK_F13, kVK_F14, kVK_F15, kVK_F16, kVK_F17, kVK_F18, kVK_F19, kVK_F20,
+    ]
+
+    /// A global shortcut is taken away from every app. Function keys work alone; any other key needs
+    /// Control or Option, or two modifiers, otherwise capital letters, Command-C or Command-V would
+    /// stop working everywhere.
+    /// Глобальне скорочення забирається в усіх застосунків. Функціональні клавіші працюють самі;
+    /// решті потрібен Control чи Option або два модифікатори, інакше великі літери, Command-C чи
+    /// Command-V перестали б працювати всюди.
+    static func isSafe(keyCode: Int, modifiers: Int) -> Bool {
+        if functionKeys.contains(keyCode) || modifiers & Int(controlKey | optionKey) != 0 { return true }
+        return modifiers & Int(cmdKey) != 0 && modifiers & Int(shiftKey) != 0
+    }
+
     static func carbon(_ flags: NSEvent.ModifierFlags) -> Int {
         var value = 0
         if flags.contains(.command) { value |= Int(cmdKey) }
@@ -200,10 +228,8 @@ enum HotkeyFormat {
         case kVK_RightArrow: return "→"
         case kVK_UpArrow: return "↑"
         case kVK_DownArrow: return "↓"
-        case kVK_F1, kVK_F2, kVK_F3, kVK_F4, kVK_F5, kVK_F6,
-             kVK_F7, kVK_F8, kVK_F9, kVK_F10, kVK_F11, kVK_F12:
-            return "F\(Int(event.keyCode) - kVK_F1 + 1)"
         default:
+            if let number = functionKeys.firstIndex(of: Int(event.keyCode)) { return "F\(number + 1)" }
             let characters = event.charactersIgnoringModifiers?.uppercased() ?? ""
             let printable = characters.trimmingCharacters(in: .whitespacesAndNewlines)
             return printable.isEmpty ? "Key \(event.keyCode)" : printable

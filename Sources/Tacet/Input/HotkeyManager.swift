@@ -24,12 +24,23 @@ final class HotkeyManager {
     /// Глобальний монітор не отримує подій, поки активний сам Tacet, тож той самий обробник
     /// слухає й локально. Без цього клавіша нічого не робить у власних вікнах Tacet.
     private var localModifierMonitor: Any?
+    /// Another key this soon after the start means a shortcut such as Command-C. Later it is a stray
+    /// touch: words already spoken are worth more than guessing, so the recording goes on.
+    /// Інша клавіша невдовзі після початку означає скорочення на кшталт Command-C. Пізніше це
+    /// випадковий дотик: уже сказане цінніше за здогад, тож запис триває.
+    static let shortcutWindow: TimeInterval = 0.8
+    /// In toggle mode only a tap counts; a modifier held longer was meant for something else.
+    /// У режимі перемикання рахується лише короткий дотик; довше утримання призначене для іншого.
+    static let longestTap: TimeInterval = 1.0
+
     private var modifierMask: NSEvent.ModifierFlags = []
     private var modifierKeyCode: Int = 0
     private var modifierDown = false
     private var modifierStarted = false
     private var modifierSawKey = false
     private var modifierPressedKeyCode: UInt16?
+    private var modifierPressedAt: TimeInterval = 0
+    private var modifierStartedAt: TimeInterval = 0
     private var pendingPress: DispatchWorkItem?
 
     init(identifier: UInt32 = 1) {
@@ -48,18 +59,20 @@ final class HotkeyManager {
     @discardableResult
     func registerModifierOnly(_ mask: NSEvent.ModifierFlags, keyCode: Int = 0) -> Bool {
         unregister()
-        modifierMask = mask
-        modifierKeyCode = keyCode
+        watch(mask, keyCode: keyCode)
 
         guard AXIsProcessTrusted() else {
             NSLog("Tacet: modifier-only hotkey needs Accessibility")
             return false
         }
 
-        modifierMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.flagsChanged, .keyDown]) { [weak self] event in
+        // Clicks count as well: Command-click must not start a dictation.
+        // Клацання теж враховуємо: Command із клацанням не має починати диктування.
+        let events: NSEvent.EventTypeMask = [.flagsChanged, .keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown]
+        modifierMonitor = NSEvent.addGlobalMonitorForEvents(matching: events) { [weak self] event in
             self?.handleModifierEvent(event)
         }
-        localModifierMonitor = NSEvent.addLocalMonitorForEvents(matching: [.flagsChanged, .keyDown]) { [weak self] event in
+        localModifierMonitor = NSEvent.addLocalMonitorForEvents(matching: events) { [weak self] event in
             self?.handleModifierEvent(event)
             return event
         }
@@ -68,17 +81,31 @@ final class HotkeyManager {
         return isRegistered
     }
 
-    private func handleModifierEvent(_ event: NSEvent) {
-        let relevant = event.modifierFlags.intersection([.command, .option, .control, .shift])
+    func watch(_ mask: NSEvent.ModifierFlags, keyCode: Int) {
+        modifierMask = mask
+        modifierKeyCode = keyCode
+    }
 
-        switch event.type {
+    private func handleModifierEvent(_ event: NSEvent) {
+        let code = event.type == .flagsChanged || event.type == .keyDown ? event.keyCode : 0
+        handleModifierEvent(event.type, keyCode: code, flags: event.modifierFlags,
+                            at: ProcessInfo.processInfo.systemUptime)
+    }
+
+    /// The state machine on plain values, so tests can replay key sequences.
+    /// Автомат станів на простих значеннях, щоб тести могли відтворювати послідовності клавіш.
+    func handleModifierEvent(_ type: NSEvent.EventType, keyCode: UInt16, flags: NSEvent.ModifierFlags, at now: TimeInterval) {
+        let relevant = flags.intersection([.command, .option, .control, .shift])
+
+        switch type {
         case .flagsChanged:
             let isDown = relevant == modifierMask
-                && (modifierKeyCode == 0 || Int(event.keyCode) == modifierKeyCode)
+                && (modifierKeyCode == 0 || Int(keyCode) == modifierKeyCode)
 
             if isDown, !modifierDown {
                 modifierDown = true
-                modifierPressedKeyCode = event.keyCode
+                modifierPressedKeyCode = keyCode
+                modifierPressedAt = now
                 modifierStarted = false
                 modifierSawKey = false
 
@@ -86,12 +113,16 @@ final class HotkeyManager {
                     let work = DispatchWorkItem { [weak self] in
                         guard let self, self.modifierDown, !self.modifierSawKey else { return }
                         self.modifierStarted = true
+                        self.modifierStartedAt = ProcessInfo.processInfo.systemUptime
                         self.onPress?()
                     }
                     pendingPress = work
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.12, execute: work)
                 }
-            } else if modifierDown, event.keyCode == modifierPressedKeyCode, relevant != modifierMask {
+            } else if modifierDown, keyCode == modifierPressedKeyCode {
+                // A second event from the same key is its release, even while the other key of the
+                // same kind is still held. / Друга подія від тієї самої клавіші — це її відпускання,
+                // навіть якщо парну клавішу ще тримають.
                 modifierDown = false
                 modifierPressedKeyCode = nil
                 pendingPress?.cancel()
@@ -100,28 +131,28 @@ final class HotkeyManager {
                 if modifierStarted {
                     modifierStarted = false
                     onRelease?()
-                } else if !modifierSawKey, togglesOnModifierRelease?() == true {
+                } else if !modifierSawKey, now - modifierPressedAt <= Self.longestTap, togglesOnModifierRelease?() == true {
                     onPress?()
                 }
             } else if modifierDown, relevant != modifierMask {
-                cancelModifierShortcut()
+                cancelModifierShortcut(at: now)
             }
 
-        case .keyDown:
+        case .keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown:
             guard modifierDown else { return }
-            cancelModifierShortcut()
+            cancelModifierShortcut(at: now)
 
         default:
             break
         }
     }
 
-    private func cancelModifierShortcut() {
+    private func cancelModifierShortcut(at now: TimeInterval) {
         modifierSawKey = true
         pendingPress?.cancel()
         pendingPress = nil
 
-        if modifierStarted {
+        if modifierStarted, now - modifierStartedAt <= Self.shortcutWindow {
             modifierStarted = false
             onCancel?()
         }

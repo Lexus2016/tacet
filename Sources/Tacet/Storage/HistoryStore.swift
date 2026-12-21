@@ -25,6 +25,10 @@ struct HistoryEntry: Identifiable, Equatable, Sendable {
     /// Why the attempt failed, when it did. Shown in History.
     var error: String?
 
+    func matches(_ query: String) -> Bool {
+        text.localizedCaseInsensitiveContains(query) || rawText?.localizedCaseInsensitiveContains(query) == true
+    }
+
     var audioURL: URL? {
         guard let audioPath, !audioPath.isEmpty else { return nil }
         return URL(fileURLWithPath: audioPath)
@@ -247,6 +251,37 @@ final class HistoryStore {
                 if let entry = readRow(stmt) { result.append(entry) }
             }
             return result
+        }
+    }
+
+    /// Every dictation whose text never arrived. / Усі диктування, текст яких так і не надійшов.
+    func unrecovered() -> [HistoryEntry] {
+        queue.sync {
+            guard let stmt = prepare("SELECT * FROM entries WHERE status = 'unrecovered' ORDER BY created_at DESC;") else { return [] }
+            defer { sqlite3_finalize(stmt) }
+            var result: [HistoryEntry] = []
+            while sqlite3_step(stmt) == SQLITE_ROW {
+                if let entry = readRow(stmt) { result.append(entry) }
+            }
+            return result
+        }
+    }
+
+    /// Searches the whole history. Compared in Swift because SQLite's LIKE ignores case only for Latin letters.
+    /// Шукає по всій історії. Порівнюємо у Swift, бо LIKE в SQLite не розрізняє регістр лише для латиниці.
+    func search(_ query: String, limit: Int = 500) async -> [HistoryEntry] {
+        await Task.detached(priority: .userInitiated) {
+            Array(self.entries(limit: Int(Int32.max)).lazy.filter { $0.matches(query) }.prefix(limit))
+        }.value
+    }
+
+    func deleteAll() {
+        // VACUUM and the checkpoint remove the deleted text from the files as well.
+        // VACUUM і контрольна точка прибирають видалений текст і з самих файлів.
+        queue.sync {
+            exec("DELETE FROM entries;")
+            exec("VACUUM;")
+            exec("PRAGMA wal_checkpoint(TRUNCATE);")
         }
     }
 

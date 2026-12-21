@@ -65,6 +65,8 @@ struct Attempt: Sendable {
     var audioQuotaExhausted = false
     /// The gateway could not be reached for this attempt. / Шлюз був недосяжний під час цієї спроби.
     var unreachable = false
+    /// The engine worked and found no words. / Рушій спрацював і не знайшов слів.
+    var noSpeech = false
 }
 
 extension Array where Element == Attempt {
@@ -95,6 +97,9 @@ struct PipelineFailure: Error, Sendable {
     let attempts: [Attempt]
 
     var audioQuotaExhausted: Bool { attempts.contains(where: \.audioQuotaExhausted) }
+
+    /// Nothing was said, as opposed to a service that failed. / Нічого не сказано — на відміну від збою служби.
+    var heardNothing: Bool { attempts.contains(where: \.noSpeech) && attempts.cloudFailure == nil }
 
     var localizedDescription: String {
         let last = attempts.last { $0.error != nil }?.error
@@ -136,6 +141,13 @@ enum Plausibility {
     static func hasSpeechText(_ text: String) -> Bool {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.contains { $0.isLetter || $0.isNumber } && !annotations.contains(trimmed.lowercased())
+    }
+
+    static func isNoSpeech(_ error: Error) -> Bool {
+        switch error {
+        case RecognitionError.empty, RecognitionError.noSpeech: true
+        default: false
+        }
     }
 
     static func isAcceptable(_ text: String) -> Bool {

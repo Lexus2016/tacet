@@ -18,13 +18,18 @@ final class DictationController: ObservableObject {
         didSet {
             if oldValue == .recording, phase != .recording {
                 backgroundAudio.end()
+                limitTask?.cancel()
             }
+            if oldValue != phase { updateCancelKey() }
         }
     }
     @Published private(set) var history: [HistoryEntry] = []
     @Published private(set) var hotkeyConflict = false
+    /// The chosen key is a lone modifier and macOS has not allowed Accessibility yet.
+    /// Обрано окремий модифікатор, а macOS ще не надала дозволу Accessibility.
+    @Published private(set) var hotkeyNeedsAccessibility = false
     @Published private(set) var pasteHotkeyAvailable = false
-    @Published private(set) var statusNote: String = "Ready"
+    @Published private(set) var statusNote = String(localized: "Ready")
     @Published private(set) var lastFailure: String?
 
     private let settings = AppSettings.shared
@@ -35,21 +40,46 @@ final class DictationController: ObservableObject {
     private let cleanupPipeline = CleanupPipeline()
     private let translator = Translator()
     private var localNotice = LocalFallbackNotice()
-    private var lastWasTranslated = false
     private let selectionEditor = SelectionEditor()
     private let hotkey = HotkeyManager()
     private let pasteHotkey = HotkeyManager(identifier: 2)
+    /// Esc, listened to only while a recording is running. / Esc, який слухаємо лише під час запису.
+    private let cancelHotkey = HotkeyManager(identifier: 3)
     private var pastingLast = false
     private let languageMemory = LanguageMemory()
 
+    /// A recording left running by accident ends here and is transcribed, not thrown away.
+    /// Випадково залишений запис закінчується тут і розпізнається, а не викидається.
+    private static let longestRecording: Duration = .seconds(20 * 60)
+    /// People release the key on the last syllable. / Клавішу відпускають на останньому складі.
+    private static let tail: Duration = .milliseconds(120)
+    /// Speech this short in which the engine found no words is an accidental press.
+    /// Така коротка «мова», у якій рушій не знайшов слів, — випадкове натискання.
+    static let accidentalPress: TimeInterval = 3
+
     private var isStarting = false
+    private var isStopping = false
+    private var startedByHotkey = false
+    private var stopTask: Task<Void, Never>?
+    private var limitTask: Task<Void, Never>?
+    private var housekeeping: Task<Void, Never>?
+    private var accessibilityWatch: Task<Void, Never>?
+    private var selectionTask: Task<SelectionReader.Selection, Never>?
+    /// Finished recordings wait here for their turn, so the next one can start at once and texts
+    /// still arrive in the order they were spoken.
+    /// Завершені записи чекають тут своєї черги: наступний можна почати одразу, а тексти все одно
+    /// надходять у тому порядку, у якому їх сказано.
+    private var queueTail: Task<Void, Never>?
+    private var queued = 0
+    /// A failure that happened while the next recording was already on screen.
+    /// Збій, що стався, коли на екрані вже був наступний запис.
+    private var heldAlert: String?
     private var isRecordingHotkey = false
     private var updateRestart = UpdateRestartGate()
     private var noteTask: Task<Void, Never>?
     private var retryTask: Task<Void, Never>?
     private var recoveryTask: Task<Void, Never>?
     private var idleUnloadTask: Task<Void, Never>?
-    private var capturedSelection: SelectionReader.Selection = .none
     /// The key was released while the microphone was still starting.
     private var stopRequested = false
     private var didOpenMicrophoneSettings = false
@@ -67,9 +97,10 @@ final class DictationController: ObservableObject {
         }
         capture.configurationChangeHandler = { [weak self] in
             self?.status(String(localized: "Input device changed, stopping"))
-            self?.stopRecording()
+            self?.finishRecording()
         }
-        configureHotkey()
+        SelectionReader.limitWaiting()
+        if !CLIHarness.isRequested { configureHotkey() }
         refreshHistory()
 
         if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
@@ -78,9 +109,21 @@ final class DictationController: ObservableObject {
     }
 
     func recoverAtLaunch() {
-        purgeAudio()
         adoptOrphanRecordings()
-        recoverPendingRecordings()
+        recoverPendingRecordings(after: .seconds(3))
+        // Tacet runs for weeks: expired audio must go while it runs, not only at launch.
+        // Tacet працює тижнями: прострочене аудіо має зникати й під час роботи, а не лише на старті.
+        housekeeping = Task { [weak self] in
+            while !Task.isCancelled {
+                self?.purgeAudio()
+                do { try await Task.sleep(for: .seconds(6 * 3_600)) } catch { return }
+            }
+        }
+    }
+
+    /// The network needs a moment after sleep. / Після сну мережі потрібна мить.
+    func recoverAfterWake() {
+        recoverPendingRecordings(after: .seconds(8))
     }
 
     private func scheduleIdleUnload() {
@@ -94,15 +137,16 @@ final class DictationController: ObservableObject {
 
     /// Dictations that failed earlier (a killed process, an outage) are retried
     /// on launch instead of waiting for the user to notice them in History.
-    private func recoverPendingRecordings() {
+    private func recoverPendingRecordings(after delay: Duration) {
         guard settings.hostedGatewayEnabled else { return }
-        let pending = store.entries(limit: 100).filter {
-            $0.status == .unrecovered && ($0.audioPath?.isEmpty == false)
-        }
+        let pending = store.unrecovered().filter { $0.audioPath?.isEmpty == false }.prefix(100)
         guard !pending.isEmpty else { return }
 
+        recoveryTask?.cancel()
         recoveryTask = Task {
-            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            guard (try? await Task.sleep(for: delay)) != nil else { return }
+            var recovered = false
+            defer { if recovered { announceRecovery() } }
 
             for entry in pending {
                 guard !Task.isCancelled,
@@ -130,9 +174,21 @@ final class DictationController: ObservableObject {
                               allowClipboard: false,
                               autoRetry: false,
                               inBackground: true)
+                if store.entry(id: entry.id)?.status == .ok { recovered = true }
                 try? await Task.sleep(nanoseconds: 500_000_000)
             }
         }
+    }
+
+    /// A saved recording became text on its own: say where it is.
+    /// Збережений запис сам став текстом: кажемо, де його шукати.
+    private func announceRecovery() {
+        guard phase == .idle else { return }
+        let text = pasteHotkeyAvailable
+            ? String(localized: "A saved dictation is ready. Press \(Self.pasteShortcut) to insert it.")
+            : String(localized: "A saved dictation is ready in History.")
+        status(text)
+        if settings.showHUD { HUDController.shared.finish(notice: text) }
     }
 
     /// A recording written to disk with no history row means the app died
@@ -169,6 +225,9 @@ final class DictationController: ObservableObject {
 
     func configureHotkey() {
         guard !isRecordingHotkey else { return }
+        accessibilityWatch?.cancel()
+        accessibilityWatch = nil
+        hotkeyNeedsAccessibility = false
         pasteHotkey.unregister()
         defer {
             pasteHotkey.onPress = { [weak self] in self?.pasteLast() }
@@ -192,8 +251,10 @@ final class DictationController: ObservableObject {
                 status(hotkeyHint)
             } else {
                 activeHotkey = ""
-                hotkeyConflict = true
-                status("Modifier-only hotkey needs Accessibility permission")
+                hotkeyConflict = false
+                hotkeyNeedsAccessibility = true
+                status(hotkeyHint)
+                watchForAccessibility()
             }
             return
         }
@@ -217,28 +278,55 @@ final class DictationController: ObservableObject {
             if hotkey.register(keyCode: preset.keyCode, modifiers: preset.modifiers) {
                 activeHotkey = preset.title
                 hotkeyConflict = false
-                status("\(preferred) is taken, using \(preset.title)")
+                status(String(localized: "\(preferred) is taken, using \(preset.title)"))
                 return
             }
         }
 
         activeHotkey = ""
         hotkeyConflict = true
-        status("No free hotkey, record another in Settings")
+        status(hotkeyHint)
+    }
+
+    /// The permission is granted in System Settings, usually with no Tacet window open, and macOS
+    /// does not announce it. Without this the key stayed dead until the next launch.
+    /// Дозвіл надають у Системних параметрах, зазвичай без жодного вікна Tacet, і macOS про це не
+    /// сповіщає. Без цієї перевірки клавіша мовчала до наступного запуску.
+    private func watchForAccessibility() {
+        accessibilityWatch = Task { [weak self] in
+            while !TextInserter.isAccessibilityTrusted() {
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            }
+            guard !Task.isCancelled else { return }
+            self?.configureHotkey()
+        }
+    }
+
+    private func updateCancelKey() {
+        guard phase == .preparing || phase == .recording else {
+            cancelHotkey.unregister()
+            return
+        }
+        guard !cancelHotkey.isRegistered else { return }
+        cancelHotkey.onPress = { [weak self] in self?.cancelRecording() }
+        // While the hotkey is held, Esc arrives together with its modifiers.
+        // Поки клавішу тримають, Esc надходить разом із її модифікаторами.
+        let held = startedByHotkey && settings.hotkeyMode == "hold" ? settings.hotkeyModifiers : 0
+        cancelHotkey.register(keyCode: UInt32(kVK_Escape), modifiers: UInt32(held))
     }
 
     private func hotkeyPressed() {
-        guard !isRecordingHotkey, phase != .processing else { return }
+        guard !isRecordingHotkey else { return }
 
         if settings.hotkeyMode == "hold" {
-            if phase == .idle { startRecording() }
+            if isStopping { finishRecording() }
+            if phase == .idle || phase == .processing { startRecording(byHotkey: true) }
         } else {
-            toggle()
+            toggle(byHotkey: true)
         }
     }
 
     private func hotkeyReleased() {
-
         guard settings.hotkeyMode == "hold" else { return }
 
         if phase == .preparing {
@@ -257,27 +345,24 @@ final class DictationController: ObservableObject {
             return
         }
         guard phase == .recording else { return }
-        backgroundAudio.end()
-        capture.cancel()
-        phase = .idle
-        status(String(localized: "Ready"))
-        HUDController.shared.hide()
+        discardRecording(note: String(localized: "Ready"))
     }
 
-    func toggle() {
+    func toggle(byHotkey: Bool = false) {
+        if isStopping { finishRecording() }
         if phase == .recording {
             stopRecording()
         } else if phase == .preparing {
             stopRequested = true
-        } else if phase == .idle {
-            startRecording()
+        } else {
+            startRecording(byHotkey: byHotkey)
         }
     }
 
     // MARK: Recording
 
-    func startRecording() {
-        guard phase == .idle, !isStarting, !updateRestart.isRestarting else { return }
+    func startRecording(byHotkey: Bool = false) {
+        guard phase == .idle || phase == .processing, !isStarting, !updateRestart.isRestarting else { return }
         if let issue = settings.gatewayActivationIssue {
             lastFailure = issue
             status(issue)
@@ -292,12 +377,12 @@ final class DictationController: ObservableObject {
             return
         }
         Onboarding.shared.recordingStarted()
-        lastWasTranslated = false
         isStarting = true
         stopRequested = false
+        startedByHotkey = byHotkey
         let startingApp = NSWorkspace.shared.frontmostApplication
         targetFocus = nil
-        capturedSelection = .none
+        selectionTask = nil
 
         // The indicator appears immediately; the engine is still starting.
         phase = .preparing
@@ -330,33 +415,15 @@ final class DictationController: ObservableObject {
 
             if stopRequested {
                 stopRequested = false
-                phase = .idle
-                HUDController.shared.hide()
+                rest()
                 return
             }
 
             do {
-                if Onboarding.shared.isPracticing {
-                    // Inside the tour the practice field is the target; read its selection from the
-                    // text view itself, not through Accessibility pointed at our own process.
-                    // Усередині знайомства ціль — тренувальне поле; його виділення читаємо з самого
-                    // текстового поля, а не через Accessibility, спрямований на власний процес.
-                    targetFocus = nil
-                    capturedSelection = settings.selectionEditing ? Self.practiceFieldSelection() : .none
-                } else {
-                    targetFocus = startingApp.flatMap { SelectionReader.Focus(for: $0) }
-                    if settings.selectionEditing, TextInserter.isAccessibilityTrusted(), let targetFocus {
-                        capturedSelection = await SelectionReader.read(in: targetFocus)
-                    }
-                }
-
-                if stopRequested {
-                    stopRequested = false
-                    phase = .idle
-                    HUDController.shared.hide()
-                    return
-                }
-
+                // The microphone comes first: people speak the moment they press, and reading the
+                // selection can take half a second in some apps.
+                // Спершу мікрофон: люди говорять одразу після натискання, а читання виділення в
+                // деяких застосунках триває пів секунди.
                 try capture.start()
                 if settings.quietBackgroundAudio { backgroundAudio.begin() }
                 phase = .recording
@@ -364,47 +431,81 @@ final class DictationController: ObservableObject {
                 status(String(localized: "Recording…"))
                 if settings.playSounds { SoundService.shared.play(.start, style: settings.soundStyle) }
                 if settings.showHUD { HUDController.shared.showRecording() }
-
+                limitTask = Task { [weak self] in
+                    do { try await Task.sleep(for: Self.longestRecording) } catch { return }
+                    self?.stopRecording()
+                }
             } catch {
-                phase = .idle
                 lastFailure = error.localizedDescription
                 status(error.localizedDescription)
-                HUDController.shared.finish(error: settings.showHUD ? error.localizedDescription : nil)
+                rest(alert: error.localizedDescription)
+                return
+            }
+
+            if Onboarding.shared.isPracticing {
+                // Inside the tour the practice field is the target; read its selection from the
+                // text view itself, not through Accessibility pointed at our own process.
+                // Усередині знайомства ціль — тренувальне поле; його виділення читаємо з самого
+                // текстового поля, а не через Accessibility, спрямований на власний процес.
+                if settings.selectionEditing {
+                    let selection = Self.practiceFieldSelection()
+                    selectionTask = Task { selection }
+                }
+            } else {
+                targetFocus = startingApp.flatMap { SelectionReader.Focus(for: $0) }
+                if settings.selectionEditing, TextInserter.isAccessibilityTrusted(), let targetFocus {
+                    selectionTask = Task { await SelectionReader.read(in: targetFocus) }
+                }
+            }
+
+            if stopRequested {
+                stopRequested = false
+                stopRecording()
             }
         }
     }
 
+    /// Keeps the microphone open for a moment longer, so the last sound of a word is not cut off.
+    /// Ще мить тримає мікрофон відкритим, щоб не обрізати останній звук слова.
     func stopRecording() {
+        guard phase == .recording, !isStopping else { return }
+        isStopping = true
+        stopTask = Task { [weak self] in
+            do { try await Task.sleep(for: Self.tail) } catch { return }
+            self?.finishRecording()
+        }
+    }
+
+    private func finishRecording() {
         guard phase == .recording else { return }
+        endStopping()
         backgroundAudio.end()
 
         let result: AudioCaptureService.Result
         do {
             guard let captured = try capture.stop() else {
-                phase = .idle
                 status(String(localized: "Ready"))
-                HUDController.shared.hide()
+                rest()
                 return
             }
             result = captured
+        } catch AudioCaptureService.CaptureError.tooShort {
+            // A brushed key is not a failure. / Зачеплена клавіша — не збій.
+            status(String(localized: "No speech detected"))
+            rest()
+            return
         } catch {
-            phase = .idle
             lastFailure = error.localizedDescription
             status(error.localizedDescription)
-            HUDController.shared.hide()
+            rest(alert: error.localizedDescription)
             return
         }
-
-        phase = .processing
-        status(String(localized: "Transcribing…"))
-        if settings.showHUD { HUDController.shared.showProcessing() }
 
         let clip = AudioClip(url: result.url, duration: result.duration, samples: result.samples)
 
         // Digital silence means the system is blocking the microphone: the
         // engine runs and delivers zeros, so "no speech" would be a lie.
         if result.peak == 0, result.rms == 0 {
-            phase = .idle
             AudioStore.delete(path: result.url.path)
             // Muted during the recording: unmute and ask for one more try, not for permissions.
             // Звук вимкнули під час запису: вмикаємо й просимо повторити, а не дозволів.
@@ -416,38 +517,108 @@ final class DictationController: ObservableObject {
             return
         }
 
-        if clip.duration < 0.25 {
-            phase = .idle
-            AudioStore.delete(path: result.url.path)
-            status(String(localized: "No speech detected"))
-            HUDController.shared.hide()
-            return
-        }
-
         if result.rms < 0.0016, result.peak < 0.01 {
-            phase = .idle
             AudioStore.delete(path: result.url.path)
             status(String(localized: "No speech detected"))
-            HUDController.shared.hide()
+            rest()
             return
         }
 
-        Task { await process(clip: clip,
-                             existingEntryID: nil,
-                             allowPaste: true,
-                             allowClipboard: true,
-                             autoRetry: true,
-                             focus: targetFocus,
-                             selection: capturedSelection) }
+        let focus = targetFocus
+        let selection = selectionTask
+        enqueue { [self] in
+            await process(clip: clip,
+                          existingEntryID: nil,
+                          allowPaste: true,
+                          allowClipboard: true,
+                          autoRetry: true,
+                          focus: focus,
+                          selection: await selection?.value ?? .none)
+        }
+        status(String(localized: "Transcribing…"))
+        rest()
     }
 
     func cancelRecording() {
+        if phase == .preparing {
+            stopRequested = true
+            return
+        }
+        discardRecording(note: String(localized: "Cancelled"))
+    }
+
+    private func discardRecording(note: String) {
         guard phase == .recording else { return }
+        endStopping()
         backgroundAudio.end()
         capture.cancel()
+        status(note)
+        rest()
+    }
+
+    private func endStopping() {
+        isStopping = false
+        stopTask?.cancel()
+        stopTask = nil
+    }
+
+    // MARK: Queue
+
+    private func enqueue(_ work: @escaping () async -> Void) {
+        queued += 1
+        let previous = queueTail
+        queueTail = Task { [weak self] in
+            await previous?.value
+            await work()
+            guard let self else { return }
+            queued -= 1
+            if queued == 0 { queueTail = nil }
+            if phase == .processing { rest() }
+        }
+    }
+
+    /// The recorder has nothing on screen any more: show the queue, or go idle.
+    /// Запис більше нічого не показує: показуємо чергу або переходимо в очікування.
+    private func rest(alert: String? = nil, notice: String? = nil) {
+        if queued > 0 {
+            phase = .processing
+            if let alert { heldAlert = alert }
+            if settings.showHUD { HUDController.shared.showProcessing() }
+            return
+        }
+        let wasIdle = phase == .idle
         phase = .idle
-        status(String(localized: "Cancelled"))
-        HUDController.shared.hide()
+        if let alert = alert ?? heldAlert {
+            heldAlert = nil
+            HUDController.shared.finish(error: settings.showHUD ? alert : nil)
+        } else if let notice, settings.showHUD {
+            HUDController.shared.finish(notice: notice)
+        } else if !wasIdle {
+            HUDController.shared.hide()
+        }
+    }
+
+    /// Ends one queued dictation. Its message and sound wait while the next recording is running:
+    /// a chime would end up in that recording.
+    /// Завершує одне диктування з черги. Його повідомлення й звук чекають, доки триває наступний
+    /// запис: сигнал потрапив би в той запис.
+    private func conclude(alert: String? = nil, notice: String? = nil, sound: SoundCue? = nil) {
+        guard phase == .processing, queued <= 1 else {
+            if let alert { heldAlert = alert }
+            return
+        }
+        let alert = alert ?? heldAlert
+        heldAlert = nil
+        phase = .idle
+        if let alert {
+            HUDController.shared.finish(error: settings.showHUD ? alert : nil)
+        } else if let notice, settings.showHUD {
+            HUDController.shared.finish(notice: notice)
+        } else {
+            HUDController.shared.hide()
+        }
+        if let sound, settings.playSounds { SoundService.shared.play(sound, style: settings.soundStyle) }
+        scheduleIdleUnload()
     }
 
     private static func practiceFieldSelection() -> SelectionReader.Selection {
@@ -458,9 +629,26 @@ final class DictationController: ObservableObject {
                      range: CFRange(location: range.location, length: range.length))
     }
 
+    /// Sleep or quitting ends the recording but keeps it: it is transcribed after waking or on the
+    /// next launch. / Сон або вихід завершує запис, але зберігає його: він розпізнається після
+    /// пробудження чи наступного запуску.
     func interruptRecording() {
         if phase == .preparing { stopRequested = true }
-        cancelRecording()
+        guard phase == .recording else { return }
+        endStopping()
+        backgroundAudio.end()
+        if let result = try? capture.stop() {
+            if result.rms < 0.0016, result.peak < 0.01 {
+                AudioStore.delete(path: result.url.path)
+            } else {
+                store.insert(text: "", rawText: nil, engine: nil, language: nil, duration: result.duration, latency: 0,
+                             appName: targetFocus?.application.localizedName, audioPath: result.url.path,
+                             status: .unrecovered, cleanupEngine: nil,
+                             error: String(localized: "Interrupted by sleep or quitting. Tacet will transcribe it by itself."))
+                refreshHistory()
+            }
+        }
+        rest()
     }
 
     // MARK: Processing
@@ -499,6 +687,7 @@ final class DictationController: ObservableObject {
 
         let result = await pipeline.transcribe(clip, settings: pipelineSettings, engines: engineConfiguration)
         guard !Task.isCancelled else { return }
+        var translated = false
 
         switch result {
         case .success(let output):
@@ -509,7 +698,7 @@ final class DictationController: ObservableObject {
             // On-device results skip every cloud text step and say why, once per switch.
             // Результат із пристрою оминає всі хмарні кроки з текстом і раз на перехід пояснює чому.
             let local = output.localFallback
-            let notice = localNotice.pending(for: local).map { (text: $0, fallback: local) }
+            var notice = localNotice.pending(for: local).map { (text: $0, fallback: local) }
 
             if output.partial {
                 let completed = output.totalParts - output.failedParts
@@ -533,6 +722,12 @@ final class DictationController: ObservableObject {
                     text = cleaned.text
                     cleanupEngine = cleaned.engine
                 }
+                if let issue = cleaned.issue {
+                    NSLog("Tacet: correction incomplete: %@", issue)
+                    let note = String(localized: "Correction is unavailable now. Some text was inserted as recognised.")
+                    notes.append(note)
+                    if notice == nil { notice = (note, nil) }
+                }
             }
 
             // Translation runs after cleanup: the model gets clean text and the
@@ -544,7 +739,7 @@ final class DictationController: ObservableObject {
                                                               configuration: configuration, sourceLanguage: sourceLanguage)
                     if outcome.translated {
                         text = outcome.text
-                        lastWasTranslated = true
+                        translated = true
                     } else {
                         notes.append(String(localized: "Translation unavailable. The original dictation was inserted."))
                     }
@@ -607,9 +802,22 @@ final class DictationController: ObservableObject {
                           inBackground: inBackground,
                           focus: focus,
                           note: notes.isEmpty ? nil : notes.joined(separator: "; "),
-                          notice: notice)
+                          notice: notice,
+                          translated: translated)
 
         case .failure(let failure):
+            // A brushed key that recorded a breath: nothing to keep, nothing to warn about.
+            // Зачеплена клавіша, що записала подих: нема чого зберігати й про що попереджати.
+            if failure.heardNothing, clip.duration < Self.accidentalPress, existingEntryID == nil || inBackground {
+                if let existingEntryID { _ = store.delete(id: existingEntryID) }
+                AudioStore.delete(path: clip.url.path)
+                refreshHistory()
+                if !inBackground {
+                    status(String(localized: "No speech detected"))
+                    conclude()
+                }
+                return
+            }
             recordFailure(failure,
                           clip: clip,
                           latency: Date().timeIntervalSince(started),
@@ -676,16 +884,9 @@ final class DictationController: ObservableObject {
             message = String(localized: "Selection left unchanged. Result kept in History.")
         }
         status(message)
-        HUDController.shared.finish(error: settings.showHUD && !pasted && !copied ? message : nil)
-
-        if settings.playSounds {
-            SoundService.shared.play(pasted ? .success : .error, style: settings.soundStyle)
-        }
-
-        phase = .idle
         lastFailure = nil
         refreshHistory()
-        scheduleIdleUnload()
+        conclude(alert: pasted || copied ? nil : message, sound: pasted || copied ? .success : .error)
     }
 
     private func deliver(text: String,
@@ -702,14 +903,12 @@ final class DictationController: ObservableObject {
                          focus: SelectionReader.Focus?,
                          note: String?,
                          partial: Bool = false,
-                         notice: (text: String, fallback: LocalFallback?)? = nil) async {
+                         notice: (text: String, fallback: LocalFallback?)? = nil,
+                         translated: Bool = false) async {
         // A background attempt must not revive a deleted history entry.
         // Фоновий повтор не має відновлювати видалений запис історії.
         if let existingEntryID, store.entry(id: existingEntryID) == nil {
-            if !inBackground {
-                phase = .idle
-                HUDController.shared.hide()
-            }
+            if !inBackground { conclude() }
             return
         }
 
@@ -723,8 +922,7 @@ final class DictationController: ObservableObject {
             pasted = true
         } else if allowPaste, let focus, focus.application.processIdentifier != ProcessInfo.processInfo.processIdentifier,
                   focus.isCurrent, TextInserter.isAccessibilityTrusted() {
-            let currentSelection = settings.selectionEditing ? await SelectionReader.read(in: focus) : .none
-            if currentSelection == .none {
+            if !settings.selectionEditing || !SelectionReader.hasNewSelection(in: focus) {
                 pasted = await TextInserter.paste(text, in: focus)
             }
         }
@@ -732,7 +930,9 @@ final class DictationController: ObservableObject {
         if allowPaste, settings.pasteAutomatically, !pasted {
             deliveryNote = [
                 note,
-                String(localized: "Could not insert safely. Text saved in History.")
+                pasteHotkeyAvailable
+                    ? String(localized: "The text field changed. Click where the text goes and press \(Self.pasteShortcut).")
+                    : String(localized: "Could not insert safely. Text saved in History.")
             ].compactMap { $0 }.joined(separator: "; ")
         }
 
@@ -786,25 +986,21 @@ final class DictationController: ObservableObject {
             message = String(localized: "Recovered — open History to copy")
         }
         let failedToDeliver = partial || (!pasted && !copied && (allowPaste || focus != nil))
+        lastFailure = nil
         if let notice, !failedToDeliver {
             // The text arrived; say which mode produced it. The notice counts as shown only here,
             // so a failed or background delivery leaves it for the next dictation.
             // Текст доставлено; кажемо, який режим його дав. Повідомлення вважається показаним
             // лише тут, тож невдала чи фонова доставка лишає його наступному диктуванню.
             status(notice.text)
-            if settings.showHUD { HUDController.shared.finish(notice: notice.text) } else { HUDController.shared.hide() }
-            localNotice.shown(notice.fallback)
+            if phase == .processing, queued <= 1 { localNotice.shown(notice.fallback) }
+            conclude(notice: notice.text, sound: .success)
         } else {
             status(message)
-            HUDController.shared.finish(error: settings.showHUD && failedToDeliver ? message : nil)
+            conclude(alert: failedToDeliver ? message : nil, sound: failedToDeliver ? .error : .success)
         }
-
-        phase = .idle
-        lastFailure = nil
-        scheduleIdleUnload()
-        if settings.playSounds { SoundService.shared.play(failedToDeliver ? .error : .success, style: settings.soundStyle) }
         Onboarding.shared.delivered(.init(text: text, raw: raw, language: transcript.language,
-                                          translated: lastWasTranslated, pasted: pasted))
+                                          translated: translated, pasted: pasted))
     }
 
     private func recordFailure(_ failure: PipelineFailure,
@@ -852,7 +1048,6 @@ final class DictationController: ObservableObject {
             return
         }
 
-        phase = .idle
         lastFailure = message
         status(String(localized: "Failed: \(message)"))
         let alert: String
@@ -865,12 +1060,10 @@ final class DictationController: ObservableObject {
         } else {
             alert = String(localized: "Not transcribed, recording kept")
         }
-        HUDController.shared.finish(error: settings.showHUD ? alert : nil)
-        if settings.playSounds { SoundService.shared.play(.error, style: settings.soundStyle) }
-        if autoRetry, !failure.audioQuotaExhausted, let failedID {
+        conclude(alert: alert, sound: .error)
+        if autoRetry, !failure.audioQuotaExhausted, !failure.heardNothing, let failedID {
             scheduleRetry(entryID: failedID, clip: clip)
         }
-        scheduleIdleUnload()
     }
 
     /// One quiet retry a few seconds later. A flapping network is far more
@@ -888,6 +1081,7 @@ final class DictationController: ObservableObject {
                                allowClipboard: false,
                                autoRetry: false,
                                inBackground: true)
+            if self.store.entry(id: entryID)?.status == .ok { self.announceRecovery() }
         }
     }
 
@@ -898,64 +1092,68 @@ final class DictationController: ObservableObject {
     func pasteLast() {
         guard phase == .idle, !pastingLast, !updateRestart.isRestarting else { return }
         guard let last = store.last() else {
-            status(String(localized: "No dictation to paste yet"))
+            tell(String(localized: "No dictation to paste yet"))
             return
         }
         guard TextInserter.isAccessibilityTrusted() else {
-            status(String(localized: "Enable Accessibility in Settings to paste the last dictation"))
+            tell(String(localized: "Enable Accessibility in Settings to paste the last dictation"))
             return
         }
         guard let focus = SelectionReader.Focus(),
               focus.application.processIdentifier != ProcessInfo.processInfo.processIdentifier,
               focus.element != nil else {
-            status(String(localized: "Focus a text field to paste the last dictation"))
+            tell(String(localized: "Focus a text field to paste the last dictation"))
             return
         }
         pastingLast = true
         Task {
             defer { pastingLast = false }
             if !(await TextInserter.paste(last.text, in: focus)) {
-                status(String(localized: "Could not paste the last dictation"))
+                tell(String(localized: "Could not paste the last dictation"))
             }
         }
     }
 
+    private func tell(_ text: String) {
+        status(text)
+        if settings.showHUD, phase == .idle { HUDController.shared.finish(error: text) }
+    }
+
     func copyLast() {
         guard let last = store.last(), !last.text.isEmpty else {
-            status("Nothing to copy yet")
+            status(String(localized: "Nothing to copy yet"))
             return
         }
         TextInserter.copy(last.text)
-        status("Last dictation copied")
+        status(String(localized: "Last dictation copied"))
     }
 
     func copy(_ entry: HistoryEntry) {
         guard !entry.text.isEmpty else { return }
         TextInserter.copy(entry.text)
-        status("Copied")
+        status(String(localized: "Copied"))
     }
 
     func retry(_ entry: HistoryEntry) {
         guard let url = entry.audioURL, FileManager.default.fileExists(atPath: url.path) else {
-            status("The recording is gone")
+            status(String(localized: "The recording is gone"))
             return
         }
         guard phase == .idle, !isStarting, !updateRestart.isRestarting else { return }
 
         phase = .processing
-        status("Retrying…")
+        status(String(localized: "Retrying…"))
         if settings.showHUD { HUDController.shared.showProcessing() }
 
-        Task {
+        enqueue { [self] in
             do {
-                let clip = try AudioClip.load(url: url)
+                let clip = try await Task.detached(priority: .userInitiated) { try AudioClip.load(url: url) }.value
                 await process(clip: clip,
                               existingEntryID: entry.id,
                               allowPaste: false,
                               allowClipboard: true,
                               autoRetry: false)
             } catch {
-                phase = .idle
                 store.update(id: entry.id,
                              text: entry.text,
                              rawText: entry.rawText,
@@ -968,7 +1166,7 @@ final class DictationController: ObservableObject {
                 refreshHistory()
                 lastFailure = error.localizedDescription
                 status(error.localizedDescription)
-                HUDController.shared.hide()
+                conclude(alert: error.localizedDescription)
             }
         }
     }
@@ -981,32 +1179,35 @@ final class DictationController: ObservableObject {
     }
 
     func deleteAll() {
-        for entry in store.entries(limit: 10_000) {
-            if let path = store.delete(id: entry.id) {
-                AudioStore.delete(path: path)
-            }
-        }
+        guard phase == .idle else { return }
+        recoveryTask?.cancel()
+        retryTask?.cancel()
+        store.deleteAll()
+        AudioStore.deleteAll()
         refreshHistory()
     }
 
     func refreshHistory() {
         store.entriesAsync(limit: 500) { [weak self] entries in
-            guard let self else { return }
-            self.history = entries
-            self.pendingCount = entries.filter {
-                $0.status == .unrecovered && ($0.audioPath?.isEmpty == false)
-            }.count
+            self?.history = entries
+        }
+        Task { [weak self, store] in
+            let pending = await Task.detached { store.unrecovered().filter { $0.audioPath?.isEmpty == false }.count }.value
+            self?.pendingCount = pending
         }
     }
 
     func purgeAudio() {
-        AudioStore.purge(olderThanDays: settings.keepAudioDays, keeping: AudioStore.unrecoveredPaths())
+        let days = settings.keepAudioDays
+        Task.detached(priority: .utility) {
+            AudioStore.purge(olderThanDays: days, keeping: AudioStore.unrecoveredPaths())
+        }
     }
 
     // MARK: Helpers
 
     func reserveUpdateRestart() -> Bool {
-        updateRestart.reserve(isIdle: phase == .idle && !isStarting && !pastingLast)
+        updateRestart.reserve(isIdle: phase == .idle && queued == 0 && !isStarting && !pastingLast)
     }
 
     func releaseUpdateRestart() {
@@ -1021,7 +1222,7 @@ final class DictationController: ObservableObject {
             guard !Task.isCancelled else { return }
             await MainActor.run {
                 guard let self else { return }
-                if self.phase == .idle, self.lastFailure == nil { self.statusNote = "Ready" }
+                if self.phase == .idle, self.lastFailure == nil { self.statusNote = String(localized: "Ready") }
             }
         }
     }
@@ -1029,22 +1230,17 @@ final class DictationController: ObservableObject {
     private func handleUnmutedMicrophone() {
         lastFailure = nil
         status(String(localized: "The microphone was muted in macOS — Tacet turned it on. Dictate again."))
-        HUDController.shared.finish(error: settings.showHUD ? String(localized: "Microphone turned on — dictate again") : nil)
-        if settings.playSounds {
-            SoundService.shared.play(.error, style: settings.soundStyle)
-        }
+        rest(alert: String(localized: "Microphone turned on — dictate again"))
+        if settings.playSounds { SoundService.shared.play(.error, style: settings.soundStyle) }
     }
 
     /// The microphone is silent at the system level: say so and open the pane
     /// that fixes it, instead of reporting "no speech".
     private func handleBlockedMicrophone() {
-        phase = .idle
-        lastFailure = "Microphone is blocked"
+        lastFailure = String(localized: "Microphone blocked")
         status(String(localized: "Microphone is blocked — allow Tacet in System Settings"))
-        HUDController.shared.finish(error: settings.showHUD ? String(localized: "Microphone blocked") : nil)
-        if settings.playSounds {
-            SoundService.shared.play(.error, style: settings.soundStyle)
-        }
+        rest(alert: String(localized: "Microphone blocked"))
+        if settings.playSounds { SoundService.shared.play(.error, style: settings.soundStyle) }
         guard !didOpenMicrophoneSettings else { return }
         didOpenMicrophoneSettings = true
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone") {
@@ -1083,11 +1279,14 @@ final class DictationController: ObservableObject {
 
     /// Shown in the menu so the hotkey is discoverable without opening Settings.
     var hotkeyHint: String {
+        if hotkeyNeedsAccessibility {
+            return String(localized: "Allow Accessibility for Tacet: the hotkey needs it")
+        }
         guard !activeHotkey.isEmpty else {
-            return "No free hotkey — open Settings and record another"
+            return String(localized: "No free hotkey — open Settings and record another")
         }
         return settings.hotkeyMode == "hold"
-            ? "Hold \(activeHotkey) to dictate"
-            : "Press \(activeHotkey) to start and stop"
+            ? String(localized: "Hold \(activeHotkey) to dictate")
+            : String(localized: "Press \(activeHotkey) to start and stop")
     }
 }

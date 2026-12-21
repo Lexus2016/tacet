@@ -116,7 +116,23 @@ struct GeneralSettingsView: View {
                         .frame(width: Theme.settingsControlWidth)
                 }
 
-                if controller.hotkeyConflict {
+                if controller.hotkeyNeedsAccessibility {
+                    SoftDivider()
+                    HStack(spacing: 8) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(Theme.warning)
+                        Text("Allow Accessibility for Tacet: the hotkey needs it")
+                            .font(.system(size: 11))
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Open") {
+                            TextInserter.requestAccessibility()
+                            openPrivacyPane("Accessibility")
+                        }
+                        .buttonStyle(SoftButtonStyle())
+                    }
+                    .padding(.vertical, 7)
+                } else if controller.hotkeyConflict {
                     SoftDivider()
                     HStack(spacing: 8) {
                         Image(systemName: "exclamationmark.triangle.fill")

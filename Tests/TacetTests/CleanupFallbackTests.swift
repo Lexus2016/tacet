@@ -58,14 +58,56 @@ final class CleanupFallbackTests: XCTestCase {
     }
 
     func testDisabledDuplicateAndFailedFallbackPreserveRaw() async {
-        for (backup, expectedCalls) in [(nil, 1), (primary, 1), (fallback, 2)] {
-            let (session, fixture) = fixture([.response(503, ""), .response(503, "")])
+        let rounds = CleanupPipeline.attempts
+        for (backup, expectedCalls) in [(nil, rounds), (primary, rounds), (fallback, 2 * rounds)] {
+            let (session, fixture) = fixture(Array(repeating: .response(503, ""), count: 2 * rounds))
             defer { session.invalidateAndCancel() }
-            let result = await CleanupPipeline(session: session).clean(raw, configuration: primary, fallback: backup)
+            let result = await CleanupPipeline(session: session, retryDelay: .milliseconds(1)).clean(raw, configuration: primary, fallback: backup)
             XCTAssertEqual(result.text, raw)
             XCTAssertEqual(result.engine, "none")
             XCTAssertEqual(fixture.requestCount, expectedCalls)
         }
+    }
+
+    func testTemporaryFailureIsRepeatedUntilTheTextIsCorrected() async {
+        let (session, fixture) = fixture([.response(503, ""), .response(503, ""), .response(200, corrected)])
+        defer { session.invalidateAndCancel() }
+        let result = await CleanupPipeline(session: session, retryDelay: .milliseconds(1)).clean(raw, configuration: primary)
+        XCTAssertEqual(result.text, corrected)
+        XCTAssertNil(result.issue)
+        XCTAssertEqual(fixture.requestCount, 3)
+    }
+
+    func testRejectedKeyIsNotRepeatedAndIsReported() async {
+        let (session, fixture) = fixture([.response(401, "")])
+        defer { session.invalidateAndCancel() }
+        let result = await CleanupPipeline(session: session, retryDelay: .milliseconds(1)).clean(raw, configuration: primary)
+        XCTAssertEqual(result.text, raw)
+        XCTAssertNotNil(result.issue)
+        XCTAssertEqual(fixture.requestCount, 1)
+    }
+
+    func testLongDictationIsSplitAtSentencesWithoutLosingText() {
+        let sentence = "Сьогодні ми обговорили план роботи на наступний тиждень. "
+        let text = String(repeating: sentence, count: 60)
+        let parts = CleanupPipeline.parts(of: text)
+        XCTAssertGreaterThan(parts.count, 2)
+        XCTAssertEqual(parts.joined(), text)
+        XCTAssertTrue(parts.allSatisfy { $0.count <= CleanupPipeline.partLength * 6 / 5 })
+        XCTAssertTrue(parts.allSatisfy { $0.trimmingCharacters(in: .whitespaces).hasSuffix(".") })
+        XCTAssertEqual(CleanupPipeline.parts(of: sentence), [sentence])
+        let unpunctuated = String(repeating: "слово ", count: 400)
+        XCTAssertEqual(CleanupPipeline.parts(of: unpunctuated).joined(), unpunctuated)
+    }
+
+    func testOnePartThatFailsDoesNotSpoilTheOthers() async {
+        let text = String(repeating: "Ми завтра йдемо до офісу разом. ", count: 60)
+        let (session, _) = fixture([.response(401, "")])
+        defer { session.invalidateAndCancel() }
+        let result = await CleanupPipeline(session: session, retryDelay: .milliseconds(1)).clean(text, configuration: primary)
+        XCTAssertEqual(result.text, text)
+        XCTAssertFalse(result.changed)
+        XCTAssertNotNil(result.issue)
     }
 
     func testCancellationStopsTheRequestAndDoesNotCallFallback() async throws {

@@ -52,6 +52,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(workspaceWillSleep(_:)), name: NSWorkspace.willSleepNotification, object: nil
         )
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(workspaceDidWake(_:)), name: NSWorkspace.didWakeNotification, object: nil
+        )
 #if !DEBUG
         ProviderHealth.shared.start()
         if !ProviderCatalog.usesPilotGateway { _ = Updater.shared }
@@ -87,6 +90,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         dictation?.interruptRecording()
     }
 
+    @objc private func workspaceDidWake(_ notification: Notification) {
+        dictation?.recoverAfterWake()
+    }
+
     static func applyActivationPolicy() {
         NSApp.setActivationPolicy(.accessory)
     }
@@ -115,7 +122,7 @@ struct MenuBarView: View {
             Text(controller.statusNote)
             Text(controller.hotkeyHint)
             if controller.pendingCount > 0 {
-                Text("\(controller.pendingCount) recording\(controller.pendingCount == 1 ? "" : "s") waiting — open History")
+                Text("Recordings waiting for text: \(controller.pendingCount). Open History")
             }
             if controller.hotkeyConflict {
                 Text("Hotkey conflict, choose another in Settings")
@@ -126,12 +133,11 @@ struct MenuBarView: View {
             Button(controller.phase == .recording ? "Stop dictation" : "Start dictation") {
                 controller.toggle()
             }
-            .disabled(controller.phase == .processing)
 
             Button("Cancel recording") {
                 controller.cancelRecording()
             }
-            .disabled(controller.phase != .recording)
+            .disabled(controller.phase != .recording && controller.phase != .preparing)
 
             Divider()
 

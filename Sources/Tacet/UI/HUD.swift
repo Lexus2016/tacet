@@ -287,7 +287,7 @@ final class HUDController {
 
     func showRecording(theme: IndicatorTheme? = nil) {
         startedAt = Date()
-        model.subtitle = "0:00"
+        model.subtitle = Self.recordingSubtitle(seconds: 0)
         model.waveform.setLevel(0)
         show(title: String(localized: "Recording"), symbol: "mic.fill", tint: Theme.accent,
              level: true, autoHide: nil, theme: theme)
@@ -400,6 +400,10 @@ final class HUDController {
         }
     }
 
+    private static func recordingSubtitle(seconds: Int) -> String {
+        String(format: "%d:%02d", seconds / 60, seconds % 60) + " · " + String(localized: "Esc cancels")
+    }
+
     private func startTicking() {
         tickTask?.cancel()
         tickTask = Task { [weak self] in
@@ -407,7 +411,7 @@ final class HUDController {
                 try? await Task.sleep(nanoseconds: 500_000_000)
                 guard !Task.isCancelled, let self, let startedAt = self.startedAt else { return }
                 let seconds = Int(Date().timeIntervalSince(startedAt))
-                let subtitle = String(format: "%d:%02d", seconds / 60, seconds % 60)
+                let subtitle = Self.recordingSubtitle(seconds: seconds)
                 guard self.model.subtitle != subtitle else { continue }
                 self.model.subtitle = subtitle
                 self.refreshPanels(orderFront: false)

@@ -8,6 +8,8 @@ struct HistoryView: View {
     @State private var search = ""
     @State private var showingRaw = false
     @State private var entryToDelete: HistoryEntry?
+    @State private var found: [HistoryEntry]?
+    @State private var confirmsDeletingAll = false
 
     private let previewEntries: [HistoryEntry]?
 
@@ -20,16 +22,23 @@ struct HistoryView: View {
     }
 
     private var filtered: [HistoryEntry] {
-        let needle = search.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let needle = searchText
         guard !needle.isEmpty else { return source }
-        return source.filter {
-            $0.text.lowercased().contains(needle) || ($0.rawText?.lowercased().contains(needle) ?? false)
-        }
+        // Recent dictations match at once; the search of the whole history replaces them a moment later.
+        // Недавні диктування знаходимо одразу; пошук по всій історії за мить їх замінює.
+        return found ?? source.filter { $0.matches(needle) }
+    }
+
+    private var searchText: String { search.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private struct SearchRequest: Equatable {
+        let text: String
+        let revision: HistoryEntry.ID?
     }
 
     private var selected: HistoryEntry? {
         guard let selection else { return nil }
-        return source.first { $0.id == selection }
+        return source.first { $0.id == selection } ?? found?.first { $0.id == selection }
     }
 
     var body: some View {
@@ -50,13 +59,34 @@ struct HistoryView: View {
             if previewEntries == nil { controller.refreshHistory() }
             if selection == nil { selection = source.first?.id }
         }
+        .task(id: SearchRequest(text: searchText, revision: controller.history.first?.id)) {
+            guard previewEntries == nil, !searchText.isEmpty else {
+                found = nil
+                return
+            }
+            do { try await Task.sleep(for: .milliseconds(200)) } catch { return }
+            let result = await HistoryStore.shared.search(searchText)
+            if !Task.isCancelled { found = result }
+        }
+        .confirmationDialog("Delete the whole history?", isPresented: $confirmsDeletingAll) {
+            Button("Delete everything", role: .destructive) {
+                controller.deleteAll()
+                selection = nil
+                found = nil
+            }
+        } message: {
+            Text("All transcripts and saved recordings on this Mac will be removed. This cannot be undone.")
+        }
         .alert("Delete this dictation?", isPresented: Binding(
             get: { entryToDelete != nil },
             set: { if !$0 { entryToDelete = nil } }
         )) {
             Button("Cancel", role: .cancel) { entryToDelete = nil }
             Button("Delete", role: .destructive) {
-                if let entryToDelete { controller.delete(entryToDelete) }
+                if let entryToDelete {
+                    controller.delete(entryToDelete)
+                    found?.removeAll { $0.id == entryToDelete.id }
+                }
                 self.entryToDelete = nil
                 selection = nil
             }
@@ -110,6 +140,13 @@ struct HistoryView: View {
                     .padding(.horizontal, 12)
                     .padding(.bottom, 16)
                 }
+            }
+
+            if !source.isEmpty {
+                Button("Delete all…") { confirmsDeletingAll = true }
+                    .buttonStyle(SoftButtonStyle(destructive: true))
+                    .disabled(controller.phase != .idle)
+                    .padding(.bottom, 14)
             }
         }
         .padding(.top, 18)

@@ -55,6 +55,24 @@ enum SelectionReader {
         }
     }
 
+    /// Bounds every Accessibility question: a frozen app must not freeze dictation for the default six seconds.
+    /// Обмежує кожен запит Accessibility: завислий застосунок не має заморожувати диктування на типові шість секунд.
+    static func limitWaiting() {
+        AXUIElementSetMessagingTimeout(AXUIElementCreateSystemWide(), 1)
+    }
+
+    /// Whether text became selected since the dictation began. Asks Accessibility only: an app that
+    /// does not answer was already checked with Copy at the start, and doing it again would delay
+    /// every insertion by half a second.
+    /// Чи з'явилося виділення від початку диктування. Питаємо лише Accessibility: застосунок, який
+    /// не відповідає, уже перевірено копіюванням на початку, а повтор затримував би кожне вставлення
+    /// на пів секунди.
+    static func hasNewSelection(in focus: Focus) -> Bool {
+        guard let element = focus.element else { return false }
+        if let range = selectedRange(element) { return range.length > 0 }
+        return (value(of: element, attribute: kAXSelectedTextAttribute) as? String)?.isEmpty == false
+    }
+
     static func read(in focus: Focus) async -> Selection {
         guard AXIsProcessTrusted(), focus.isCurrent else { return .unreadable }
         let range = focus.element.flatMap(selectedRange)

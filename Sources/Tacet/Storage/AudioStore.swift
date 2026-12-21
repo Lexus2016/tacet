@@ -37,6 +37,10 @@ enum AudioStore {
         try? FileManager.default.removeItem(atPath: path)
     }
 
+    static func deleteAll() {
+        try? FileManager.default.removeItem(at: AppPaths.recordingsDirectory)
+    }
+
     /// Deletes recordings older than the retention window. Files still
     /// referenced by unrecovered entries are never touched.
     static func purge(olderThanDays days: Int, keeping paths: Set<String>) {
@@ -61,9 +65,7 @@ enum AudioStore {
     }
 
     static func unrecoveredPaths() -> Set<String> {
-        Set(HistoryStore.shared.entries(limit: 5_000)
-            .filter { $0.status == .unrecovered }
-            .compactMap(\.audioPath))
+        Set(HistoryStore.shared.unrecovered().compactMap(\.audioPath))
     }
 
     static func recentRecordings(modifiedAfter date: Date) -> [URL] {

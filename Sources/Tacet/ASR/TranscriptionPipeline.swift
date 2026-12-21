@@ -131,7 +131,8 @@ final class TranscriptionPipeline {
                 attempts.append(Attempt(engine: engineID,
                                         error: Self.describe(error),
                                         latency: Date().timeIntervalSince(started),
-                                        audioQuotaExhausted: reason == .quota, unreachable: reason == .unreachable))
+                                        audioQuotaExhausted: reason == .quota, unreachable: reason == .unreachable,
+                                        noSpeech: Plausibility.isNoSpeech(error)))
                 // Any other answer from the cloud is final: the on-device model covers an
                 // exhausted allowance or an unreachable service, nothing else.
                 // Будь-яка інша відповідь хмари остаточна: модель на пристрої покриває лише

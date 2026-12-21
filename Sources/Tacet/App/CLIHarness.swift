@@ -14,6 +14,12 @@ import SwiftUI
 enum CLIHarness {
     static var previewWindow: NSWindow?
 
+    /// A command-line run must not listen for the hotkey next to the installed app.
+    /// Запуск із командного рядка не має слухати гарячу клавішу поряд зі встановленим застосунком.
+    /// The same goes for the test run. / Те саме стосується запуску тестів.
+    static let isRequested = CommandLine.arguments.dropFirst().contains { $0.hasPrefix("--") }
+        || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
     static func runIfRequested() -> Bool {
         let arguments = CommandLine.arguments
 
@@ -188,13 +194,40 @@ enum CLIHarness {
             return true
         }
 
+        if arguments.contains("--time-microphone") {
+            Task {
+                let capture = AudioCaptureService()
+                for _ in 0..<5 {
+                    let opening = Date()
+                    let first = FirstSound()
+                    capture.levelHandler = { _ in first.mark() }
+                    do { try capture.start() } catch { print("error: \(error.localizedDescription)"); break }
+                    let opened = Date().timeIntervalSince(opening)
+                    try? await Task.sleep(for: .milliseconds(700))
+                    capture.cancel()
+                    print(String(format: "opened %.3f s, first sound %.3f s", opened, first.date?.timeIntervalSince(opening) ?? -1))
+                    try? await Task.sleep(for: .milliseconds(800))
+                }
+                exit(0)
+            }
+            return true
+        }
+
         if let index = arguments.firstIndex(of: "--record"), index + 1 < arguments.count,
            let seconds = Double(arguments[index + 1]), (0.1...600).contains(seconds) {
             Task {
                 let capture = AudioCaptureService()
                 do {
+                    let opening = Date()
                     try capture.start()
-                    try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+                    print(String(format: "microphone opened in %.3f s", Date().timeIntervalSince(opening)))
+                    if arguments.contains("--lose-input") {
+                        try? await Task.sleep(nanoseconds: UInt64(seconds * 500_000_000))
+                        await MainActor.run { capture.loseInputForTesting() }
+                        try? await Task.sleep(nanoseconds: UInt64(seconds * 500_000_000))
+                    } else {
+                        try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+                    }
                     let result = try capture.stop()
                     if let result {
                         let attributes = try? FileManager.default.attributesOfItem(atPath: result.url.path)
@@ -292,6 +325,13 @@ enum CLIHarness {
     }
 
     #if DEBUG
+    private final class FirstSound: @unchecked Sendable {
+        private let lock = NSLock()
+        private var value: Date?
+        var date: Date? { lock.withLock { value } }
+        func mark() { lock.withLock { if value == nil { value = Date() } } }
+    }
+
     private static func checkEditorInput(appID: String?, selection: String?, probeOnly: Bool, insertionAtCaret: Bool) async {
         guard TextInserter.isAccessibilityTrusted() else {
             print("Accessibility is unavailable for this build.")
@@ -514,8 +554,9 @@ enum CLIHarness {
             let t1 = Date()
             let cleaned = await CleanupPipeline().clean(text, sourceLanguage: output.transcript.language,
                                                         configuration: configuration)
-            print(String(format: "cleanup %@ %.2f s, changed %@",
-                         cleaned.engine, Date().timeIntervalSince(t1), cleaned.changed ? "yes" : "no"))
+            print(String(format: "cleanup %@ %.2f s, changed %@, %d chars, issue %@",
+                         cleaned.engine, Date().timeIntervalSince(t1), cleaned.changed ? "yes" : "no",
+                         text.count, cleaned.issue ?? "none"))
             text = cleaned.text
             print("clean: \(text)")
         }

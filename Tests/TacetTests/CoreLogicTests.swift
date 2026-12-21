@@ -34,6 +34,103 @@ final class HotkeyCaptureTests: XCTestCase {
     }
 }
 
+final class HotkeyManagerTests: XCTestCase {
+    private let command = NSEvent.ModifierFlags.command
+    private let key = UInt16(kVK_RightCommand)
+
+    private func manager(toggle: Bool) -> (HotkeyManager, () -> [String]) {
+        let manager = HotkeyManager(identifier: 99)
+        manager.watch(.command, keyCode: kVK_RightCommand)
+        var events: [String] = []
+        manager.onPress = { events.append("start") }
+        manager.onRelease = { events.append("stop") }
+        manager.onCancel = { events.append("cancel") }
+        manager.togglesOnModifierRelease = { toggle }
+        return (manager, { events })
+    }
+
+    private var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+
+    private func hold(_ manager: HotkeyManager) {
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: command, at: now)
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+    }
+
+    func testShortcutRightAfterThePressCancels() {
+        let (manager, events) = manager(toggle: false)
+        hold(manager)
+        manager.handleModifierEvent(.keyDown, keyCode: UInt16(kVK_ANSI_C), flags: command, at: now)
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: [], at: now)
+        XCTAssertEqual(events(), ["start", "cancel"])
+    }
+
+    func testStrayKeyDuringSpeechKeepsTheRecording() {
+        let (manager, events) = manager(toggle: false)
+        hold(manager)
+        manager.handleModifierEvent(.keyDown, keyCode: UInt16(kVK_Space), flags: command, at: now + 2)
+        manager.handleModifierEvent(.flagsChanged, keyCode: UInt16(kVK_Shift), flags: [.command, .shift], at: now + 3)
+        manager.handleModifierEvent(.flagsChanged, keyCode: UInt16(kVK_Shift), flags: command, at: now + 3)
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: [], at: now + 4)
+        XCTAssertEqual(events(), ["start", "stop"])
+    }
+
+    func testReleaseCountsWhileTheOtherCommandIsHeld() {
+        let (manager, events) = manager(toggle: false)
+        hold(manager)
+        manager.handleModifierEvent(.flagsChanged, keyCode: UInt16(kVK_Command), flags: command, at: now + 2)
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: command, at: now + 3)
+        XCTAssertEqual(events(), ["start", "stop"])
+    }
+
+    func testToggleIgnoresClicksShortcutsAndLongHolds() {
+        for interruption in [NSEvent.EventType.leftMouseDown, .keyDown] {
+            let (manager, events) = manager(toggle: true)
+            manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: command, at: 10)
+            manager.handleModifierEvent(interruption, keyCode: 0, flags: command, at: 10.2)
+            manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: [], at: 10.4)
+            XCTAssertEqual(events(), [])
+        }
+        let (manager, events) = manager(toggle: true)
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: command, at: 10)
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: [], at: 13)
+        XCTAssertEqual(events(), [])
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: command, at: 20)
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: [], at: 20.2)
+        XCTAssertEqual(events(), ["start"])
+    }
+
+    func testFunctionKeysAreNamedAndRecordedAlone() throws {
+        for (code, name) in [(kVK_F1, "F1"), (kVK_F5, "F5"), (kVK_F12, "F12"), (kVK_F13, "F13")] {
+            let event = try XCTUnwrap(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: 0,
+                                                       context: nil, characters: "", charactersIgnoringModifiers: "",
+                                                       isARepeat: false, keyCode: UInt16(code)))
+            XCTAssertEqual(HotkeyFormat.label(for: event), name)
+        }
+        var capture = HotkeyCapture()
+        XCTAssertNil(capture.handle(.keyDown, keyCode: kVK_F5, modifiers: 0, label: "F5"))
+        XCTAssertEqual(capture.handle(.keyUp, keyCode: kVK_F5, modifiers: 0), .init(keyCode: kVK_F5, modifiers: 0, label: "F5"))
+    }
+
+    func testShortcutsAppsNeedAreRefused() {
+        XCTAssertFalse(HotkeyFormat.isSafe(keyCode: kVK_ANSI_A, modifiers: shiftKey))
+        XCTAssertFalse(HotkeyFormat.isSafe(keyCode: kVK_ANSI_C, modifiers: cmdKey))
+        XCTAssertTrue(HotkeyFormat.isSafe(keyCode: kVK_F5, modifiers: 0))
+        for preset in HotkeyPreset.allCases {
+            XCTAssertTrue(HotkeyFormat.isSafe(keyCode: Int(preset.keyCode), modifiers: Int(preset.modifiers)))
+        }
+    }
+}
+
+final class NoSpeechTests: XCTestCase {
+    func testOnlyAWorkingEngineCanHearNothing() {
+        let silent = Attempt(engine: "a", error: "x", latency: 0, noSpeech: true)
+        let offline = Attempt(engine: "b", error: "x", latency: 0, unreachable: true)
+        XCTAssertTrue(PipelineFailure(attempts: [silent]).heardNothing)
+        XCTAssertFalse(PipelineFailure(attempts: [offline]).heardNothing)
+        XCTAssertFalse(PipelineFailure(attempts: [offline, silent]).heardNothing)
+    }
+}
+
 final class UpdateRestartGateTests: XCTestCase {
     func testWaitsForForegroundAndBackgroundDictation() {
         var gate = UpdateRestartGate()

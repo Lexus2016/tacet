@@ -4,9 +4,12 @@ struct CleanupResult: Sendable {
     let text: String
     let engine: String
     let changed: Bool
+    /// Why some of the text was left as it was recognised; nil when all of it was checked.
+    /// Чому частина тексту лишилася такою, як її розпізнано; nil, коли перевірено весь текст.
+    var issue: String? = nil
 
-    static func raw(_ text: String) -> CleanupResult {
-        CleanupResult(text: text, engine: "none", changed: false)
+    static func raw(_ text: String, issue: String? = nil) -> CleanupResult {
+        CleanupResult(text: text, engine: "none", changed: false, issue: issue)
     }
 }
 
@@ -42,46 +45,157 @@ struct CleanupConfiguration: Sendable {
     }
 }
 
-/// The cleanup pass is a quality feature, not a dependency. Every path that
-/// does not produce a clearly better text returns the raw transcript.
+/// The cleanup pass is a quality feature, not a dependency: text that cannot be corrected is still
+/// returned as recognised. But corrected text is worth a wait, so a failed request is repeated and a
+/// long dictation is corrected in parts, instead of giving up on all of it at the first refusal.
+/// Виправлення — це якість, а не залежність: текст, який не вдалося виправити, повертається як
+/// розпізнано. Але виправленого тексту варто почекати, тож невдалий запит повторюється, а довге
+/// диктування виправляється частинами, замість відмови від усього після першої невдачі.
 final class CleanupPipeline {
-    private let session: URLSession
+    /// A part this long leaves the model room to answer in full. / Частина, на яку моделі вистачає місця для повної відповіді.
+    static let partLength = 900
+    static let attempts = 3
+    private static let parallelParts = 4
 
-    init(session: URLSession = SharedSession.cloud) {
+    private let session: URLSession
+    private let retryDelay: Duration
+
+    init(session: URLSession = SharedSession.cloud, retryDelay: Duration = .milliseconds(600)) {
         self.session = session
+        self.retryDelay = retryDelay
     }
 
     func clean(_ rawText: String, sourceLanguage: String? = nil, configuration: CleanupConfiguration?,
                fallback: CleanupConfiguration? = nil) async -> CleanupResult {
         guard !rawText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return .raw(rawText) }
-        let source = TextLanguage.source(in: rawText, reported: sourceLanguage)
-        let prompt = Self.systemPrompt(sourceLanguage: source)
         let backup = fallback.flatMap { $0.matches(configuration) ? nil : $0 }
-        for attempt in [configuration, backup].compactMap({ $0 }) {
-            guard !Task.isCancelled else { break }
-            if let result = await attemptClean(rawText, sourceLanguage: source, prompt: prompt,
-                                                configuration: attempt) { return result }
+        let configurations = [configuration, backup].compactMap { $0 }
+        let parts = Self.parts(of: rawText)
+        if parts.count == 1 {
+            return await cleanPart(rawText, sourceLanguage: sourceLanguage, configurations: configurations)
         }
-        return .raw(rawText)
+
+        var results = [CleanupResult?](repeating: nil, count: parts.count)
+        await withTaskGroup(of: (Int, CleanupResult).self) { group in
+            var next = 0
+            func startNext() {
+                guard next < parts.count else { return }
+                let index = next
+                next += 1
+                group.addTask {
+                    (index, await self.cleanPart(parts[index], sourceLanguage: sourceLanguage, configurations: configurations))
+                }
+            }
+            for _ in 0..<min(Self.parallelParts, parts.count) { startNext() }
+            for await (index, result) in group {
+                results[index] = result
+                startNext()
+            }
+        }
+        let finished = zip(parts, results).map { part, result in result ?? .raw(part) }
+        guard finished.contains(where: \.changed) else {
+            return CleanupResult(text: rawText, engine: finished.first { $0.engine != "none" }?.engine ?? "none",
+                                 changed: false, issue: finished.compactMap(\.issue).first)
+        }
+        return CleanupResult(text: finished.map { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) }.joined(separator: Self.separator(for: rawText)),
+                             engine: finished.first { $0.engine != "none" }?.engine ?? "none",
+                             changed: true, issue: finished.compactMap(\.issue).first)
+    }
+
+    private func cleanPart(_ text: String, sourceLanguage: String?,
+                           configurations: [CleanupConfiguration]) async -> CleanupResult {
+        let source = TextLanguage.source(in: text, reported: sourceLanguage)
+        let prompt = Self.systemPrompt(sourceLanguage: source)
+        var issue: String?
+        var refused: Set<Int> = []
+        var usable = configurations
+        // Every configured provider gets its turn before any of them is asked again.
+        // Кожен налаштований провайдер отримує спробу, перш ніж питати когось удруге.
+        for attempt in 0..<Self.attempts where !usable.isEmpty {
+            if attempt > 0 { try? await Task.sleep(for: retryDelay * attempt) }
+            for (index, configuration) in usable.enumerated() {
+                guard !Task.isCancelled else { return .raw(text, issue: issue) }
+                switch await attemptClean(text, sourceLanguage: source, prompt: prompt, configuration: configuration) {
+                case .finished(let result): return result
+                case .failed(let reason): issue = reason
+                case .refused(let reason):
+                    issue = reason
+                    refused.insert(index)
+                }
+            }
+            usable = usable.enumerated().filter { !refused.contains($0.offset) }.map(\.element)
+            refused = []
+        }
+        return .raw(text, issue: issue)
+    }
+
+    private enum Outcome {
+        case finished(CleanupResult)
+        /// Worth repeating: the network, a busy route or a cut answer. / Варто повторити: мережа, зайнятий маршрут або обірвана відповідь.
+        case failed(String)
+        /// Repeating will not help. / Повторення не допоможе.
+        case refused(String)
     }
 
     private func attemptClean(_ rawText: String, sourceLanguage: String?, prompt: String,
-                              configuration: CleanupConfiguration) async -> CleanupResult? {
-        guard let target = configuration.target else { return nil }
+                              configuration: CleanupConfiguration) async -> Outcome {
+        guard let target = configuration.target else { return .refused("not configured") }
         let key = ProviderCatalog.key(for: target.spec)
-        if target.spec.requiresKey, key == nil { return nil }
+        if target.spec.requiresKey, key == nil { return .refused("no key") }
         let timeout = configuration.requestTimeout()
-        let candidate = try? await withTimeout(timeout) {
-            try await self.request(spec: target.spec, url: target.endpoint, key: key, text: rawText, prompt: prompt,
-                                   model: target.model, timeout: timeout)
+        let candidate: String
+        do {
+            candidate = try await withTimeout(timeout) {
+                try await self.request(spec: target.spec, url: target.endpoint, key: key, text: rawText, prompt: prompt,
+                                       model: target.model, timeout: timeout)
+            }
+        } catch let RecognitionError.http(status, message) {
+            // A rejected key, a used-up allowance or a malformed request stays rejected.
+            // Відхилений ключ, вичерпаний ліміт чи хибний запит такими й лишаться.
+            let final = [400, 401, 402, 403, 413, 415].contains(status) || message == "plan_quota"
+            return final ? .refused("HTTP \(status) \(message)") : .failed("HTTP \(status) \(message)")
+        } catch {
+            return .failed(error.localizedDescription)
         }
-        guard !Task.isCancelled, let candidate else { return nil }
+        guard !Task.isCancelled else { return .refused("cancelled") }
         if candidate.trimmingCharacters(in: .whitespacesAndNewlines) == rawText.trimmingCharacters(in: .whitespacesAndNewlines) {
-            return CleanupResult(text: rawText, engine: target.spec.id, changed: false)
+            return .finished(CleanupResult(text: rawText, engine: target.spec.id, changed: false))
         }
         let normalized = CleanupGuard.normalize(candidate)
-        guard CleanupGuard.isAcceptable(input: rawText, output: normalized, sourceLanguage: sourceLanguage) else { return nil }
-        return CleanupResult(text: normalized, engine: target.spec.id, changed: normalized != rawText)
+        guard CleanupGuard.isAcceptable(input: rawText, output: normalized, sourceLanguage: sourceLanguage) else {
+            return .failed("rejected answer")
+        }
+        return .finished(CleanupResult(text: normalized, engine: target.spec.id, changed: normalized != rawText))
+    }
+
+    // MARK: Parts
+
+    /// Splits at sentence ends, so every part reads as finished text. A single sentence is never cut.
+    /// Ділимо на межах речень, щоб кожна частина була завершеним текстом. Одне речення не розрізаємо.
+    static func parts(of text: String, length: Int = partLength) -> [String] {
+        guard text.count > length * 3 / 2 else { return [text] }
+        var sentences: [String] = []
+        text.enumerateSubstrings(in: text.startIndex..., options: [.bySentences, .substringNotRequired]) { _, _, enclosing, _ in
+            sentences.append(String(text[enclosing]))
+        }
+        var parts: [String] = []
+        for sentence in sentences {
+            if let last = parts.last, last.count + sentence.count <= length {
+                parts[parts.count - 1] = last + sentence
+            } else {
+                parts.append(sentence)
+            }
+        }
+        // Too short an ending loses its context: attach it. / Надто короткий кінець втрачає контекст: приєднуємо.
+        if parts.count > 1, let last = parts.last, last.count < length / 5 {
+            parts.removeLast()
+            parts[parts.count - 1] += last
+        }
+        return parts.isEmpty ? [text] : parts
+    }
+
+    private static func separator(for text: String) -> String {
+        TextLanguage.writingSystems(in: text) == ["cjk"] ? "" : " "
     }
 
     // MARK: Request
@@ -102,7 +216,10 @@ final class CleanupPipeline {
         let payload: [String: Any] = [
             "model": model,
             "temperature": 0,
-            "max_tokens": min(2_048, SelectionEditLimits.standardOutputTokens(for: text.utf8.count)),
+            // The budget covers the model's reasoning too; a tight one cut answers short and the
+            // dictation was inserted uncorrected. / Ліміт охоплює й міркування моделі; надто тісний
+            // обривав відповідь, і диктування вставлялося невиправленим.
+            "max_tokens": SelectionEditLimits.standardMaximumOutputTokens,
             "messages": [
                 ["role": "system", "content": prompt],
                 ["role": "user", "content": text],
@@ -112,8 +229,10 @@ final class CleanupPipeline {
 
         let (data, response) = try await ProviderHealth.data(for: request, provider: spec.id,
                 model: model, capability: .chat, session: session)
-        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw RecognitionError.failed("Cleanup request failed")
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(status) else {
+            let error = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? [String: Any]
+            throw RecognitionError.http(status: status, message: error?["code"] as? String ?? "")
         }
 
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
