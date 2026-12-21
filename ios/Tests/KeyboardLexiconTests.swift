@@ -358,7 +358,12 @@ final class KeyboardLexiconTests: XCTestCase {
         #if !targetEnvironment(simulator)
         throw XCTSkip("Dictionary mutation fixtures run only in the isolated simulator.")
         #else
-        let original = try DictationBridge.keyboardDictionarySettings()
+        let original: KeyboardDictionarySettings
+        do {
+            original = try DictationBridge.keyboardDictionarySettings()
+        } catch DictationBridge.BridgeError.missingGroup {
+            throw XCTSkip("An unsigned build has no shared access group.")
+        }
         let saved = try DictationBridge.keyboardLearning(.english, generation: original.generation)
         defer {
             try? DictationBridge.setKeyboardDictionarySettings(original)

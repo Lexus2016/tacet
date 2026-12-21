@@ -350,6 +350,12 @@ enum EngineID {
         id == gateway || id == hostedGateway
     }
 
+    /// The name people know from the plan screen. / Назва, яку люди знають з екрана тарифу.
+    static func productName(_ id: String) -> String {
+        if isGateway(id) { return "Tacet Ensemble" }
+        return id == parakeet ? "Tacet Solo" : displayName(id)
+    }
+
     static func displayName(_ id: String) -> String {
         switch id {
         case gateway: return String(localized: "Tacet Gateway (local)")

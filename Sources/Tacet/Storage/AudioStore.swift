@@ -6,6 +6,8 @@ enum AppPaths {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
         #if DEBUG
+        // Self-tests keep away from the user's history. / Самоперевірки не чіпають історію користувача.
+        if let path = ProcessInfo.processInfo.environment["TACET_SUPPORT_DIR"] { return URL(fileURLWithPath: path) }
         if Bundle.main.bundleIdentifier == "ua.rawira.tacet.gateway-preview" {
             return base.appendingPathComponent("Tacet Gateway Preview", isDirectory: true)
         }

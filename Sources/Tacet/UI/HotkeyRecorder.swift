@@ -177,14 +177,14 @@ enum HotkeyFormat {
 
     static func modifierKeyName(_ keyCode: Int) -> String? {
         switch keyCode {
-        case 54: return "Right ⌘"
-        case 55: return "Left ⌘"
-        case 58: return "Left ⌥"
-        case 61: return "Right ⌥"
-        case 59: return "Left ⌃"
-        case 62: return "Right ⌃"
-        case 56: return "Left ⇧"
-        case 60: return "Right ⇧"
+        case 54: return String(localized: "Right \("⌘")")
+        case 55: return String(localized: "Left \("⌘")")
+        case 58: return String(localized: "Left \("⌥")")
+        case 61: return String(localized: "Right \("⌥")")
+        case 59: return String(localized: "Left \("⌃")")
+        case 62: return String(localized: "Right \("⌃")")
+        case 56: return String(localized: "Left \("⇧")")
+        case 60: return String(localized: "Right \("⇧")")
         default: return nil
         }
     }

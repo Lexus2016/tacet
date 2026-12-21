@@ -493,7 +493,7 @@ final class KeyboardController: UIInputViewController {
         clearPinyinIfFieldChanged()
         if let pending, pending.field != Field(textDocumentProxy) {
             cancelPending()
-            showError(String(localized: "The text field changed. Dictate again here."))
+            showError(String(localized: "The text field changed. Your dictation is saved in Tacet."))
         }
         refreshCaseAfterExternalChange()
         scheduleSuggestions()
@@ -1795,7 +1795,7 @@ final class KeyboardController: UIInputViewController {
             if let request = pending {
                 if request.field != Field(textDocumentProxy) {
                     cancelPending()
-                    showError(String(localized: "The text field changed. Dictate again here."))
+                    showError(String(localized: "The text field changed. Your dictation is saved in Tacet."))
                 } else if request.expires < Date() || status?.session != request.session {
                     cancelPending()
                     showError(String(localized: "The session ended. Start a new session to dictate."))
@@ -1819,15 +1819,13 @@ final class KeyboardController: UIInputViewController {
     private func handle(_ status: DictationBridge.Status, request: Request) {
         switch status.phase {
         case .recording:
-            if request.state == .starting {
-                pending?.state = .recording
-                pending?.expires = Date().addingTimeInterval(90)
-            }
+            if request.state != .finishing { pending?.state = .recording }
+            // The app's heartbeat proves the dictation is alive, however long it is.
+            // Сигнал застосунку підтверджує, що диктування триває, хоч яке довге.
+            pending?.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: request.field.selection))
         case .processing:
-            if request.state != .finishing {
-                pending?.state = .finishing
-                pending?.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: request.field.selection))
-            }
+            pending?.state = .finishing
+            pending?.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: request.field.selection))
         case .result, .error:
             pending = nil
             try? DictationBridge.send(.init(session: request.session, request: request.id, action: .consume))

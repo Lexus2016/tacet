@@ -165,16 +165,16 @@ struct HistoryView: View {
 
                         HStack(spacing: 6) {
                             if let engine = entry.engine {
-                                SoftChip(text: engine, tint: Theme.accent)
+                                SoftChip(text: EngineID.productName(engine), tint: Theme.accent)
                             }
                             if let language = entry.language {
                                 SoftChip(text: language.uppercased(), tint: Theme.success)
                             }
                             if entry.status == .unrecovered {
-                                SoftChip(text: "unrecovered", tint: Theme.warning)
+                                SoftChip(text: String(localized: "Not transcribed"), tint: Theme.warning)
                             }
-                            if let cleanup = entry.cleanupEngine, cleanup != "none" {
-                                SoftChip(text: "cleaned by \(cleanup)")
+                            if entry.cleanupEngine != nil, entry.cleanupEngine != "none" {
+                                SoftChip(text: String(localized: "Corrected"))
                             }
                         }
                     }
@@ -308,7 +308,7 @@ private struct HistoryRow: View {
                 Text(entry.createdAt, format: .dateTime.hour().minute())
                 if let engine = entry.engine {
                     Text("·")
-                    Text(engine)
+                    Text(EngineID.productName(engine))
                 }
                 if let language = entry.language {
                     Text("·")

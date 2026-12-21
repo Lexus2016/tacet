@@ -63,3 +63,12 @@
 "Verify code" = "Ověřit kód";
 "Verifying code…" = "Ověřování kódu…";
 "Your Tacet sign-in expired. Sign out and sign in again." = "Vaše přihlášení k Tacet vypršelo. Odhlaste se a přihlaste se znovu.";
+"Saved dictations" = "Uložené diktáty";
+"Not transcribed yet" = "Zatím nepřepsáno";
+"Transcribe" = "Přepsat";
+"Copy" = "Kopírovat";
+"Delete" = "Smazat";
+"Dictations that could not be inserted stay on this iPhone for 7 days or until you delete them." = "Diktáty, které se nepodařilo vložit, zůstanou v tomto iPhonu 7 dní nebo do smazání.";
+"The recording is saved in Tacet." = "Nahrávka je uložena v Tacet.";
+"The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "Mikrofon zůstává připraven po zvolenou dobu. Zvuk se uchovává jen při diktování nebo dokud se nepodařený diktát nepřevede na text.";
+"One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "Jeden diktát může trvat až 15 minut. Pokud se displej zamkne dřív, zvolte v Nastavení iPhonu delší uzamčení.";

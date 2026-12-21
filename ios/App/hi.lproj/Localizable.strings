@@ -63,3 +63,12 @@
 "Verify code" = "कोड सत्यापित करें";
 "Verifying code…" = "कोड सत्यापित हो रहा है…";
 "Your Tacet sign-in expired. Sign out and sign in again." = "आपका Tacet साइन-इन समाप्त हो गया है। साइन आउट करके दोबारा साइन इन करें।";
+"Saved dictations" = "सहेजे गए पाठ";
+"Not transcribed yet" = "अभी लिखा नहीं गया";
+"Transcribe" = "लिखें";
+"Copy" = "कॉपी करें";
+"Delete" = "हटाएँ";
+"Dictations that could not be inserted stay on this iPhone for 7 days or until you delete them." = "जो पाठ डाले नहीं जा सके वे इस iPhone पर 7 दिन या हटाने तक रहते हैं।";
+"The recording is saved in Tacet." = "रिकॉर्डिंग Tacet में सहेजी गई है।";
+"The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "चुने गए समय तक माइक्रोफ़ोन तैयार रहता है। ऑडियो केवल बोलते समय या विफल पाठ के लिखे जाने तक रखा जाता है।";
+"One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "एक बार में 15 मिनट तक बोल सकते हैं। स्क्रीन पहले लॉक हो जाए तो iPhone सेटिंग्स में ऑटो-लॉक का समय बढ़ाएँ।";

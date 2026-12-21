@@ -63,3 +63,12 @@
 "Verify code" = "Valider le code";
 "Verifying code…" = "Validation du code…";
 "Your Tacet sign-in expired. Sign out and sign in again." = "Votre connexion Tacet a expiré. Déconnectez-vous puis reconnectez-vous.";
+"Saved dictations" = "Dictées enregistrées";
+"Not transcribed yet" = "Pas encore transcrit";
+"Transcribe" = "Transcrire";
+"Copy" = "Copier";
+"Delete" = "Supprimer";
+"Dictations that could not be inserted stay on this iPhone for 7 days or until you delete them." = "Les dictées qui n’ont pas pu être insérées restent 7 jours sur cet iPhone ou jusqu’à leur suppression.";
+"The recording is saved in Tacet." = "L’enregistrement est conservé dans Tacet.";
+"The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "Le microphone reste prêt pendant la durée choisie. L’audio n’est conservé que pendant la dictée, ou jusqu’à ce qu’une dictée échouée devienne du texte.";
+"One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "Une dictée peut durer jusqu’à 15 minutes. Si l’écran se verrouille avant, choisissez un verrouillage automatique plus long dans Réglages.";

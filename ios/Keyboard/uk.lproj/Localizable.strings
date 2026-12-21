@@ -12,7 +12,7 @@
 "The previous dictation is finishing." = "Завершується попередній диктант.";
 "Open Tacet or use the Action Button to start dictation." = "Відкрийте Tacet або скористайтеся кнопкою дії для запуску.";
 "Opens Tacet to enable dictation." = "Відкриває Tacet для ввімкнення диктування.";
-"The text field changed. Dictate again here." = "Поле змінилося. Продиктуйте ще раз.";
+"The text field changed. Your dictation is saved in Tacet." = "Поле змінилося. Диктування збережено в Tacet.";
 "The session ended. Start a new session to dictate." = "Сесія завершилась. Увімкніть нову в Tacet.";
 "Dictation failed. Try again." = "Не вдалося розпізнати мовлення. Спробуйте ще раз.";
 "Replaces the word you are typing." = "Замінює слово, яке ви набираєте.";

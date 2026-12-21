@@ -41,6 +41,8 @@ final class MobileDictationSession: ObservableObject {
     private var phaseUntil = Date.distantFuture
     private var lastNonce: UUID?
     private var lastPublish = Date.distantPast
+    private var bridgeFailures = 0
+    private let saved = MobileSavedDictations.shared
     private var timer: Task<Void, Never>?
     private var recognition: Task<Void, Never>?
 
@@ -90,6 +92,7 @@ final class MobileDictationSession: ObservableObject {
     func end(message: String? = nil) {
         timer?.cancel()
         timer = nil
+        saveUnfinishedRecording()
         recognition?.cancel()
         recognition = nil
         if session != nil || audio.isRunning { audio.disarm() }
@@ -99,6 +102,22 @@ final class MobileDictationSession: ObservableObject {
         lastNonce = nil
         setReady()
         self.message = message
+    }
+
+    /// The keyboard, the lock screen or a phone call ended a dictation the user did not finish.
+    /// What was said is kept and transcribed inside the app.
+    /// Клавіатура, екран блокування чи дзвінок обірвали незавершене диктування. Сказане зберігаємо й
+    /// розпізнаємо в самому застосунку.
+    private func saveUnfinishedRecording() {
+        guard phase == .recording else { return }
+        let recording = audio.finish()
+        guard recording.duration >= 1 else { return }
+        let language = MobileOnboarding.isRunning ? nil : LanguagePolicy.normalize(requestLayout?.speechLocale)
+        Task { [saved] in
+            guard let clip = try? await Task.detached(priority: .userInitiated, operation: { try recording.makeClip() }).value,
+                  let item = saved.keep(clip, language: language) else { return }
+            await saved.transcribe(item)
+        }
     }
 
     private func setReady() {
@@ -114,7 +133,7 @@ final class MobileDictationSession: ObservableObject {
 
     private func tick() async {
         guard let deadline, let session else { return }
-        guard audio.isRunning else {
+        guard audio.isRunning || audio.reconnect() else {
             end(message: String(localized: "The session ended. Start a new session to dictate."))
             return
         }
@@ -125,6 +144,7 @@ final class MobileDictationSession: ObservableObject {
         do {
             let command = try await Task.detached(priority: .userInitiated) { try DictationBridge.command() }.value
             guard !Task.isCancelled, self.session == session else { return }
+            bridgeFailures = 0
             let now = Date()
             if let command, command.session == session,
                command.action != .start || now < deadline,
@@ -132,10 +152,16 @@ final class MobileDictationSession: ObservableObject {
                 lastNonce = command.nonce
                 handle(command)
             }
-            if now >= phaseUntil || (now >= deadline && phase == .recording) {
+            // A dictation in progress may outlast the session; the session ends right after it.
+            // Розпочате диктування може тривати довше за сесію; сесія завершиться одразу після нього.
+            if now >= phaseUntil {
                 switch phase {
                 case .recording: finishRecording()
-                case .result, .error: setReady()
+                case .result:
+                    // Nobody took the text: the keyboard is gone. / Тексту ніхто не забрав: клавіатури вже немає.
+                    if let text { saved.keep(text: text) }
+                    setReady()
+                case .error: setReady()
                 case .ready, .processing: break
                 }
             }
@@ -146,7 +172,9 @@ final class MobileDictationSession: ObservableObject {
             if now.timeIntervalSince(lastPublish) >= 0.8 { try publish() }
         } catch {
             guard !Task.isCancelled, self.session == session else { return }
-            end(message: error.localizedDescription)
+            // One failed Keychain call must not end the session. / Один збій Keychain не має завершувати сесію.
+            bridgeFailures += 1
+            if bridgeFailures >= 20 { end(message: error.localizedDescription) }
         }
     }
 
@@ -160,9 +188,9 @@ final class MobileDictationSession: ObservableObject {
                 return
             }
             if let layout = command.layout { MobileOnboarding.shared.recordKeyboardUse(layout) }
-            audio.begin()
+            audio.begin(since: command.time)
             phase = .recording
-            phaseUntil = Date().addingTimeInterval(60)
+            phaseUntil = Date().addingTimeInterval(SessionAudio.longestDictation)
             lastPublish = .distantPast
             return
         }
@@ -171,6 +199,9 @@ final class MobileDictationSession: ObservableObject {
         case .stop where phase == .recording:
             finishRecording()
         case .cancel:
+            // The keyboard sends this only when it disappears or loses the field, never as a user's choice.
+            // Клавіатура надсилає це, лише коли зникає або втрачає поле, а не на вибір користувача.
+            saveUnfinishedRecording()
             audio.cancel()
             recognition?.cancel()
             recognition = nil
@@ -207,11 +238,13 @@ final class MobileDictationSession: ObservableObject {
             // Модель на пристрої замінює лише розпізнавання; збій пізнішого хмарного кроку
             // не має пропонувати її завантаження.
             var recognised = false
+            var kept: AudioClip?
             do {
                 let clip = try await Task.detached(priority: .userInitiated) {
                     try recording.makeClip()
                 }.value
-                defer { try? FileManager.default.removeItem(at: clip.url) }
+                kept = clip
+                defer { if recognised { try? FileManager.default.removeItem(at: clip.url) } }
                 try Task.checkCancellation()
                 // With translation on, the layout names the target, so the spoken language is unknown.
                 // Коли ввімкнено переклад, розкладка задає цільову мову, тож мова мовлення невідома.
@@ -246,6 +279,11 @@ final class MobileDictationSession: ObservableObject {
                     return
                 }
                 let result = await output.prepare(transcript, target: target)
+                if Task.isCancelled {
+                    // The keyboard left while the text was being corrected. / Клавіатура зникла, поки текст виправлявся.
+                    saved.keep(text: result.text, language: transcript.language)
+                    return
+                }
                 let source = TextLanguage.source(in: transcript.text, reported: transcript.language)
                 complete(request: request, phase: .result, text: result.text,
                          warning: result.translationFailed ? String(localized: "Translation unavailable. The original dictation was inserted.") : note,
@@ -253,6 +291,16 @@ final class MobileDictationSession: ObservableObject {
                          delivery: .init(text: result.text, raw: transcript.text, language: transcript.language,
                                          translated: target != nil && source != target && !result.translationFailed))
             } catch {
+                // Recognition did not happen: keep the recording instead of losing what was said.
+                // Розпізнавання не відбулося: зберігаємо запис, а не втрачаємо сказане.
+                var isSaved = false
+                if !recognised, let kept {
+                    if Plausibility.isNoSpeech(error) { try? FileManager.default.removeItem(at: kept.url) }
+                    else if let item = saved.keep(kept, language: languageHint) {
+                        isSaved = true
+                        if Task.isCancelled { Task { [saved] in await saved.transcribe(item) } }
+                    }
+                }
                 guard !Task.isCancelled, currentRequest == request else { return }
                 if MobileGateway.requiresSignIn(error) {
                     end(message: error.localizedDescription)
@@ -260,9 +308,10 @@ final class MobileDictationSession: ObservableObject {
                     return
                 }
                 scheduleModelUnload()
+                let reason = recognised ? error.localizedDescription
+                    : MobileRecognition.failureMessage(for: error, spokenLanguage: target == nil ? language : nil)
                 complete(request: request, phase: .error,
-                         text: recognised ? error.localizedDescription
-                             : MobileRecognition.failureMessage(for: error, spokenLanguage: target == nil ? language : nil))
+                         text: isSaved ? reason + " " + String(localized: "The recording is saved in Tacet.") : reason)
             }
         }
     }

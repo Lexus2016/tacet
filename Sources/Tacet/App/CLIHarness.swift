@@ -194,6 +194,16 @@ enum CLIHarness {
             return true
         }
 
+        // Needs TACET_SUPPORT_DIR, so it cannot touch the real history. / Потребує TACET_SUPPORT_DIR, щоб не чіпати справжню історію.
+        if arguments.contains("--exercise-dictation") {
+            guard ProcessInfo.processInfo.environment["TACET_SUPPORT_DIR"] != nil else { exit(2) }
+            Task { @MainActor in
+                await exerciseDictation()
+                exit(0)
+            }
+            return true
+        }
+
         if arguments.contains("--time-microphone") {
             Task {
                 let capture = AudioCaptureService()
@@ -325,6 +335,30 @@ enum CLIHarness {
     }
 
     #if DEBUG
+    @MainActor
+    private static func exerciseDictation() async {
+        let controller = DictationController.shared
+        let started = Date()
+        func report(_ what: String) {
+            let files = AudioStore.recentRecordings(modifiedAfter: .distantPast).count
+            print(String(format: "%5.1f s  %@: phase %@, rows %d, unrecovered %d, files %d", Date().timeIntervalSince(started), what,
+                         "\(controller.phase)", HistoryStore.shared.count(), HistoryStore.shared.unrecovered().count, files))
+        }
+        func pause(_ milliseconds: Int) async { try? await Task.sleep(for: .milliseconds(milliseconds)) }
+        func settle() async {
+            for _ in 0..<300 where controller.phase != .idle { await pause(100) }
+        }
+        controller.startRecording(); await pause(300); report("first recording")
+        await pause(1_200); controller.stopRecording(); await pause(200); report("first queued")
+        controller.startRecording(); await pause(300); report("second recording during the first transcription")
+        await pause(1_200); controller.stopRecording(); await pause(200); report("second queued")
+        await settle(); report("both finished")
+        controller.startRecording(); await pause(800); controller.cancelRecording(); await pause(100); report("cancelled")
+        controller.startRecording(); controller.toggle(); await pause(500); report("released before the microphone opened")
+        controller.startRecording(); await pause(1_500); controller.interruptRecording(); await pause(100); report("interrupted by sleep")
+        controller.recoverAfterWake(); await pause(14_000); report("after waking")
+    }
+
     private final class FirstSound: @unchecked Sendable {
         private let lock = NSLock()
         private var value: Date?

@@ -34,12 +34,32 @@ final class Translator {
         let backup = fallback.flatMap { $0.matches(configuration) ? nil : $0 }
         for model in [configuration, backup].compactMap({ $0 }) {
             guard !Task.isCancelled else { break }
-            if let answer = await attempt(trimmed, to: target, sourceLanguage: source,
-                                          configuration: model, correctRecognition: correctRecognition) {
+            if let answer = await translateParts(of: trimmed, to: target, sourceLanguage: source,
+                                                 configuration: model, correctRecognition: correctRecognition) {
                 return TranslationOutcome(text: answer, translated: true)
             }
         }
         return original
+    }
+
+    /// A long text is translated in parts, each repeated once if the service stumbles. All of it or
+    /// nothing: half a translation is worse than the original.
+    /// Довгий текст перекладаємо частинами, повторюючи кожну раз, якщо сервіс збився. Усе або нічого:
+    /// половина перекладу гірша за оригінал.
+    private func translateParts(of text: String, to target: String, sourceLanguage: String?,
+                                configuration: CleanupConfiguration, correctRecognition: Bool) async -> String? {
+        var answers: [String] = []
+        for part in CleanupPipeline.parts(of: text) {
+            let part = part.trimmingCharacters(in: .whitespacesAndNewlines)
+            var answer: String?
+            for _ in 0..<2 where answer == nil && !Task.isCancelled {
+                answer = await attempt(part, to: target, sourceLanguage: sourceLanguage,
+                                       configuration: configuration, correctRecognition: correctRecognition)
+            }
+            guard let answer else { return nil }
+            answers.append(answer)
+        }
+        return answers.joined(separator: LanguagePolicy.normalize(target) == "zh" ? "" : " ")
     }
 
     private func attempt(_ trimmed: String, to target: String, sourceLanguage: String?, configuration: CleanupConfiguration,
@@ -59,7 +79,7 @@ final class Translator {
         let payload: [String: Any] = [
             "model": endpoint.model,
             "temperature": 0,
-            "max_tokens": SelectionEditLimits.standardOutputTokens(for: trimmed.utf8.count),
+            "max_tokens": SelectionEditLimits.standardMaximumOutputTokens,
             "messages": [
                 ["role": "system", "content": Self.systemPrompt(target: target, sourceLanguage: sourceLanguage,
                                                                correctRecognition: correctRecognition)],

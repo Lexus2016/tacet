@@ -123,6 +123,42 @@ enum MobileRecognition {
     /// Спершу хмара. Модель на пристрої підхоплює лише тоді, коли вона завантажена, а хмара
     /// відмовляє через ліміт або недосяжна.
     static func transcribe(_ clip: AudioClip, languageHint: String?, spokenLanguage: String? = nil) async throws -> Result {
+        try await transcribe(clip) {
+            try await transcribePart($0, languageHint: languageHint, spokenLanguage: spokenLanguage)
+        }
+    }
+
+    /// Long recordings go in parts: a short upload fits the time limits even on a slow mobile network,
+    /// and a failure repeats one part, not everything.
+    /// Довгі записи йдуть частинами: коротке передавання вкладається в ліміти часу навіть у повільній
+    /// мобільній мережі, а збій повторює одну частину, а не все.
+    static let partDuration: TimeInterval = 110
+
+    static func transcribe(_ clip: AudioClip, retryDelay: Duration = .seconds(1),
+                           using recognize: (AudioClip) async throws -> Result) async throws -> Result {
+        let parts = clip.duration > partDuration * 1.1 ? clip.chunked(seconds: partDuration) : [clip]
+        defer {
+            for part in parts where part.url != clip.url { try? FileManager.default.removeItem(at: part.url) }
+        }
+        var results: [Result] = []
+        for part in parts {
+            try Task.checkCancellation()
+            do {
+                results.append(try await recognize(part))
+            } catch where Plausibility.isNoSpeech(error) && parts.count > 1 {
+                continue // A pause as long as a part. / Пауза завдовжки з частину.
+            } catch where fallbackReason(for: error) == .unreachable {
+                try await Task.sleep(for: retryDelay)
+                results.append(try await recognize(part))
+            }
+        }
+        guard let first = results.first else { throw RecognitionError.noSpeech }
+        let spaced = first.language != "zh" && first.language != "ja"
+        return Result(text: results.map(\.text).joined(separator: spaced ? " " : ""), language: first.language,
+                      local: results.compactMap(\.local).first)
+    }
+
+    private static func transcribePart(_ clip: AudioClip, languageHint: String?, spokenLanguage: String?) async throws -> Result {
         guard MobileGateway.isProvisioned else { throw MobileDictationError.gatewayNotProvisioned }
         // The on-device model covers European languages only; other layouts stay cloud-only.
         // Модель на пристрої покриває лише європейські мови; інші розкладки лишаються хмарними.

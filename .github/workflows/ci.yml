@@ -14,6 +14,40 @@ jobs:
       - name: Scan for credentials
         run: ./scripts/secret-scan.sh
 
+  gateway:
+    name: Gateway tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gateway
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+
+  iphone:
+    name: iPhone tests
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate --spec ios/project.yml
+      - name: Test
+        run: |
+          device=$(xcrun simctl list devices available | grep -m1 -E '^ *iPhone' | grep -oE '[0-9A-F-]{36}')
+          xcodebuild test \
+            -project ios/Tacet-iOS.xcodeproj \
+            -scheme Tacet-iOS \
+            -destination "id=$device" \
+            CODE_SIGNING_ALLOWED=NO
+
   build:
     name: Build and test
     runs-on: macos-26

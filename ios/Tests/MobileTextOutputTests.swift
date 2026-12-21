@@ -57,7 +57,7 @@ final class MobileTextOutputTests: XCTestCase {
             spoken, target: "ru", correct: false
         )
         XCTAssertEqual(result, .init(text: spoken.text, translationFailed: true))
-        XCTAssertEqual(TranslationFixture.requests, 1)
+        XCTAssertEqual(TranslationFixture.requests, 2, "A failed translation is repeated once.")
     }
 
     func testCorrectionSendsTheSourceLanguageAndPreservationRulesToGateway() async throws {

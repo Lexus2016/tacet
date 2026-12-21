@@ -61,6 +61,8 @@ private struct SessionView: View {
                         if !openedFromKeyboard {
                             Text("Open a text field and tap the microphone on the Tacet keyboard.")
                         }
+                        Text("One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings.")
+                            .font(.footnote).foregroundStyle(.secondary)
                         Text("Changing the duration restarts the countdown.")
                             .font(.footnote).foregroundStyle(.secondary)
                         Button("End session", role: .destructive) { session.end() }
@@ -68,12 +70,14 @@ private struct SessionView: View {
                         if !openedFromKeyboard {
                             activationButton
                         }
-                        Text("The microphone stays ready for the selected time. Audio is kept only while you dictate.")
+                        Text("The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text.")
                     }
                     if !openedFromKeyboard, let message = session.message {
                         Text(message).foregroundStyle(.red)
                     }
                 }
+
+                MobileSavedDictationsSection(canTranscribe: hasAccess && consentGiven)
 
                 Section("Privacy") {
                     Link(destination: URL(string: "https://lexus2016.github.io/tacet/privacy.html")!) {
@@ -174,6 +178,7 @@ private struct SessionView: View {
             if phase == .active, hasAccess {
                 Task { await MobilePurchases.shared.refreshEntitlements() }
                 Task { await promptForEmailIfFreeMinutesUsed() }
+                Task { await MobileSavedDictations.shared.transcribePending() }
             }
         }
         // Tacet Solo downloads by itself on Wi-Fi; over mobile data the user is asked once.

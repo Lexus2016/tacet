@@ -4,10 +4,12 @@ import Foundation
 /// Holds the input open only for an explicitly armed session.
 /// Тримає мікрофон відкритим лише під час явно ввімкненої сесії.
 final class SessionAudio {
+    /// The longest single dictation. / Найдовше одне диктування.
+    static let longestDictation: TimeInterval = 15 * 60
+
     private let engine = AVAudioEngine()
     private let capture = Capture()
     private var hasTap = false
-    private var sampleRate: Double = 0
 
     var isRunning: Bool { engine.isRunning }
 
@@ -17,23 +19,51 @@ final class SessionAudio {
         try session.setAllowHapticsAndSystemSoundsDuringRecording(true)
         try session.setActive(true)
         do {
-            let input = engine.inputNode
-            let format = input.outputFormat(forBus: 0)
-            guard format.sampleRate > 0, format.channelCount > 0 else { throw MobileDictationError.noInput }
-            sampleRate = format.sampleRate
-            input.installTap(onBus: 0, bufferSize: 1024, format: format) { [capture] buffer, _ in
-                capture.append(buffer)
-            }
-            hasTap = true
-            try engine.start()
+            try connect()
         } catch {
             disarm()
             throw error
         }
     }
 
-    func begin() { capture.begin(limit: Int(sampleRate * 60)) }
-    func finish() -> Recording { Recording(samples: capture.finish(), rate: sampleRate) }
+    /// Headphones connected or removed stop the engine. Go on with the new microphone; what was said
+    /// so far stays in the recording. / Під'єднані чи від'єднані навушники зупиняють рушій.
+    /// Продовжуємо з новим мікрофоном; уже сказане лишається в записі.
+    func reconnect() -> Bool {
+        do {
+            try AVAudioSession.sharedInstance().setActive(true)
+            try connect()
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    private func connect() throws {
+        let input = engine.inputNode
+        if hasTap {
+            input.removeTap(onBus: 0)
+            hasTap = false
+        }
+        let format = input.outputFormat(forBus: 0)
+        guard format.sampleRate > 0, format.channelCount > 0, let resampler = Resampler(from: format) else {
+            throw MobileDictationError.noInput
+        }
+        input.installTap(onBus: 0, bufferSize: 1024, format: format) { [capture] buffer, _ in
+            capture.append(resampler.convert(buffer))
+        }
+        hasTap = true
+        try engine.start()
+    }
+
+    /// `time` is when the key was tapped: the command takes a moment to arrive, and words said
+    /// meanwhile belong to the dictation. Nothing said before the tap is used.
+    /// `time` — мить дотику до клавіші: команда надходить не одразу, а сказане тим часом належить
+    /// диктуванню. Нічого, що пролунало до дотику, не використовуємо.
+    func begin(since time: Date) {
+        capture.begin(limit: Int(Self.longestDictation * AudioClip.sampleRate), earlier: Date().timeIntervalSince(time))
+    }
+    func finish() -> Recording { Recording(samples: capture.finish()) }
     func cancel() { capture.cancel() }
 
     func disarm() {
@@ -47,30 +77,32 @@ final class SessionAudio {
     }
 
     struct Recording: Sendable {
+        /// 16 kHz mono. / 16 кГц, моно.
         let samples: [Float]
-        let rate: Double
+
+        var duration: TimeInterval { Double(samples.count) / AudioClip.sampleRate }
 
         func makeClip() throws -> AudioClip {
-            guard rate > 0, Double(samples.count) / rate >= 0.25,
-                  let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1),
+            guard duration >= 0.35,
+                  let format = AVAudioFormat(standardFormatWithSampleRate: AudioClip.sampleRate, channels: 1),
                   let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
                   let data = buffer.floatChannelData else { throw MobileDictationError.tooShort }
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".wav")
+            let clip = AudioClip(url: url, duration: duration, samples: samples)
+            guard !clip.isSilent else { throw RecognitionError.noSpeech }
             buffer.frameLength = AVAudioFrameCount(samples.count)
             samples.withUnsafeBufferPointer { sampleBuffer in
                 if let source = sampleBuffer.baseAddress { data[0].update(from: source, count: samples.count) }
             }
-            let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".wav")
             let settings: [String: Any] = [
                 AVFormatIDKey: kAudioFormatLinearPCM,
-                AVSampleRateKey: rate,
+                AVSampleRateKey: AudioClip.sampleRate,
                 AVNumberOfChannelsKey: 1,
                 AVLinearPCMBitDepthKey: 16,
                 AVLinearPCMIsFloatKey: false
             ]
             do {
                 try AVAudioFile(forWriting: url, settings: settings).write(from: buffer)
-                let clip = try AudioClip.load(url: url)
-                guard !clip.isSilent else { throw RecognitionError.noSpeech }
                 return clip
             } catch {
                 try? FileManager.default.removeItem(at: url)
@@ -79,38 +111,77 @@ final class SessionAudio {
         }
     }
 
-    private final class Capture: @unchecked Sendable {
+    /// Converts as the sound arrives: fifteen minutes at the hardware rate would take 170 MB.
+    /// Перетворює звук одразу: п'ятнадцять хвилин на частоті пристрою забрали б 170 МБ.
+    final class Resampler: @unchecked Sendable {
+        private let converter: AVAudioConverter
+        private let target: AVAudioFormat
+
+        init?(from source: AVAudioFormat) {
+            guard let target = AVAudioFormat(standardFormatWithSampleRate: AudioClip.sampleRate, channels: 1),
+                  let converter = AVAudioConverter(from: source, to: target) else { return nil }
+            self.converter = converter
+            self.target = target
+        }
+
+        func convert(_ buffer: AVAudioPCMBuffer) -> [Float] {
+            let capacity = AVAudioFrameCount(Double(buffer.frameLength) * target.sampleRate / buffer.format.sampleRate) + 64
+            guard let output = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: capacity) else { return [] }
+            var supplied = false
+            var error: NSError?
+            converter.convert(to: output, error: &error) { _, status in
+                status.pointee = supplied ? .noDataNow : .haveData
+                defer { supplied = true }
+                return supplied ? nil : buffer
+            }
+            guard error == nil, let channel = output.floatChannelData?[0] else { return [] }
+            return Array(UnsafeBufferPointer(start: channel, count: Int(output.frameLength)))
+        }
+    }
+
+    final class Capture: @unchecked Sendable {
+        /// Only this much is remembered between dictations, and it is overwritten all the time.
+        /// Між диктуваннями пам'ятаємо лише стільки, і це постійно перезаписується.
+        static let memory = Int(0.6 * AudioClip.sampleRate)
+
         private let lock = NSLock()
         private var limit = 0
         private var samples: [Float] = []
+        private var recent: [Float] = []
 
-        func begin(limit: Int) {
-            var fresh: [Float] = []
-            fresh.reserveCapacity(limit)
+        func begin(limit: Int, earlier: TimeInterval) {
             lock.withLock {
                 self.limit = limit
-                samples = fresh
+                let count = Int(min(max(0, earlier), 0.6) * AudioClip.sampleRate)
+                samples = Array(recent.suffix(count))
+                recent.removeAll(keepingCapacity: true)
             }
         }
 
-        func append(_ buffer: AVAudioPCMBuffer) {
-            guard let data = buffer.floatChannelData else { return }
+        func append(_ sound: [Float]) {
             lock.withLock {
-                let count = min(Int(buffer.frameLength), limit - samples.count)
-                guard count > 0 else { return }
-                samples.append(contentsOf: UnsafeBufferPointer(start: data[0], count: count))
+                if limit > 0 {
+                    samples.append(contentsOf: sound.prefix(max(0, limit - samples.count)))
+                } else {
+                    recent.append(contentsOf: sound)
+                    if recent.count > Self.memory { recent.removeFirst(recent.count - Self.memory) }
+                }
             }
         }
 
         func finish() -> [Float] {
             lock.withLock {
-                let captured = samples
-                samples = []
-                limit = 0
-                return captured
+                defer { samples = []; limit = 0 }
+                return samples
             }
         }
 
-        func cancel() { _ = finish() }
+        func cancel() {
+            lock.withLock {
+                samples = []
+                recent = []
+                limit = 0
+            }
+        }
     }
 }

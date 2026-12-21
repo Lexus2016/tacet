@@ -433,3 +433,12 @@
 "Turn on translation and dictate." = "Увімкніть переклад і надиктуйте фразу.";
 "Select the text, then dictate the command." = "Виділіть текст і продиктуйте команду.";
 "hello, this is a quick note i wrote yesterday it is a bit long and could be shorter" = "привіт це коротка нотатка яку я написав учора вона вийшла задовгою і її можна скоротити";
+"Saved dictations" = "Збережені диктування";
+"Not transcribed yet" = "Ще не розпізнано";
+"Transcribe" = "Розпізнати";
+"Copy" = "Скопіювати";
+"Delete" = "Видалити";
+"Dictations that could not be inserted stay on this iPhone for 7 days or until you delete them." = "Диктування, які не вдалося вставити, лишаються на цьому iPhone 7 днів або доки ви їх не видалите.";
+"The recording is saved in Tacet." = "Запис збережено в Tacet.";
+"The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "Мікрофон готовий протягом вибраного часу. Аудіо зберігається лише під час диктування або доки невдале диктування не стане текстом.";
+"One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "Одне диктування може тривати до 15 хвилин. Якщо екран блокується раніше, виберіть довше автоблокування в Параметрах iPhone.";
