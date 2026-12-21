@@ -74,6 +74,14 @@ final class HotkeyManagerTests: XCTestCase {
         XCTAssertEqual(events(), ["start", "stop"])
     }
 
+    func testClickDuringSpeechKeepsTheRecording() {
+        let (manager, events) = manager(toggle: false)
+        hold(manager)
+        manager.handleModifierEvent(.leftMouseDown, keyCode: 0, flags: command, at: now)
+        manager.handleModifierEvent(.flagsChanged, keyCode: key, flags: [], at: now + 2)
+        XCTAssertEqual(events(), ["start", "stop"])
+    }
+
     func testReleaseCountsWhileTheOtherCommandIsHeld() {
         let (manager, events) = manager(toggle: false)
         hold(manager)

@@ -42,6 +42,7 @@ final class MobileDictationSession: ObservableObject {
     private var lastNonce: UUID?
     private var lastPublish = Date.distantPast
     private var bridgeFailures = 0
+    private var inputFailures = 0
     private let saved = MobileSavedDictations.shared
     private var timer: Task<Void, Never>?
     private var recognition: Task<Void, Never>?
@@ -109,11 +110,20 @@ final class MobileDictationSession: ObservableObject {
     /// Клавіатура, екран блокування чи дзвінок обірвали незавершене диктування. Сказане зберігаємо й
     /// розпізнаємо в самому застосунку.
     private func saveUnfinishedRecording() {
+        if phase == .result, let text {
+            // Ready, but the field it was meant for is gone. / Готово, але поля, для якого його сказано, вже немає.
+            saved.keep(text: text)
+            return
+        }
         guard phase == .recording else { return }
         let recording = audio.finish()
         guard recording.duration >= 1 else { return }
         let language = MobileOnboarding.isRunning ? nil : LanguagePolicy.normalize(requestLayout?.speechLocale)
+        // The session is ending and the phone may be locking: ask for time to finish.
+        // Сесія завершується, а телефон, можливо, блокується: просимо час, щоб закінчити.
+        let time = UIApplication.shared.beginBackgroundTask(withName: "Save dictation")
         Task { [saved] in
+            defer { UIApplication.shared.endBackgroundTask(time) }
             guard let clip = try? await Task.detached(priority: .userInitiated, operation: { try recording.makeClip() }).value,
                   let item = saved.keep(clip, language: language) else { return }
             await saved.transcribe(item)
@@ -133,7 +143,12 @@ final class MobileDictationSession: ObservableObject {
 
     private func tick() async {
         guard let deadline, let session else { return }
-        guard audio.isRunning || audio.reconnect() else {
+        if audio.isRunning || audio.reconnect() {
+            inputFailures = 0
+        } else {
+            // A changed microphone takes a moment to appear. / Змінений мікрофон з'являється не одразу.
+            inputFailures += 1
+            guard inputFailures >= 15 else { return }
             end(message: String(localized: "The session ended. Start a new session to dictate."))
             return
         }
@@ -239,6 +254,7 @@ final class MobileDictationSession: ObservableObject {
             // не має пропонувати її завантаження.
             var recognised = false
             var kept: AudioClip?
+            var spoken: String?
             do {
                 let clip = try await Task.detached(priority: .userInitiated) {
                     try recording.makeClip()
@@ -251,6 +267,7 @@ final class MobileDictationSession: ObservableObject {
                 let transcript = try await MobileRecognition.transcribe(clip, languageHint: languageHint,
                                                                         spokenLanguage: MobileOnboarding.isRunning ? nil : (target == nil ? language : nil))
                 recognised = true
+                spoken = transcript.text
                 UserDefaults.standard.set(transcript.local != nil, forKey: MobilePreferences.lastDictationOnDevice)
                 try Task.checkCancellation()
                 // The notice counts as shown only when a result actually carries it.
@@ -301,7 +318,10 @@ final class MobileDictationSession: ObservableObject {
                         if Task.isCancelled { Task { [saved] in await saved.transcribe(item) } }
                     }
                 }
-                guard !Task.isCancelled, currentRequest == request else { return }
+                guard !Task.isCancelled, currentRequest == request else {
+                    if let spoken { saved.keep(text: spoken) }
+                    return
+                }
                 if MobileGateway.requiresSignIn(error) {
                     end(message: error.localizedDescription)
                     needsSignIn = true

@@ -32,6 +32,7 @@ final class SessionAudio {
     func reconnect() -> Bool {
         do {
             try AVAudioSession.sharedInstance().setActive(true)
+            engine.reset()
             try connect()
             return true
         } catch {
@@ -142,7 +143,7 @@ final class SessionAudio {
     final class Capture: @unchecked Sendable {
         /// Only this much is remembered between dictations, and it is overwritten all the time.
         /// Між диктуваннями пам'ятаємо лише стільки, і це постійно перезаписується.
-        static let memory = Int(0.6 * AudioClip.sampleRate)
+        static let memory = Int(2 * AudioClip.sampleRate)
 
         private let lock = NSLock()
         private var limit = 0
@@ -152,7 +153,7 @@ final class SessionAudio {
         func begin(limit: Int, earlier: TimeInterval) {
             lock.withLock {
                 self.limit = limit
-                let count = Int(min(max(0, earlier), 0.6) * AudioClip.sampleRate)
+                let count = min(Self.memory, Int(max(0, earlier) * AudioClip.sampleRate))
                 samples = Array(recent.suffix(count))
                 recent.removeAll(keepingCapacity: true)
             }

@@ -138,8 +138,13 @@ final class HotkeyManager {
                 cancelModifierShortcut(at: now)
             }
 
-        case .keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown:
+        case .keyDown:
             guard modifierDown else { return }
+            cancelModifierShortcut(at: now)
+
+        case .leftMouseDown, .rightMouseDown, .otherMouseDown:
+            // Once recording, a click only places the cursor. / Коли запис уже йде, клацання лише ставить курсор.
+            guard modifierDown, !modifierStarted else { return }
             cancelModifierShortcut(at: now)
 
         default:

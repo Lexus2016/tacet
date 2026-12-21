@@ -420,3 +420,4 @@
 "Right %@" = "दायाँ %@";
 "Left %@" = "बायाँ %@";
 "Corrected" = "सुधारा गया";
+"An earlier dictation was not inserted. It is in History." = "पिछला पाठ डाला नहीं गया। वह इतिहास में है।";

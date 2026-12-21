@@ -551,3 +551,4 @@
 "Right %@" = "Права %@";
 "Left %@" = "Ліва %@";
 "Corrected" = "Виправлено";
+"An earlier dictation was not inserted. It is in History." = "Попереднє диктування не вставлено. Воно в історії.";

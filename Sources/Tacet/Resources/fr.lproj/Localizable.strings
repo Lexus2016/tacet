@@ -420,3 +420,4 @@
 "Right %@" = "%@ droite";
 "Left %@" = "%@ gauche";
 "Corrected" = "Corrigé";
+"An earlier dictation was not inserted. It is in History." = "Une dictée précédente n’a pas été insérée. Elle est dans l’historique.";

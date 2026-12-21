@@ -55,7 +55,7 @@ final class DictationController: ObservableObject {
     private static let tail: Duration = .milliseconds(120)
     /// Speech this short in which the engine found no words is an accidental press.
     /// Така коротка «мова», у якій рушій не знайшов слів, — випадкове натискання.
-    static let accidentalPress: TimeInterval = 3
+    static let accidentalPress: TimeInterval = 1.2
 
     private var isStarting = false
     private var isStopping = false
@@ -73,7 +73,14 @@ final class DictationController: ObservableObject {
     private var queued = 0
     /// A failure that happened while the next recording was already on screen.
     /// Збій, що стався, коли на екрані вже був наступний запис.
-    private var heldAlert: String?
+    private var holdsAlert = false
+    /// Its own words would look like a failure of the dictation that just succeeded.
+    /// Її власний текст виглядав би як збій диктування, яке щойно вдалося.
+    private var earlierAlert: String? {
+        holdsAlert ? String(localized: "An earlier dictation was not inserted. It is in History.") : nil
+    }
+    /// A dictation interrupted the recovery of an earlier one. / Диктування перервало відновлення попереднього.
+    private var resumesRecovery = false
     private var isRecordingHotkey = false
     private var updateRestart = UpdateRestartGate()
     private var noteTask: Task<Void, Never>?
@@ -110,7 +117,7 @@ final class DictationController: ObservableObject {
 
     func recoverAtLaunch() {
         adoptOrphanRecordings()
-        recoverPendingRecordings(after: .seconds(3))
+        recoverPendingRecordings(after: .seconds(3), since: 7 * 86_400)
         // Tacet runs for weeks: expired audio must go while it runs, not only at launch.
         // Tacet працює тижнями: прострочене аудіо має зникати й під час роботи, а не лише на старті.
         housekeeping = Task { [weak self] in
@@ -123,7 +130,7 @@ final class DictationController: ObservableObject {
 
     /// The network needs a moment after sleep. / Після сну мережі потрібна мить.
     func recoverAfterWake() {
-        recoverPendingRecordings(after: .seconds(8))
+        recoverPendingRecordings(after: .seconds(8), since: 86_400)
     }
 
     private func scheduleIdleUnload() {
@@ -137,16 +144,26 @@ final class DictationController: ObservableObject {
 
     /// Dictations that failed earlier (a killed process, an outage) are retried
     /// on launch instead of waiting for the user to notice them in History.
-    private func recoverPendingRecordings(after delay: Duration) {
+    /// Older failures are left to the Retry button: repeating them forever would only spend minutes.
+    /// Давніші збої лишаємо кнопці «Повторити»: нескінченні повтори лише витрачали б хвилини тарифу.
+    private func recoverPendingRecordings(after delay: Duration, since age: TimeInterval) {
         guard settings.hostedGatewayEnabled else { return }
-        let pending = store.unrecovered().filter { $0.audioPath?.isEmpty == false }.prefix(100)
+        let cutoff = Date().addingTimeInterval(-age)
+        let pending = store.unrecovered().filter { $0.audioPath?.isEmpty == false && $0.createdAt > cutoff }.prefix(100)
         guard !pending.isEmpty else { return }
 
+        // The quiet retry would transcribe the same recording a second time.
+        // Тихий повтор розпізнав би той самий запис удруге.
+        retryTask?.cancel()
+        retryTask = nil
         recoveryTask?.cancel()
         recoveryTask = Task {
             guard (try? await Task.sleep(for: delay)) != nil else { return }
             var recovered = false
-            defer { if recovered { announceRecovery() } }
+            defer {
+                if !Task.isCancelled { recoveryTask = nil }
+                if recovered { announceRecovery() }
+            }
 
             for entry in pending {
                 guard !Task.isCancelled,
@@ -390,6 +407,7 @@ final class DictationController: ObservableObject {
 
         // The microphone always wins over background recovery and model
         // housekeeping.
+        if recoveryTask != nil || retryTask != nil { resumesRecovery = true }
         recoveryTask?.cancel()
         recoveryTask = nil
         retryTask?.cancel()
@@ -582,14 +600,14 @@ final class DictationController: ObservableObject {
     private func rest(alert: String? = nil, notice: String? = nil) {
         if queued > 0 {
             phase = .processing
-            if let alert { heldAlert = alert }
+            if alert != nil { holdsAlert = true }
             if settings.showHUD { HUDController.shared.showProcessing() }
             return
         }
         let wasIdle = phase == .idle
         phase = .idle
-        if let alert = alert ?? heldAlert {
-            heldAlert = nil
+        if let alert = alert ?? earlierAlert {
+            holdsAlert = false
             HUDController.shared.finish(error: settings.showHUD ? alert : nil)
         } else if let notice, settings.showHUD {
             HUDController.shared.finish(notice: notice)
@@ -604,11 +622,11 @@ final class DictationController: ObservableObject {
     /// запис: сигнал потрапив би в той запис.
     private func conclude(alert: String? = nil, notice: String? = nil, sound: SoundCue? = nil) {
         guard phase == .processing, queued <= 1 else {
-            if let alert { heldAlert = alert }
+            if alert != nil { holdsAlert = true }
             return
         }
-        let alert = alert ?? heldAlert
-        heldAlert = nil
+        let alert = alert ?? earlierAlert
+        holdsAlert = false
         phase = .idle
         if let alert {
             HUDController.shared.finish(error: settings.showHUD ? alert : nil)
@@ -619,6 +637,10 @@ final class DictationController: ObservableObject {
         }
         if let sound, settings.playSounds { SoundService.shared.play(sound, style: settings.soundStyle) }
         scheduleIdleUnload()
+        if resumesRecovery {
+            resumesRecovery = false
+            recoverPendingRecordings(after: .seconds(10), since: 86_400)
+        }
     }
 
     private static func practiceFieldSelection() -> SelectionReader.Selection {
@@ -1055,6 +1077,8 @@ final class DictationController: ObservableObject {
            !ParakeetRecognizer.shared.isConfigured(for: settings.languageOverride),
            settings.languageOverride.map(ParakeetRecognizer.supports) != false {
             alert = (reason == .quota ? SoloDownload.shared.startAfterLimit() : nil) ?? reason.downloadHint
+        } else if failure.heardNothing {
+            alert = String(localized: "No speech detected")
         } else if failure.audioQuotaExhausted {
             alert = String(localized: "Dictation limit reached. See Plan and usage.")
         } else {
@@ -1073,8 +1097,9 @@ final class DictationController: ObservableObject {
         retryTask?.cancel()
         retryTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 8_000_000_000)
-            guard !Task.isCancelled, let self, self.phase == .idle,
-                  !self.updateRestart.isRestarting else { return }
+            guard !Task.isCancelled, let self else { return }
+            defer { if !Task.isCancelled { self.retryTask = nil } }
+            guard self.phase == .idle, !self.updateRestart.isRestarting else { return }
             await self.process(clip: clip,
                                existingEntryID: entryID,
                                allowPaste: false,
