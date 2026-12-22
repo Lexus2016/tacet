@@ -255,12 +255,14 @@ final class MobileDictationSession: ObservableObject {
             var recognised = false
             var kept: AudioClip?
             var spoken: String?
+            // Runs after the catch below, so a text saved there is on disk before the audio goes.
+            // Спрацьовує після catch нижче, тож збережений там текст уже на диску, коли зникає аудіо.
+            defer { if recognised, let kept { try? FileManager.default.removeItem(at: kept.url) } }
             do {
                 let clip = try await Task.detached(priority: .userInitiated) {
                     try recording.makeClip()
                 }.value
                 kept = clip
-                defer { if recognised { try? FileManager.default.removeItem(at: clip.url) } }
                 try Task.checkCancellation()
                 // With translation on, the layout names the target, so the spoken language is unknown.
                 // Коли ввімкнено переклад, розкладка задає цільову мову, тож мова мовлення невідома.
@@ -298,7 +300,9 @@ final class MobileDictationSession: ObservableObject {
                 let result = await output.prepare(transcript, target: target)
                 if Task.isCancelled {
                     // The keyboard left while the text was being corrected. / Клавіатура зникла, поки текст виправлявся.
-                    saved.keep(text: result.text, language: transcript.language)
+                    if !saved.keep(text: result.text, language: transcript.language) {
+                        saved.keep(clip, language: languageHint)
+                    }
                     return
                 }
                 let source = TextLanguage.source(in: transcript.text, reported: transcript.language)
@@ -319,7 +323,7 @@ final class MobileDictationSession: ObservableObject {
                     }
                 }
                 guard !Task.isCancelled, currentRequest == request else {
-                    if let spoken { saved.keep(text: spoken) }
+                    if let spoken, !saved.keep(text: spoken), let kept { saved.keep(kept, language: languageHint) }
                     return
                 }
                 if MobileGateway.requiresSignIn(error) {

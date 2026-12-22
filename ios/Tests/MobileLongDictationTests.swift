@@ -80,6 +80,38 @@ final class MobileLongDictationTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: reopened.audioURL(item).path))
     }
 
+    func testAudioStaysUntilTheTextIsOnDisk() throws {
+        let directory = newDirectory()
+        let store = MobileSavedDictations(directory: directory)
+        let item = try XCTUnwrap(store.keep(try recording(seconds: 2).makeClip(), language: "uk"))
+        // A directory where the index belongs makes every write fail, as a full disk would.
+        let index = directory.appendingPathComponent("index.json")
+        try FileManager.default.removeItem(at: index)
+        try FileManager.default.createDirectory(at: index, withIntermediateDirectories: false)
+        XCTAssertThrowsError(try store.finish(item.id, text: "hello"))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: store.audioURL(item).path))
+    }
+
+    func testTextIsStoredAndOnlyThenTheAudioGoes() throws {
+        let directory = newDirectory()
+        let store = MobileSavedDictations(directory: directory)
+        let item = try XCTUnwrap(store.keep(try recording(seconds: 2).makeClip(), language: "uk"))
+        try store.finish(item.id, text: "hello")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: store.audioURL(item).path))
+        XCTAssertEqual(MobileSavedDictations(directory: directory).items.map(\.text), ["hello"])
+    }
+
+    func testARecordingMissingFromTheIndexComesBack() throws {
+        let directory = newDirectory()
+        let store = MobileSavedDictations(directory: directory)
+        let item = try XCTUnwrap(store.keep(try recording(seconds: 2).makeClip(), language: "uk"))
+        // As after a crash between moving the file and writing the index.
+        try FileManager.default.removeItem(at: directory.appendingPathComponent("index.json"))
+        let reopened = MobileSavedDictations(directory: directory)
+        XCTAssertEqual(reopened.items.map(\.id), [item.id])
+        XCTAssertEqual(reopened.items.first?.duration ?? 0, 2, accuracy: 0.01)
+    }
+
     func testOnlyRecentDictationsAreKept() {
         let store = MobileSavedDictations(directory: newDirectory())
         for number in 0..<25 { store.keep(text: "text \(number)") }
