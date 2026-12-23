@@ -295,6 +295,22 @@ final class CleanupGuardTests: XCTestCase {
         ))
     }
 
+    /// The wizard's own example, and a repair like it, drop about a third of what was said.
+    func testASpokenRepairMayShortenAShortDictation() {
+        for (said, meant) in [
+            ("Зустрінемось у вівторок, ні, у середу о третій.", "Зустрінемось у середу о третій."),
+            ("Let’s meet on Tuesday, no, on Wednesday at three.", "Let’s meet on Wednesday at three."),
+            ("Отправь отчёт в понедельник, нет, лучше в пятницу утром.", "Отправь отчёт в пятницу утром."),
+        ] {
+            XCTAssertTrue(CleanupGuard.isAcceptable(input: said, output: meant), said)
+        }
+    }
+
+    func testALongDictationMayNotLoseAThird() {
+        let said = String(repeating: "Ми обговорили план роботи на тиждень і строки. ", count: 6)
+        XCTAssertFalse(CleanupGuard.isAcceptable(input: said, output: String(said.prefix(said.count * 6 / 10))))
+    }
+
     func testCodeFenceIsStripped() {
         XCTAssertEqual(CleanupGuard.normalize("```\nHello world\n```"), "Hello world")
     }

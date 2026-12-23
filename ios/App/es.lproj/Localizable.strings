@@ -72,3 +72,4 @@
 "The recording is saved in Tacet." = "La grabación está guardada en Tacet.";
 "The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "El micrófono queda listo durante el tiempo elegido. El audio se guarda solo mientras dictas o hasta que un dictado fallido se convierta en texto.";
 "One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "Un dictado puede durar hasta 15 minutos. Si la pantalla se bloquea antes, elige un bloqueo automático más largo en Ajustes del iPhone.";
+"Choose how long a session lasts. Tacet keeps the microphone ready for that time, so voice starts when you tap it in any app." = "Elige cuánto dura una sesión. Durante ese tiempo Tacet mantiene el micrófono listo para que la voz se active al tocarlo en cualquier app.";

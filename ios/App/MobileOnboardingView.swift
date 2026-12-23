@@ -90,6 +90,7 @@ struct MobileOnboardingView: View {
     @State private var keyboardVisible = false
 
     @Environment(\.locale) private var locale
+    private static let practiceAnchor = "tour-practice"
     private var sample: String {
         String(localized: "hello, this is a quick note i wrote yesterday it is a bit long and could be shorter", locale: locale)
     }
@@ -97,21 +98,30 @@ struct MobileOnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text(title(tour.step)).font(.system(size: 28, weight: .bold)).fixedSize(horizontal: false, vertical: true)
-                    Text(detail(tour.step)).font(.system(size: 16.5)).foregroundStyle(.secondary)
-                    scrollContent
-                    pinnedContent
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(title(tour.step)).font(.system(size: 28, weight: .bold)).fixedSize(horizontal: false, vertical: true)
+                        Text(detail(tour.step)).font(.system(size: 16.5)).foregroundStyle(.secondary)
+                        scrollContent
+                        pinnedContent
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 22)
+                    .padding(.top, 12)
+                    .padding(.bottom, 16)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 22)
-                .padding(.top, 12)
-                .padding(.bottom, 16)
+                .id(tour.step)
+                // Scrolling must not close the keyboard: that ends a dictation in progress.
+                // Прокрутка не має ховати клавіатуру: це обриває розпочате диктування.
+                .scrollDismissesKeyboard(.never)
+                // The field would otherwise stay under the keyboard. / Інакше поле лишається під клавіатурою.
+                .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardDidShowNotification)) { _ in
+                    withAnimation { proxy.scrollTo(Self.practiceAnchor, anchor: .bottom) }
+                }
             }
-            .id(tour.step)
-            .scrollDismissesKeyboard(.immediately)
-            footer
+            // While typing, the space belongs to the field. / Під час набору місце належить полю.
+            if !keyboardVisible { footer }
         }
         .background(Color(.systemBackground))
         .onAppear {
@@ -222,8 +232,10 @@ struct MobileOnboardingView: View {
             card { KeyboardSetupSteps() }
         case .session:
             card {
-                Text("Choose 15, 30 or 60 minutes on the main screen. The default is 60 minutes. Tacet keeps the microphone ready so voice starts when you tap it in any app.")
+                Text("Choose how long a session lasts. Tacet keeps the microphone ready for that time, so voice starts when you tap it in any app.")
                     .font(.system(size: 16.5))
+                MobileSessionDurationPicker { session.refreshDuration() }
+                    .disabled(session.working)
             }
             Button {
                 Task { _ = await session.enableConfigured() }
@@ -304,8 +316,8 @@ struct MobileOnboardingView: View {
                 field
             case .correct:
                 say("Say it the way people really talk, with a slip:", "Let’s meet on Tuesday, no, on Wednesday at three.")
-                if let last = tour.last { compare("What was heard", last.raw, "What Tacet wrote", last.text) }
                 field
+                if let last = tour.last { compare("What was heard", last.raw, "What Tacet wrote", last.text) }
             case .languages:
                 sayTwo("Dictate these two phrases one after the other, each in its own dictation. Nothing to switch.", "Good morning!", "¡Buenos días!")
                 if !tour.languages.isEmpty {
@@ -320,8 +332,8 @@ struct MobileOnboardingView: View {
                 }
                 field
             case .translate:
-                if let last = tour.last, last.translated { compare("What was heard", last.raw, "What Tacet wrote", last.text) }
                 field
+                if let last = tour.last, last.translated { compare("What was heard", last.raw, "What Tacet wrote", last.text) }
             case .edit:
                 say("Select the text below, tap the microphone and say:", "Make it shorter.")
                 editor
@@ -346,6 +358,7 @@ struct MobileOnboardingView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(TourStyle.accentStart.opacity(0.6), lineWidth: 1.5))
         }
+        .id(Self.practiceAnchor)
     }
 
     private var editor: some View {

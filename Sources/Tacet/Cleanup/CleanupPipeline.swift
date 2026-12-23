@@ -324,7 +324,9 @@ enum CleanupGuard {
 
         let inputLength = max(1, input.count)
         let ratio = Double(trimmed.count) / Double(inputLength)
-        let minimum = input.count < 40 ? 0.55 : 0.70
+        // One spoken repair («on Tuesday, no, on Wednesday») takes a third off a sentence or two.
+        // Одна обмовка («у вівторок, ні, у середу») забирає третину з одного-двох речень.
+        let minimum = input.count < 120 ? 0.50 : 0.70
         let maximum = input.count < 40 ? 1.75 : 1.45
         guard ratio >= minimum, ratio <= maximum else { return false }
 

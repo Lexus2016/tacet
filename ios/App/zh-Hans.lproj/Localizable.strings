@@ -72,3 +72,4 @@
 "The recording is saved in Tacet." = "录音已保存在 Tacet 中。";
 "The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "麦克风会在所选时间内保持就绪。音频仅在听写期间保留，或保留到失败的听写转为文本为止。";
 "One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "单次听写最长 15 分钟。如果屏幕提前锁定，请在 iPhone 设置中选择更长的自动锁定时间。";
+"Choose how long a session lasts. Tacet keeps the microphone ready for that time, so voice starts when you tap it in any app." = "选择一次会话持续多长时间。在此期间 Tacet 让麦克风保持就绪，在任何应用中点按即可开始语音输入。";
