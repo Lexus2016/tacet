@@ -64,7 +64,7 @@ final class SoloDownload: ObservableObject {
     }
 
     private var automaticDownloadEnabled: Bool {
-        #if os(macOS)
+        #if os(macOS) || TACET_IOS_TINYASR
         TinyASRRecognizer.selectedLanguage == nil
         #else
         true

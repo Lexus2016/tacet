@@ -73,3 +73,14 @@
 "The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "O microfone fica pronto durante o tempo escolhido. O áudio só é guardado enquanto dita ou até um ditado falhado se tornar texto.";
 "One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "Um ditado pode durar até 15 minutos. Se o ecrã bloquear antes, escolha um bloqueio automático mais longo nas Definições do iPhone.";
 "Choose how long a session lasts. Tacet keeps the microphone ready for that time, so voice starts when you tap it in any app." = "Escolha quanto tempo dura uma sessão. Durante esse tempo, o Tacet mantém o microfone pronto para a voz começar ao tocar nele em qualquer app.";
+
+"Tacet Solo model" = "Modelo do Tacet Solo";
+"TinyASR · Automatic" = "TinyASR · Automático";
+"TinyASR detects the language of each recording using the downloaded language packs." = "O TinyASR deteta a língua de cada gravação com os pacotes de idiomas descarregados.";
+"TinyASR uses this language for on-device dictation." = "O TinyASR utiliza este idioma para o ditado no dispositivo.";
+"Download missing languages" = "Descarregar idiomas em falta";
+"Download TinyASR" = "Descarregar o TinyASR";
+"Remove TinyASR" = "Remover o TinyASR";
+"Download the TinyASR language pack in Plan and usage." = "Descarregue o pacote de idioma do TinyASR em «Plano e utilização».";
+"The TinyASR package is damaged. Download it again." = "O pacote TinyASR está danificado. Descarregue-o novamente.";
+"TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "O TinyASR não conseguiu identificar um idioma suportado. Escolha o idioma do ditado em «Plano e utilização».";

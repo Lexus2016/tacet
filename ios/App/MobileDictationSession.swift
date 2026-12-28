@@ -347,6 +347,9 @@ final class MobileDictationSession: ObservableObject {
     /// Витрачаємо цей час на початку сесії, якщо пристрій без мережі або попереднє диктування вже
     /// йшло на пристрої, а не всередині першого диктування.
     private func prewarmOnDeviceModelIfLikelyNeeded() {
+        #if TACET_IOS_TINYASR
+        if let mode = TinyASRRecognizer.selectedLanguage, TinyASRRecognizer.shared.isConfigured(for: mode) { return }
+        #endif
         guard ParakeetRecognizer.shared.isConfigured(),
               CloudAvailability.shared.blocked() != nil
                 || UserDefaults.standard.bool(forKey: MobilePreferences.lastDictationOnDevice) else { return }
@@ -363,6 +366,9 @@ final class MobileDictationSession: ObservableObject {
         modelUnload = Task {
             do { try await Task.sleep(for: .seconds(60)) } catch { return }
             await ParakeetRecognizer.shared.unload()
+            #if TACET_IOS_TINYASR
+            await TinyASRRecognizer.shared.unload()
+            #endif
         }
     }
 

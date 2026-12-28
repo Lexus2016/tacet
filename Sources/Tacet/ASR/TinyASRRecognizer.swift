@@ -1,4 +1,4 @@
-#if os(macOS)
+#if os(macOS) || TACET_IOS_TINYASR
 import CryptoKit
 import Foundation
 import TinyASR
@@ -21,7 +21,11 @@ enum TinyASRLanguageError: LocalizedError {
         case .missingPack:
             String(localized: "Download the TinyASR language pack in Plan and usage.")
         case .unsupported, .uncertain:
+            #if os(iOS)
+            String(localized: "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage.")
+            #else
             String(localized: "TinyASR could not determine a supported language. Choose the dictation language in Settings.")
+            #endif
         }
     }
 }
@@ -173,6 +177,14 @@ actor TinyASRRecognizer: SpeechRecognizer {
         try files.createDirectory(at: staging, withIntermediateDirectories: true)
         defer { try? files.removeItem(at: staging) }
         try files.createDirectory(at: directory, withIntermediateDirectories: true)
+        #if os(iOS)
+        var modelFolder = directory
+        var attributes = URLResourceValues()
+        attributes.isExcludedFromBackup = true
+        try modelFolder.setResourceValues(attributes)
+        var stagingFolder = staging
+        try stagingFolder.setResourceValues(attributes)
+        #endif
 
         let session = URLSession(configuration: .ephemeral)
         defer { session.finishTasksAndInvalidate() }

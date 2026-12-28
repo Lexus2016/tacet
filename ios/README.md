@@ -37,3 +37,28 @@ The 15-minute session keeps the microphone available until it expires or you end
 Коли ліміт диктування вичерпано або Tacet недосяжний, диктування продовжується на iPhone, якщо ви завантажили модель у розділі **Тариф і використання** (близько 460 МБ, 25 європейських мов). Точність нижча, а виправлення, переклад і голосові правки чекають на хмару; цей режим позначає помаранчева крапка на мікрофоні клавіатури.
 
 Правопис і доповнення слів працюють локально для поточної розкладки. [Джерело словника та ліцензія](Keyboard/Completions/ATTRIBUTION.txt).
+
+## TinyASR development build / Збірка для перевірки TinyASR
+
+For an internal device or simulator build, install the Rust targets
+`aarch64-apple-ios`, `aarch64-apple-ios-sim` and `x86_64-apple-ios` with
+`rustup`, generate the project, and pass `TACET_ENABLE_TINYASR=YES` to
+`xcodebuild`. In **Plan and usage**, choose **TinyASR · Automatic** and
+download the missing language packs. TinyASR runs in the main app. The
+default App Store build excludes the framework. Keep this option for internal
+testing until TinyASR's code and models can be distributed under App Store terms.
+For the optional simulator test, put `uk.wav`, `de.wav` and `zh.wav` in the app's
+`Library/Caches/tacet-tinyasr-test` directory. The test downloads missing packs
+and then recognizes the samples locally.
+
+Для внутрішньої збірки на пристрій або симулятор встановіть через `rustup`
+цілі `aarch64-apple-ios`, `aarch64-apple-ios-sim` та `x86_64-apple-ios`,
+згенеруйте проєкт і передайте `TACET_ENABLE_TINYASR=YES` у `xcodebuild`.
+У розділі **Тариф і використання** виберіть **TinyASR · Автоматично**
+та завантажте відсутні мовні пакети. TinyASR працює в основному застосунку.
+Збірка App Store за замовчуванням виключає бібліотеку. Використовуйте цей
+параметр для внутрішньої перевірки, доки код і моделі TinyASR не можна буде
+розповсюджувати на умовах App Store.
+Для додаткового тесту на симуляторі покладіть `uk.wav`, `de.wav` та `zh.wav`
+у каталог застосунку `Library/Caches/tacet-tinyasr-test`. Тест завантажить
+відсутні пакети й розпізнає записи на пристрої.

@@ -110,6 +110,11 @@ enum MobileDictationError: LocalizedError {
 }
 
 enum MobileRecognition {
+    private struct OnDeviceFailure: LocalizedError {
+        let cause: Error
+        var errorDescription: String? { cause.localizedDescription }
+    }
+
     struct Result: Equatable, Sendable {
         let text: String
         var language: String? = nil
@@ -123,8 +128,101 @@ enum MobileRecognition {
     /// Спершу хмара. Модель на пристрої підхоплює лише тоді, коли вона завантажена, а хмара
     /// відмовляє через ліміт або недосяжна.
     static func transcribe(_ clip: AudioClip, languageHint: String?, spokenLanguage: String? = nil) async throws -> Result {
-        try await transcribe(clip) {
-            try await transcribePart($0, languageHint: languageHint, spokenLanguage: spokenLanguage)
+        #if TACET_IOS_TINYASR
+        let tinyMode = TinyASRRecognizer.selectedLanguage
+        let needsWholeClipDetection = clip.duration > partDuration * 1.1
+            && tinyMode == TinyASRRecognizer.automaticLanguage
+        let route = OfflineRoute(spokenLanguage: spokenLanguage, languageHint: languageHint,
+                                 tinyMode: tinyMode,
+                                 wholeClip: needsWholeClipDetection ? clip : nil)
+        #else
+        let route = OfflineRoute(spokenLanguage: spokenLanguage, languageHint: languageHint)
+        #endif
+        return try await transcribe(clip) {
+            try await transcribePart($0, languageHint: languageHint, route: route)
+        }
+    }
+
+    private actor OfflineRoute {
+        let spokenLanguage: String?
+        let languageHint: String?
+        #if TACET_IOS_TINYASR
+        let tinyMode: String?
+        private var wholeClip: AudioClip?
+        private var detectedLanguage: String?
+        private var parakeetLanguage: String?
+        private var usingParakeet = false
+
+        init(spokenLanguage: String?, languageHint: String?, tinyMode: String?, wholeClip: AudioClip?) {
+            self.spokenLanguage = spokenLanguage
+            self.languageHint = languageHint
+            self.tinyMode = tinyMode
+            self.wholeClip = wholeClip
+        }
+
+        private var fixedTinyLanguage: String? {
+            tinyMode == TinyASRRecognizer.automaticLanguage ? nil : tinyMode
+        }
+
+        private var tinyReady: Bool {
+            tinyMode.map(TinyASRRecognizer.shared.isConfigured(for:)) == true
+        }
+        #else
+        init(spokenLanguage: String?, languageHint: String?) {
+            self.spokenLanguage = spokenLanguage
+            self.languageHint = languageHint
+        }
+        #endif
+
+        var isReady: Bool {
+            #if TACET_IOS_TINYASR
+            if usingParakeet { return parakeetReady(for: parakeetLanguage) }
+            if tinyReady { return true }
+            return parakeetReady(for: fixedTinyLanguage ?? spokenLanguage)
+            #else
+            return parakeetReady(for: spokenLanguage)
+            #endif
+        }
+
+        private func parakeetReady(for language: String?) -> Bool {
+            ParakeetRecognizer.shared.isConfigured(for: language)
+                && language.map(ParakeetRecognizer.supports) != false
+        }
+
+        func transcribe(_ clip: AudioClip) async throws -> Transcript {
+            try Task.checkCancellation()
+            #if TACET_IOS_TINYASR
+            let defaultLanguage = fixedTinyLanguage ?? spokenLanguage ?? languageHint
+            if usingParakeet {
+                return try await ParakeetRecognizer.shared.transcribe(clip, language: parakeetLanguage)
+            }
+            if tinyReady, let tinyMode {
+                let recognizer = TinyASRRecognizer.shared
+                await ParakeetRecognizer.shared.unload()
+                do {
+                    try Task.checkCancellation()
+                    if let wholeClip {
+                        self.wholeClip = nil
+                        detectedLanguage = try await recognizer.detectLanguage(wholeClip.samples)
+                    }
+                    return try await recognizer.transcribe(clip, language: detectedLanguage ?? tinyMode)
+                } catch {
+                    try Task.checkCancellation()
+                    let fallbackLanguage = (error as? TinyASRLanguageError)?.fallbackLanguage
+                        ?? detectedLanguage ?? defaultLanguage
+                    guard !Plausibility.isNoSpeech(error), parakeetReady(for: fallbackLanguage) else { throw error }
+                    usingParakeet = true
+                    parakeetLanguage = fallbackLanguage
+                    wholeClip = nil
+                    await recognizer.unload()
+                    try Task.checkCancellation()
+                    return try await ParakeetRecognizer.shared.transcribe(clip, language: fallbackLanguage)
+                }
+            }
+            #else
+            let defaultLanguage = spokenLanguage ?? languageHint
+            #endif
+            return try await ParakeetRecognizer.shared.transcribe(clip, language: defaultLanguage)
         }
     }
 
@@ -158,26 +256,28 @@ enum MobileRecognition {
                       local: results.compactMap(\.local).first)
     }
 
-    private static func transcribePart(_ clip: AudioClip, languageHint: String?, spokenLanguage: String?) async throws -> Result {
+    private static func transcribePart(_ clip: AudioClip, languageHint: String?, route: OfflineRoute) async throws -> Result {
         guard MobileGateway.isProvisioned else { throw MobileDictationError.gatewayNotProvisioned }
-        // The on-device model covers European languages only; other layouts stay cloud-only.
-        // Модель на пристрої покриває лише європейські мови; інші розкладки лишаються хмарними.
-        let localReady = ParakeetRecognizer.shared.isConfigured(for: spokenLanguage)
-            && spokenLanguage.map(ParakeetRecognizer.supports) != false
-        if localReady, let reason = CloudAvailability.shared.blocked() {
-            return try await transcribeLocally(clip, languageHint: spokenLanguage ?? languageHint, reason: reason)
+        if let reason = CloudAvailability.shared.blocked(), await route.isReady {
+            return try await transcribeLocally(clip, route: route, reason: reason)
         }
         do {
             return try await transcribeInCloud(clip, languageHint: languageHint)
         } catch {
-            guard let reason = fallbackReason(for: error), localReady, !Task.isCancelled else { throw error }
-            return try await transcribeLocally(clip, languageHint: spokenLanguage ?? languageHint, reason: reason)
+            guard let reason = fallbackReason(for: error), !Task.isCancelled, await route.isReady else { throw error }
+            return try await transcribeLocally(clip, route: route, reason: reason)
         }
     }
 
     /// What to tell the user when the cloud failed and no on-device model could take over.
     /// Що сказати користувачеві, коли хмара відмовила, а модель на пристрої не змогла підхопити.
     @MainActor static func failureMessage(for error: Error, spokenLanguage: String?) -> String {
+        #if TACET_IOS_TINYASR
+        if fallbackReason(for: error) != nil, let mode = TinyASRRecognizer.selectedLanguage {
+            return TinyASRRecognizer.shared.isConfigured(for: mode)
+                ? error.localizedDescription : TinyASRLanguageError.missingPack(mode).localizedDescription
+        }
+        #endif
         guard let reason = fallbackReason(for: error), !ParakeetRecognizer.shared.isConfigured(for: spokenLanguage),
               spokenLanguage.map(ParakeetRecognizer.supports) != false else { return error.localizedDescription }
         return (reason == .quota ? SoloDownload.shared.startAfterLimit() : nil) ?? reason.downloadHint
@@ -188,17 +288,23 @@ enum MobileRecognition {
         return LocalFallback.reason(for: error)
     }
 
-    private static func transcribeLocally(_ clip: AudioClip, languageHint: String?,
+    private static func transcribeLocally(_ clip: AudioClip, route: OfflineRoute,
                                           reason: LocalFallback) async throws -> Result {
         // Room for a first load in a fresh process; with the cloud's own 25 s this stays inside the
         // 55 s the keyboard waits for a result.
         // Запас на перше завантаження у свіжому процесі; разом із 25 с хмари це вкладається у 55 с,
         // які клавіатура чекає на результат.
-        let result = try await validatedTranscription(timeout: 28) {
-            let transcript = try await ParakeetRecognizer.shared.transcribe(clip, language: languageHint)
-            return Result(text: transcript.text, language: transcript.language, local: reason)
+        do {
+            let result = try await validatedTranscription(timeout: 28) {
+                let transcript = try await route.transcribe(clip)
+                return Result(text: transcript.text, language: transcript.language, local: reason)
+            }
+            return Result(text: result.text, language: result.language, local: reason)
+        } catch where fallbackReason(for: error) != nil {
+            // A local failure must not trigger the cloud retry or download prompt.
+            // Локальна помилка не має повторювати хмарний запит чи пропонувати завантаження.
+            throw OnDeviceFailure(cause: error)
         }
-        return Result(text: result.text, language: result.language, local: reason)
     }
 
     private static func transcribeInCloud(_ clip: AudioClip, languageHint: String?) async throws -> Result {

@@ -344,9 +344,11 @@ struct OnDeviceDictationView: View {
     @ObservedObject private var solo = SoloDownload.shared
     @State private var confirmRemoval = false
 
-    #if os(macOS)
+    #if os(macOS) || TACET_IOS_TINYASR
     @AppStorage(TinyASRRecognizer.languageKey) private var tinyLanguage = ""
+    #if os(macOS)
     @ObservedObject private var settings = AppSettings.shared
+    #endif
     @State private var changingTinyPackage = false
     @State private var tinyError: String?
     @State private var confirmTinyRemoval = false
@@ -358,7 +360,7 @@ struct OnDeviceDictationView: View {
             Text("Tacet Solo").font(.subheadline.weight(.semibold))
             Text("When Tacet Ensemble minutes run out or the service cannot be reached, dictation continues with Tacet Solo on this device. Accuracy is lower, and correction, translation and voice edits need Tacet Ensemble.")
                 .font(.footnote).foregroundStyle(.secondary)
-            #if os(macOS)
+            #if os(macOS) || TACET_IOS_TINYASR
             Picker("Tacet Solo model", selection: $tinyLanguage) {
                 Text(verbatim: "Parakeet").tag("")
                 Text("TinyASR · Automatic").tag(TinyASRRecognizer.automaticLanguage)
@@ -373,7 +375,7 @@ struct OnDeviceDictationView: View {
             if TinyASRRecognizer.isSelectableLanguage(tinyLanguage) {
                 Text(tinyLanguage == TinyASRRecognizer.automaticLanguage
                     ? "TinyASR detects the language of each recording using the downloaded language packs."
-                    : "TinyASR uses this language when dictation is set to Auto.")
+                    : tinyFixedLanguageDescription)
                     .font(.footnote).foregroundStyle(.secondary)
                 tinyPackageControls
             } else {
@@ -409,10 +411,22 @@ struct OnDeviceDictationView: View {
         if let error = solo.error { Text(error).font(.caption).foregroundStyle(.red) }
     }
 
-    #if os(macOS)
+    #if os(macOS) || TACET_IOS_TINYASR
+    private var tinyFixedLanguageDescription: LocalizedStringKey {
+        #if os(macOS)
+        "TinyASR uses this language when dictation is set to Auto."
+        #else
+        "TinyASR uses this language for on-device dictation."
+        #endif
+    }
+
     private var tinyPackageLanguage: String {
+        #if os(macOS)
         if tinyLanguage == TinyASRRecognizer.automaticLanguage { return tinyLanguage }
         return TinyASRRecognizer.language(override: settings.languageOverride, selected: tinyLanguage) ?? tinyLanguage
+        #else
+        return tinyLanguage
+        #endif
     }
 
     @ViewBuilder private var tinyPackageControls: some View {

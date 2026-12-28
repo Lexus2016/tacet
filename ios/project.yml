@@ -9,8 +9,8 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     SUPPORTS_MACCATALYST: NO
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "1.0.7"
-    CURRENT_PROJECT_VERSION: "102"
+    MARKETING_VERSION: "1.0.8"
+    CURRENT_PROJECT_VERSION: "103"
 packages:
   Facebook:
     url: https://github.com/meta/facebook-ios-sdk.git
@@ -82,8 +82,22 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: Shared/Dictation.entitlements
-        OTHER_LDFLAGS: ["-lsqlite3"]
+        TACET_ENABLE_TINYASR: NO
+        TACET_TINYASR_CONDITION_YES: TACET_IOS_TINYASR
+        TACET_TINYASR_LINK_YES: "$(DERIVED_FILE_DIR)/TinyASR.framework/TinyASR"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(TACET_TINYASR_CONDITION_$(TACET_ENABLE_TINYASR))"
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/../Configuration/TinyASR"
+        OTHER_LDFLAGS: ["-lsqlite3", "$(TACET_TINYASR_LINK_$(TACET_ENABLE_TINYASR))"]
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
     preBuildScripts:
+      - name: Build optional TinyASR framework
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          [ "$TACET_ENABLE_TINYASR" = YES ] || exit 0
+          "$SRCROOT/../scripts/build-tinyasr.sh" "$DERIVED_FILE_DIR/TinyASR.framework/TinyASR" $ARCHS
+          cp "$SRCROOT/../Configuration/TinyASR/iOSFramework-Info.plist" "$DERIVED_FILE_DIR/TinyASR.framework/Info.plist"
+
       - name: Validate Meta install measurement for distribution
         basedOnDependencyAnalysis: false
         script: |
@@ -95,6 +109,28 @@ targets:
               echo "error: TACET_META_CLIENT_TOKEN is required for distribution"
               exit 1
             fi
+          fi
+    postBuildScripts:
+      - name: Embed optional TinyASR framework
+        basedOnDependencyAnalysis: false
+        script: |
+          set -eu
+          framework="$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/TinyASR.framework"
+          resources="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+          if [ "$TACET_ENABLE_TINYASR" != YES ]; then
+            rm -rf "$framework"
+            rm -f "$resources/TinyASR-GPL.txt" "$resources/TinyASR-NOTICE.txt" "$resources/Silero-VAD-LICENSE.txt"
+            exit 0
+          fi
+          rm -rf "$framework"
+          mkdir -p "$framework"
+          /usr/bin/ditto "$DERIVED_FILE_DIR/TinyASR.framework/TinyASR" "$framework/TinyASR"
+          /usr/bin/ditto "$DERIVED_FILE_DIR/TinyASR.framework/Info.plist" "$framework/Info.plist"
+          /usr/bin/ditto "$SRCROOT/../LICENSE" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/TinyASR-GPL.txt"
+          /usr/bin/ditto "$SRCROOT/../NOTICE" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/TinyASR-NOTICE.txt"
+          /usr/bin/ditto "$SRCROOT/../Configuration/TinyASR/Silero-VAD-LICENSE.txt" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Silero-VAD-LICENSE.txt"
+          if [ "$CODE_SIGNING_ALLOWED" = YES ] && [ -n "${EXPANDED_CODE_SIGN_IDENTITY:-}" ]; then
+            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" "$framework"
           fi
     dependencies:
       - package: Facebook
@@ -249,6 +285,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ua.rawira.tacet.ios.tests
+        TACET_ENABLE_TINYASR: NO
+        TACET_TINYASR_CONDITION_YES: TACET_IOS_TINYASR
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) $(TACET_TINYASR_CONDITION_$(TACET_ENABLE_TINYASR))"
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/../Configuration/TinyASR"
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   Tacet-iOS:

@@ -4,6 +4,39 @@ import XCTest
 @testable import Tacet
 
 final class MobileRecognitionTests: XCTestCase {
+    #if TACET_IOS_TINYASR
+    func testTinyASRCoversEveryKeyboardLanguage() throws {
+        for layout in KeyboardLayout.allCases {
+            XCTAssertEqual(try TinyASRRecognizer.acceptLanguage(layout.rawValue, probability: 0.9), layout.rawValue)
+        }
+        XCTAssertEqual(TinyASRRecognizer.nativeLanguage(KeyboardLayout.chinesePinyin.rawValue), "zh-Hans")
+    }
+
+    func testTinyASRFallbackKeepsTheRecognizedLanguage() {
+        XCTAssertEqual(TinyASRLanguageError.missingPack("sv").fallbackLanguage, "sv")
+        XCTAssertEqual(TinyASRLanguageError.unsupported("ja").fallbackLanguage, "ja")
+        XCTAssertNil(TinyASRLanguageError.uncertain.fallbackLanguage)
+    }
+
+    func testInstalledTinyASRAutomaticallyRecognizesSpeechOffline() async throws {
+        let fixtures = URL.cachesDirectory.appendingPathComponent("tacet-tinyasr-test", isDirectory: true)
+        let files = FileManager.default
+        try XCTSkipUnless(files.fileExists(atPath: fixtures.path), "Install the local TinyASR test audio first.")
+        let recognizer = TinyASRRecognizer.shared
+        let automatic = TinyASRRecognizer.automaticLanguage
+        try await recognizer.download(for: automatic)
+        XCTAssertEqual(recognizer.downloadBytes(for: automatic), 0)
+        for language in ["uk", "de", "zh"] {
+            let clip = try AudioClip.load(url: fixtures.appendingPathComponent(language + ".wav"))
+            let transcript = try await recognizer.transcribe(clip, language: automatic)
+            XCTAssertEqual(transcript.language, language)
+            XCTAssertEqual(transcript.engine, EngineID.tinyASR)
+            XCTAssertFalse(transcript.text.isEmpty)
+        }
+        await recognizer.unload()
+    }
+    #endif
+
     func testPrivateKeyboardBridgeCanStoreALongSelection() throws {
         #if targetEnvironment(simulator)
         throw XCTSkip("This check requires the signed device access group.")

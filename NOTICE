@@ -24,7 +24,7 @@ See the GNU General Public License for more details.
 You should have received a copy of the GNU General Public License along with this program.
 If not, see <https://www.gnu.org/licenses/>.
 
-TinyASR (macOS)
+TinyASR (macOS and internal iOS builds / macOS і внутрішні збірки iOS)
 ==============
 Tacet builds the TinyASR library from the following GPL-3.0-or-later revision.
 Tacet збирає бібліотеку TinyASR за ліцензією GPL-3.0-or-later із цієї версії коду.

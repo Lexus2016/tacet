@@ -73,3 +73,14 @@
 "The microphone stays ready for the selected time. Audio is kept only while you dictate, or until a failed dictation becomes text." = "Mikrofon zůstává připraven po zvolenou dobu. Zvuk se uchovává jen při diktování nebo dokud se nepodařený diktát nepřevede na text.";
 "One dictation can last up to 15 minutes. If the screen locks sooner, choose a longer Auto-Lock in iPhone Settings." = "Jeden diktát může trvat až 15 minut. Pokud se displej zamkne dřív, zvolte v Nastavení iPhonu delší uzamčení.";
 "Choose how long a session lasts. Tacet keeps the microphone ready for that time, so voice starts when you tap it in any app." = "Vyberte, jak dlouho relace trvá. Po tu dobu má Tacet mikrofon připravený, takže hlas se spustí klepnutím v kterékoli aplikaci.";
+
+"Tacet Solo model" = "Model Tacet Solo";
+"TinyASR · Automatic" = "TinyASR · Automaticky";
+"TinyASR detects the language of each recording using the downloaded language packs." = "TinyASR určí jazyk každé nahrávky pomocí stažených jazykových balíčků.";
+"TinyASR uses this language for on-device dictation." = "TinyASR použije tento jazyk pro diktování v zařízení.";
+"Download missing languages" = "Stáhnout chybějící jazyky";
+"Download TinyASR" = "Stáhnout TinyASR";
+"Remove TinyASR" = "Odebrat TinyASR";
+"Download the TinyASR language pack in Plan and usage." = "Stáhněte jazykový balíček TinyASR v části Tarif a využití.";
+"The TinyASR package is damaged. Download it again." = "Balíček TinyASR je poškozený. Stáhněte jej znovu.";
+"TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR nerozpoznal podporovaný jazyk. Vyberte jazyk diktování v části Tarif a využití.";
