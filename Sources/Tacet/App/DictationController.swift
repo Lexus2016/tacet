@@ -139,6 +139,7 @@ final class DictationController: ObservableObject {
             try? await Task.sleep(nanoseconds: 600_000_000_000)
             guard !Task.isCancelled, let self, self.phase == .idle else { return }
             await ParakeetRecognizer.shared.unload()
+            await TinyASRRecognizer.shared.unload()
         }
     }
 
@@ -704,7 +705,8 @@ final class DictationController: ObservableObject {
             engineOrder: settings.activeEngineOrder,
             dualLanguageCheck: settings.dualLanguageCheck,
             cloudTimeout: settings.cloudTimeout,
-            expectedLanguage: expectedLanguage
+            expectedLanguage: expectedLanguage,
+            tinyASRLanguage: TinyASRRecognizer.selectedLanguage
         )
 
         let result = await pipeline.transcribe(clip, settings: pipelineSettings, engines: engineConfiguration)
@@ -1073,9 +1075,16 @@ final class DictationController: ObservableObject {
         lastFailure = message
         status(String(localized: "Failed: \(message)"))
         let alert: String
+        let tinyLanguage = TinyASRRecognizer.language(override: settings.languageOverride,
+                                                       selected: TinyASRRecognizer.selectedLanguage)
         if let reason = failure.attempts.cloudFailure,
-           !ParakeetRecognizer.shared.isConfigured(for: settings.languageOverride),
-           settings.languageOverride.map(ParakeetRecognizer.supports) != false {
+           let tinyLanguage, !TinyASRRecognizer.shared.isConfigured(for: tinyLanguage),
+           !ParakeetRecognizer.shared.isConfigured(for: settings.languageOverride) {
+            alert = reason.downloadHint
+        } else if let reason = failure.attempts.cloudFailure,
+                  TinyASRRecognizer.selectedLanguage == nil,
+                  !ParakeetRecognizer.shared.isConfigured(for: settings.languageOverride),
+                  settings.languageOverride.map(ParakeetRecognizer.supports) != false {
             alert = (reason == .quota ? SoloDownload.shared.startAfterLimit() : nil) ?? reason.downloadHint
         } else if failure.heardNothing {
             alert = String(localized: "No speech detected")

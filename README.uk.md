@@ -57,7 +57,10 @@ Tacet перевіряє оновлення раз на добу. Починаю
 
 ## Збірка з вихідного коду
 
+Для збірки macOS потрібні XcodeGen і стабільна версія Rust із [rustup](https://rustup.rs/). Встановіть ціль Rust для потрібної архітектури Mac. Для випуску потрібні обидві цілі.
+
 ```bash
+rustup target add --toolchain stable aarch64-apple-darwin x86_64-apple-darwin
 ./scripts/bootstrap.sh
 ./scripts/build.sh
 xcodebuild test -project Tacet.xcodeproj -scheme Tacet -destination 'platform=macOS'

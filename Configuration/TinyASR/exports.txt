@@ -1,0 +1,16 @@
+_tinyasr_file_finish
+_tinyasr_file_free
+_tinyasr_file_new
+_tinyasr_file_next
+_tinyasr_file_push
+_tinyasr_free
+_tinyasr_load_file
+_tinyasr_set_threads
+_tinyasr_version
+_tinylid_detect
+_tinylid_free
+_tinylid_load
+_tinylid_set_threads
+_tinylid_set_vad
+_tinyasr_lang
+_tinyasr_lang_count

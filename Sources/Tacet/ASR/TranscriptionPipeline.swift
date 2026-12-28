@@ -34,8 +34,10 @@ final class TranscriptionPipeline {
 
     private func transcribeSingle(_ clip: AudioClip,
                                   settings: PipelineSettings,
-                                  engines: EngineConfiguration) async -> Result<PipelineResult, PipelineFailure> {
+                                  engines: EngineConfiguration,
+                                  tinyLanguageDecision: Result<String, Error>? = nil) async -> Result<PipelineResult, PipelineFailure> {
         var attempts: [Attempt] = []
+        var parakeetLanguage = settings.languageOverride
 
         // Start the voice-based language check alongside the first engine: it
         // runs on the audio, so it catches Ukrainian speech decoded as Russian
@@ -43,20 +45,27 @@ final class TranscriptionPipeline {
         let voiceCheck = startVoiceLanguageCheck(clip: clip, settings: settings)
 
         defer { voiceCheck?.cancel() }
-        // The on-device model covers European languages only; a forced language it cannot
-        // transcribe keeps the dictation cloud-only.
-        // Модель на пристрої покриває лише європейські мови; примусова мова, якої вона не
-        // розпізнає, лишає диктування суто хмарним.
-        let localReady = settings.engineOrder.contains(EngineID.parakeet)
+        let parakeetReady = settings.engineOrder.contains(EngineID.parakeet)
             && parakeet.isConfigured(for: settings.languageOverride)
             && settings.languageOverride.map(ParakeetRecognizer.supports) != false
+        #if os(macOS)
+        let tinyLanguage = TinyASRRecognizer.language(override: settings.languageOverride, selected: settings.tinyASRLanguage)
+        let tinyReady = settings.engineOrder.contains(EngineID.tinyASR)
+            && tinyLanguage.map(TinyASRRecognizer.shared.isConfigured(for:)) == true
+        #else
+        let tinyLanguage: String? = nil
+        let tinyReady = false
+        #endif
+        let localReady = parakeetReady || tinyReady
+
         for engineID in settings.engineOrder {
             if Task.isCancelled { break }
-            if engineID == EngineID.parakeet, !localReady {
+            if engineID == EngineID.parakeet, !parakeetReady {
                 attempts.append(Attempt(engine: engineID, error: parakeet.configurationIssue() ?? "Language not supported",
                                         latency: 0))
                 continue
             }
+            if engineID == EngineID.tinyASR, !tinyReady { continue }
             guard let recognizer = makeRecognizer(engineID, engines: engines) else {
                 attempts.append(Attempt(engine: engineID, error: "Unknown engine", latency: 0))
                 // A misconfigured gateway is a fault, not a reason to dictate on the device.
@@ -88,15 +97,21 @@ final class TranscriptionPipeline {
             let started = Date()
             do {
                 let timeout = engineTimeout(engineID, cloudTimeout: settings.cloudTimeout)
+                let language: String?
+                if engineID == EngineID.tinyASR {
+                    language = try tinyLanguageDecision?.get() ?? tinyLanguage
+                } else {
+                    language = engineID == EngineID.parakeet ? parakeetLanguage : settings.languageOverride
+                }
                 var transcript = try await withTimeout(timeout) {
-                    try await recognizer.transcribe(clip, language: settings.languageOverride)
+                    try await recognizer.transcribe(clip, language: language)
                 }
 
                 guard Plausibility.isAcceptable(transcript.text) else {
                     throw RecognitionError.noSpeech
                 }
 
-                let voice = await voiceCheck?.value
+                let voice = engineID == EngineID.tinyASR ? nil : await voiceCheck?.value
                 if let voice,
                    let language = voice.language,
                    voice.confidence >= 0.7,
@@ -111,7 +126,7 @@ final class TranscriptionPipeline {
                                                          second: second,
                                                          secondRequested: language)
                     }
-                } else if settings.languageOverride == nil,
+                } else if engineID != EngineID.tinyASR, settings.languageOverride == nil,
                           settings.dualLanguageCheck,
                           let alternate = LanguagePolicy.alternate(for: transcript,
                                                                   expected: settings.expectedLanguage) {
@@ -138,6 +153,14 @@ final class TranscriptionPipeline {
                 // Будь-яка інша відповідь хмари остаточна: модель на пристрої покриває лише
                 // вичерпаний ліміт або недосяжний сервіс.
                 if EngineID.isGateway(engineID), reason == nil { break }
+                #if os(macOS)
+                if engineID == EngineID.tinyASR,
+                   let spokenLanguage = (error as? TinyASRLanguageError)?.fallbackLanguage {
+                    guard ParakeetRecognizer.supports(spokenLanguage),
+                          parakeet.isConfigured(for: spokenLanguage) else { break }
+                    parakeetLanguage = spokenLanguage
+                }
+                #endif
             }
         }
 
@@ -167,9 +190,25 @@ final class TranscriptionPipeline {
             let message = String(localized: "Could not split the recording. The original audio was kept.")
             return .failure(PipelineFailure(attempts: [Attempt(engine: "audio", error: message, latency: 0)]))
         }
+        // A long recording keeps the same TinyASR language across its parts.
+        // Довгий запис зберігає одну мову TinyASR в усіх частинах.
+        var tinyLanguageDecision: Result<String, Error>?
+        #if os(macOS)
+        if settings.languageOverride == nil, settings.tinyASRLanguage == TinyASRRecognizer.automaticLanguage,
+           settings.engineOrder.contains(EngineID.tinyASR),
+           TinyASRRecognizer.shared.isConfigured(for: TinyASRRecognizer.automaticLanguage) {
+            do {
+                tinyLanguageDecision = .success(try await TinyASRRecognizer.shared.detectLanguage(clip.samples))
+            } catch {
+                tinyLanguageDecision = .failure(error)
+            }
+        }
+        #endif
+
         for chunk in chunks {
             if Task.isCancelled { return .failure(PipelineFailure(attempts: attempts)) }
-            let result = await transcribeSingle(chunk, settings: settings, engines: engines)
+            let result = await transcribeSingle(chunk, settings: settings, engines: engines,
+                                                tinyLanguageDecision: tinyLanguageDecision)
             switch result {
             case .success(let output):
                 texts.append(output.transcript.text)
@@ -196,7 +235,8 @@ final class TranscriptionPipeline {
         // на виправлення чи переклад так, ніби його створила хмара.
         let transcript = Transcript(text: joined,
                                     language: first.language,
-                                    engine: usedEngines.contains(EngineID.parakeet) ? EngineID.parakeet : first.engine,
+                                    engine: EngineID.isOnDevice(first.engine) ? first.engine
+                                        : [EngineID.tinyASR, EngineID.parakeet].first(where: usedEngines.contains) ?? first.engine,
                                     score: first.score,
                                     latency: first.latency)
         return .success(PipelineResult(transcript: transcript,
@@ -211,7 +251,8 @@ final class TranscriptionPipeline {
     private func startVoiceLanguageCheck(clip: AudioClip,
                                          settings: PipelineSettings) -> Task<LanguageDecision?, Never>? {
         guard settings.voiceLanguageCheck, settings.languageOverride == nil,
-              settings.engineOrder.first.map(EngineID.isGateway) != true else { return nil }
+              settings.engineOrder.first.map(EngineID.isGateway) != true,
+              settings.engineOrder.first != EngineID.tinyASR else { return nil }
 
         let detector = VoiceLanguageDetector(configuration: .init(
             model: settings.voiceLanguageModel,
@@ -225,6 +266,9 @@ final class TranscriptionPipeline {
 
     private func makeRecognizer(_ id: String, engines: EngineConfiguration) -> SpeechRecognizer? {
         if id == EngineID.parakeet { return parakeet }
+        #if os(macOS)
+        if id == EngineID.tinyASR { return TinyASRRecognizer.shared }
+        #endif
         guard let spec = ProviderCatalog.spec(id), spec.supportsTranscription,
               let endpoint = spec.endpoint("audio/transcriptions", baseURL: id == EngineID.openAI ? engines.openAIBaseURL : nil)
         else { return nil }
@@ -238,7 +282,7 @@ final class TranscriptionPipeline {
 
     private func engineTimeout(_ id: String, cloudTimeout: TimeInterval) -> TimeInterval {
         switch id {
-        case EngineID.parakeet: return 90
+        case EngineID.parakeet, EngineID.tinyASR: return 90
         case EngineID.gateway, EngineID.hostedGateway: return ProviderCatalog.gatewayRequestTimeout
         default: return cloudTimeout
         }

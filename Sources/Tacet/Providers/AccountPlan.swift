@@ -337,12 +337,20 @@ struct AccountPlanView: View {
 }
 
 /// Download and removal of the on-device dictation model, the fallback for an exhausted
-/// allowance or an unreachable service. The model is never fetched without this explicit step.
+/// allowance or an unreachable service. TinyASR is downloaded only on request.
 /// Завантаження й вилучення моделі диктування на пристрої — запасного варіанта на випадок
-/// вичерпаного ліміту чи недосяжного сервісу. Без цього явного кроку модель не завантажується.
+/// вичерпаного ліміту чи недосяжного сервісу. TinyASR завантажується лише за запитом.
 struct OnDeviceDictationView: View {
     @ObservedObject private var solo = SoloDownload.shared
     @State private var confirmRemoval = false
+
+    #if os(macOS)
+    @AppStorage(TinyASRRecognizer.languageKey) private var tinyLanguage = ""
+    @ObservedObject private var settings = AppSettings.shared
+    @State private var changingTinyPackage = false
+    @State private var tinyError: String?
+    @State private var confirmTinyRemoval = false
+    #endif
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -350,27 +358,110 @@ struct OnDeviceDictationView: View {
             Text("Tacet Solo").font(.subheadline.weight(.semibold))
             Text("When Tacet Ensemble minutes run out or the service cannot be reached, dictation continues with Tacet Solo on this device. Accuracy is lower, and correction, translation and voice edits need Tacet Ensemble.")
                 .font(.footnote).foregroundStyle(.secondary)
-            switch solo.phase {
-            case .absent:
-                Button("Download Tacet Solo (about 460 MB)") { solo.download() }
-            case .downloading:
-                HStack(spacing: 8) {
-                    ProgressView().controlSize(.small)
-                    Text(solo.preparingLanguage ? "Preparing language support…" : "Downloading Tacet Solo…").font(.footnote)
+            #if os(macOS)
+            Picker("Tacet Solo model", selection: $tinyLanguage) {
+                Text(verbatim: "Parakeet").tag("")
+                Text("TinyASR · Automatic").tag(TinyASRRecognizer.automaticLanguage)
+                ForEach(TinyASRRecognizer.languages, id: \.self) { code in
+                    let language = Locale.current.localizedString(forLanguageCode: code) ?? code
+                    Text(verbatim: "TinyASR · " + language).tag(code)
                 }
-            case .ready:
-                HStack {
+            }
+            .disabled(changingTinyPackage)
+            .onChange(of: tinyPackageLanguage) { _, _ in tinyError = nil }
+
+            if TinyASRRecognizer.isSelectableLanguage(tinyLanguage) {
+                Text(tinyLanguage == TinyASRRecognizer.automaticLanguage
+                    ? "TinyASR detects the language of each recording using the downloaded language packs."
+                    : "TinyASR uses this language when dictation is set to Auto.")
+                    .font(.footnote).foregroundStyle(.secondary)
+                tinyPackageControls
+            } else {
+                parakeetPackageControls
+            }
+            #else
+            parakeetPackageControls
+            #endif
+        }
+    }
+
+    @ViewBuilder private var parakeetPackageControls: some View {
+        switch solo.phase {
+        case .absent:
+            Button("Download Tacet Solo (about 460 MB)") { solo.download() }
+        case .downloading:
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                Text(solo.preparingLanguage ? "Preparing language support…" : "Downloading Tacet Solo…").font(.footnote)
+            }
+        case .ready:
+            HStack {
+                Label("Tacet Solo is ready", systemImage: "checkmark.circle")
+                Spacer()
+                Button("Remove Tacet Solo", role: .destructive) { confirmRemoval = true }
+                    .buttonStyle(.borderless)
+                    .confirmationDialog("Remove Tacet Solo", isPresented: $confirmRemoval, titleVisibility: .visible) {
+                        Button("Remove Tacet Solo", role: .destructive) { solo.remove() }
+                        Button("Cancel", role: .cancel) {}
+                    }
+            }
+        }
+        if let error = solo.error { Text(error).font(.caption).foregroundStyle(.red) }
+    }
+
+    #if os(macOS)
+    private var tinyPackageLanguage: String {
+        if tinyLanguage == TinyASRRecognizer.automaticLanguage { return tinyLanguage }
+        return TinyASRRecognizer.language(override: settings.languageOverride, selected: tinyLanguage) ?? tinyLanguage
+    }
+
+    @ViewBuilder private var tinyPackageControls: some View {
+        let bytes = TinyASRRecognizer.shared.downloadBytes(for: tinyPackageLanguage)
+        if changingTinyPackage {
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                Text("Downloading Tacet Solo…").font(.footnote)
+            }
+        } else {
+            HStack {
+                if bytes > 0 {
+                    Button(tinyPackageLanguage == TinyASRRecognizer.automaticLanguage
+                           ? "Download missing languages" : "Download TinyASR") { updateTinyPackage(remove: false) }
+                    Text(ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .binary))
+                        .font(.footnote).foregroundStyle(.secondary)
+                } else {
                     Label("Tacet Solo is ready", systemImage: "checkmark.circle")
-                    Spacer()
-                    Button("Remove Tacet Solo", role: .destructive) { confirmRemoval = true }
+                }
+                Spacer()
+                if TinyASRRecognizer.shared.hasDownloadedAssets {
+                    Button("Remove TinyASR", role: .destructive) { confirmTinyRemoval = true }
                         .buttonStyle(.borderless)
-                        .confirmationDialog("Remove Tacet Solo", isPresented: $confirmRemoval, titleVisibility: .visible) {
-                            Button("Remove Tacet Solo", role: .destructive) { solo.remove() }
+                        .confirmationDialog("Remove TinyASR", isPresented: $confirmTinyRemoval, titleVisibility: .visible) {
+                            Button("Remove TinyASR", role: .destructive) { updateTinyPackage(remove: true) }
                             Button("Cancel", role: .cancel) {}
                         }
                 }
             }
-            if let error = solo.error { Text(error).font(.caption).foregroundStyle(.red) }
+        }
+        if let tinyError { Text(tinyError).font(.caption).foregroundStyle(.red) }
+    }
+
+    private func updateTinyPackage(remove: Bool) {
+        let language = tinyPackageLanguage
+        changingTinyPackage = true
+        tinyError = nil
+        Task {
+            defer { changingTinyPackage = false }
+            do {
+                if remove {
+                    try await TinyASRRecognizer.shared.remove()
+                } else {
+                    try await TinyASRRecognizer.shared.download(for: language)
+                }
+            } catch {
+                tinyError = error.localizedDescription
+            }
         }
     }
+    #endif
 }

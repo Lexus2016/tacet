@@ -233,7 +233,13 @@ final class AppSettings: ObservableObject {
     /// The cloud first; the on-device model only as a fallback, and only once its model is on disk.
     /// Спершу хмара; модель на пристрої — лише як запасний варіант і лише після завантаження.
     var activeEngineOrder: [String] {
-        Self.engineOrder(localModelReady: ParakeetRecognizer.shared.isConfigured())
+        var order = Self.engineOrder(localModelReady: ParakeetRecognizer.shared.isConfigured())
+        #if os(macOS)
+        if TinyASRRecognizer.selectedLanguage != nil, TinyASRRecognizer.shared.isConfigured() {
+            order.insert(EngineID.tinyASR, at: 1)
+        }
+        #endif
+        return order
     }
 
     nonisolated static func engineOrder(localModelReady: Bool) -> [String] {
@@ -344,16 +350,21 @@ enum EngineID {
     static let hostedGateway = "tacetGatewayHosted"
     static let groq = "groq"
     static let parakeet = "parakeet"
+    static let tinyASR = "tinyasr"
     static let openAI = "openai"
 
     static func isGateway(_ id: String) -> Bool {
         id == gateway || id == hostedGateway
     }
 
+    static func isOnDevice(_ id: String) -> Bool {
+        id == parakeet || id == tinyASR
+    }
+
     /// The name people know from the plan screen. / Назва, яку люди знають з екрана тарифу.
     static func productName(_ id: String) -> String {
         if isGateway(id) { return "Tacet Ensemble" }
-        return id == parakeet ? "Tacet Solo" : displayName(id)
+        return isOnDevice(id) ? "Tacet Solo" : displayName(id)
     }
 
     static func displayName(_ id: String) -> String {
@@ -362,6 +373,7 @@ enum EngineID {
         case hostedGateway: return "Tacet Gateway"
         case groq: return "Groq (cloud)"
         case parakeet: return "Parakeet (local)"
+        case tinyASR: return "TinyASR"
         case openAI: return "Custom / OpenAI-compatible"
         case "openrouter": return "OpenRouter"
         case "cerebras": return "Cerebras"

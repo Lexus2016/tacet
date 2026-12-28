@@ -421,3 +421,14 @@
 "Left %@" = "左侧 %@";
 "Corrected" = "已纠正";
 "An earlier dictation was not inserted. It is in History." = "之前的听写未插入，可在历史记录中查看。";
+
+"Tacet Solo model" = "Tacet Solo 模型";
+"TinyASR uses this language when dictation is set to Auto." = "听写语言设为自动时，TinyASR 使用此语言。";
+"Remove TinyASR" = "移除 TinyASR";
+"The TinyASR package is damaged. Download it again." = "TinyASR 模型包已损坏。请重新下载。";
+"TinyASR · Automatic" = "TinyASR · 自动";
+"TinyASR could not determine a supported language. Choose the dictation language in Settings." = "TinyASR 无法识别受支持的语言。请在设置中选择听写语言。";
+"TinyASR detects the language of each recording using the downloaded language packs." = "TinyASR 使用已下载的语言包检测每段录音的语言。";
+"Download missing languages" = "下载缺少的语言";
+"Download TinyASR" = "下载 TinyASR";
+"Download the TinyASR language pack in Plan and usage." = "请在「套餐和用量」中下载 TinyASR 语言包。";

@@ -31,6 +31,30 @@ targets:
         excludes:
           - "Resources/Info.plist"
           - "Resources/Tacet.entitlements"
+      - path: NOTICE
+        buildPhase: resources
+      - path: LICENSE
+        buildPhase: resources
+      - path: Configuration/TinyASR/Silero-VAD-LICENSE.txt
+        buildPhase: resources
+    preBuildScripts:
+      - name: Build TinyASR
+        basedOnDependencyAnalysis: false
+        script: |
+          "$SRCROOT/scripts/build-tinyasr.sh" "$DERIVED_FILE_DIR/libtacet_tinyasr.dylib" $ARCHS
+    postBuildScripts:
+      - name: Embed TinyASR
+        inputFiles:
+          - "$(DERIVED_FILE_DIR)/libtacet_tinyasr.dylib"
+        outputFiles:
+          - "$(TARGET_BUILD_DIR)/$(FRAMEWORKS_FOLDER_PATH)/libtacet_tinyasr.dylib"
+        script: |
+          set -eu
+          mkdir -p "$(dirname "$SCRIPT_OUTPUT_FILE_0")"
+          cp "$SCRIPT_INPUT_FILE_0" "$SCRIPT_OUTPUT_FILE_0"
+          if [ "$CODE_SIGNING_ALLOWED" = YES ] && [ -n "${EXPANDED_CODE_SIGN_IDENTITY:-}" ]; then
+            /usr/bin/codesign --force --sign "$EXPANDED_CODE_SIGN_IDENTITY" "$SCRIPT_OUTPUT_FILE_0"
+          fi
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ua.rawira.tacet
@@ -46,8 +70,10 @@ targets:
         SWIFT_STRICT_CONCURRENCY: minimal
         ENABLE_HARDENED_RUNTIME: YES
         MACOSX_DEPLOYMENT_TARGET: "14.0"
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/Configuration/TinyASR"
         OTHER_LDFLAGS:
           - "-lsqlite3"
+          - "$(DERIVED_FILE_DIR)/libtacet_tinyasr.dylib"
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/../Frameworks"
@@ -67,6 +93,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ua.rawira.tacet.tests
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/Configuration/TinyASR"
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:

@@ -23,3 +23,16 @@ See the GNU General Public License for more details.
 
 You should have received a copy of the GNU General Public License along with this program.
 If not, see <https://www.gnu.org/licenses/>.
+
+TinyASR (macOS)
+==============
+Tacet builds the TinyASR library from the following GPL-3.0-or-later revision.
+Tacet збирає бібліотеку TinyASR за ліцензією GPL-3.0-or-later із цієї версії коду.
+https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b
+
+The optional model pack and checkpoints are distributed upstream under GPL-3.0-or-later.
+Автори поширюють додатковий пакет моделі та її вихідні ваги за GPL-3.0-or-later.
+https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d
+
+Silero VAD is licensed under the MIT license. / Silero VAD має ліцензію MIT.
+https://github.com/snakers4/silero-vad/blob/master/LICENSE

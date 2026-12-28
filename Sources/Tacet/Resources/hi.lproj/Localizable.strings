@@ -421,3 +421,14 @@
 "Left %@" = "बायाँ %@";
 "Corrected" = "सुधारा गया";
 "An earlier dictation was not inserted. It is in History." = "पिछला पाठ डाला नहीं गया। वह इतिहास में है।";
+
+"Tacet Solo model" = "Tacet Solo का मॉडल";
+"TinyASR uses this language when dictation is set to Auto." = "डिक्टेशन की भाषा अपने आप चुनने पर TinyASR इस भाषा का उपयोग करता है।";
+"Remove TinyASR" = "TinyASR हटाएँ";
+"The TinyASR package is damaged. Download it again." = "TinyASR का पैकेज क्षतिग्रस्त है। इसे फिर से डाउनलोड करें।";
+"TinyASR · Automatic" = "TinyASR · अपने आप";
+"TinyASR could not determine a supported language. Choose the dictation language in Settings." = "TinyASR किसी समर्थित भाषा की पहचान नहीं कर सका। सेटिंग्स में डिक्टेशन की भाषा चुनें।";
+"TinyASR detects the language of each recording using the downloaded language packs." = "TinyASR डाउनलोड किए गए भाषा पैक से हर रिकॉर्डिंग की भाषा पहचानता है।";
+"Download missing languages" = "बाकी भाषाएँ डाउनलोड करें";
+"Download TinyASR" = "TinyASR डाउनलोड करें";
+"Download the TinyASR language pack in Plan and usage." = "योजना और उपयोग में TinyASR भाषा पैक डाउनलोड करें।";

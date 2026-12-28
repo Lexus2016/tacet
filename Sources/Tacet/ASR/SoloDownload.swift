@@ -63,10 +63,18 @@ final class SoloDownload: ObservableObject {
         return canAsk ? .ask : .none
     }
 
+    private var automaticDownloadEnabled: Bool {
+        #if os(macOS)
+        TinyASRRecognizer.selectedLanguage == nil
+        #else
+        true
+        #endif
+    }
+
     /// Starts the download when appropriate; returns true when the user must be asked first.
     /// Запускає завантаження, коли це доречно; повертає true, якщо спершу треба спитати користувача.
     func startIfAppropriate(connected: Bool, canAsk: Bool) async -> Bool {
-        guard phase == .absent, !needsExplicitRepair else { return false }
+        guard automaticDownloadEnabled, phase == .absent, !needsExplicitRepair else { return false }
         let network = CloudAvailability.shared
         // Give the system a moment to evaluate the network path after launch.
         // Даємо системі мить оцінити мережевий шлях після запуску.
@@ -79,7 +87,7 @@ final class SoloDownload: ObservableObject {
         case .none: return false
         case .ask: return true
         case .download:
-            if !needsExplicitRepair { download() }
+            if automaticDownloadEnabled && !needsExplicitRepair { download() }
             return false
         }
     }
@@ -89,7 +97,7 @@ final class SoloDownload: ObservableObject {
     /// Ліміт вичерпано, а Solo ще немає на пристрої: завантажуємо зараз за тими самими правилами,
     /// що й у фоні. Повертає текст для показу, якщо завантаження триває.
     func startAfterLimit() -> String? {
-        if phase == .absent, !needsExplicitRepair {
+        if automaticDownloadEnabled, phase == .absent, !needsExplicitRepair {
             let network = CloudAvailability.shared
             let action = Self.action(ready: isComplete, connected: true,
                                      removedByUser: defaults.bool(forKey: Self.removedKey), metered: network.isMetered,

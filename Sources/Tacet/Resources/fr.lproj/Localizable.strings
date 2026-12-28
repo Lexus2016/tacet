@@ -421,3 +421,14 @@
 "Left %@" = "%@ gauche";
 "Corrected" = "Corrigé";
 "An earlier dictation was not inserted. It is in History." = "Une dictée précédente n’a pas été insérée. Elle est dans l’historique.";
+
+"Tacet Solo model" = "Modèle de Tacet Solo";
+"TinyASR uses this language when dictation is set to Auto." = "TinyASR utilise cette langue lorsque la langue de dictée est réglée sur Automatique.";
+"Remove TinyASR" = "Supprimer TinyASR";
+"The TinyASR package is damaged. Download it again." = "Le paquet TinyASR est endommagé. Téléchargez-le à nouveau.";
+"TinyASR · Automatic" = "TinyASR · Automatique";
+"TinyASR could not determine a supported language. Choose the dictation language in Settings." = "TinyASR n’a pas pu identifier une langue prise en charge. Choisissez la langue de dictée dans les réglages.";
+"TinyASR detects the language of each recording using the downloaded language packs." = "TinyASR détecte la langue de chaque enregistrement à l’aide des packs de langues téléchargés.";
+"Download missing languages" = "Télécharger les langues manquantes";
+"Download TinyASR" = "Télécharger TinyASR";
+"Download the TinyASR language pack in Plan and usage." = "Téléchargez le pack de langue TinyASR dans « Forfait et utilisation ».";

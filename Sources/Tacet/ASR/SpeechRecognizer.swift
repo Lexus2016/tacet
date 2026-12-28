@@ -89,7 +89,7 @@ struct PipelineResult: Sendable {
     /// Set when the on-device model produced the text because the cloud could not.
     /// Задано, коли текст дала модель на пристрої, бо хмара не змогла.
     var localFallback: LocalFallback? {
-        transcript.engine == EngineID.parakeet ? attempts.cloudFailure ?? .unreachable : nil
+        EngineID.isOnDevice(transcript.engine) ? attempts.cloudFailure ?? .unreachable : nil
     }
 }
 
@@ -120,6 +120,7 @@ struct PipelineSettings: Sendable {
     var voiceLanguageModel: String = "google/gemini-decision-1"
     /// Languages the detector may choose from.
     var voiceLanguageCandidates: [String] = ["uk", "ru", "en"]
+    var tinyASRLanguage: String? = nil
 }
 
 // MARK: - Plausibility

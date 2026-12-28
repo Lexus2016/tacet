@@ -179,6 +179,23 @@ enum CLIHarness {
             return true
         }
 
+        if arguments.contains("--prepare-tinyasr") {
+            let language = value(after: "--language", in: arguments) ?? TinyASRRecognizer.automaticLanguage
+            guard ProcessInfo.processInfo.environment["TACET_SUPPORT_DIR"] != nil,
+                  TinyASRRecognizer.isSelectableLanguage(language) else { exit(2) }
+            Task {
+                do {
+                    try await TinyASRRecognizer.shared.download(for: language)
+                    print("TinyASR ready.")
+                    exit(0)
+                } catch {
+                    print("TinyASR: \(error.localizedDescription)")
+                    exit(1)
+                }
+            }
+            return true
+        }
+
         if arguments.contains("--prepare-parakeet") {
             Task {
                 do {
@@ -322,9 +339,9 @@ enum CLIHarness {
         if let index = arguments.firstIndex(of: "--transcribe"), index + 1 < arguments.count {
             let path = arguments[index + 1]
             let language = value(after: "--language", in: arguments)
-            let engine = value(after: "--engine", in: arguments)
+            let engines = value(after: "--engine", in: arguments)?.split(separator: ",").map(String.init)
             Task {
-                await transcribe(path: path, languageOverride: language, engineOrder: engine.map { [$0] })
+                await transcribe(path: path, languageOverride: language, engineOrder: engines)
                 exit(0)
             }
             return true
@@ -526,7 +543,8 @@ enum CLIHarness {
             languageOverride: settings.languageOverride,
             engineOrder: settings.activeEngineOrder,
             dualLanguageCheck: false,
-            cloudTimeout: settings.cloudTimeout
+            cloudTimeout: settings.cloudTimeout,
+            tinyASRLanguage: TinyASRRecognizer.selectedLanguage
         )
         let engines = settings.engineConfiguration
 
@@ -564,7 +582,8 @@ enum CLIHarness {
             languageOverride: settings.languageOverride,
             engineOrder: settings.activeEngineOrder,
             dualLanguageCheck: settings.dualLanguageCheck,
-            cloudTimeout: settings.cloudTimeout
+            cloudTimeout: settings.cloudTimeout,
+            tinyASRLanguage: TinyASRRecognizer.selectedLanguage
         )
         let engines = settings.engineConfiguration
         let configuration = settings.cleanupConfiguration
@@ -619,11 +638,13 @@ enum CLIHarness {
                          clip.duration, clip.isSilent ? "yes" : "no", clip.samples.count))
 
             let settings = AppSettings.shared
+            let forceAuto = languageOverride == TinyASRRecognizer.automaticLanguage
             let pipelineSettings = PipelineSettings(
-                languageOverride: languageOverride ?? settings.languageOverride,
+                languageOverride: forceAuto ? nil : (languageOverride ?? settings.languageOverride),
                 engineOrder: engineOrder ?? settings.activeEngineOrder,
                 dualLanguageCheck: settings.dualLanguageCheck,
-                cloudTimeout: settings.cloudTimeout
+                cloudTimeout: settings.cloudTimeout,
+                tinyASRLanguage: forceAuto ? TinyASRRecognizer.automaticLanguage : TinyASRRecognizer.selectedLanguage
             )
             let engines = settings.engineConfiguration
 

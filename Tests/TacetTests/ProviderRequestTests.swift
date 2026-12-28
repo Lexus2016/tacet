@@ -4,6 +4,49 @@ import XCTest
 
 final class ProviderRequestTests: XCTestCase {
 
+    func testTinyASRUsesTheExplicitLanguageOrItsSelectedOfflineLanguage() {
+        XCTAssertNil(TinyASRRecognizer.language(override: nil, selected: nil))
+        XCTAssertEqual(TinyASRRecognizer.language(override: nil, selected: "uk"), "uk")
+        XCTAssertEqual(TinyASRRecognizer.language(override: "en", selected: "uk"), "en")
+        XCTAssertEqual(TinyASRRecognizer.language(override: "de", selected: "uk"), "de")
+        XCTAssertNil(TinyASRRecognizer.language(override: "ja", selected: "uk"))
+    }
+
+    func testTinyASRAutomaticLanguageStillHonorsExplicitDictationLanguage() {
+        let auto = TinyASRRecognizer.automaticLanguage
+        XCTAssertEqual(TinyASRRecognizer.language(override: nil, selected: auto), auto)
+        XCTAssertEqual(TinyASRRecognizer.language(override: "en", selected: auto), "en")
+        XCTAssertEqual(TinyASRRecognizer.language(override: "de", selected: auto), "de")
+        XCTAssertNil(TinyASRRecognizer.language(override: "ja", selected: auto))
+    }
+
+    func testTinyASRRejectsUncertainAndUnsupportedDetectedLanguages() throws {
+        XCTAssertEqual(try TinyASRRecognizer.acceptLanguage("uk", probability: 0.9), "uk")
+        XCTAssertThrowsError(try TinyASRRecognizer.acceptLanguage("uk", probability: 0.495))
+        XCTAssertThrowsError(try TinyASRRecognizer.acceptLanguage("ja", probability: 0.99)) { error in
+            guard case .unsupported("ja") = error as? TinyASRLanguageError else {
+                return XCTFail("Expected the detected unsupported language")
+            }
+        }
+    }
+
+    func testTinyASRCoversProductDictationLanguages() throws {
+        let expected = ["en", "uk", "de", "es", "fr", "it", "pl", "pt", "ru", "cs", "zh", "hi", "nl", "sv", "tr"]
+        XCTAssertEqual(TinyASRRecognizer.languages.sorted(), expected.sorted())
+        for code in expected {
+            XCTAssertEqual(try TinyASRRecognizer.acceptLanguage(code, probability: 0.9), code)
+        }
+        XCTAssertEqual(TinyASRRecognizer.nativeLanguage("zh"), "zh-Hans")
+    }
+
+    func testTinyASRTranscriptKeepsTheOnDeviceFallbackPolicy() {
+        let local = Transcript(text: "Привіт", language: "uk", engine: EngineID.tinyASR, score: 0, latency: 0)
+        let attempts = [Attempt(engine: EngineID.hostedGateway, error: "quota", latency: 0, audioQuotaExhausted: true),
+                        Attempt(engine: EngineID.tinyASR, error: nil, latency: 0)]
+        XCTAssertEqual(PipelineResult(transcript: local, attempts: attempts).localFallback, .quota)
+        XCTAssertEqual(EngineID.productName(local.engine), "Tacet Solo")
+    }
+
     func testSoloDownloadsItselfOnWiFiAndAsksOnceOnMeteredConnections() {
         func action(ready: Bool = false, connected: Bool = true, removed: Bool = false, metered: Bool = false,
                     answer: Bool? = nil, canAsk: Bool = true) -> SoloDownload.Action {

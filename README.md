@@ -57,7 +57,10 @@ Tacet checks for updates once a day. Starting with 0.2.26, it defaults to instal
 
 ## Build from source
 
+The macOS build requires XcodeGen and stable Rust from [rustup](https://rustup.rs/). Install the Rust target for the Mac you build for. Use both targets for the release build.
+
 ```bash
+rustup target add --toolchain stable aarch64-apple-darwin x86_64-apple-darwin
 ./scripts/bootstrap.sh
 ./scripts/build.sh
 xcodebuild test -project Tacet.xcodeproj -scheme Tacet -destination 'platform=macOS'

@@ -552,3 +552,14 @@
 "Left %@" = "Ліва %@";
 "Corrected" = "Виправлено";
 "An earlier dictation was not inserted. It is in History." = "Попереднє диктування не вставлено. Воно в історії.";
+
+"Tacet Solo model" = "Модель Tacet Solo";
+"TinyASR uses this language when dictation is set to Auto." = "TinyASR використовує цю мову, коли мова диктування визначається автоматично.";
+"Remove TinyASR" = "Видалити TinyASR";
+"The TinyASR package is damaged. Download it again." = "Пакет TinyASR пошкоджено. Завантажте його знову.";
+"TinyASR · Automatic" = "TinyASR · Автоматично";
+"TinyASR could not determine a supported language. Choose the dictation language in Settings." = "TinyASR не вдалося визначити підтримувану мову. Виберіть мову диктування в налаштуваннях.";
+"TinyASR detects the language of each recording using the downloaded language packs." = "TinyASR визначає мову кожного запису за допомогою завантажених мовних пакетів.";
+"Download missing languages" = "Завантажити відсутні мови";
+"Download TinyASR" = "Завантажити TinyASR";
+"Download the TinyASR language pack in Plan and usage." = "Завантажте мовний пакет TinyASR у розділі «Тариф і використання».";
