@@ -4,7 +4,7 @@ set -euo pipefail
 output=${1:?pass the output library path}
 shift
 test "$#" -gt 0
-revision=39021c5372df3d311c9968583c60331e03ab097b
+revision=8bdecc4d2bdd3eb53f3c7961372f8b102ea86dd0
 output_dir="$(dirname "$output")"
 build_dir="$output_dir"
 if [[ "$output_dir" == *.framework ]]; then build_dir="$(dirname "$output_dir")"; fi

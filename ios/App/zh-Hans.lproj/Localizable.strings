@@ -84,3 +84,4 @@
 "Download the TinyASR language pack in Plan and usage." = "请在「套餐和用量」中下载 TinyASR 语言包。";
 "The TinyASR package is damaged. Download it again." = "TinyASR 模型包已损坏。请重新下载。";
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR 无法识别受支持的语言。请在「套餐和用量」中选择听写语言。";
+"Source code and licenses" = "源代码和许可证";

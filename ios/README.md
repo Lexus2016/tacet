@@ -38,27 +38,27 @@ The 15-minute session keeps the microphone available until it expires or you end
 
 Правопис і доповнення слів працюють локально для поточної розкладки. [Джерело словника та ліцензія](Keyboard/Completions/ATTRIBUTION.txt).
 
-## TinyASR development build / Збірка для перевірки TinyASR
+## TinyASR on iPhone / TinyASR на iPhone
 
-For an internal device or simulator build, install the Rust targets
-`aarch64-apple-ios`, `aarch64-apple-ios-sim` and `x86_64-apple-ios` with
-`rustup`, generate the project, and pass `TACET_ENABLE_TINYASR=YES` to
-`xcodebuild`. In **Plan and usage**, choose **TinyASR · Automatic** and
-download the missing language packs. TinyASR runs in the main app. The
-default App Store build excludes the framework. Keep this option for internal
-testing until TinyASR's code and models can be distributed under App Store terms.
+Install the Rust targets `aarch64-apple-ios`, `aarch64-apple-ios-sim` and
+`x86_64-apple-ios` with `rustup` and generate the project. In **Plan and usage**,
+choose **TinyASR · Automatic** and download the missing language packs. TinyASR
+runs in the main app. For a build without TinyASR, pass `TACET_ENABLE_TINYASR=NO`.
 For the optional simulator test, put `uk.wav`, `de.wav` and `zh.wav` in the app's
 `Library/Caches/tacet-tinyasr-test` directory. The test downloads missing packs
 and then recognizes the samples locally.
 
-Для внутрішньої збірки на пристрій або симулятор встановіть через `rustup`
-цілі `aarch64-apple-ios`, `aarch64-apple-ios-sim` та `x86_64-apple-ios`,
-згенеруйте проєкт і передайте `TACET_ENABLE_TINYASR=YES` у `xcodebuild`.
-У розділі **Тариф і використання** виберіть **TinyASR · Автоматично**
-та завантажте відсутні мовні пакети. TinyASR працює в основному застосунку.
-Збірка App Store за замовчуванням виключає бібліотеку. Використовуйте цей
-параметр для внутрішньої перевірки, доки код і моделі TinyASR не можна буде
-розповсюджувати на умовах App Store.
+Встановіть через `rustup` цілі `aarch64-apple-ios`, `aarch64-apple-ios-sim`
+та `x86_64-apple-ios` і згенеруйте проєкт. У розділі **Тариф і використання**
+виберіть **TinyASR · Автоматично** та завантажте відсутні мовні пакети.
+TinyASR працює в основному застосунку. Для збірки без TinyASR передайте
+`TACET_ENABLE_TINYASR=NO`.
 Для додаткового тесту на симуляторі покладіть `uk.wav`, `de.wav` та `zh.wav`
 у каталог застосунку `Library/Caches/tacet-tinyasr-test`. Тест завантажить
 відсутні пакети й розпізнає записи на пристрої.
+
+## Source code and licenses / Вихідний код і ліцензії
+
+- [Tacet license / Ліцензія Tacet](../LICENSE)
+- [Exact TinyASR library source and model sources / Точні версії коду бібліотеки та вихідних матеріалів моделей](../NOTICE)
+- [TinyASR App Store permission / Дозвіл на поширення TinyASR через App Store](../Configuration/TinyASR/AppStore-Permission.md)

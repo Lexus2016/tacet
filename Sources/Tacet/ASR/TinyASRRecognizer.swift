@@ -61,7 +61,7 @@ actor TinyASRRecognizer: SpeechRecognizer {
         let asset: Asset
     }
 
-    private static let repository = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/"
+    private static let repository = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/fd84d0d9d53869464859e521b7e783ddae89f056/models/"
     private static let packs = [
         Pack(languages: ["uk", "en", "ru"], asset: Asset(name: "en-ru-uk.tzf",
                 sha256: "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53",

@@ -112,6 +112,13 @@ private struct SessionView: View {
                 } footer: {
                     Text("Dictation audio and text for voice commands are sent through Tacet Gateway.")
                 }
+                #if TACET_IOS_TINYASR
+                if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+                   let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String,
+                   let url = URL(string: "https://github.com/Lexus2016/tacet/tree/ios-v\(version)-\(build)/ios") {
+                    Section { Link("Source code and licenses", destination: url) }
+                }
+                #endif
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if openedFromKeyboard {

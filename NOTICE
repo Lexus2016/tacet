@@ -24,15 +24,20 @@ See the GNU General Public License for more details.
 You should have received a copy of the GNU General Public License along with this program.
 If not, see <https://www.gnu.org/licenses/>.
 
-TinyASR (macOS and internal iOS builds / macOS і внутрішні збірки iOS)
+TinyASR (macOS and iOS / macOS та iOS)
 ==============
 Tacet builds the TinyASR library from the following GPL-3.0-or-later revision.
 Tacet збирає бібліотеку TinyASR за ліцензією GPL-3.0-or-later із цієї версії коду.
-https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b
+https://github.com/dkaraush/tinyasr/tree/8bdecc4d2bdd3eb53f3c7961372f8b102ea86dd0
 
 The optional model pack and checkpoints are distributed upstream under GPL-3.0-or-later.
 Автори поширюють додатковий пакет моделі та її вихідні ваги за GPL-3.0-or-later.
-https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d
+https://huggingface.co/TelegramMessenger/TinyASR/tree/fd84d0d9d53869464859e521b7e783ddae89f056
+
+The upstream App Store permission covers the library and model files under GPLv3 section 7.
+Дозвіл авторів на поширення через App Store охоплює бібліотеку й моделі за розділом 7 GPLv3.
+https://github.com/dkaraush/tinyasr/blob/8bdecc4d2bdd3eb53f3c7961372f8b102ea86dd0/LICENSE-EXCEPTION.md
+https://huggingface.co/TelegramMessenger/TinyASR/blob/fd84d0d9d53869464859e521b7e783ddae89f056/LICENSE-EXCEPTION.md
 
 Silero VAD is licensed under the MIT license. / Silero VAD має ліцензію MIT.
 https://github.com/snakers4/silero-vad/blob/master/LICENSE
