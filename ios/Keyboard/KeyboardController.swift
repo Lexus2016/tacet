@@ -185,6 +185,7 @@ final class KeyboardController: UIInputViewController {
         static let font = UIFont.systemFont(ofSize: 21, weight: .regular)
         static let text = UIColor.label.withAlphaComponent(0.72)
         static let micWidth: CGFloat = 44
+        static let toolWidth: CGFloat = 40
     }
 
     private enum LandscapeMetrics {
@@ -285,6 +286,14 @@ final class KeyboardController: UIInputViewController {
     /// «Виправити весь текст» у правому куті смуги; видно, доки в полі є текст.
     private let fixButton = UIButton(type: .system)
     private var suggestionTrailing: NSLayoutConstraint?
+    /// Undo, then redo or the wand, at the strip's trailing corner.
+    /// «Назад», далі «вперед» або паличка — у правому куті смуги.
+    private let stripTools = UIStackView()
+    private let undoButton = UIButton(type: .system)
+    private let redoButton = UIButton(type: .system)
+    private var history = KeyboardHistory()
+    private var historyDocument: UUID?
+    private var recordsHistory = true
     private var fieldHasText = false
     private let localBadge = UIView()
     private var stripCenter: CGFloat? = PortraitMetrics.stripCenter
@@ -547,6 +556,13 @@ final class KeyboardController: UIInputViewController {
         // Hosts can send using their own button and clear the field without a Return event.
         // Застосунок може надіслати власною кнопкою й очистити поле без події Enter.
         if page != .letters, !textDocumentProxy.hasText { returnToLetters() }
+        // A field emptied by someone else was sent: its text must not come back into the next message.
+        // Поле, яке спорожнив хтось інший, надіслано: його текст не має повертатися в наступне повідомлення.
+        if history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
+           !textDocumentProxy.hasText {
+            history.clear()
+            updateSuggestionVisibility()
+        }
         clearPinyinIfFieldChanged()
         if let pending, pending.field != Field(textDocumentProxy) {
             cancelPending()
@@ -686,14 +702,33 @@ final class KeyboardController: UIInputViewController {
         fixButton.translatesAutoresizingMaskIntoConstraints = false
         fixButton.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
         fixButton.addAction(UIAction { [weak self] _ in self?.fixTapped() }, for: .primaryActionTriggered)
-        view.addSubview(fixButton)
-        let fixCenter = fixButton.centerYAnchor.constraint(equalTo: view.topAnchor, constant: PortraitMetrics.stripCenter)
+        for (button, symbol, label, identifier, back) in [
+            (undoButton, "arrow.uturn.backward", String(localized: "Undo"), "tacet-undo", true),
+            (redoButton, "arrow.uturn.forward", String(localized: "Redo"), "tacet-redo", false),
+        ] {
+            button.setImage(UIImage(systemName: symbol,
+                                    withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)), for: .normal)
+            button.tintColor = Palette.micIdle
+            button.isHidden = true
+            button.accessibilityLabel = label
+            button.accessibilityIdentifier = identifier
+            button.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
+            button.addAction(UIAction { [weak self] _ in self?.stepThroughHistory(back: back) }, for: .primaryActionTriggered)
+        }
+        stripTools.translatesAutoresizingMaskIntoConstraints = false
+        for button in [undoButton, redoButton, fixButton] {
+            stripTools.addArrangedSubview(button)
+            let width = button.widthAnchor.constraint(equalToConstant: Strip.toolWidth)
+            width.priority = .init(999)
+            width.isActive = true
+        }
+        view.addSubview(stripTools)
+        let fixCenter = stripTools.centerYAnchor.constraint(equalTo: view.topAnchor, constant: PortraitMetrics.stripCenter)
         dividerCenters.append(fixCenter)
         NSLayoutConstraint.activate([
             trailing,
-            fixButton.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
-            fixButton.widthAnchor.constraint(equalToConstant: Strip.micWidth),
-            fixButton.heightAnchor.constraint(equalToConstant: 40),
+            stripTools.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
+            stripTools.heightAnchor.constraint(equalToConstant: 40),
             fixCenter,
         ])
         for index in 0..<3 {
@@ -992,10 +1027,20 @@ final class KeyboardController: UIInputViewController {
         dictationButton.isHidden = false
         let hideFix = !visible || page != .letters || pending != nil || !statusLabel.isHidden || !fieldHasText
             || trackpad != nil
-        if fixButton.isHidden != hideFix {
-            fixButton.isHidden = hideFix
-            suggestionTrailing?.constant = hideFix ? 0 : -Strip.micWidth
-        }
+        let hideHistory = !visible || pending != nil || !statusLabel.isHidden || trackpad != nil
+            || !(history.canUndo || history.canRedo)
+        // Undo must stay under the finger while it is tapped again and again, so the place beside it is
+        // always taken: by redo when there is something to redo, else by the wand, else by a dimmed redo.
+        // «Назад» має лишатися під пальцем, коли його натискають поспіль, тож місце поруч завжди зайняте:
+        // кнопкою «вперед», коли є що повертати, інакше паличкою, інакше приглушеною «вперед».
+        let hideRedo = hideHistory || (!history.canRedo && !hideFix)
+        let hideWand = hideFix || !hideRedo
+        for (button, hidden) in [(undoButton, hideHistory), (redoButton, hideRedo), (fixButton, hideWand)]
+        where button.isHidden != hidden { button.isHidden = hidden }
+        if undoButton.isEnabled != history.canUndo { undoButton.isEnabled = history.canUndo }
+        if redoButton.isEnabled != history.canRedo { redoButton.isEnabled = history.canRedo }
+        let trailing = -Strip.toolWidth * CGFloat([hideHistory, hideRedo, hideWand].filter { !$0 }.count)
+        if suggestionTrailing?.constant != trailing { suggestionTrailing?.constant = trailing }
         let recording = pending?.state == .recording
         let waveHidden = !visible || !statusLabel.isHidden
             || !(recording || pending?.state == .finishing)
@@ -1031,7 +1076,7 @@ final class KeyboardController: UIInputViewController {
             // Replace the word before the space and keep the space after it.
             // Замінюємо слово перед пробілом і лишаємо пробіл після нього.
             let choice = suggestions.choices[0]
-            edit { proxy in
+            edit(.init(removed: finished + " ", inserted: choice + " ")) { proxy in
                 for _ in 0...finished.count { proxy.deleteBackward() }
                 proxy.insertText(choice + " ")
             }
@@ -1040,7 +1085,7 @@ final class KeyboardController: UIInputViewController {
             return
         }
         if index == 0, !word.text.isEmpty, suggestions.choices[0] == word.text {
-            if word.addsSpace { edit { $0.insertText(" ") } }
+            if word.addsSpace { edit(.init(inserted: " ", kind: .typing)) { $0.insertText(" ") } }
             learnChoice(word.text, context: suggestions.context)
             displaySuggestions(nil)
             return
@@ -1048,14 +1093,14 @@ final class KeyboardController: UIInputViewController {
         let choice = suggestions.choices[index]
         if word.canComplete, choice.hasPrefix(word.text) {
             let suffix = String(word.replacement(choice).dropFirst(word.text.count))
-            edit { $0.insertText(suffix) }
+            edit(.init(inserted: suffix)) { $0.insertText(suffix) }
             learnChoice(choice, context: suggestions.context)
             displaySuggestions(nil)
             return
         }
         let replacement = word.replacement(choice)
         var inserted = false
-        edit { proxy in
+        edit(nil) { proxy in
             if word.selected {
                 proxy.insertText(replacement)
                 inserted = true
@@ -1071,7 +1116,11 @@ final class KeyboardController: UIInputViewController {
             proxy.insertText(replacement)
             inserted = true
         }
-        if inserted { learnChoice(choice, context: suggestions.context) }
+        if inserted {
+            let removed = word.selected ? suggestions.context.field.selection ?? word.text : word.text
+            remember(.init(removed: removed, inserted: replacement))
+            learnChoice(choice, context: suggestions.context)
+        }
         displaySuggestions(nil)
     }
 
@@ -1348,7 +1397,7 @@ final class KeyboardController: UIInputViewController {
         let output = (choice ?? pinyin.text) + suffix
         clearPinyin()
         guard field == Field(textDocumentProxy) else { return false }
-        edit { $0.insertText(output) }
+        edit(.init(inserted: output)) { $0.insertText(output) }
         if let choice { Task { [pinyinLexicon] in await pinyinLexicon.recordChoice(choice) } }
         return true
     }
@@ -1372,7 +1421,7 @@ final class KeyboardController: UIInputViewController {
                     composedText = nil
                     composedLetter = nil
                     wordErased = false
-                    edit { proxy in
+                    edit(.init(removed: fix.typed, inserted: fix.fix + text)) { proxy in
                         for _ in fix.typed { proxy.deleteBackward() }
                         proxy.insertText(fix.fix + text)
                     }
@@ -1384,7 +1433,7 @@ final class KeyboardController: UIInputViewController {
                 }
             }
             composedLetter = text.last
-            edit { $0.insertText(text) }
+            edit(.init(inserted: text, kind: .typing)) { $0.insertText(text) }
         }
         guard page == .letters else { return }
         manualShift = false
@@ -1421,7 +1470,10 @@ final class KeyboardController: UIInputViewController {
         wordErased = false
         composedText = nil
         composedLetter = nil
-        edit(keepingSpaceShortcut: text == " " && !literalSpaces) { proxy in
+        let step = KeyboardHistory.Step(removed: (fix?.typed ?? "") + (replace ? " " : ""),
+                                        inserted: (fix?.fix ?? "") + inserted,
+                                        kind: fix == nil && !replace ? .typing : .single)
+        edit(step, keepingSpaceShortcut: text == " " && !literalSpaces) { proxy in
             if let fix {
                 for _ in fix.typed { proxy.deleteBackward() }
                 proxy.insertText(fix.fix)
@@ -1464,7 +1516,7 @@ final class KeyboardController: UIInputViewController {
             composedText = nil
             composedLetter = nil
             wordErased = false
-            edit { proxy in
+            edit(.init(removed: undo.replaced, inserted: undo.typed)) { proxy in
                 for _ in undo.replaced { proxy.deleteBackward() }
                 proxy.insertText(undo.typed)
             }
@@ -1478,7 +1530,7 @@ final class KeyboardController: UIInputViewController {
         composedText = remaining.last?.isLetter == true ? String(remaining.suffix(48)) : nil
         composedLetter = nil
         if !hadSelection, before.last?.isLetter == true { wordErased = true }
-        edit { $0.deleteBackward() }
+        erase(before: before, selected: hadSelection ? proxy.selectedText : nil, count: 1)
         guard page == .letters else { return }
         manualShift = false
         setUppercase(capitalization.startsUppercase(after: hadSelection ? before : String(before.dropLast())))
@@ -1711,9 +1763,8 @@ final class KeyboardController: UIInputViewController {
                         return
                     }
                     crossedEmptyContext = count == 0
-                    edit { proxy in
-                        for _ in 0..<max(1, count) { proxy.deleteBackward() }
-                    }
+                    erase(before: proxy.documentContextBeforeInput ?? "", selected: selected ? proxy.selectedText : nil,
+                          count: count)
                     // A lighter tick for repeats, so a long hold does not buzz.
                     // Легший імпульс для повторів, щоб довге утримання не «гуділо».
                     if count > 0 { impact(intensity: Self.repeatIntensity) }
@@ -1899,7 +1950,13 @@ final class KeyboardController: UIInputViewController {
         return (sure.typed, sure.fix, previous)
     }
 
-    private func edit(keepingSpaceShortcut: Bool = false, _ action: (UITextDocumentProxy) -> Void) {
+    /// Every change of the text goes through here with what it removes and inserts, so it can be undone.
+    /// Nil only when the caller records the step itself.
+    /// Кожна зміна тексту проходить тут разом із вилученим і вставленим, щоб її можна було скасувати.
+    /// Nil — лише коли дію записує сам виклик.
+    private func edit(_ step: KeyboardHistory.Step?, keepingSpaceShortcut: Bool = false,
+                      _ action: (UITextDocumentProxy) -> Void) {
+        let selection = syncHistory()
         sureFix = nil
         undoableFix = nil
         Self.wakeRequest = nil
@@ -1907,7 +1964,91 @@ final class KeyboardController: UIInputViewController {
         cancelPending()
         lastEdit = .now
         action(textDocumentProxy)
+        if var step {
+            // Typing over a selection removes it. / Набір поверх виділення вилучає його.
+            if step.removed.isEmpty, let selection, !selection.isEmpty {
+                step.removed = selection
+                step.kind = .single
+            }
+            remember(step)
+        }
         scheduleSuggestions()
+    }
+
+    private func remember(_ step: KeyboardHistory.Step) {
+        guard recordsHistory else { return }
+        history.record(step)
+        updateSuggestionVisibility()
+    }
+
+    /// After a pause the user may have moved the caret, selected text, sent the message or changed fields.
+    /// Within a burst of keys none of that is possible, so the host is not asked on every letter.
+    /// Після паузи користувач міг пересунути курсор, виділити текст, надіслати повідомлення чи змінити
+    /// поле. У швидкій серії натискань це неможливо, тож застосунок не питаємо на кожну літеру.
+    private func syncHistory() -> String? {
+        guard .now - lastEdit > .milliseconds(250) else { return nil }
+        let proxy = textDocumentProxy
+        recordsHistory = proxy.isSecureTextEntry != true && layout != .hindi
+        let document = proxy.documentID
+        if document != historyDocument { history.clear() }
+        historyDocument = document
+        history.sync(before: proxy.documentContextBeforeInput ?? "", hasText: proxy.hasText)
+        return proxy.selectedText
+    }
+
+    /// Deletes backwards and remembers what went away. At the start of a paragraph many apps show no text
+    /// before the caret although a line break is there.
+    /// Стирає назад і запам'ятовує вилучене. На початку абзацу багато застосунків не показують тексту
+    /// перед курсором, хоча там є розрив рядка.
+    private func erase(before: String, selected: String?, count: Int) {
+        let selection = selected.flatMap { $0.isEmpty ? nil : $0 }
+        let repeats = selection == nil ? max(1, count) : 1
+        let removed = selection ?? String(before.suffix(repeats))
+        let known = !removed.isEmpty
+        let rest = selection == nil ? String(before.dropLast(repeats)) : before
+        edit(known ? .init(removed: removed, kind: selection == nil ? .deleting : .single,
+                           context: String(rest.suffix(KeyboardHistory.contextLength))) : nil) { proxy in
+            for _ in 0..<repeats { proxy.deleteBackward() }
+        }
+        if !known, textDocumentProxy.documentContextBeforeInput?.isEmpty == false {
+            remember(.init(removed: "\n", kind: .deleting))
+        }
+    }
+
+    private func stepThroughHistory(back: Bool) {
+        guard pending == nil, trackpad == nil else { return }
+        commitPinyin()
+        let proxy = textDocumentProxy
+        if proxy.documentID != historyDocument {
+            history.clear()
+            updateSuggestionVisibility()
+            return
+        }
+        let before = proxy.documentContextBeforeInput ?? ""
+        let move = proxy.selectedText?.isEmpty != false
+            ? (back ? history.undo(before: before, hasText: proxy.hasText) : history.redo(before: before, hasText: proxy.hasText))
+            : nil
+        guard let move else {
+            showError(String(localized: "Put the cursor back where the change was and try again."))
+            renderState()
+            return
+        }
+        // A replayed word is not a word being typed: it must not be learned or corrected again.
+        // Повернене слово — не слово, яке набирають: його не треба вивчати чи виправляти знову.
+        composedText = nil
+        composedLetter = nil
+        wordErased = false
+        // The history already describes the field after this move; it must not be compared with the field
+        // before it, or bringing back an emptied text would wipe the history.
+        // Журнал уже описує поле після цього кроку; порівняння з полем до нього стерло б журнал.
+        lastEdit = .now
+        edit(nil) { proxy in
+            for _ in 0..<move.erase { proxy.deleteBackward() }
+            if !move.insert.isEmpty { proxy.insertText(move.insert) }
+        }
+        manualShift = false
+        refreshAutomaticCase()
+        updateSuggestionVisibility()
     }
 
     @objc private func dictationTapped() {
@@ -1991,6 +2132,7 @@ final class KeyboardController: UIInputViewController {
         let proxy = textDocumentProxy
         if request.field.selection?.isEmpty == false {
             proxy.insertText(text)
+            remember(.init(removed: request.field.selection ?? "", inserted: text))
             return
         }
         let before = request.field.before ?? "", after = request.field.after ?? ""
@@ -2007,6 +2149,7 @@ final class KeyboardController: UIInputViewController {
         }
         for _ in before + after { proxy.deleteBackward() }
         proxy.insertText(text)
+        remember(.init(removed: before + after, inserted: text))
     }
 
     private func beginDictation(_ status: DictationBridge.Status, layout: KeyboardLayout) throws {
@@ -2134,9 +2277,14 @@ final class KeyboardController: UIInputViewController {
             try? DictationBridge.send(.init(session: request.session, request: request.id, action: .consume))
             if status.phase == .result, let text = status.text,
                !text.isEmpty || (request.field.selection?.isEmpty == false && !request.fixesText) {
+                _ = syncHistory()
+                lastEdit = .now
                 if request.fixesText { applyFixedText(text, request: request) }
-                else if text.isEmpty { textDocumentProxy.deleteBackward() }
-                else { textDocumentProxy.insertText(text) }
+                else {
+                    if text.isEmpty { textDocumentProxy.deleteBackward() }
+                    else { textDocumentProxy.insertText(text) }
+                    remember(.init(removed: request.field.selection ?? "", inserted: text))
+                }
                 manualShift = false
                 refreshAutomaticCase()
                 scheduleSuggestions()
