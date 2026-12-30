@@ -60,7 +60,21 @@ actor KeyboardCompletionLexicon {
         }
     }
     struct Supplement: Sendable { let input: String; let output: String }
-    private struct ContextWord: Codable { let word: String; let count: Int }
+    private typealias ContextWord = KeyboardContextTable.Entry
+    private struct StoredContextWord: Decodable { let word: String; let count: Int }
+    /// The corpus table plus the few keys that authored hints rewrite.
+    /// Таблиця корпусу та кілька ключів, які переписують авторські підказки.
+    private struct Context {
+        var corpus = KeyboardContextTable()
+        var authored: [String: [ContextWord]] = [:]
+
+        subscript(key: String) -> [ContextWord]? { authored[key] ?? corpus[key] }
+
+        func count(after key: String, of following: String) -> Int? {
+            if let entries = authored[key] { return entries.first { $0.word == following }?.count }
+            return corpus.count(after: key, of: following)
+        }
+    }
     private struct Overrides: Decodable {
         var replacements: [String: String]
         var contexts: [String: [String]]
@@ -77,7 +91,7 @@ actor KeyboardCompletionLexicon {
         let index: KeyboardLexiconIndex?
         let fallback: [String]
         let known: Set<String>
-        let context: [String: [ContextWord]]
+        let context: Context
         let authoredContext: [String: [String]]
         let phrases: [String: [String]]
         let replacements: [String: String]
@@ -191,7 +205,7 @@ actor KeyboardCompletionLexicon {
         func leadsOn(_ key: String) -> Int {
             guard let following else { return 0 }
             var boost = 0
-            if let count = vocabulary.context[key]?.first(where: { $0.word == following })?.count {
+            if let count = vocabulary.context.count(after: key, of: following) {
                 boost += min(Self.followingWordBoost, Int(log2(Double(max(0, count)) + 1) * 400))
             }
             if let morphology = vocabulary.morphology, let imposed = morphology.constraint(after: key) {
@@ -520,10 +534,10 @@ actor KeyboardCompletionLexicon {
             // Українська 2-га особа множини — це 3-тя особа однини + «те»: рідкісна форма, а не пропущений пробіл.
             if layout == .ukrainian, right.word == "те", left.word.hasSuffix("є") || left.word.hasSuffix("е") { continue }
             var score = min(left.frequency, right.frequency)
-            if let previous = word.previous, vocabulary.context[previous]?.contains(where: { $0.word == left.word }) == true {
+            if let previous = word.previous, vocabulary.context.count(after: previous, of: left.word) != nil {
                 score += 800
             }
-            if vocabulary.context[left.word]?.contains(where: { $0.word == right.word }) == true { score += 1_200 }
+            if vocabulary.context.count(after: left.word, of: right.word) != nil { score += 1_200 }
             if !word.trailing.isEmpty && cut == caret { score += 3_000 }
             if best.map({ score > $0.score }) ?? true { best = (score, left.word, right.word) }
         }
@@ -630,17 +644,23 @@ actor KeyboardCompletionLexicon {
                 .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
             fallback = text.split(whereSeparator: \.isNewline).map { KeyboardWord.completionKey(String($0)) }
         } else { fallback = [] }
-        let context = layout.resourceURL("context-\(layout.rawValue)", withExtension: "json")
-            .flatMap { try? Data(contentsOf: $0) }
-            .flatMap { try? JSONDecoder().decode([String: [ContextWord]].self, from: $0) } ?? [:]
+        // The table is read straight from the mapped file; the object tree a JSON decoder builds for it took
+        // 130 ms and 32 MB (measured on a Mac, 2026-12-30).
+        // Таблиця читається просто з відображеного файлу: дерево об'єктів декодера JSON коштувало 130 мс і 32 МБ.
+        var combined = Context()
+        if let data = layout.resourceURL("context-\(layout.rawValue)", withExtension: "json")
+            .flatMap({ try? Data(contentsOf: $0, options: .mappedIfSafe) }) {
+            combined.corpus = KeyboardContextTable(json: data)
+                ?? KeyboardContextTable(((try? JSONDecoder().decode([String: [StoredContextWord]].self, from: data)) ?? [:])
+                    .mapValues { $0.map { ContextWord(word: $0.word, count: $0.count) } })
+        }
         let overrides = layout.resourceURL("overrides", withExtension: "json").flatMap { try? Data(contentsOf: $0) }
             .flatMap { try? JSONDecoder().decode([String: Overrides].self, from: $0) }?[layout.rawValue]
-        var combined = context
         for (previous, next) in overrides?.contexts ?? [:] {
             let key = KeyboardWord.completionKey(previous)
             let authored = Set(next.map(KeyboardWord.completionKey))
-            let other = (context[key] ?? []).filter { !authored.contains($0.word) }
-            combined[key] = next.enumerated().map {
+            let other = (combined.corpus[key] ?? []).filter { !authored.contains($0.word) }
+            combined.authored[key] = next.enumerated().map {
                 ContextWord(word: $0.element, count: max(2, 20 - $0.offset))
             } + other
         }

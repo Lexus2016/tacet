@@ -38,6 +38,7 @@ with tempfile.TemporaryDirectory(prefix='tacet-keyboard-quality-') as temporary:
     files = [source / 'ios/Shared' / name for name in [
         'KeyboardTyping.swift', 'KeyboardLayout.swift', 'KeyboardLexiconIndex.swift',
         'KeyboardPersonalDictionary.swift', 'KeyboardSuggestionEngine.swift']]
+    files += [path for path in [source / 'ios/Shared/KeyboardContext.swift'] if path.exists()]
     # Agreement and morphology joined the engine later; older checkouts simply lack them.
     # Узгодження й морфологія з'явилися в рушії пізніше; у старих версіях їх немає.
     files += [path for name in ('KeyboardAgreement.swift', 'KeyboardMorphology.swift')

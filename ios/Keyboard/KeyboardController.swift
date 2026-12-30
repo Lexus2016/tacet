@@ -311,6 +311,14 @@ final class KeyboardController: UIInputViewController {
     /// Кінець тексту перед курсором одразу після останньої літери чи стирання: поки поле закінчується так
     /// само, слово біля курсора набирають, а не повернулися до нього.
     private var composedText: String?
+    /// The letter just typed, until the field is next read for suggestions: the snapshot above is taken
+    /// from that read instead of a separate round trip to the host app on every key.
+    /// Щойно набрана літера — до наступного читання поля для підказок: знімок вище береться з того
+    /// читання, а не окремим запитом до застосунку на кожну клавішу.
+    private var composedLetter: Character?
+    /// When the idle keyboard next reads the dictation status from the shared keychain.
+    /// Коли клавіатура в спокої наступного разу прочитає стан диктування зі спільного сховища.
+    private var statusCheckAfter = ContinuousClock.now
     private var proxyCheckAfter = ContinuousClock.now
     private var proxyCheckInterval = Duration.milliseconds(160)
     private var deleteRepeat: Task<Void, Never>?
@@ -676,6 +684,12 @@ final class KeyboardController: UIInputViewController {
         }
     }
 
+    /// Pause after the last change before the strip is recomputed: long enough to merge the host's echo of
+    /// our own edit with the edit itself, short enough to feel immediate (was 35 ms until 2026-12-30).
+    /// Пауза після останньої зміни перед перерахунком смуги: достатня, щоб злити відлуння власної правки
+    /// із самою правкою, і коротка, щоб відчуватися миттєвою (до 30.12.2026 було 35 мс).
+    static let suggestionDelay: Duration = .milliseconds(20)
+
     private func scheduleSuggestions() {
         guard canShowSuggestions else {
             cancelSuggestionRefresh()
@@ -688,7 +702,7 @@ final class KeyboardController: UIInputViewController {
         guard suggestionRefresh == nil else { return }
         suggestionRefresh = Task { [weak self] in
             while !Task.isCancelled {
-                do { try await Task.sleep(for: .milliseconds(35)) } catch { return }
+                do { try await Task.sleep(for: Self.suggestionDelay) } catch { return }
                 guard let self else { break }
                 let generation = suggestionGeneration
                 await refreshSuggestions(generation: generation)
@@ -742,7 +756,11 @@ final class KeyboardController: UIInputViewController {
             return nil
         default:
             let field = Field(proxy)
-            let typing = composedText.map { field.before?.hasSuffix($0) == true } ?? false
+            if let letter = composedLetter, let before = field.before, before.last == letter {
+                composedText = String(before.suffix(48))
+                composedLetter = nil
+            }
+            let typing = composedLetter != nil || composedText.map { field.before?.hasSuffix($0) == true } ?? false
             guard let word = KeyboardWord(before: field.before, after: field.after, selection: field.selection,
                                           typing: typing) else { return nil }
             return SuggestionContext(field: field, layout: layout, word: word)
@@ -754,9 +772,15 @@ final class KeyboardController: UIInputViewController {
             displaySuggestions(nil)
             return
         }
+        // The host echoes every edit back (textDidChange, selectionDidChange), so most refreshes find the
+        // field exactly as the strip already shows it: nothing to compute or redraw.
+        // Застосунок повертає кожну правку відлунням, тож більшість оновлень застає поле таким, яким його
+        // вже показує смуга: рахувати й перемальовувати нічого.
+        if let suggestions, suggestions.context == context { return }
         let match = await lexicon.match(for: context.word, layout: context.layout)
-        guard !Task.isCancelled, generation == suggestionGeneration, canShowSuggestions,
-              suggestionContext(in: textDocumentProxy) == context else { return }
+        // A change made while the engine worked raises the generation; the field is not read a second time.
+        // Зміна під час роботи рушія підвищує покоління; поле вдруге не читається.
+        guard !Task.isCancelled, generation == suggestionGeneration, canShowSuggestions else { return }
         // Like the system keyboard, always offer the word at the caret, then refine the alternatives in place.
         // Як системна клавіатура, завжди показуємо слово біля курсора й уточнюємо варіанти на місці.
         let key = "\(context.layout.rawValue)|\(context.word.canComplete)|\(context.word.text)|\(context.word.previous ?? "")"
@@ -892,6 +916,7 @@ final class KeyboardController: UIInputViewController {
         }
         let word = suggestions.context.word
         composedText = nil
+        composedLetter = nil
         if index == 0, !word.text.isEmpty, suggestions.choices[0] == word.text {
             if word.addsSpace { edit { $0.insertText(" ") } }
             learnChoice(word.text, context: suggestions.context)
@@ -1219,7 +1244,7 @@ final class KeyboardController: UIInputViewController {
         Self.wakeRequest = nil
         spaceShortcut.reset()
         if !appendPinyin(text) {
-            composedText = String(((textDocumentProxy.documentContextBeforeInput ?? "") + text).suffix(48))
+            composedLetter = text.last
             edit { $0.insertText(text) }
         }
         guard page == .letters else { return }
@@ -1243,6 +1268,7 @@ final class KeyboardController: UIInputViewController {
             selection: proxy.selectedText, document: proxy.documentID, now: ProcessInfo.processInfo.systemUptime)
         let inserted = replace ? ". " : text
         composedText = nil
+        composedLetter = nil
         edit(keepingSpaceShortcut: text == " " && !literalSpaces) {
             if replace { $0.deleteBackward() }
             $0.insertText(inserted)
@@ -1277,6 +1303,7 @@ final class KeyboardController: UIInputViewController {
         // Стерти кілька літер слова й набрати інші — це й далі набір того самого слова.
         let remaining = hadSelection ? before : String(before.dropLast())
         composedText = remaining.last?.isLetter == true ? String(remaining.suffix(48)) : nil
+        composedLetter = nil
         edit { $0.deleteBackward() }
         guard page == .letters else { return }
         manualShift = false
@@ -1795,6 +1822,14 @@ final class KeyboardController: UIInputViewController {
             status = nil
             renderState()
             return
+        }
+        // With no dictation asked for, the status only colours the microphone; reading the shared keychain six
+        // times a second for a whole session is wasted work. A tap on the microphone reads it afresh.
+        // Без запиту диктування стан лише забарвлює мікрофон; читати спільне сховище шість разів на секунду
+        // весь сеанс — марна робота. Дотик до мікрофона читає його заново.
+        if pending == nil, Self.wakeRequest == nil {
+            guard .now >= statusCheckAfter else { return }
+            statusCheckAfter = .now + .seconds(1)
         }
         do {
             let updated = try await Task.detached(priority: .utility) { try DictationBridge.status() }.value

@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 
 // Typing simulator: feeds field states (text before, text after, selection) to the real engine and
@@ -32,6 +33,17 @@ struct SimResult: Encodable {
     let choices: [String]
     /// The strip without the typed literal.
     let shown: [String]
+    /// Milliseconds from the field state to the choices, engine only.
+    var ms: Double?
+}
+
+func footprint() -> Double {
+    var info = task_vm_info_data_t()
+    var size = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+    _ = withUnsafeMutablePointer(to: &info) {
+        $0.withMemoryRebound(to: integer_t.self, capacity: Int(size)) { task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &size) }
+    }
+    return (Double(info.phys_footprint) / 1_048_576 * 10).rounded() / 10
 }
 
 @main struct Simulator {
@@ -44,10 +56,23 @@ struct SimResult: Encodable {
         let encoder = JSONEncoder()
         var output = ""
         var prepared: KeyboardLayout?
-        for test in cases {
+        let clock = ContinuousClock()
+        let timed = ProcessInfo.processInfo.environment["TACET_SIM_TIMINGS"] != nil
+        for (number, test) in cases.enumerated() {
+            if timed, number % 10_000 == 0 { FileHandle.standardError.write(Data("after \(number) cases: \(footprint()) MB\n".utf8)) }
+            let start = clock.now
             guard let layout = KeyboardLayout(rawValue: test.lang) else { fatalError("Unknown language \(test.lang)") }
-            if prepared != layout { await engine.prepare(layout); prepared = layout }
-            let result: SimResult
+            if prepared != layout {
+                let before = footprint(), began = clock.now
+                await engine.prepare(layout)
+                prepared = layout
+                if timed {
+                    let time = began.duration(to: clock.now).components
+                    let ms = Int(Double(time.seconds) * 1000 + Double(time.attoseconds) / 1e15)
+                    FileHandle.standardError.write(Data("prepare \(layout.rawValue): \(ms) ms, \(before) -> \(footprint()) MB\n".utf8))
+                }
+            }
+            var result: SimResult
             if let word = KeyboardWord(before: test.before, after: test.after ?? "", selection: test.sel, typing: test.typing ?? false) {
                 let match = await engine.match(for: word, layout: layout)
                 guard match.indexed else { fatalError("Missing language pack \(test.lang)") }
@@ -57,8 +82,13 @@ struct SimResult: Encodable {
             } else {
                 result = .init(id: test.id, valid: false, word: "", known: false, choices: [], shown: [])
             }
+            if timed {
+                let time = start.duration(to: clock.now).components
+                result.ms = Double(time.seconds) * 1000 + Double(time.attoseconds) / 1e15
+            }
             output += String(decoding: try encoder.encode(result), as: UTF8.self) + "\n"
         }
+        if timed { FileHandle.standardError.write(Data("after \(cases.count) cases: \(footprint()) MB\n".utf8)) }
         FileHandle.standardOutput.write(Data(output.utf8))
     }
 }

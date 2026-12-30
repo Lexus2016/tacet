@@ -49,14 +49,19 @@ struct KeyboardMorphology: Sendable {
     }
 
     private struct Slot: Sendable { let ending: String; let tag: Int }
-    private struct Lemma: Sendable { let stem: String; let paradigm: Int; let exceptions: [Int: String] }
     private struct Location: Sendable { let owner: Int; let slot: Int }
 
     let weight: Int
     private let tags: [Tag]
     private let paradigms: [[Slot]]
-    private let lemmas: [Lemma]
-    private let lemmaIndex: [String: Int]
+    // Lemmas are sorted by stem and kept as flat arrays (all stems in one byte buffer): 36,000 lemmas as
+    // structs with strings and a dictionary keyed by string took 10.7 MB, these arrays take about 1 MB.
+    // Леми впорядковані за основою і лежать у пласких масивах: 36 000 лем як структури з рядками та словник
+    // із рядковими ключами займали 10,7 МБ, ці масиви — близько 1 МБ.
+    private let stemBytes: [UInt8]
+    private let stemOffsets: [UInt32]
+    private let lemmaParadigm: [UInt16]
+    private let lemmaExceptions: [Int32: [Int: String]]
     private let endingIndex: [String: [Location]]
     private let exceptionIndex: [String: [Location]]
     private let longestEnding: Int
@@ -102,23 +107,31 @@ struct KeyboardMorphology: Sendable {
             }
             parsedParadigms.append(slots)
         }
-        var parsedLemmas: [Lemma] = []
-        var keys: [String: Int] = [:]
-        var exceptions: [String: [Location]] = [:]
+        var rows: [(stem: [UInt8], paradigm: Int, forms: [Int: String])] = []
+        rows.reserveCapacity(rawLemmas.count)
         for raw in rawLemmas {
             guard raw.count >= 2, let stem = raw[0] as? String, let id = raw[1] as? String,
-                  let paradigm = paradigmIDs[id] else { return nil }
+                  let paradigm = paradigmIDs[id], paradigm <= Int(UInt16.max) else { return nil }
             var forms: [Int: String] = [:]
             for item in raw.dropFirst(2) {
                 guard let pair = item as? [Any], pair.count == 2, let slot = pair[0] as? Int,
                       let form = pair[1] as? String, slot < parsedParadigms[paradigm].count else { return nil }
                 forms[slot] = form
-                if parsedParadigms[paradigm][slot].tag >= 0 {
-                    exceptions[form, default: []].append(Location(owner: parsedLemmas.count, slot: slot))
-                }
             }
-            keys[Self.lemmaKey(stem, paradigm)] = parsedLemmas.count
-            parsedLemmas.append(Lemma(stem: stem, paradigm: paradigm, exceptions: forms))
+            rows.append((Array(stem.utf8), paradigm, forms))
+        }
+        rows.sort { $0.stem == $1.stem ? $0.paradigm < $1.paradigm : $0.stem.lexicographicallyPrecedes($1.stem) }
+        var bytes: [UInt8] = [], offsets: [UInt32] = [0], owners: [UInt16] = []
+        var sparse: [Int32: [Int: String]] = [:]
+        var exceptions: [String: [Location]] = [:]
+        for (index, row) in rows.enumerated() {
+            bytes.append(contentsOf: row.stem)
+            offsets.append(UInt32(bytes.count))
+            owners.append(UInt16(row.paradigm))
+            if !row.forms.isEmpty { sparse[Int32(index)] = row.forms }
+            for (slot, form) in row.forms where parsedParadigms[row.paradigm][slot].tag >= 0 {
+                exceptions[form, default: []].append(Location(owner: index, slot: slot))
+            }
         }
         var parsedSubjects: [String: (String, String, String)] = [:]
         for (word, value) in rawSubjects {
@@ -128,8 +141,10 @@ struct KeyboardMorphology: Sendable {
         self.weight = weight
         tags = parsedTags
         paradigms = parsedParadigms
-        lemmas = parsedLemmas
-        lemmaIndex = keys
+        stemBytes = bytes
+        stemOffsets = offsets
+        lemmaParadigm = owners
+        lemmaExceptions = sparse
         endingIndex = endings
         exceptionIndex = exceptions
         longestEnding = longest
@@ -167,15 +182,15 @@ struct KeyboardMorphology: Sendable {
             var stemView = String.UnicodeScalarView(), endingView = String.UnicodeScalarView()
             stemView.append(contentsOf: scalars[..<(scalars.count - size)])
             endingView.append(contentsOf: scalars[(scalars.count - size)...])
-            let stem = String(stemView)
-            for location in endingIndex[String(endingView)] ?? [] {
-                guard let lemma = lemmaIndex[Self.lemmaKey(stem, location.owner)],
-                      lemmas[lemma].exceptions[location.slot] == nil else { continue }
+            guard let locations = endingIndex[String(endingView)], let range = lemmas(withStem: String(stemView)) else { continue }
+            for location in locations {
+                guard let lemma = range.first(where: { Int(lemmaParadigm[$0]) == location.owner }),
+                      lemmaExceptions[Int32(lemma)]?[location.slot] == nil else { continue }
                 readings.append(Reading(lemma: lemma, tag: tags[paradigms[location.owner][location.slot].tag]))
             }
         }
         for location in exceptionIndex[key] ?? [] {
-            let tag = paradigms[lemmas[location.owner].paradigm][location.slot].tag
+            let tag = paradigms[Int(lemmaParadigm[location.owner])][location.slot].tag
             readings.append(Reading(lemma: location.owner, tag: tags[tag]))
         }
         return readings
@@ -184,9 +199,29 @@ struct KeyboardMorphology: Sendable {
     /// Every form of a lemma with its grammatical tag, in folded spelling.
     /// Усі форми леми з граматичними тегами.
     func forms(of lemma: Int) -> [(form: String, tag: Tag)] {
-        let entry = lemmas[lemma]
-        return paradigms[entry.paradigm].enumerated().compactMap { index, slot in
-            slot.tag < 0 ? nil : (entry.exceptions[index] ?? entry.stem + slot.ending, tags[slot.tag])
+        let stem = String(decoding: stemBytes[Int(stemOffsets[lemma])..<Int(stemOffsets[lemma + 1])], as: UTF8.self)
+        let exceptions = lemmaExceptions[Int32(lemma)]
+        return paradigms[Int(lemmaParadigm[lemma])].enumerated().compactMap { index, slot in
+            slot.tag < 0 ? nil : (exceptions?[index] ?? stem + slot.ending, tags[slot.tag])
+        }
+    }
+
+    /// The lemmas that share a stem (one per paradigm), by binary search over the sorted stems.
+    /// Леми зі спільною основою (по одній на парадигму) — двійковим пошуком серед упорядкованих основ.
+    private func lemmas(withStem stem: String) -> Range<Int>? {
+        var query = stem
+        return query.withUTF8 { wanted -> Range<Int>? in
+            var low = 0, high = lemmaParadigm.count
+            while low < high {
+                let middle = (low + high) / 2
+                if stemBytes[Int(stemOffsets[middle])..<Int(stemOffsets[middle + 1])].lexicographicallyPrecedes(wanted) {
+                    low = middle + 1
+                } else { high = middle }
+            }
+            var end = low
+            while end < lemmaParadigm.count,
+                  stemBytes[Int(stemOffsets[end])..<Int(stemOffsets[end + 1])].elementsEqual(wanted) { end += 1 }
+            return end > low ? low..<end : nil
         }
     }
 
@@ -442,5 +477,4 @@ struct KeyboardMorphology: Sendable {
         }
     }
 
-    private static func lemmaKey(_ stem: String, _ paradigm: Int) -> String { "\(paradigm)\u{1F}\(stem)" }
 }

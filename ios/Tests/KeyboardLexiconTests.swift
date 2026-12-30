@@ -8,6 +8,32 @@ func firstSuggestion(_ choices: [String], for word: KeyboardWord) -> String? {
 }
 
 final class KeyboardLexiconTests: XCTestCase {
+    // The compact table must answer exactly as the JSON it is read from, for every bundled language.
+    // Компактна таблиця має відповідати точно так, як JSON, з якого її прочитано, для кожної мови.
+    func testContextTableMatchesItsJSON() throws {
+        struct Stored: Decodable { let word: String; let count: Int }
+        for layout in KeyboardLayout.allCases where !layout.usesPinyin {
+            let url = try XCTUnwrap(layout.resourceURL("context-\(layout.rawValue)", withExtension: "json"), layout.rawValue)
+            let data = try Data(contentsOf: url)
+            let expected = try JSONDecoder().decode([String: [Stored]].self, from: data)
+            let table = try XCTUnwrap(KeyboardContextTable(json: data), layout.rawValue)
+            XCTAssertEqual(table.pairCount, expected.values.reduce(0) { $0 + $1.count }, layout.rawValue)
+            for (key, values) in expected {
+                let entries = try XCTUnwrap(table[key], "\(layout.rawValue) \(key)")
+                XCTAssertEqual(entries.map(\.word), values.map(\.word), key)
+                XCTAssertEqual(entries.map(\.count), values.map(\.count), key)
+                if let last = values.last { XCTAssertEqual(table.count(after: key, of: last.word), last.count, key) }
+            }
+            XCTAssertNil(table["\u{10FFFF}"])
+            XCTAssertNil(table.count(after: expected.keys.first ?? "", of: "\u{10FFFF}"))
+        }
+        // Anything the fast reader does not expect falls back to the decoder instead of guessing.
+        // Усе, чого швидкий читач не очікує, повертає nil, а не вгадується.
+        XCTAssertNil(KeyboardContextTable(json: Data(#"{"a":[{"count":1,"word":"b\"c"}]}"#.utf8)))
+        XCTAssertNil(KeyboardContextTable(json: Data(#"{"b":[],"a":[]}"#.utf8)))
+        XCTAssertEqual(KeyboardContextTable(["я": [.init(word: "хочу", count: 3)]])["я"]?.first?.word, "хочу")
+    }
+
     func testSuggestionsAfterWordJoinersAndInsideDevanagariClusters() async throws {
         let engine = KeyboardCompletionLexicon()
         for (layout, before, expected) in [(KeyboardLayout.ukrainian, "зв’", "зв’язок"),
