@@ -123,6 +123,12 @@ struct KeyboardWord: Equatable, Sendable {
     /// До десяти попередніх слів до найближчого розділового знака — речення, з якого береться підмет.
     let clauseWords: [String]
     static let clauseLength = 10
+    /// The words before the clause being typed, back across commas to the start of the previous sentence:
+    /// who that sentence was about still holds for a clause that has no subject of its own yet
+    /// («Ми завтра їдемо на море. Поїд…» → «Поїдемо»; owner, 2026-12-30: person and number).
+    /// Слова перед реченням, яке набирають, через коми до початку попереднього речення: про кого воно було,
+    /// те й стосується речення, яке ще не має власного підмета (особа й число).
+    let earlierWords: [String]
     /// The user is writing this word with the keys right now, as opposed to having put the caret on a
     /// word written earlier. A word typed inside a sentence is completed like one typed at its end.
     /// Користувач саме зараз набирає це слово клавішами, а не поставив курсор на написане раніше.
@@ -172,6 +178,7 @@ struct KeyboardWord: Equatable, Sendable {
             previous = Self.precedingWord(in: preceding)
             contextWords = Self.precedingWords(in: preceding)
             clauseWords = Self.precedingWords(in: preceding, count: Self.clauseLength)
+            earlierWords = Self.earlierWords(in: preceding)
             following = Self.followingWord(in: trail + (after ?? "").prefix(64))
             return
         }
@@ -190,6 +197,7 @@ struct KeyboardWord: Equatable, Sendable {
         previousNumber = Self.precedingNumber(in: preceding)
         contextWords = Self.precedingWords(in: preceding)
         clauseWords = Self.precedingWords(in: preceding, count: Self.clauseLength)
+        earlierWords = Self.earlierWords(in: preceding)
         var finished: String?
         if word.isEmpty {
             guard before?.last?.isWhitespace == true, previous != nil,
@@ -271,6 +279,37 @@ struct KeyboardWord: Equatable, Sendable {
             return nil
         }
         return Int(String(digits.reversed()))
+    }
+
+    /// Up to twelve words that stand before the current clause: the text is cut at the last punctuation
+    /// mark, and words are then taken back across commas until the previous sentence begins.
+    /// До дванадцяти слів перед поточним реченням: текст обрізається на останньому розділовому знаку,
+    /// далі слова беруться назад через коми, доки не почнеться попереднє речення.
+    static func earlierWords(in text: String) -> [String] {
+        let tail = Array(text.suffix(160))
+        // The current clause: word characters and spaces at the very end.
+        var end = tail.count
+        while end > 0, isWordCharacter(tail[end - 1]) || tail[end - 1] == " " { end -= 1 }
+        guard end > 0, !tail[end - 1].isNewline else { return [] }
+        var words: [String] = []
+        var current: [Character] = []
+        var seenWord = false
+        var index = end - 1
+        func flush() {
+            if let first = current.last, first.isLetter { words.append(completionKey(String(current.reversed()))) }
+            current.removeAll()
+        }
+        while index >= 0, words.count < 12 {
+            let character = tail[index]
+            if isWordCharacter(character) { current.append(character); seenWord = true }
+            else {
+                flush()
+                if character.isNewline || (seenWord && ".!?…".contains(character)) { break }
+            }
+            index -= 1
+        }
+        if words.count < 12 { flush() }
+        return words.reversed()
     }
 
     // Ephemeral two-word context stops at punctuation/newlines; only the last word is learned.
@@ -497,6 +536,36 @@ enum KeyboardCursor {
     private static func startOfLine(in text: Substring) -> String.Index {
         guard let lineBreak = text.lastIndex(where: \.isNewline) else { return text.startIndex }
         return text.index(after: lineBreak)
+    }
+}
+
+/// Which of two neighbouring keys a touch near their border means. A finger does not land exactly on a
+/// key: with fixed borders a simulated typist with a spread of 0.28 key widths hits a wrong letter in 7.2%
+/// of touches. Weighing the touch position against the letters the dictionary expects next brings that to
+/// 2.5% (scripts/keyboard-sim README, touch model; simulated, not measured on fingers). The system
+/// keyboard does the same, which is why it seems to miss less (owner, 2026-12-30).
+/// Яку з двох сусідніх клавіш означає дотик біля їхньої межі. Палець не влучає точно: із жорсткими межами
+/// змодельований набір із розкидом 0,28 ширини клавіші дає хибну літеру в 7,2% дотиків. Зважування місця
+/// дотику проти літер, яких словник очікує далі, зменшує це до 2,5% (модель, а не вимір на пальцях).
+enum KeyboardTouchModel {
+    /// Touches closer to the key's centre than this share of a key width are never reassigned.
+    /// Дотики, ближчі до центру клавіші за цю частку її ширини, ніколи не переназначаються.
+    static let minimumOffset = 0.15
+    /// Spread of touches the model assumes, in key widths, and how much the dictionary counts.
+    /// Розкид дотиків, який припускає модель, у ширинах клавіші, і вага словника.
+    static let spread = 0.3
+    static let dictionaryWeight = 0.5
+    /// Weight of a letter the dictionary does not expect at all.
+    /// Вага літери, якої словник зовсім не очікує.
+    static let unexpected = 500
+
+    /// `offset` is how far the touch is from the centre of the key it landed on, towards the neighbour,
+    /// in key widths (0…0.5). Weights are 1000 × log10 frequencies of the best word each letter leads to.
+    /// `offset` — відстань дотику від центру клавіші в бік сусідньої, у ширинах клавіші (0…0,5).
+    static func prefersNeighbour(offset: Double, keyWeight: Int?, neighbourWeight: Int?) -> Bool {
+        guard offset >= minimumOffset, offset <= 0.5 else { return false }
+        let gain = Double((neighbourWeight ?? unexpected) - (keyWeight ?? unexpected)) / 1_000 * 2.303 * dictionaryWeight
+        return gain > (1 - 2 * offset) / (2 * spread * spread)
     }
 }
 

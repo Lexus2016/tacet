@@ -243,6 +243,22 @@ def generate(args):
                 }
                 for mode, fields in modes.items():
                     add(f'typo{mistakes}/{mode}', fields, {'sid': sid, 'target': key(core), 'typed': wrong})
+        # Two neighbouring words typed without the space between them.
+        for sid, sentence in typos:
+            parsed = tokens(sentence, lang)
+            pairs = [i for i in range(1, len(parsed) - 1)
+                     if all(parsed[j][3] and len(parsed[j][1]) >= 2 and not parsed[j][0] for j in (i, i + 1))
+                     and not parsed[i][2]]
+            if not pairs:
+                continue
+            index = rnd.choice(pairs)
+            before, core, _, _ = parts_of(parsed, index)
+            _, second, after, rest = parts_of(parsed, index + 1)
+            joined = core + second
+            info = {'sid': sid, 'target': key(core + ' ' + second), 'typed': joined}
+            add('merged/end', {'before': before + joined}, info)
+            add('merged/after-space', {'before': before + joined + ' '}, info)
+            add('merged/select', {'before': before, 'sel': joined, 'after': after or ' '}, info)
         # A slip in the first letters of a long word that is still being typed: is the word offered anyway?
         for sid, sentence in typos:
             parsed = tokens(sentence, lang)
@@ -361,7 +377,7 @@ def metrics(tag, split):
             target = info['target']
             if 'w' in info:
                 words[(scenario, info['w'])][info['k']] = (shown, info, fields[row['id']])
-            elif scenario.startswith('typo') or scenario.startswith('begun'):
+            elif scenario.split('/')[0] in ('typo1', 'typo2', 'typo3', 'begun1', 'begun2', 'merged'):
                 detail = f"{fields[row['id']]} → {target}; strip {row['choices']}"
                 note(f'{lang} {scenario} strip', row['valid'])
                 note(f'{lang} {scenario} visible', target in shown, detail)

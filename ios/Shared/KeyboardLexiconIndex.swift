@@ -132,6 +132,20 @@ struct KeyboardLexiconIndex: Sendable {
         }
     }
 
+    /// The letters that can follow `prefix`, each with the frequency of the best word it leads to.
+    /// Літери, які можуть іти після `prefix`, кожна з частотою найкращого слова, до якого веде.
+    func continuations(of prefix: String) -> [Unicode.Scalar: Int] {
+        data.withUnsafeBytes { bytes in
+            let view = view(bytes)
+            guard let node = view.find(KeyboardWord.completionKey(prefix)) else { return [:] }
+            var result: [Unicode.Scalar: Int] = [:]
+            view.children(node) { child in
+                if let scalar = Unicode.Scalar(view.field(child, 0)) { result[scalar] = view.bestScore(child) }
+            }
+            return result
+        }
+    }
+
     func completions(for prefix: String, limit: Int = 8) -> [Candidate] {
         guard limit > 0 else { return [] }
         return data.withUnsafeBytes { bytes in

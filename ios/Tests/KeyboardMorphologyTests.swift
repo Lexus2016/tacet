@@ -145,6 +145,35 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    // Owner, 2026-12-30: «Пепевір» was read as «Пепе вір»; a new sentence must keep the person and number
+    // of the one before it.
+    // Власник: «Пепевір» читалося як «Пепе вір»; нове речення має зберігати особу й число попереднього.
+    func testASlipBeatsAMissedSpaceAndANewSentenceKeepsThePerson() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        func strip(_ before: String, _ after: String = "", selection: String? = nil) async throws -> [String] {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: selection))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            return match.choices(for: word)
+        }
+        let typed = try await strip("Пепевір")
+        XCTAssertTrue(typed.contains("Перевір"), "\(typed)")
+        let selected = try await strip("", selection: "Пепевір")
+        XCTAssertEqual(selected.dropFirst().first, "Перевір")
+        let spaced = try await strip("Пепевір ")
+        XCTAssertEqual(spaced.first, "Перевір")
+        for (before, expected) in [("Ми завтра їдемо на море. Поїд", "Поїдемо"), ("Вона прийшла додому. Сказ", "Сказала"),
+                                   ("Я вчора купив новий телефон. Зроб", "Зробив"), ("Ми купили квитки, поїд", "поїдемо")] {
+            let shown = try await strip(before)
+            XCTAssertEqual(shown.first { $0 != before.split(separator: " ").last.map(String.init) }, expected, "\(before): \(shown)")
+        }
+        XCTAssertEqual(KeyboardWord(before: "Ми їдемо на море. Поїд", after: "", selection: nil)?.earlierWords,
+                       ["ми", "їдемо", "на", "море"])
+        XCTAssertEqual(KeyboardWord(before: "Привіт. Ми їдемо, а потім поїд", after: "", selection: nil)?.earlierWords,
+                       ["ми", "їдемо"])
+        await engine.release()
+    }
+
     func testRevisitingOffersTheFormThePreviousWordRequires() async throws {
         let engine = KeyboardCompletionLexicon()
         let cases: [(KeyboardLayout, String, String, String, String?)] = [

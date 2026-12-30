@@ -45,3 +45,15 @@ Sentences come from Tatoeba, which no language pack is built from. Even sentence
 
 Typos are synthetic, so these figures diagnose the engine; they are not real-user accuracy. Do not remove
 failing cases or seed their answers.
+
+## Модель промахів пальця / Touch model
+
+`python3 -I scripts/keyboard-sim/touch-model.py uk` моделює набір із гаусовим розкидом дотику по горизонталі
+й рахує частку літер, що потрапили не на ту клавішу: із жорсткими межами клавіш і з правилом
+`KeyboardTouchModel` (дотик біля межі йде до літери, якої словник очікує далі). 30 грудня 2026, українська,
+розкид 0,28 ширини клавіші: 7,2% → 2,5% хибних літер, слів із хибною літерою 31,3% → 12,6%; правило
+зіпсувало 341 правильний дотик і виправило 10 162. Це модель, а не вимір на пальцях: справжній розкид,
+вертикальні промахи й слова поза словником вона не описує.
+
+The script simulates Gaussian horizontal touch noise and counts letters landing on the wrong key, with fixed
+key borders and with `KeyboardTouchModel`. A model, not a measurement on real fingers.

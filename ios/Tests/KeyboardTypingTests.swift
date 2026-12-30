@@ -381,4 +381,26 @@ final class KeyboardTypingTests: XCTestCase {
         XCTAssertLessThan(model.cost(typed: Array("приввіт"), candidate: Array("привіт")), 1)
         XCTAssertLessThan(model.cost(typed: Array("прогарм"), candidate: Array("програмування"), prefix: true), 1)
     }
+
+    // Owner, 2026-12-30: the system keyboard seems to miss less. A touch near a border goes to the letter
+    // the dictionary expects; a touch near the centre of a key always stays on it.
+    // Власник: системна клавіатура ніби менше промахується. Дотик біля межі йде до літери, якої очікує
+    // словник; дотик біля центру клавіші завжди лишається на ній.
+    func testATouchNearTheBorderGoesToTheExpectedLetter() async throws {
+        XCTAssertTrue(KeyboardTouchModel.prefersNeighbour(offset: 0.4, keyWeight: nil, neighbourWeight: 4_500))
+        XCTAssertFalse(KeyboardTouchModel.prefersNeighbour(offset: 0.1, keyWeight: nil, neighbourWeight: 9_000))
+        XCTAssertFalse(KeyboardTouchModel.prefersNeighbour(offset: 0.4, keyWeight: 4_000, neighbourWeight: 4_500))
+        XCTAssertFalse(KeyboardTouchModel.prefersNeighbour(offset: 0.45, keyWeight: nil, neighbourWeight: nil))
+        XCTAssertFalse(KeyboardTouchModel.prefersNeighbour(offset: 0.2, keyWeight: 3_000, neighbourWeight: 4_500))
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        // After «приві» the dictionary expects «т» (привіт), not its neighbour «и».
+        // Після «приві» словник очікує «т» (привіт), а не сусідню «и».
+        let weights = await engine.nextLetters(after: "приві", layout: .ukrainian)
+        XCTAssertTrue(KeyboardTouchModel.prefersNeighbour(offset: 0.4, keyWeight: weights["и"], neighbourWeight: weights["т"]))
+        XCTAssertFalse(KeyboardTouchModel.prefersNeighbour(offset: 0.4, keyWeight: weights["т"], neighbourWeight: weights["и"]))
+        let unknown = await engine.nextLetters(after: "щщщ", layout: .ukrainian)
+        XCTAssertTrue(unknown.isEmpty)
+        await engine.release()
+    }
 }

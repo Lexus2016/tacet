@@ -186,10 +186,20 @@ actor KeyboardCompletionLexicon {
         // Граматична вимога попереднього слова (відмінок, особа, узгодження); один раз на виклик.
         // Without a constraint from the previous word, the clause's subject pronoun still governs the verb.
         // Якщо попереднє слово нічого не вимагає, дієслово все одно узгоджується з підметом речення.
-        let constraint = vocabulary.morphology.flatMap { morphology in
+        var constraint = vocabulary.morphology.flatMap { morphology in
             morphology.constraint(after: word.previous)
                 ?? word.previousNumber.flatMap { morphology.constraint(afterNumber: $0) }
                 ?? morphology.subjectConstraint(in: word.clauseWords)
+        }
+        // A clause that has just begun and has no subject of its own inherits the person and number of
+        // the sentence before it. An inherited subject only favours the agreeing forms.
+        // Речення, яке щойно почалося й не має власного підмета, успадковує особу й число попереднього.
+        // Успадкований підмет лише надає перевагу узгодженим формам.
+        var inherited = false
+        if constraint == nil, word.clauseWords.count <= 1,
+           let carried = vocabulary.morphology?.carriedSubject(in: word.earlierWords) {
+            constraint = carried
+            inherited = true
         }
         var rankCache: [String: Int] = [:]
         // A subject pronoun settles a verb's person and number; the previous word's ending statistics
@@ -198,6 +208,10 @@ actor KeyboardCompletionLexicon {
         // (новинний текст) не може її переважити, тож діє лише там, де граматика нічого не каже.
         func grammar(_ key: String) -> Int {
             let syntax = vocabulary.morphology?.boost(constraint, candidate: key) ?? 0
+            if inherited {
+                return (syntax > 0 ? Self.inheritedSubjectBoost : 0)
+                    + (vocabulary.agreement?.boost(after: word.previous, candidate: key) ?? 0)
+            }
             if case .subject = constraint, syntax != 0 { return syntax }
             return syntax + (vocabulary.agreement?.boost(after: word.previous, candidate: key) ?? 0)
         }
@@ -323,6 +337,9 @@ actor KeyboardCompletionLexicon {
         let corrected: [String]
         var competingCorrection: String?
         var bestCorrection: KeyboardLexiconIndex.Candidate?
+        // The best fix that reads the typed letters as a whole word, and its place among the fixes.
+        // Найкраще виправлення, що читає набране як ціле слово, та його місце серед виправлень.
+        var wholeFix: (place: Int, candidate: KeyboardLexiconIndex.Candidate)?
         // A word only the bundled pack knows may still be a slip of a far likelier one (у мена → у мене):
         // rare forms fill a large pack. Words the user added, learned or the system supplies are never doubted.
         // Слово, яке знає лише вбудований словник, може бути одруківкою значно ймовірнішого (у мена → у мене):
@@ -371,6 +388,7 @@ actor KeyboardCompletionLexicon {
                 return a == b ? $0.word < $1.word : a > b
             }
             bestCorrection = rankedCorrections.first
+            wholeFix = rankedCorrections.enumerated().first { !$0.element.completes }.map { ($0.offset, $0.element) }
             // What a fix weighs against the continuations of the typed letters: its own likelihood when it is
             // one plain slip away, less for every further mistake.
             // Вага виправлення проти продовжень набраного: власна ймовірність, якщо до нього одна звичайна
@@ -441,8 +459,21 @@ actor KeyboardCompletionLexicon {
         var splitPosition = 0
         if [.german, .dutch, .swedish].contains(layout) { splitPosition = Int.max }
         else if let usableSplit, usableSplit.wider { splitPosition = bestCorrection == nil ? 0 : 1 }
-        else if let usableSplit, let fix = bestCorrection, fix.distance == 1, rank(fix) > usableSplit.score + 300 {
-            splitPosition = 1
+        var orderedFixes = corrected
+        let plainSplit = usableSplit.flatMap { !$0.wider && splitPosition == 0 ? $0 : nil }
+        if let usableSplit = plainSplit, let fix = wholeFix, fix.place >= 2,
+           fix.candidate.distance == 1, fix.place < orderedFixes.count,
+           rank(fix.candidate) + Self.slipOverMissedSpace > usableSplit.score {
+            // Fixes that only begin like the typed letters lead; the whole-word fix takes the split's slot.
+            // Попереду виправлення, які лише починаються як набране; ціле слово займає місце розділення.
+            orderedFixes.insert(orderedFixes.remove(at: fix.place), at: 1)
+            splitPosition = 2
+        } else if let usableSplit = plainSplit, let fix = wholeFix, fix.place < 2, fix.candidate.distance == 1,
+                rank(fix.candidate) + Self.slipOverMissedSpace > usableSplit.score {
+            // One slip is likelier than a missed space between two words that happen to exist:
+            // «пепевір» is «перевір», not «Пепе вір» (owner, 2026-12-30).
+            // Одна одруківка ймовірніша за пропущений пробіл між словами, що випадково існують.
+            splitPosition = fix.place + 1
         }
         let revising = word.revising
         var forms: [String] = []
@@ -452,13 +483,13 @@ actor KeyboardCompletionLexicon {
                let grammatical = grammaticalForms(of: word, index: index, morphology: morphology,
                                                   constraint: constraint, rank: rank) {
                 forms = grammatical
-                formsFirst = !grammatical.isEmpty && morphology.verdict(constraint, for: prefix) < 0
+                formsFirst = !inherited && !grammatical.isEmpty && morphology.verdict(constraint, for: prefix) < 0
             } else {
                 forms = otherForms(of: word, index: index, vocabulary: vocabulary, rank: rank)
             }
         }
         return Match(known: known, completions: word.options(allCompletions),
-                     corrections: word.options(explicit + corrected), preferred: word.options(explicit),
+                     corrections: word.options(explicit + orderedFixes), preferred: word.options(explicit),
                      contextualCompletion: completions.first { phraseWeights[KeyboardWord.completionKey($0)] != nil },
                      competingCorrection: competingCorrection, split: usableSplit?.text,
                      splitPosition: splitPosition, splitCompetes: splitCompetes, forms: word.options(forms),
@@ -614,10 +645,18 @@ actor KeyboardCompletionLexicon {
         return wider.flatMap { $0.score >= 1_500 ? (word.matchingCase($0.words.joined(separator: " ")), $0.score, true) : nil }
     }
 
+    /// What a verb gains for agreeing with the subject of the sentence before (person, number, gender).
+    /// Скільки отримує дієслово за узгодження з підметом попереднього речення (особа, число, рід).
+    static let inheritedSubjectBoost = 900
+
     /// What a reading as three words, or as two words with a slip in one, gives up against a clean pair.
     /// Скільки поступається прочитання як трьох слів або двох слів з одруківкою в одному з них.
     static let threeWordSplitPenalty = 500
     static let mendedSplitPenalty = 1_500
+    /// How much likelier one slip of the finger is than a missed space between two words that happen to
+    /// exist: «пепевір» is «перевір», not «Пепе вір» (owner, 2026-12-30).
+    /// Наскільки одна одруківка ймовірніша за пропущений пробіл між двома словами, які випадково існують.
+    static let slipOverMissedSpace = 300
     /// From this score a three-word or mended reading is shown second, beside a fix of the whole word.
     /// Від цієї оцінки прочитання як трьох слів чи з одруківкою показується другим, поруч із виправленням.
     static let widerSplitBesideFix = 3_500
@@ -674,6 +713,19 @@ actor KeyboardCompletionLexicon {
         return siblings.sorted { rank($0) == rank($1) ? $0.word < $1.word : rank($0) > rank($1) }
             .filter { rank($0) > current - 1_000 }
             .prefix(2).map { word.matchingCase($0.word) }
+    }
+
+    /// How likely each letter is to come next in the word being typed; see `KeyboardTouchModel`.
+    /// Наскільки ймовірна кожна літера наступною в слові, яке набирають; див. `KeyboardTouchModel`.
+    func nextLetters(after prefix: String, layout: KeyboardLayout) -> [Character: Int] {
+        let vocabulary = vocabulary(for: layout)
+        var result: [Character: Int] = [:]
+        for index in [vocabulary.index, localIndex, learnedIndex].compactMap({ $0 }) {
+            for (scalar, weight) in index.continuations(of: prefix) {
+                result[Character(scalar)] = max(result[Character(scalar)] ?? 0, weight)
+            }
+        }
+        return result
     }
 
     /// A word the user erased letters in and finished by hand, which no dictionary knows, is learned at

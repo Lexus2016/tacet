@@ -40,6 +40,19 @@ private final class TypingKey: UIButton {
     }
 }
 
+/// The rows of keys. A touch on a letter key near its border may be handed to the neighbouring key.
+/// Ряди клавіш. Дотик до літерної клавіші біля її межі може бути переданий сусідній клавіші.
+private final class KeyRows: UIStackView {
+    var retarget: ((_ key: UIButton, _ pointInRow: CGPoint) -> UIButton?)?
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        guard let key = hit as? TypingKey, let row = key.superview,
+              let better = retarget?(key, convert(point, to: row)) else { return hit }
+        return better
+    }
+}
+
 extension UITextDocumentProxy {
     /// `documentIdentifier` is declared non-optional, but the host can hand over a proxy without
     /// one while a keyboard is still appearing; reading it directly then traps in the bridge
@@ -271,7 +284,10 @@ final class KeyboardController: UIInputViewController {
     private let keyPreview = UILabel()
     private let suggestionBar = UIStackView()
     private let pinyinBar = KeyboardPinyinBar()
-    private let keys = UIStackView()
+    private let keys = KeyRows()
+    /// What the dictionary expects after the letters typed so far; nil between a change and the next refresh.
+    /// Чого словник очікує після вже набраних літер; nil між зміною та наступним оновленням.
+    private var letterWeights: [Character: Int]?
     private let globe = UIButton(configuration: .filled())
     private weak var spaceKey: UIButton?
     private weak var spaceCodeLabel: UILabel?
@@ -363,6 +379,7 @@ final class KeyboardController: UIInputViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configureView()
+        keys.retarget = { [weak self] key, point in self?.neighbour(of: key, at: point) }
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -696,7 +713,27 @@ final class KeyboardController: UIInputViewController {
     /// із самою правкою, і коротка, щоб відчуватися миттєвою (до 30.12.2026 було 35 мс).
     static let suggestionDelay: Duration = .milliseconds(20)
 
+    /// The neighbouring letter key a touch near the border more likely meant, if any.
+    /// Сусідня літерна клавіша, яку дотик біля межі ймовірніше мав на увазі, якщо така є.
+    private func neighbour(of key: UIButton, at point: CGPoint) -> UIButton? {
+        guard let weights = letterWeights, page == .letters, trackpad == nil,
+              let row = key.superview as? UIStackView,
+              let place = row.arrangedSubviews.firstIndex(of: key) else { return nil }
+        let pitch = key.frame.width + row.spacing
+        guard pitch > 0 else { return nil }
+        let offset = (point.x - key.frame.midX) / pitch
+        let other = place + (offset > 0 ? 1 : -1)
+        guard row.arrangedSubviews.indices.contains(other),
+              let candidate = row.arrangedSubviews[other] as? TypingKey, !candidate.isHidden else { return nil }
+        func weight(_ button: UIButton) -> Int? {
+            letterButtons.first { $0.0 === button }?.1.text.lowercased().first.flatMap { weights[$0] }
+        }
+        return KeyboardTouchModel.prefersNeighbour(offset: abs(Double(offset)), keyWeight: weight(key),
+                                                   neighbourWeight: weight(candidate)) ? candidate : nil
+    }
+
     private func scheduleSuggestions() {
+        letterWeights = nil
         guard canShowSuggestions else {
             cancelSuggestionRefresh()
             if suggestions != nil { displaySuggestions(nil) }
@@ -782,6 +819,14 @@ final class KeyboardController: UIInputViewController {
         // field exactly as the strip already shows it: nothing to compute or redraw.
         // Застосунок повертає кожну правку відлунням, тож більшість оновлень застає поле таким, яким його
         // вже показує смуга: рахувати й перемальовувати нічого.
+        // Before anything else: the next touch may come before the strip is ready.
+        // Перш за все: наступний дотик може прийти раніше, ніж буде готова смуга.
+        if letterWeights == nil, context.word.canComplete, context.word.addsSpace || context.word.typing,
+           !context.word.text.isEmpty, context.layout != .hindi {
+            let weights = await lexicon.nextLetters(after: context.word.completionPrefix, layout: context.layout)
+            guard !Task.isCancelled, generation == suggestionGeneration else { return }
+            letterWeights = weights.isEmpty ? nil : weights
+        }
         if let suggestions, suggestions.context == context { return }
         let match = await lexicon.match(for: context.word, layout: context.layout)
         // A change made while the engine worked raises the generation; the field is not read a second time.

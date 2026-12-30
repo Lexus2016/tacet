@@ -248,6 +248,34 @@ struct KeyboardMorphology: Sendable {
         infinitiveConstraint(in: clause) ?? pronounSubject(in: clause) ?? nounSubject(in: clause)
     }
 
+    /// Who the earlier sentence or clause was about, for a clause that has no subject yet: its subject
+    /// pronoun, else a noun that is certainly its subject, else the person, number and gender its own verb
+    /// shows («Купили вчора квитки. Поїд…» → plural). It only favours agreeing verbs, never rules any out.
+    /// Про кого було попереднє речення — для речення, яке ще не має підмета: займенник-підмет, інакше
+    /// іменник, що напевно є підметом, інакше особа, число й рід його власного дієслова.
+    /// Лише надає перевагу узгодженим дієсловам і ніколи нічого не відкидає.
+    func carriedSubject(in words: [String]) -> Constraint? {
+        guard !words.isEmpty else { return nil }
+        let keys = words.map(Self.key)
+        if let subject = keys.lazy.compactMap({ self.subjects[$0] }).first {
+            return .subject(person: subject.0, number: subject.1, gender: subject.2)
+        }
+        let analysed = keys.map { analyse($0) }
+        let verb = analysed.firstIndex(where: Self.isFiniteVerb)
+        // A noun counts only when a verb follows it: «Перевір все ще раз.» has no subject at all.
+        // Іменник рахується лише тоді, коли після нього є дієслово: у «Перевір все ще раз.» підмета немає.
+        if let verb, let noun = nounSubject(in: Array(keys[..<verb])) {
+            if case .nounSubject(let number, let gender) = noun { return .subject(person: "3", number: number, gender: gender) }
+        }
+        guard let verb else { return nil }
+        let tags = analysed[verb].map(\.tag)
+        guard let first = tags.first, tags.allSatisfy({ $0.number == first.number }) else { return nil }
+        let person = tags.allSatisfy { $0.person == first.person } ? first.person : ""
+        let gender = tags.allSatisfy { $0.gender == first.gender } ? first.gender : ""
+        guard !first.number.isEmpty, !person.isEmpty || first.tense == "past" else { return nil }
+        return .subject(person: person, number: first.number, gender: gender)
+    }
+
     /// The noun after a number written in digits: 1 квиток, 3 квитки, 5 квитків, 11 квитків, 21 квиток.
     /// Іменник після числа цифрами.
     func constraint(afterNumber number: Int) -> Constraint? {
