@@ -293,6 +293,14 @@ final class MobileDictationSession: ObservableObject {
                     let replacement = try await output.editSelection(
                         selection, instruction: transcript.text
                     )
+                    // The keyboard replaces the selection with whatever comes back. An answer equal to the
+                    // selection would silently drop the selection and change nothing (owner, 2026-12-30), so it
+                    // is reported instead and the selection stays.
+                    // Клавіатура замінює виділення тим, що повернулося. Відповідь, однакова з виділенням, мовчки
+                    // зняла б виділення й нічого не змінила, тож про це повідомляємо, а виділення лишається.
+                    if replacement == selection.trimmingCharacters(in: .whitespacesAndNewlines) {
+                        throw MobileDictationError.selectionEditFailed
+                    }
                     complete(request: request, phase: .result, text: replacement, warning: note, shown: shown,
                              delivery: .init(text: replacement, raw: transcript.text, language: transcript.language, edited: true))
                     return
