@@ -14,7 +14,11 @@ enum DictationBridge {
     }
 
     struct Command: Codable {
-        enum Action: String, Codable { case start, stop, cancel, consume }
+        /// `fix` asks the app to correct the text in `selection` (mistakes, punctuation, formatting) with
+        /// no recording; the answer comes back like a dictation result.
+        /// `fix` просить застосунок виправити текст із `selection` (помилки, пунктуація, форматування)
+        /// без запису; відповідь повертається як результат диктування.
+        enum Action: String, Codable { case start, stop, cancel, consume, fix }
         let nonce: UUID
         let time: Date
         let session: UUID

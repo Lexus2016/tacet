@@ -87,3 +87,5 @@
 "Source code and licenses" = "源代码和许可证";
 "Correct words automatically" = "自动更正单词";
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "当您用空格或标点结束一个单词时，键盘会自行替换明显的拼写错误。随后立即按删除键即可恢复您输入的单词，Tacet 会记住它。";
+"Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "整段文本更正属于付费方案。请打开 Tacet 选择方案。";
+"No mistakes found in the text." = "文本中未发现错误。";

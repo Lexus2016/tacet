@@ -87,3 +87,5 @@
 "Source code and licenses" = "Código fuente y licencias";
 "Correct words automatically" = "Corregir palabras automáticamente";
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Cuando terminas una palabra con un espacio o un signo de puntuación, el teclado sustituye por sí solo una errata evidente. Pulsa borrar justo después para recuperar tu palabra; Tacet la recordará.";
+"Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "La corrección de un texto completo forma parte de los planes de pago. Abre Tacet para elegir un plan.";
+"No mistakes found in the text." = "No se han encontrado errores en el texto.";

@@ -231,6 +231,9 @@ final class KeyboardController: UIInputViewController {
         let field: Field
         var state = State.starting
         var expires = Date().addingTimeInterval(4)
+        /// The request fixes the whole text of the field instead of dictating into it.
+        /// Запит виправляє весь текст поля, а не диктує в нього.
+        var fixesText = false
     }
 
     private struct WakeRequest {
@@ -278,6 +281,11 @@ final class KeyboardController: UIInputViewController {
     private let dictationButton = UIButton(configuration: .plain())
     private let dictationWave = DictationWave()
     private let micDivider = UIView()
+    /// «Fix the whole text» at the strip's trailing corner; shown while the field has text.
+    /// «Виправити весь текст» у правому куті смуги; видно, доки в полі є текст.
+    private let fixButton = UIButton(type: .system)
+    private var suggestionTrailing: NSLayoutConstraint?
+    private var fieldHasText = false
     private let localBadge = UIView()
     private var stripCenter: CGFloat? = PortraitMetrics.stripCenter
     private let statusLabel = UILabel()
@@ -665,7 +673,28 @@ final class KeyboardController: UIInputViewController {
             dictationWave.bottomAnchor.constraint(equalTo: suggestionBar.bottomAnchor),
             dictationWave.leadingAnchor.constraint(equalTo: suggestionBar.leadingAnchor),
             dictationWave.trailingAnchor.constraint(equalTo: suggestionBar.trailingAnchor),
-            suggestionBar.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
+        ])
+        let trailing = suggestionBar.trailingAnchor.constraint(equalTo: keys.trailingAnchor)
+        suggestionTrailing = trailing
+        fixButton.setImage(UIImage(systemName: "wand.and.stars",
+                                   withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)), for: .normal)
+        fixButton.tintColor = Palette.micIdle
+        fixButton.isHidden = true
+        fixButton.accessibilityLabel = String(localized: "Fix the text")
+        fixButton.accessibilityHint = String(localized: "Corrects mistakes and punctuation in the whole text. Paid plans.")
+        fixButton.accessibilityIdentifier = "tacet-fix-text"
+        fixButton.translatesAutoresizingMaskIntoConstraints = false
+        fixButton.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
+        fixButton.addAction(UIAction { [weak self] _ in self?.fixTapped() }, for: .primaryActionTriggered)
+        view.addSubview(fixButton)
+        let fixCenter = fixButton.centerYAnchor.constraint(equalTo: view.topAnchor, constant: PortraitMetrics.stripCenter)
+        dividerCenters.append(fixCenter)
+        NSLayoutConstraint.activate([
+            trailing,
+            fixButton.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
+            fixButton.widthAnchor.constraint(equalToConstant: Strip.micWidth),
+            fixButton.heightAnchor.constraint(equalToConstant: 40),
+            fixCenter,
         ])
         for index in 0..<3 {
             // A custom button: system buttons cross-fade every title change, which reads as lag in a
@@ -805,13 +834,18 @@ final class KeyboardController: UIInputViewController {
 
     private func suggestionContext(in proxy: UITextDocumentProxy) -> SuggestionContext? {
         guard proxy.autocorrectionType != .no, proxy.spellCheckingType != .no, proxy.isSecureTextEntry != true else {
+            fieldHasText = false
             return nil
         }
         switch proxy.keyboardType {
         case .URL, .emailAddress, .numberPad, .phonePad, .decimalPad, .asciiCapableNumberPad:
+            fieldHasText = false
             return nil
         default:
             let field = Field(proxy)
+            // Worth fixing from a few words on, not a single word the strip already handles.
+            // Виправляти варто від кількох слів, а не одне слово, з яким уже працює смуга.
+            fieldHasText = ((field.before ?? "") + (field.after ?? "")).contains(" ") || field.selection?.contains(" ") == true
             if let letter = composedLetter, let before = field.before, before.last == letter {
                 composedText = String(before.suffix(48))
                 composedLetter = nil
@@ -956,6 +990,12 @@ final class KeyboardController: UIInputViewController {
         if pinyinBar.isHidden != pinyinHidden { pinyinBar.isHidden = pinyinHidden }
         if micDivider.isHidden != hidden { micDivider.isHidden = hidden }
         dictationButton.isHidden = false
+        let hideFix = !visible || page != .letters || pending != nil || !statusLabel.isHidden || !fieldHasText
+            || trackpad != nil
+        if fixButton.isHidden != hideFix {
+            fixButton.isHidden = hideFix
+            suggestionTrailing?.constant = hideFix ? 0 : -Strip.micWidth
+        }
         let recording = pending?.state == .recording
         let waveHidden = !visible || !statusLabel.isHidden
             || !(recording || pending?.state == .finishing)
@@ -1905,6 +1945,70 @@ final class KeyboardController: UIInputViewController {
         }
     }
 
+    /// Sends the text of the field (or the selection) to the app to be corrected as a whole.
+    /// Надсилає текст поля (або виділення) застосунку, щоб виправити його цілком.
+    private func fixTapped() {
+        guard trackpad == nil, pending == nil else { return }
+        commitPinyin()
+        guard hasFullAccess else {
+            showError(String(localized: "Allow Full Access in Settings for dictation."))
+            return
+        }
+        do {
+            status = try DictationBridge.status().flatMap { $0.expires > Date() ? $0 : nil }
+            guard let status else {
+                try openTacet()
+                return
+            }
+            guard status.phase == .ready else {
+                showError(String(localized: "The previous dictation is finishing."))
+                renderState()
+                return
+            }
+            let field = Field(textDocumentProxy)
+            let text = field.selection.flatMap { $0.isEmpty ? nil : $0 } ?? (field.before ?? "") + (field.after ?? "")
+            guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+            if SelectionEditLimits.isTooLong(text) { throw DictationBridge.BridgeError.selectionTooLong }
+            var request = Request(session: status.session, id: UUID(), field: field)
+            request.state = .finishing
+            request.fixesText = true
+            request.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: text))
+            try DictationBridge.send(.init(session: request.session, request: request.id, action: .fix,
+                                          layout: layout, selection: text))
+            pending = request
+            displaySuggestions(nil)
+            errorMessage = nil
+            renderState()
+        } catch {
+            cancelPending()
+            showError(error.localizedDescription)
+        }
+    }
+
+    /// Replaces the text the fix was asked for. The field is known to be unchanged since then.
+    /// Замінює текст, для якого просили виправлення. Поле відтоді не змінювалося.
+    private func applyFixedText(_ text: String, request: Request) {
+        let proxy = textDocumentProxy
+        if request.field.selection?.isEmpty == false {
+            proxy.insertText(text)
+            return
+        }
+        let before = request.field.before ?? "", after = request.field.after ?? ""
+        if !after.isEmpty {
+            proxy.adjustTextPosition(byCharacterOffset: after.utf16.count)
+            // Some hosts move the caret later; deleting now would remove the wrong text.
+            // Деякі застосунки пересувають курсор пізніше; стирання зараз прибрало б не той текст.
+            guard proxy.documentContextAfterInput?.isEmpty != false,
+                  proxy.documentContextBeforeInput?.hasSuffix(after) == true else {
+                proxy.adjustTextPosition(byCharacterOffset: -after.utf16.count)
+                showError(String(localized: "Put the cursor at the end of the text and try again."))
+                return
+            }
+        }
+        for _ in before + after { proxy.deleteBackward() }
+        proxy.insertText(text)
+    }
+
     private func beginDictation(_ status: DictationBridge.Status, layout: KeyboardLayout) throws {
         let request = Request(session: status.session, id: UUID(), field: Field(textDocumentProxy))
         let selection = request.field.selection
@@ -2029,8 +2133,9 @@ final class KeyboardController: UIInputViewController {
             pending = nil
             try? DictationBridge.send(.init(session: request.session, request: request.id, action: .consume))
             if status.phase == .result, let text = status.text,
-               !text.isEmpty || request.field.selection?.isEmpty == false {
-                if text.isEmpty { textDocumentProxy.deleteBackward() }
+               !text.isEmpty || (request.field.selection?.isEmpty == false && !request.fixesText) {
+                if request.fixesText { applyFixedText(text, request: request) }
+                else if text.isEmpty { textDocumentProxy.deleteBackward() }
                 else { textDocumentProxy.insertText(text) }
                 manualShift = false
                 refreshAutomaticCase()

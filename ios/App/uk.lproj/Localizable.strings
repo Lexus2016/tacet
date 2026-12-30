@@ -456,3 +456,5 @@
 "Source code and licenses" = "Вихідний код і ліцензії";
 "Correct words automatically" = "Виправляти слова автоматично";
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Коли ви завершуєте слово пробілом або розділовим знаком, клавіатура сама замінює очевидну одруківку. Натисніть стирання одразу після цього, щоб повернути своє слово; Tacet його запам’ятає.";
+"Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Виправлення всього тексту входить до платних тарифів. Відкрийте Tacet, щоб обрати тариф.";
+"No mistakes found in the text." = "Помилок у тексті не знайдено.";

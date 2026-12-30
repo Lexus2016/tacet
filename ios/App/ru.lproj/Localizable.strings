@@ -87,3 +87,5 @@
 "Source code and licenses" = "Исходный код и лицензии";
 "Correct words automatically" = "Исправлять слова автоматически";
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Когда вы завершаете слово пробелом или знаком препинания, клавиатура сама заменяет очевидную опечатку. Нажмите удаление сразу после этого, чтобы вернуть своё слово; Tacet его запомнит.";
+"Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Исправление всего текста входит в платные тарифы. Откройте Tacet, чтобы выбрать тариф.";
+"No mistakes found in the text." = "Ошибок в тексте не найдено.";

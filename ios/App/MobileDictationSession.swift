@@ -193,7 +193,68 @@ final class MobileDictationSession: ObservableObject {
         }
     }
 
+    /// What the model is told to do with a whole text sent by the keyboard's «fix the text» button.
+    /// Що модель має зробити з цілим текстом, надісланим кнопкою «виправити текст».
+    static let fixInstruction = """
+    Fix the spelling, typos, grammar and punctuation of the selected text and tidy its formatting: capital \
+    letters, spaces, line breaks and lists. Keep the language, the meaning, the wording and the tone. \
+    Do not translate, shorten, expand or answer it.
+    """
+    /// Paid plans only (owner, 2026-12-30); the answer is remembered for ten minutes.
+    /// Лише платні тарифи; відповідь пам'ятаємо десять хвилин.
+    private var paidUntil = Date.distantPast
+
+    private func fixText(_ text: String, request: UUID) {
+        modelUnload?.cancel()
+        phase = .processing
+        phaseUntil = .distantFuture
+        lastPublish = .distantPast
+        recognition = Task {
+            do {
+                if paidUntil < Date() {
+                    let plan = try await AccountPlansClient.request()
+                    guard plan.plan != "free", plan.plan != "paused" else {
+                        complete(request: request, phase: .error,
+                                 text: String(localized: "Fixing a whole text is part of paid plans. Open Tacet to choose a plan."))
+                        return
+                    }
+                    paidUntil = Date().addingTimeInterval(600)
+                }
+                try Task.checkCancellation()
+                let fixed = try await MobileTextOutput().editSelection(text, instruction: Self.fixInstruction)
+                if fixed == text.trimmingCharacters(in: .whitespacesAndNewlines) {
+                    complete(request: request, phase: .error, text: String(localized: "No mistakes found in the text."))
+                } else {
+                    complete(request: request, phase: .result, text: fixed)
+                }
+            } catch {
+                guard !Task.isCancelled, currentRequest == request else { return }
+                if MobileGateway.requiresSignIn(error) {
+                    end(message: error.localizedDescription)
+                    needsSignIn = true
+                    return
+                }
+                complete(request: request, phase: .error, text: error.localizedDescription)
+            }
+        }
+    }
+
     private func handle(_ command: DictationBridge.Command) {
+        if command.action == .fix, phase == .ready {
+            currentRequest = command.request
+            requestLayout = command.layout
+            requestSelection = nil
+            guard let text = command.selection, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                complete(request: command.request, phase: .error, text: String(localized: "No mistakes found in the text."))
+                return
+            }
+            guard !SelectionEditLimits.isTooLong(text) else {
+                complete(request: command.request, phase: .error, text: DictationBridge.BridgeError.selectionTooLong.localizedDescription)
+                return
+            }
+            fixText(text, request: command.request)
+            return
+        }
         if command.action == .start, phase == .ready {
             currentRequest = command.request
             requestLayout = command.layout
