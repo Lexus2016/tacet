@@ -131,6 +131,11 @@ struct KeyboardWord: Equatable, Sendable {
     /// A number written in digits right before the word (5 хвилин): it decides the noun's case and number.
     /// Число цифрами просто перед словом (5 хвилин): воно визначає відмінок і число іменника.
     let previousNumber: Int?
+    /// Right after a word and one space: the text up to and including that word, so a slip in it can still
+    /// be offered once the space is typed (owner, 2026-12-30: «пртваюоиво » showed no fix).
+    /// Одразу після слова й одного пробілу: текст до цього слова включно, щоб його одруківку можна було
+    /// запропонувати виправити й після пробілу.
+    let finishedText: String?
     /// The word after this one in the same clause: what a word typed inside a sentence must lead to.
     /// Наступне слово в тому ж реченні: до нього має вести слово, набране всередині речення.
     let following: String?
@@ -159,6 +164,7 @@ struct KeyboardWord: Equatable, Sendable {
             trailing = ""
             addsSpace = false
             self.typing = false
+            finishedText = nil
             selectionLead = lead
             selectionTrail = trail
             let preceding = (before ?? "") + lead
@@ -184,9 +190,13 @@ struct KeyboardWord: Equatable, Sendable {
         previousNumber = Self.precedingNumber(in: preceding)
         contextWords = Self.precedingWords(in: preceding)
         clauseWords = Self.precedingWords(in: preceding, count: Self.clauseLength)
+        var finished: String?
         if word.isEmpty {
             guard before?.last?.isWhitespace == true, previous != nil,
                   after?.first.map(Self.isWordCharacter) != true else { return nil }
+            if let before, before.last == " ", before.dropLast().last?.isLetter == true {
+                finished = String(before.dropLast().suffix(160))
+            }
         } else {
             // A single joiner can begin the rest of a word (зв’ → зв’язок, кто- → кто-то).
             // Один апостроф чи дефіс після літери може продовжувати слово.
@@ -195,6 +205,7 @@ struct KeyboardWord: Equatable, Sendable {
             guard word.first?.isLetter == true, word.last?.isLetter == true || endsInJoiner else { return nil }
         }
         text = word
+        finishedText = finished
         self.trailing = trailing
         selected = false
         addsSpace = trailing.isEmpty && after?.isEmpty != false

@@ -26,9 +26,13 @@ actor KeyboardCompletionLexicon {
         /// Слово, до якого повернулися, суперечить попередньому: пасовні форми стають першими.
         var formsFirst = false
         var indexed = false
+        /// After a space: the word just finished as typed, and its best fix (пртваюоиво → привабливо).
+        /// Після пробілу: щойно завершене слово, як його набрано, і найкраще виправлення.
+        var finishedWord: String?
+        var finishedFix: String?
 
         func choices(for word: KeyboardWord, checkerWords: [String] = [], checkerMisspelled: Bool = false) -> [String] {
-            if word.text.isEmpty { return Array(predictions.prefix(3)) }
+            if word.text.isEmpty { return Array(((finishedFix.map { [$0] } ?? []) + predictions).prefix(3)) }
             // Revisiting a word prioritizes fixes so completions cannot hide them in the two available slots.
             // При поверненні до слова виправлення мають перевагу, щоб доповнення не займали обидва місця.
             let revising = word.revising
@@ -244,7 +248,21 @@ actor KeyboardCompletionLexicon {
             let learnedChoices = ranked.filter { selectedContext[$0] != nil }
             let preferred = ranked.filter { authoredContext.contains($0) }
             let predictions = learnedChoices + [mostSpecific].compactMap { $0 } + preferred + ranked + specificContext.map(\.word)
-            return Match(known: false, completions: [], corrections: [], predictions: word.options(predictions), indexed: vocabulary.index != nil)
+            var result = Match(known: false, completions: [], corrections: [], predictions: word.options(predictions), indexed: vocabulary.index != nil)
+            // The word before the space is read once more as a word the user came back to. Only a word the
+            // packs do not know at all is offered a fix here: this slot otherwise belongs to the next word.
+            // Слово перед пробілом ще раз читається як слово, до якого повернулися. Виправлення тут
+            // пропонується лише слову, якого словники не знають зовсім: це місце належить наступному слову.
+            if let text = word.finishedText, let finished = KeyboardWord(before: text, after: " ", selection: nil),
+               finished.text.count >= 3 {
+                let earlier = await match(for: finished, layout: layout)
+                if !earlier.known, let fix = earlier.split == nil || earlier.splitPosition > 0 ? earlier.corrections.first : earlier.split {
+                    result.finishedWord = finished.text
+                    result.finishedFix = fix
+                    result.predictions.removeAll { KeyboardWord.completionKey($0) == KeyboardWord.completionKey(fix) }
+                }
+            }
+            return result
         }
         let protected = manual.contains { $0.key == prefix && KeyboardWord.completionKey($0.output) == prefix }
             || systemWords.contains(prefix)

@@ -99,6 +99,32 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    // Owner, 2026-12-30: «пртваюоиво» (привабливо) showed no fix. With the caret at its end it does; after
+    // the space the strip used to show only next words.
+    // Власник: «пртваюоиво» не отримувало виправлення. Наприкінці слова воно є; після пробілу смуга
+    // показувала лише наступні слова.
+    func testThreeNeighbouringSlipsAreFixedAlsoAfterTheSpace() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        for (before, after) in [("Це виглядає пртваюоиво", ""), ("Це виглядає пртваюоиво", " і сучасно")] {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            XCTAssertEqual(Array(match.choices(for: word).prefix(2)), ["пртваюоиво", "привабливо"])
+        }
+        let spaced = try XCTUnwrap(KeyboardWord(before: "Це виглядає пртваюоиво ", after: "", selection: nil))
+        XCTAssertEqual(spaced.finishedText, "Це виглядає пртваюоиво")
+        let match = await engine.match(for: spaced, layout: .ukrainian)
+        XCTAssertEqual(match.finishedWord, "пртваюоиво")
+        XCTAssertEqual(match.choices(for: spaced).first, "привабливо")
+        // A known word before the space leaves the strip to the next word.
+        // Відоме слово перед пробілом лишає смугу наступному слову.
+        let known = try XCTUnwrap(KeyboardWord(before: "Це виглядає привабливо ", after: "", selection: nil))
+        let plain = await engine.match(for: known, layout: .ukrainian)
+        XCTAssertNil(plain.finishedFix)
+        XCTAssertNil(try XCTUnwrap(KeyboardWord(before: "Це виглядає пртваюоиво  ", after: "", selection: nil)).finishedText)
+        await engine.release()
+    }
+
     func testRevisitingOffersTheFormThePreviousWordRequires() async throws {
         let engine = KeyboardCompletionLexicon()
         let cases: [(KeyboardLayout, String, String, String, String?)] = [

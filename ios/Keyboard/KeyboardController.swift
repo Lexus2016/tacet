@@ -236,6 +236,9 @@ final class KeyboardController: UIInputViewController {
     private struct Suggestions: Equatable {
         let context: SuggestionContext
         let choices: [String]
+        /// The first choice fixes the word before the space; this is that word as typed.
+        /// Перший варіант виправляє слово перед пробілом; це воно, як його набрано.
+        var finishedWord: String?
     }
 
     private struct CheckerResult: Equatable {
@@ -810,7 +813,9 @@ final class KeyboardController: UIInputViewController {
                              checker: CheckerResult?) -> Suggestions {
         let choices = match.choices(for: context.word, checkerWords: checker?.words ?? [],
                                     checkerMisspelled: checker?.misspelled == true)
-        return Suggestions(context: context, choices: fitToStrip(choices, word: context.word))
+        let fitted = fitToStrip(choices, word: context.word)
+        let fixesFinished = context.word.text.isEmpty && match.finishedFix != nil && fitted.first == match.finishedFix
+        return Suggestions(context: context, choices: fitted, finishedWord: fixesFinished ? match.finishedWord : nil)
     }
 
     /// A long word does not fit one of three slots without shrinking its font, so the strip then shows
@@ -917,6 +922,18 @@ final class KeyboardController: UIInputViewController {
         let word = suggestions.context.word
         composedText = nil
         composedLetter = nil
+        if index == 0, let finished = suggestions.finishedWord {
+            // Replace the word before the space and keep the space after it.
+            // Замінюємо слово перед пробілом і лишаємо пробіл після нього.
+            let choice = suggestions.choices[0]
+            edit { proxy in
+                for _ in 0...finished.count { proxy.deleteBackward() }
+                proxy.insertText(choice + " ")
+            }
+            learnChoice(choice, context: suggestions.context)
+            displaySuggestions(nil)
+            return
+        }
         if index == 0, !word.text.isEmpty, suggestions.choices[0] == word.text {
             if word.addsSpace { edit { $0.insertText(" ") } }
             learnChoice(word.text, context: suggestions.context)

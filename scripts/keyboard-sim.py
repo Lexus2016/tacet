@@ -230,6 +230,7 @@ def generate(args):
                 modes = {
                     'end': {'before': before + wrong},
                     'revisit': {'before': before + wrong, 'after': after or '.'},
+                    'after-space': {'before': before + wrong + ' '},
                     'inside': {'before': before + wrong[:half], 'after': wrong[half:] + after},
                     'caret-before-mark': {'before': before + wrong, 'after': mark + follow},
                     'select': {'before': before, 'sel': wrong, 'after': follow or ' '},
