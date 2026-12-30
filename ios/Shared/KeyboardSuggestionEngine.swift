@@ -426,9 +426,21 @@ actor KeyboardCompletionLexicon {
             candidate.score >= 4_000 && !allCompletions.isEmpty
                 && (bestCorrection.map { $0.distance > 1 || rank($0) <= candidate.score } ?? true)
         } ?? false
-        let usableSplit = split.flatMap { allCompletions.isEmpty || splitCompetes ? $0 : nil }
+        // Three words, or two with a slip, are a weaker reading than a fix of the whole word: alone when
+        // there is no such fix, second when every part is a common word, otherwise not shown (measured:
+        // shown freely it took the first place from 6–8% of two-mistake fixes).
+        // Три слова або два з одруківкою — слабше прочитання, ніж виправлення цілого слова: саме, коли
+        // такого виправлення немає; друге, коли всі частини вживані; інакше не показується.
+        let usableSplit = split.flatMap { candidate -> (text: String, score: Int, wider: Bool)? in
+            if candidate.wider {
+                guard allCompletions.isEmpty, bestCorrection == nil || candidate.score >= Self.widerSplitBesideFix else { return nil }
+                return candidate
+            }
+            return allCompletions.isEmpty || splitCompetes ? candidate : nil
+        }
         var splitPosition = 0
         if [.german, .dutch, .swedish].contains(layout) { splitPosition = Int.max }
+        else if let usableSplit, usableSplit.wider { splitPosition = bestCorrection == nil ? 0 : 1 }
         else if let usableSplit, let fix = bestCorrection, fix.distance == 1, rank(fix) > usableSplit.score + 300 {
             splitPosition = 1
         }
@@ -506,7 +518,7 @@ actor KeyboardCompletionLexicon {
     /// Читає невідоме слово як два словникові слова без пробілу. Обидві частини мають бути вживаними;
     /// контекст і курсор саме між ними підвищують імовірність такого прочитання.
     private func splitWord(_ word: KeyboardWord, index: KeyboardLexiconIndex, vocabulary: Vocabulary,
-                           layout: KeyboardLayout) -> (text: String, score: Int)? {
+                           layout: KeyboardLayout) -> (text: String, score: Int, wider: Bool)? {
         let letters = Array(word.completionPrefix.unicodeScalars)
         guard (3...40).contains(letters.count), word.text.allSatisfy(\.isLetter) else { return nil }
         let singles = Self.singleLetterWords[layout] ?? []
@@ -529,7 +541,7 @@ actor KeyboardCompletionLexicon {
                 guard cased || scripts else { continue }
                 let known = [lookup(letters[..<cut]), lookup(letters[cut...])].compactMap { $0 }
                 guard known.contains(where: { $0.frequency >= 3_000 }) || scripts && !known.isEmpty else { continue }
-                return (String(original[..<cut]) + " " + String(original[cut...]), 9_000)
+                return (String(original[..<cut]) + " " + String(original[cut...]), 9_000, false)
             }
         }
         // Each half must be a common word; short halves must be very common, single letters listed.
@@ -559,8 +571,56 @@ actor KeyboardCompletionLexicon {
             if !word.trailing.isEmpty && cut == caret { score += 3_000 }
             if best.map({ score > $0.score }) ?? true { best = (score, left.word, right.word) }
         }
-        return best.map { (word.matchingCase($0.left + " " + $0.right), $0.score) }
+        if let best { return (word.matchingCase(best.left + " " + best.right), best.score, false) }
+        // No two whole words fit. Two more readings of text typed without spaces (owner, 2026-12-30): three
+        // words (дякуюзадопомогу), and two words one of which has a slip (зустрінемосьзвтра). Both score
+        // below a clean pair, so they never displace one.
+        // Двох цілих слів немає. Ще два прочитання тексту без пробілів: три слова та два слова, одне з
+        // яких з одруківкою. Обидва оцінюються нижче за чисту пару, тож ніколи її не витісняють.
+        guard letters.count >= 6 else { return nil }
+        var wider: (score: Int, words: [String])?
+        func offer(_ score: Int, _ words: [String]) {
+            if wider.map({ score > $0.score }) ?? true { wider = (score, words) }
+        }
+        for first in 1..<(letters.count - 1) {
+            guard let left = part(letters[..<first]) else { continue }
+            for second in (first + 1)..<letters.count {
+                guard let middle = part(letters[first..<second]), let right = part(letters[second...]) else { continue }
+                var score = min(left.frequency, middle.frequency, right.frequency) - Self.threeWordSplitPenalty
+                if vocabulary.context.count(after: left.word, of: middle.word) != nil { score += 600 }
+                if vocabulary.context.count(after: middle.word, of: right.word) != nil { score += 600 }
+                offer(score, [left.word, middle.word, right.word])
+            }
+        }
+        // A half with a slip must be at least four letters and one mistake away from a common word.
+        // Половина з одруківкою — щонайменше чотири літери й одна помилка до вживаного слова.
+        func mended(_ scalars: ArraySlice<Unicode.Scalar>) -> KeyboardLexiconIndex.Candidate? {
+            guard scalars.count >= 4 else { return nil }
+            var view = String.UnicodeScalarView(); view.append(contentsOf: scalars)
+            let found = index.corrections(for: String(view), limit: 1, maximumNodes: 4_000, tolerance: 1)
+            return found.first.flatMap { $0.frequency >= 3_000 && !$0.completes ? $0 : nil }
+        }
+        if letters.count <= 32 {
+            for cut in 2..<(letters.count - 1) {
+                if let left = part(letters[..<cut]), part(letters[cut...]) == nil, let right = mended(letters[cut...]) {
+                    offer(min(left.frequency, right.frequency) - Self.mendedSplitPenalty
+                          + (vocabulary.context.count(after: left.word, of: right.word) != nil ? 1_200 : 0), [left.word, right.word])
+                } else if let right = part(letters[cut...]), part(letters[..<cut]) == nil, let left = mended(letters[..<cut]) {
+                    offer(min(left.frequency, right.frequency) - Self.mendedSplitPenalty
+                          + (vocabulary.context.count(after: left.word, of: right.word) != nil ? 1_200 : 0), [left.word, right.word])
+                }
+            }
+        }
+        return wider.flatMap { $0.score >= 1_500 ? (word.matchingCase($0.words.joined(separator: " ")), $0.score, true) : nil }
     }
+
+    /// What a reading as three words, or as two words with a slip in one, gives up against a clean pair.
+    /// Скільки поступається прочитання як трьох слів або двох слів з одруківкою в одному з них.
+    static let threeWordSplitPenalty = 500
+    static let mendedSplitPenalty = 1_500
+    /// From this score a three-word or mended reading is shown second, beside a fix of the whole word.
+    /// Від цієї оцінки прочитання як трьох слів чи з одруківкою показується другим, поруч із виправленням.
+    static let widerSplitBesideFix = 3_500
 
     private static func isLatin(_ character: Character) -> Bool {
         character.unicodeScalars.first.map { $0.value < 0x0250 } ?? false
@@ -614,6 +674,26 @@ actor KeyboardCompletionLexicon {
         return siblings.sorted { rank($0) == rank($1) ? $0.word < $1.word : rank($0) > rank($1) }
             .filter { rank($0) > current - 1_000 }
             .prefix(2).map { word.matchingCase($0.word) }
+    }
+
+    /// A word the user erased letters in and finished by hand, which no dictionary knows, is learned at
+    /// once (owner, 2026-12-30): it counts as chosen twice, which is what makes a learned word known.
+    /// Слово, у якому користувач стер літери й дописав його власноруч і якого немає в жодному словнику,
+    /// вивчається одразу: воно рахується обраним двічі, а саме це робить вивчене слово відомим.
+    func learnTyped(_ text: String, after previous: String?, layout: KeyboardLayout) async {
+        guard settings.learningEnabled, text.count >= 3 else { return }
+        let vocabulary = vocabulary(for: layout)
+        if localLayout != layout { rebuildLocalIndex(layout) }
+        let key = KeyboardWord.completionKey(text)
+        guard !(vocabulary.index?.contains(key) ?? vocabulary.known.contains(key)),
+              localIndex?.contains(key) != true, !systemWords.contains(key) else { return }
+        if personalLayout != layout {
+            learned = await KeyboardLearningStore.shared.load(layout, settings: settings)
+            personalLayout = layout
+        }
+        for _ in min(2, learned?.words[key]?.count ?? 0)..<2 {
+            await recordChoice(text, after: previous, layout: layout)
+        }
     }
 
     func recordChoice(_ choice: String, after previous: String?, layout: KeyboardLayout) async {

@@ -319,6 +319,9 @@ final class KeyboardController: UIInputViewController {
     /// Щойно набрана літера — до наступного читання поля для підказок: знімок вище береться з того
     /// читання, а не окремим запитом до застосунку на кожну клавішу.
     private var composedLetter: Character?
+    /// Letters of the word being written were erased: the user is correcting it by hand.
+    /// У слові, яке пишуть, стирали літери: користувач виправляє його власноруч.
+    private var wordErased = false
     /// When the idle keyboard next reads the dictation status from the shared keychain.
     /// Коли клавіатура в спокої наступного разу прочитає стан диктування зі спільного сховища.
     private var statusCheckAfter = ContinuousClock.now
@@ -922,6 +925,7 @@ final class KeyboardController: UIInputViewController {
         let word = suggestions.context.word
         composedText = nil
         composedLetter = nil
+        wordErased = false
         if index == 0, let finished = suggestions.finishedWord {
             // Replace the word before the space and keep the space after it.
             // Замінюємо слово перед пробілом і лишаємо пробіл після нього.
@@ -1284,6 +1288,15 @@ final class KeyboardController: UIInputViewController {
             before: proxy.documentContextBeforeInput, after: proxy.documentContextAfterInput,
             selection: proxy.selectedText, document: proxy.documentID, now: ProcessInfo.processInfo.systemUptime)
         let inserted = replace ? ". " : text
+        // A word corrected by hand and finished here is learned if no dictionary has it.
+        // Слово, виправлене власноруч і завершене тут, вивчається, якщо його немає в жодному словнику.
+        if wordErased, composedLetter != nil || composedText.map({ before.hasSuffix($0) }) == true,
+           proxy.isSecureTextEntry != true, !literalSpaces,
+           let typed = KeyboardWord(before: before, after: "", selection: nil), !typed.text.isEmpty {
+            let activeLayout = layout
+            Task { [lexicon] in await lexicon.learnTyped(typed.text, after: typed.previous, layout: activeLayout) }
+        }
+        wordErased = false
         composedText = nil
         composedLetter = nil
         edit(keepingSpaceShortcut: text == " " && !literalSpaces) {
@@ -1321,6 +1334,7 @@ final class KeyboardController: UIInputViewController {
         let remaining = hadSelection ? before : String(before.dropLast())
         composedText = remaining.last?.isLetter == true ? String(remaining.suffix(48)) : nil
         composedLetter = nil
+        if !hadSelection, before.last?.isLetter == true { wordErased = true }
         edit { $0.deleteBackward() }
         guard page == .letters else { return }
         manualShift = false

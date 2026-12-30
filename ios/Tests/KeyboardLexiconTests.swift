@@ -411,6 +411,16 @@ final class KeyboardLexiconTests: XCTestCase {
         await engine.recordChoice("Tacetword", after: "my", layout: .english)
         let learned = try DictationBridge.keyboardLearning(.english, generation: settings.generation)
         XCTAssertEqual(learned.words["tacetword"]?.count, 2)
+        // A word corrected by hand that no dictionary knows is learned at once; a dictionary word is not.
+        // Слово, виправлене власноруч, якого немає в словниках, вивчається одразу; словникове — ні.
+        await engine.learnTyped("Tacetqzword", after: "my", layout: .english)
+        await engine.learnTyped("house", after: "my", layout: .english)
+        let typed = try DictationBridge.keyboardLearning(.english, generation: settings.generation)
+        XCTAssertEqual(typed.words["tacetqzword"]?.count, 2)
+        XCTAssertNil(typed.words["house"])
+        let again = try XCTUnwrap(KeyboardWord(before: "Tacetqzword", after: "", selection: nil))
+        let knownNow = await engine.match(for: again, layout: .english)
+        XCTAssertTrue(knownNow.known)
         var crowded = learned
         for number in 0..<26 {
             let key = "learned" + String(UnicodeScalar(97 + number)!)

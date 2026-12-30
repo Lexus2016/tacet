@@ -125,6 +125,26 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    // Owner, 2026-12-30: a selected run of words typed without spaces must be offered as separate words,
+    // also when there are three of them or one has a slip.
+    // Власник: виділений текст без пробілів має пропонуватися окремими словами, також коли слів три
+    // або в одному з них одруківка.
+    func testWordsTypedWithoutSpacesAreSeparated() async throws {
+        let engine = KeyboardCompletionLexicon()
+        let cases: [(KeyboardLayout, String, String)] = [
+            (.ukrainian, "можливонам", "можливо нам"), (.ukrainian, "дякуюзадопомогу", "дякую за допомогу"),
+            (.ukrainian, "привітяксправи", "привіт як справи"), (.ukrainian, "зустрінемосьзвтра", "зустрінемось завтра"),
+            (.russian, "спасибозапомощь", "спасибо за помощь"),
+        ]
+        for (layout, joined, expected) in cases {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: "Я ", after: " зараз", selection: joined))
+            let match = await engine.match(for: word, layout: layout)
+            XCTAssertTrue(match.choices(for: word).contains(expected), "\(joined): \(match.choices(for: word))")
+        }
+        await engine.release()
+    }
+
     func testRevisitingOffersTheFormThePreviousWordRequires() async throws {
         let engine = KeyboardCompletionLexicon()
         let cases: [(KeyboardLayout, String, String, String, String?)] = [
