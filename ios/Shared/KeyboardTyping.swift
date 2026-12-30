@@ -123,22 +123,54 @@ struct KeyboardWord: Equatable, Sendable {
     /// До десяти попередніх слів до найближчого розділового знака — речення, з якого береться підмет.
     let clauseWords: [String]
     static let clauseLength = 10
+    /// The user is writing this word with the keys right now, as opposed to having put the caret on a
+    /// word written earlier. A word typed inside a sentence is completed like one typed at its end.
+    /// Користувач саме зараз набирає це слово клавішами, а не поставив курсор на написане раніше.
+    /// Слово, яке набирають усередині речення, доповнюється так само, як у його кінці.
+    let typing: Bool
+    /// A number written in digits right before the word (5 хвилин): it decides the noun's case and number.
+    /// Число цифрами просто перед словом (5 хвилин): воно визначає відмінок і число іменника.
+    let previousNumber: Int?
+    /// The word after this one in the same clause: what a word typed inside a sentence must lead to.
+    /// Наступне слово в тому ж реченні: до нього має вести слово, набране всередині речення.
+    let following: String?
+    /// Punctuation and spaces selected together with the word; they stay around its replacement.
+    /// Розділові знаки й пробіли, виділені разом зі словом; вони лишаються довкола заміни.
+    let selectionLead: String
+    let selectionTrail: String
 
-    init?(before: String?, after: String?, selection: String?) {
+    init?(before: String?, after: String?, selection: String?, typing: Bool = false) {
         if let selection, !selection.isEmpty {
-            guard selection.prefix(49).count < 49, selection.first?.isLetter == true,
-                  selection.last?.isLetter == true, selection.allSatisfy(Self.isWordCharacter),
-                  before?.last.map(Self.isWordCharacter) != true, after?.first.map(Self.isWordCharacter) != true
+            // A selection made by dragging often takes a comma, a quote or a space with the word; the word
+            // inside is still what the user wants fixed (owner, 2026-12-30).
+            // Виділення перетягуванням часто захоплює кому, лапку чи пробіл; виправити треба слово всередині.
+            guard selection.prefix(57).count < 57 else { return nil }
+            let lead = String(selection.prefix { !$0.isLetter })
+            let trail = String(selection.dropFirst(lead.count).reversed().prefix { !$0.isLetter }.reversed())
+            let core = String(selection.dropFirst(lead.count).dropLast(trail.count))
+            guard !core.isEmpty, core.count < 49, lead.count <= 4, trail.count <= 4,
+                  core.allSatisfy(Self.isWordCharacter),
+                  !(lead + trail).contains(where: { $0.isNumber || $0.isNewline }),
+                  !lead.isEmpty || before?.last.map(Self.isWordCharacter) != true,
+                  !trail.isEmpty || after?.first.map(Self.isWordCharacter) != true
             else { return nil }
-            text = selection
+            text = core
             selected = true
             trailing = ""
             addsSpace = false
-            previous = Self.precedingWord(in: before ?? "")
-            contextWords = Self.precedingWords(in: before ?? "")
-            clauseWords = Self.precedingWords(in: before ?? "", count: Self.clauseLength)
+            self.typing = false
+            selectionLead = lead
+            selectionTrail = trail
+            let preceding = (before ?? "") + lead
+            previousNumber = Self.precedingNumber(in: preceding)
+            previous = Self.precedingWord(in: preceding)
+            contextWords = Self.precedingWords(in: preceding)
+            clauseWords = Self.precedingWords(in: preceding, count: Self.clauseLength)
+            following = Self.followingWord(in: trail + (after ?? "").prefix(64))
             return
         }
+        selectionLead = ""
+        selectionTrail = ""
         let reversed = (before ?? "").reversed().prefix(49).prefix(while: Self.isWordCharacter)
         let right = (after ?? "").prefix(49).prefix(while: Self.isWordCharacter)
         guard reversed.count + right.count < 49 else { return nil }
@@ -149,6 +181,7 @@ struct KeyboardWord: Equatable, Sendable {
         // Навіть у довгому документі застосунку для підказок потрібно до 160 попередніх символів.
         let preceding = String((before ?? "").suffix(160 + reversed.count).dropLast(reversed.count))
         previous = Self.precedingWord(in: preceding)
+        previousNumber = Self.precedingNumber(in: preceding)
         contextWords = Self.precedingWords(in: preceding)
         clauseWords = Self.precedingWords(in: preceding, count: Self.clauseLength)
         if word.isEmpty {
@@ -165,7 +198,26 @@ struct KeyboardWord: Equatable, Sendable {
         self.trailing = trailing
         selected = false
         addsSpace = trailing.isEmpty && after?.isEmpty != false
+        self.typing = typing && trailing.isEmpty
+        following = Self.followingWord(in: String((after ?? "").prefix(49 + 64).dropFirst(right.count)))
     }
+
+    /// The word after the caret's word when only spaces separate them; punctuation ends the clause.
+    /// Слово після слова біля курсора, якщо між ними лише пробіли; розділовий знак завершує речення.
+    static func followingWord(in text: String) -> String? {
+        let rest = text.drop(while: { $0 == " " || $0 == "\t" })
+        guard rest.startIndex != text.startIndex, rest.first?.isLetter == true else { return nil }
+        let word = rest.prefix(49).prefix(while: Self.isWordCharacter)
+        guard word.count < 49 else { return nil }
+        let trimmed = String(word.reversed().drop(while: { !$0.isLetter }).reversed())
+        return trimmed.isEmpty ? nil : completionKey(trimmed)
+    }
+
+    /// The word was written earlier and the user came back to it: fixes and other forms come before
+    /// completions. A word being typed, even inside a sentence, is not revised.
+    /// Слово написане раніше, і користувач до нього повернувся: виправлення та інші форми йдуть перед
+    /// доповненнями. Слово, яке саме набирають, хай і всередині речення, не редагується.
+    var revising: Bool { !canComplete || !(addsSpace || typing) }
 
     private static func isJoiner(_ character: Character) -> Bool {
         character == "'" || character == "’" || character == "-" || character == "ʼ"
@@ -195,6 +247,19 @@ struct KeyboardWord: Equatable, Sendable {
         guard let last = end.first, last.isLetter || last == "'" || last == "’" || last == "ʼ" else { return nil }
         let word = String(end.prefix(48).prefix(while: Self.isWordCharacter).reversed())
         return word.isEmpty ? nil : completionKey(word)
+    }
+
+    /// A whole number of up to six digits followed only by spaces; not part of a time, a decimal or a word.
+    /// Ціле число до шести цифр, після якого лише пробіли; не частина часу, дробу чи слова.
+    static func precedingNumber(in text: String) -> Int? {
+        let end = text.suffix(24).reversed().drop(while: { $0 == " " })
+        guard end.count < text.suffix(24).count else { return nil }
+        let digits = end.prefix(while: { $0.isASCII && $0.isNumber })
+        guard (1...6).contains(digits.count) else { return nil }
+        if let before = end.dropFirst(digits.count).first, before.isLetter || before.isNumber || ".,:/-".contains(before) {
+            return nil
+        }
+        return Int(String(digits.reversed()))
     }
 
     // Ephemeral two-word context stops at punctuation/newlines; only the last word is learned.
@@ -259,7 +324,12 @@ struct KeyboardWord: Equatable, Sendable {
     /// Найбільше правок в одну літеру між набраним словом із `length` літер і виправленням: дві від п'яти
     /// літер, одна для коротших. Перестановка сусідніх літер — одна правка. Слово з двома помилками
     /// має виправлятися (власник, 10.12.2026).
-    static func correctionTolerance(typedLength length: Int) -> Int { length >= 4 ? 2 : 1 }
+    static func correctionTolerance(typedLength length: Int) -> Int { length >= 8 ? 3 : length >= 4 ? 2 : 1 }
+
+    /// Most mistakes in the letters typed so far for the strip to still offer the word they begin
+    /// (прогарм → програма): one from three letters, two from six.
+    /// Найбільше помилок у вже набраних літерах, за яких смуга ще пропонує слово, що з них починається.
+    static func prefixTolerance(typedLength length: Int) -> Int { length >= 6 ? 2 : length >= 3 ? 1 : 0 }
 
     func corrections(_ candidates: [String]) -> [String] {
         let original = Array(text.lowercased())
@@ -329,7 +399,7 @@ struct KeyboardWord: Equatable, Sendable {
     }
 
     func replacement(_ choice: String) -> String {
-        choice + (addsSpace ? " " : "")
+        selectionLead + choice + selectionTrail + (addsSpace ? " " : "")
     }
 
     static func dictionary(for layout: KeyboardLayout, in languages: [String]) -> String? {
@@ -441,6 +511,61 @@ struct KeyboardTypoModel: Sendable {
                 return dx * dx + dy * dy <= 1.7 ? letter : nil
             })
         }
+    }
+
+    /// Letters that stand for each other in careless typing: one is a long press or a habit away.
+    /// Літери, які в поспіху пишуть одна замість одної: довге натискання або звичка.
+    private static let alike: [Character: Set<Character>] = [
+        "е": ["ё", "є", "э"], "ё": ["е"], "є": ["е"], "э": ["е"], "и": ["і", "й", "ы"], "і": ["и", "ї"],
+        "ї": ["і"], "й": ["и"], "ы": ["и"], "г": ["ґ"], "ґ": ["г"], "ь": ["ъ"], "ъ": ["ь"],
+    ]
+
+    func isNear(_ typed: Character, _ intended: Character) -> Bool { neighbors[typed]?.contains(intended) == true }
+    func near(_ letter: Character) -> Set<Character> { neighbors[letter] ?? [] }
+
+    /// How unlikely it is that `typed` was meant as `candidate`, in mistakes: an unrelated wrong letter is
+    /// one, a neighbouring key, a doubled or dropped double letter, a swapped pair and a look-alike letter
+    /// are less. With `prefix`, the typed letters only have to begin the candidate.
+    /// Наскільки малоймовірно, що `typed` мало бути `candidate`, у помилках: чужа літера — одна, сусідня
+    /// клавіша, подвоєна чи пропущена подвійна літера, переставлена пара та схожа літера — менше.
+    /// З `prefix` набране має лише починати слово.
+    func cost(typed: [Character], candidate: [Character], prefix: Bool = false) -> Double {
+        let n = typed.count, m = candidate.count
+        guard n > 0, m > 0 else { return Double(max(n, m)) }
+        var rows = Array(repeating: Array(repeating: 0.0, count: m + 1), count: n + 1)
+        func missing(_ j: Int) -> Double {
+            let letter = candidate[j - 1]
+            if letter == "'" || letter == "-" { return 0.3 }
+            if j > 1, candidate[j - 2] == letter { return 0.5 }
+            if j < m, candidate[j] == letter { return 0.5 }
+            return letter == "ь" || letter == "ъ" ? 0.6 : 0.9
+        }
+        func extra(_ i: Int) -> Double {
+            let letter = typed[i - 1]
+            if letter == "'" || letter == "-" { return 0.3 }
+            if i > 1, typed[i - 2] == letter { return 0.5 }
+            if i < n, typed[i] == letter { return 0.5 }
+            if (i > 1 && isNear(letter, typed[i - 2])) || (i < n && isNear(letter, typed[i])) { return 0.8 }
+            return 1.0
+        }
+        for j in 1...m { rows[0][j] = rows[0][j - 1] + missing(j) + (j == 1 ? 0.4 : 0) }
+        for i in 1...n {
+            rows[i][0] = rows[i - 1][0] + extra(i) + (i == 1 ? 0.4 : 0)
+            for j in 1...m {
+                let a = typed[i - 1], b = candidate[j - 1]
+                var replace = 0.0
+                if a != b {
+                    replace = Self.alike[a]?.contains(b) == true ? 0.4 : isNear(a, b) ? 0.7 : 1.0
+                    if i == 1 && j == 1 { replace += 0.4 }
+                }
+                var best = min(rows[i - 1][j - 1] + replace, rows[i - 1][j] + extra(i), rows[i][j - 1] + missing(j))
+                if i > 1, j > 1, a == candidate[j - 2], typed[i - 2] == b, a != b {
+                    best = min(best, rows[i - 2][j - 2] + 0.7)
+                }
+                rows[i][j] = best
+            }
+        }
+        return prefix ? (rows[n][max(1, n - 3)...].min() ?? rows[n][m]) : rows[n][m]
     }
 
     func bonus(for typed: String, candidate: String) -> Int {

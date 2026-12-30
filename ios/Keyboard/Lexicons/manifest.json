@@ -452,7 +452,7 @@
         "words": 600
       },
       "apostrophe_words": 0,
-      "bytes": 5091704,
+      "bytes": 33146238,
       "context": {
         "data_id": "rus_news_2021_1M",
         "file": "context-ru.json",
@@ -461,32 +461,38 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "878f243adfa6a41eafc2982a3c0a10fc7e5dfbbce654beb985fd3bc958135fd7",
+        "sha256": "e21ebf56872096e886116db92137821f5755563efd2a8dca627e049f7e55a3cf",
         "size": "1M",
         "source_sha256": "549bd8bf69ace23abb3d11ca71bb954ace30bbf5e5c44c029522bee85c6a9acb",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
         "url": "https://downloads.wortschatz-leipzig.de/corpora/rus_news_2021_1M.tar.gz",
         "year": "2021"
       },
+      "extended": {
+        "colloquial_words": 1266,
+        "corpus_forms": 70189,
+        "dictionary_headwords": 89727,
+        "frequency_list": 260044
+      },
       "file": "lexicon-ru.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
       "morphology": {
         "builder": "scripts/keyboard-morphology.py",
         "file": "morphology-ru.json",
-        "lemmas": 11694,
-        "sha256": "5f1dbfa4dd896f2fad39e2837ea789a4ed979fa35a972a0aac3acc784dd12f7b",
+        "lemmas": 11763,
+        "sha256": "bf1c1f08cc61fb8da0b0a0c07d74b4be349741bb3b9afe2bd7740dbb262239a5",
         "source": "authored paradigms applied to lexicon-ru.twlx forms; no external morphology data"
       },
-      "nodes": 146407,
-      "rejected": 9094,
-      "sha256": "fc3cb726b168f4a3d1ee60b6f8b877cae8c31797715d9a6d3e23a3bcc41558d9",
+      "nodes": 978916,
+      "rejected": 87619,
+      "sha256": "68b38ab896120eeec52a5f5ffc6f628114a3c473992eca63c0cf5762a6bdff0a",
       "source_files": [
         "ru/index.aff",
         "ru/index.dic",
         "ru/license",
         "ru/readme.md"
       ],
-      "terms": 75047
+      "terms": 421226
     },
     "sv": {
       "agreement": {
@@ -544,8 +550,8 @@
         "weight": 300,
         "words": 600
       },
-      "apostrophe_words": 3036,
-      "bytes": 18024035,
+      "apostrophe_words": 8535,
+      "bytes": 55602497,
       "context": {
         "data_id": "ukr_news_2020_1M",
         "file": "context-uk.json",
@@ -554,32 +560,38 @@
         "license": "CC-BY-4.0",
         "pairs": 96000,
         "processed_sentences": 1000000,
-        "sha256": "fb6f9b6580bd8449f702b728904db3603f1d936ca1547d9fb83fb22b2950bc4e",
+        "sha256": "bad7dcf225ed30e3ffe13425b2544345f0906650d9612f7f02e9a7555ffeb3de",
         "size": "1M",
         "source_sha256": "d384692acbd7fe72409d53b92f1dd00feb48447c0a61158b560e6613079e6b5a",
         "terms_url": "https://wortschatz.uni-leipzig.de/en/usage",
         "url": "https://downloads.wortschatz-leipzig.de/corpora/ukr_news_2020_1M.tar.gz",
         "year": "2020"
       },
+      "extended": {
+        "colloquial_words": 1023,
+        "corpus_forms": 116916,
+        "dictionary_headwords": 235796,
+        "frequency_list": 260024
+      },
       "file": "lexicon-uk.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
       "morphology": {
         "builder": "scripts/keyboard-morphology.py",
         "file": "morphology-uk.json",
-        "lemmas": 34888,
-        "sha256": "eb473233680abffd72ee491854553d136a3768cc5325ec040e4d577cee140e01",
+        "lemmas": 35014,
+        "sha256": "0a77aef52eaa264c778720df8469dd08382134128f46a5dfe1c1a6e7c99ecb5b",
         "source": "authored paradigms applied to lexicon-uk.twlx forms; no external morphology data"
       },
-      "nodes": 522258,
+      "nodes": 1794808,
       "rejected": 37364,
-      "sha256": "50922596e590df3469f3175fcf4cf7154c94a2b94f15210baa80e003acd374ea",
+      "sha256": "5af94231dbc1aa5939af4663c64c9eee7ef2cf760e5b75901d01ef3fcf5aae65",
       "source_files": [
         "uk/index.aff",
         "uk/index.dic",
         "uk/license",
         "uk/readme.md"
       ],
-      "terms": 260024
+      "terms": 613759
     }
   },
   "overrides": {

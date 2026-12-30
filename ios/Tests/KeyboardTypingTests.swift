@@ -330,4 +330,55 @@ final class KeyboardTypingTests: XCTestCase {
             XCTAssertEqual(raised.maxY, lowerRowKey.minY - 3)
         }
     }
+
+    // Owner, 2026-12-30: a selection that takes a comma, an exclamation mark, a quote or a space with the
+    // word must still be corrected, and the marks stay around the replacement.
+    // Власник: виділення, що захопило кому, знак оклику, лапку чи пробіл, теж має виправлятися,
+    // а знаки лишаються довкола заміни.
+    func testSelectionWithPunctuationStillOffersTheWordInside() throws {
+        let mark = try XCTUnwrap(KeyboardWord(before: "Це було ", after: " Дякую", selection: "чудвоо!"))
+        XCTAssertEqual(mark.text, "чудвоо")
+        XCTAssertEqual(mark.previous, "було")
+        XCTAssertEqual(mark.replacement("чудово"), "чудово!")
+        let quoted = try XCTUnwrap(KeyboardWord(before: "Він сказав ", after: " і пішов", selection: "«привт»"))
+        XCTAssertEqual(quoted.text, "привт")
+        XCTAssertEqual(quoted.replacement("привіт"), "«привіт»")
+        let spaced = try XCTUnwrap(KeyboardWord(before: "Я вже", after: "додому", selection: " йдк "))
+        XCTAssertEqual(spaced.text, "йдк")
+        XCTAssertEqual(spaced.previous, "вже")
+        XCTAssertEqual(spaced.following, "додому")
+        XCTAssertEqual(spaced.replacement("йду"), " йду ")
+        XCTAssertNil(KeyboardWord(before: "", after: "", selection: "!!!"))
+        XCTAssertNil(KeyboardWord(before: "", after: "", selection: "5 хвилин"))
+    }
+
+    func testAWordTypedInsideASentenceIsNotRevised() throws {
+        let typed = try XCTUnwrap(KeyboardWord(before: "Я поїд", after: " додому завтра", selection: nil, typing: true))
+        XCTAssertFalse(typed.revising)
+        XCTAssertEqual(typed.following, "додому")
+        XCTAssertEqual(typed.replacement("поїду"), "поїду")
+        let revisited = try XCTUnwrap(KeyboardWord(before: "Я поїд", after: " додому завтра", selection: nil))
+        XCTAssertTrue(revisited.revising)
+        let inside = try XCTUnwrap(KeyboardWord(before: "Я по", after: "їд додому", selection: nil, typing: true))
+        XCTAssertTrue(inside.revising)
+        XCTAssertNil(try XCTUnwrap(KeyboardWord(before: "Я поїд", after: ", а ти", selection: nil)).following)
+    }
+
+    func testNumberBeforeTheWordAndMistakeLimits() throws {
+        XCTAssertEqual(KeyboardWord(before: "через 5 хв", after: "", selection: nil)?.previousNumber, 5)
+        XCTAssertEqual(KeyboardWord(before: "Це коштує 300 гр", after: "", selection: nil)?.previousNumber, 300)
+        XCTAssertNil(try XCTUnwrap(KeyboardWord(before: "о 12:30 хв", after: "", selection: nil)).previousNumber)
+        XCTAssertNil(try XCTUnwrap(KeyboardWord(before: "версія 2.5 го", after: "", selection: nil)).previousNumber)
+        XCTAssertNil(try XCTUnwrap(KeyboardWord(before: "через п'ять хв", after: "", selection: nil)).previousNumber)
+        XCTAssertEqual(KeyboardWord.correctionTolerance(typedLength: 3), 1)
+        XCTAssertEqual(KeyboardWord.correctionTolerance(typedLength: 5), 2)
+        XCTAssertEqual(KeyboardWord.correctionTolerance(typedLength: 9), 3)
+        let model = KeyboardTypoModel(layout: .ukrainian)
+        // A neighbouring key and a doubled letter cost less than an unrelated letter.
+        // Сусідня клавіша й подвоєна літера коштують менше за чужу літеру.
+        XCTAssertLessThan(model.cost(typed: Array("привут"), candidate: Array("привіт")),
+                          model.cost(typed: Array("привжт"), candidate: Array("привіт")))
+        XCTAssertLessThan(model.cost(typed: Array("приввіт"), candidate: Array("привіт")), 1)
+        XCTAssertLessThan(model.cost(typed: Array("прогарм"), candidate: Array("програмування"), prefix: true), 1)
+    }
 }

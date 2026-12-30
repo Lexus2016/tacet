@@ -438,6 +438,63 @@ LANGUAGE = {
 }
 
 
+# Words that count things, with the case and number of the noun counted. Ukrainian «два квитки» is a
+# nominative plural, Russian «два билета» a genitive singular; from five on both take the genitive plural.
+# An empty number leaves it open (багато часу, багато справ).
+# Слова, що рахують, із відмінком і числом іменника: «два квитки» — називний множини, російське
+# «два билета» — родовий однини; від п'яти обидві мови беруть родовий множини.
+def counted(one: str, few: str, many: str, some: str, few_rule: tuple[str, str]) -> dict[str, list[str]]:
+    table = {word: ["nom,acc", "sg"] for word in one.split()}
+    table.update({word: list(few_rule) for word in few.split()})
+    table.update({word: ["gen", "pl"] for word in many.split()})
+    table.update({word: ["gen", ""] for word in some.split()})
+    return table
+
+
+COUNTED = {
+    "uk": counted("один одна одне одну", "два дві три чотири обидва обидві",
+                  "п'ять шість сім вісім дев'ять десять одинадцять дванадцять тринадцять чотирнадцять п'ятнадцять "
+                  "шістнадцять сімнадцять вісімнадцять дев'ятнадцять двадцять тридцять сорок п'ятдесят шістдесят "
+                  "сімдесят вісімдесят дев'яносто сто двісті триста тисяча кілька декілька кількох пару десяток",
+                  "багато мало скільки стільки чимало безліч більшість трохи немає нема", ("nom,acc", "pl")),
+    "ru": counted("один одна одно одну", "два две три четыре оба обе полтора",
+                  "пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать "
+                  "шестнадцать семнадцать восемнадцать девятнадцать двадцать тридцать сорок пятьдесят шестьдесят "
+                  "семьдесят восемьдесят девяносто сто двести триста тысяча несколько пару десяток",
+                  "много мало сколько столько немало множество большинство немного нет", ("gen", "sg")),
+}
+
+# Words that take a verb in the infinitive (хочу поїхати, треба зробити, буду чекати).
+# Слова, після яких дієслово стоїть в інфінітиві.
+INFINITIVE_AFTER = {
+    "uk": ("треба потрібно можна варто слід необхідно неможливо хочу хочеш хоче хочемо хочете хочуть хотів хотіла "
+           "хотіли хотілося хочеться можу можеш може можемо можете можуть міг могла могли зможу зможеш зможе "
+           "зможемо зможете зможуть мушу мусиш мусить мусимо мусите мусять повинен повинна повинні маю маєш "
+           "буду будеш буде будемо будете будуть вмію вмієш вміє вміємо вмієте вміють люблю любиш любить "
+           "збираюся збираюсь збираєшся збирається планую плануєш планує плануємо почав почала почали почну "
+           "почнемо встиг встигла встигли встигну спробую спробуй спробуйте намагаюся намагаюсь забув забула "
+           "забули пора час готовий готова готові").split(),
+    "ru": ("надо нужно можно стоит следует необходимо невозможно нельзя хочу хочешь хочет хотим хотите хотят "
+           "хотел хотела хотели хотелось хочется могу можешь может можем можете могут мог могла могли смогу "
+           "сможешь сможет сможем сможете смогут должен должна должны буду будешь будет будем будете будут "
+           "умею умеешь умеет умеем умеете умеют люблю любишь любит собираюсь собираешься собирается планирую "
+           "планируешь планирует планируем начал начала начали начну начнём успел успела успели успею "
+           "попробую попробуй попробуйте пытаюсь забыл забыла забыли пора готов готова готовы").split(),
+}
+
+# The extension keeps every lemma in memory (about 360 bytes each, measured 2026-12-30), so only the
+# lemmas whose forms are used most are kept.
+# Розширення тримає кожну лему в пам'яті (близько 360 байтів на лему), тож лишаються найуживаніші.
+LEMMA_LIMIT = {"uk": 36_000, "ru": 26_000}
+# Russian is induced from its 75,000 most frequent forms, the size of its former list: with more forms
+# «друг» lost its noun readings to the adjective «другой» and «пошел» gained a noun reading (gold tests,
+# 2026-12-30).
+# Російська виводиться з 75 000 найчастіших форм — обсягу колишнього списку: з більшою кількістю форм
+# «друг» втрачав розбори іменника, а «пошел» набував розбору іменника.
+INDUCTION_FLOOR = {"uk": 1200, "ru": 1200}
+INDUCTION_LIMIT = {"ru": 75_000}
+
+
 def position(label: str) -> str:
     pos, case, number, _, person, tense = label.split("|")
     return "|".join([case, number, person, tense])
@@ -610,8 +667,16 @@ def build(code: str) -> dict:
     closed = {**{fold(word): [] for word in list(government) + function}, **closed}
     for word in function:
         closed[fold(word)] = []
-    lexicon = read_lexicon(code)
+    # Lemmas are induced from the frequency list and authored words only. The rare corpus forms and
+    # dictionary headwords below Zipf 1.2 complete paradigms that do not exist («мама» read as the
+    # genitive of a masculine «мам», measured 2026-12-30).
+    # Леми виводяться лише з частотного списку й авторських слів: рідкісні форми корпусу та заголовні
+    # слова нижче Zipf 1,2 добудовують парадигми, яких не існує («мама» як родовий від «мам»).
+    lexicon = {word: frequency for word, frequency in read_lexicon(code).items() if frequency >= INDUCTION_FLOOR[code]}
+    if code in INDUCTION_LIMIT:
+        lexicon = dict(sorted(lexicon.items(), key=lambda pair: (-pair[1], pair[0]))[:INDUCTION_LIMIT[code]])
     lemmas = induce(code, lexicon, paradigms, closed)
+    lemmas = sorted(lemmas, key=lambda claim: (-claim["weight"], claim["stem"], claim["paradigm"]))[:LEMMA_LIMIT[code]]
     used = sorted({claim["paradigm"] for claim in lemmas})
     tags = sorted({label for paradigm in paradigms for _, _, label in paradigm.slots}
                   | {label for labels in closed.values() for label in labels})
@@ -637,6 +702,8 @@ def build(code: str) -> dict:
         "government": {word: cases.split(",") for word, cases in sorted(government.items())},
         "subjects": {word: list(value) for word, value in sorted(subjects.items())},
         "standalone": sorted(standalone),
+        "counted": {fold(word): value for word, value in sorted(COUNTED[code].items())},
+        "infinitive_after": sorted(fold(word) for word in INFINITIVE_AFTER[code]),
     }
 
 

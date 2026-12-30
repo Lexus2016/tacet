@@ -7,6 +7,9 @@ struct KeyboardLexiconIndex: Sendable {
         let word: String
         let frequency: Int
         var distance = 0
+        /// The typed text, mistakes included, only begins this word.
+        /// Набране разом з помилками лише починає це слово.
+        var completes = false
     }
 
     enum PackError: Error { case invalidHeader }
@@ -134,42 +137,81 @@ struct KeyboardLexiconIndex: Sendable {
         return data.withUnsafeBytes { bytes in
             let view = view(bytes)
             guard let start = view.find(KeyboardWord.completionKey(prefix)) else { return [] }
-            // Heap priorities are subtree frequency upper bounds, so only promising branches open.
-            // Пріоритет — найбільша частота в піддереві; відкриваємо лише перспективні гілки.
-            var heap = Heap()
-            heap.push(.init(node: start, terminal: false, score: view.bestScore(start)))
-            var queued: Set<UInt32> = [start]
-            var result: [Candidate] = []
-            var visited = 0
-            let normalized = KeyboardWord.completionKey(prefix)
-            while let item = heap.pop(), result.count < min(limit, 32), visited < 8_192 {
-                visited += 1
-                if item.terminal {
-                    if let candidate = view.term(view.field(item.node, 12)), candidate.word != normalized {
-                        result.append(candidate)
-                    }
-                    continue
-                }
-                let terminal = view.field(item.node, 12)
-                if let candidate = view.term(terminal) {
-                    heap.push(.init(node: item.node, terminal: true, score: candidate.frequency))
-                }
-                view.children(item.node) { child in
-                    guard queued.count < 8_192, queued.insert(child).inserted else { return }
-                    heap.push(.init(node: child, terminal: false, score: view.bestScore(child)))
-                }
-            }
-            return result
+            return completions(view, from: start, limit: limit)
         }
     }
 
-    func corrections(for text: String, limit: Int = 8, maximumNodes: Int = 24_000) -> [Candidate] {
+    /// The most frequent words below a node, without the word that ends at the node itself.
+    /// Найчастіші слова під вузлом, без слова, що закінчується в самому вузлі.
+    private func completions(_ view: View, from start: UInt32, limit: Int) -> [Candidate] {
+        // Heap priorities are subtree frequency upper bounds, so only promising branches open.
+        // Пріоритет — найбільша частота в піддереві; відкриваємо лише перспективні гілки.
+        var heap = Heap()
+        heap.push(.init(node: start, terminal: false, score: view.bestScore(start)))
+        var queued: Set<UInt32> = [start]
+        var result: [Candidate] = []
+        var visited = 0
+        while let item = heap.pop(), result.count < min(limit, 32), visited < 8_192 {
+            visited += 1
+            if item.terminal {
+                if item.node != start, let candidate = view.term(view.field(item.node, 12)) { result.append(candidate) }
+                continue
+            }
+            let terminal = view.field(item.node, 12)
+            if let candidate = view.term(terminal) {
+                heap.push(.init(node: item.node, terminal: true, score: candidate.frequency))
+            }
+            view.children(item.node) { child in
+                guard queued.count < 8_192, queued.insert(child).inserted else { return }
+                heap.push(.init(node: child, terminal: false, score: view.bestScore(child)))
+            }
+        }
+        return result
+    }
+
+    /// What one mistake costs a candidate when the shortlist is cut, in rank points (1000 = ten times rarer).
+    /// Скільки коштує кандидатові одна помилка під час відбору короткого списку, у пунктах рейтингу.
+    static let shortlistPenalty = 2_000
+
+    /// Words within `tolerance` mistakes of the typed text. Beyond one mistake the first letter must be
+    /// one of `firstLetters` (the typed one, its neighbours on the keyboard, the second typed letter):
+    /// people rarely miss the first letter by far, and it keeps the search to a fraction of the tree.
+    /// With `prefixTolerance`, words that only begin like the typed text are found too (`completes`).
+    /// Слова в межах `tolerance` помилок від набраного. Понад одну помилку перша літера має бути з
+    /// `firstLetters`: першу літеру рідко плутають сильно, і пошук обходить лише частину дерева.
+    /// З `prefixTolerance` знаходяться й слова, які лише починаються як набране (`completes`).
+    func corrections(for text: String, limit: Int = 8, maximumNodes: Int = 24_000, tolerance: Int? = nil,
+                     firstLetters: Set<UInt32>? = nil, prefixTolerance: Int = 0) -> [Candidate] {
         let input = KeyboardWord.completionKey(text).unicodeScalars.map(\.value)
         guard (3...48).contains(input.count), limit > 0, maximumNodes > 0 else { return [] }
-        let tolerance = KeyboardWord.correctionTolerance(typedLength: input.count)
-        return data.withUnsafeBytes { bytes in
+        let widest = tolerance ?? KeyboardWord.correctionTolerance(typedLength: input.count)
+        guard widest > 0 else { return [] }
+        // Each wider search has its own budget, so a large pack cannot run out of nodes before the words
+        // one mistake away are found; a wider search repeats the narrower ones and adds to them.
+        // Кожен ширший пошук має власний бюджет, тож великий словник не вичерпає вузли раніше, ніж
+        // знайдуться слова з однією помилкою; ширший пошук повторює вужчі й доповнює їх.
+        var merged: [String: Candidate] = [:]
+        for tolerance in 1...widest {
+            for candidate in search(input, limit: limit, maximumNodes: maximumNodes, tolerance: tolerance,
+                                    firstLetters: firstLetters, prefixTolerance: min(prefixTolerance, tolerance))
+            where merged[candidate.word] == nil {
+                merged[candidate.word] = candidate
+            }
+        }
+        let penalty = Self.shortlistPenalty
+        return Array(merged.values.sorted {
+            let a = $0.frequency - penalty * $0.distance, b = $1.frequency - penalty * $1.distance
+            if a != b { return a > b }
+            return $0.word < $1.word
+        }.prefix(min(limit, 48)))
+    }
+
+    private func search(_ input: [UInt32], limit: Int, maximumNodes: Int, tolerance: Int,
+                        firstLetters: Set<UInt32>?, prefixTolerance: Int) -> [Candidate] {
+        data.withUnsafeBytes { bytes in
             let view = view(bytes)
             var found: [Candidate] = []
+            var beginnings: [(node: UInt32, distance: Int)] = []
             var visited = 0
             var seen: Set<UInt32> = [0]
             // Reuse a narrow edit-distance band at each trie depth. Siblings overwrite the same row.
@@ -177,8 +219,8 @@ struct KeyboardLexiconIndex: Sendable {
             let width = input.count + 1
             var cells = Array(repeating: tolerance + 1, count: width * (width + tolerance))
             for column in 0...input.count { cells[column] = column }
-            func search(_ node: UInt32, preceding: UInt32?, depth: Int) {
-                guard visited < maximumNodes, depth <= input.count + tolerance, seen.insert(node).inserted else { return }
+            func search(_ node: UInt32, preceding: UInt32?, depth: Int, allowed: Int) {
+                guard visited < maximumNodes, depth <= input.count + allowed, seen.insert(node).inserted else { return }
                 visited += 1
                 let scalar = view.field(node, 0)
                 let row = depth * width
@@ -186,30 +228,59 @@ struct KeyboardLexiconIndex: Sendable {
                 let first = max(1, depth - tolerance)
                 let last = min(input.count, depth + tolerance)
                 cells[row] = depth
+                if first > 1 { cells[row + first - 1] = tolerance + 1 }
                 var minimum = depth
+                var endsOnTypedLetter = false
                 for column in first...last {
-                    var cost = min(cells[row + column - 1] + 1, cells[previous + column] + 1,
-                                   cells[previous + column - 1] + (scalar == input[column - 1] ? 0 : 1))
+                    let diagonal = cells[previous + column - 1] + (scalar == input[column - 1] ? 0 : 1)
+                    var cost = min(cells[row + column - 1] + 1, cells[previous + column] + 1, diagonal)
+                    var swapped = false
                     if column > 1, let preceding, scalar == input[column - 2], preceding == input[column - 1] {
-                        cost = min(cost, cells[previous - width + column - 2] + 1)
+                        let swap = cells[previous - width + column - 2] + 1
+                        if swap <= cost { cost = swap; swapped = true }
                     }
                     cells[row + column] = cost
                     minimum = min(minimum, cost)
+                    if column == input.count { endsOnTypedLetter = swapped || diagonal == cost }
                 }
-                let distance = cells[row + input.count]
-                if distance > 0, distance <= tolerance, var candidate = view.term(view.field(node, 12)) {
+                if last < input.count { cells[row + last + 1] = tolerance + 1 }
+                let distance = last == input.count ? cells[row + input.count] : tolerance + 1
+                if distance > 0, distance <= allowed, var candidate = view.term(view.field(node, 12)) {
                     candidate.distance = distance
                     found.append(candidate)
                 }
-                guard minimum <= tolerance else { return }
-                view.children(node) { child in search(child, preceding: scalar, depth: depth + 1) }
+                // The typed letters, mistakes included, end here and the word goes on below.
+                // Набрані літери разом з помилками закінчуються тут, а слово триває нижче.
+                if distance > 0, distance <= min(allowed, prefixTolerance), endsOnTypedLetter,
+                   view.field(node, 4) < UInt32(nodeCount) {
+                    beginnings.append((node, distance))
+                }
+                guard minimum <= allowed else { return }
+                view.children(node) { child in search(child, preceding: scalar, depth: depth + 1, allowed: allowed) }
             }
-            view.children(0) { search($0, preceding: nil, depth: 1) }
+            view.children(0) { child in
+                let near = tolerance == 1 || firstLetters?.contains(view.field(child, 0)) != false
+                search(child, preceding: nil, depth: 1, allowed: near ? tolerance : 1)
+            }
+            let penalty = Self.shortlistPenalty
+            if !beginnings.isEmpty {
+                beginnings.sort { view.bestScore($0.node) - penalty * $0.distance > view.bestScore($1.node) - penalty * $1.distance }
+                let whole = Set(found.map(\.word))
+                var offered = Set<String>()
+                for beginning in beginnings.prefix(6) {
+                    for var candidate in completions(view, from: beginning.node, limit: 3)
+                    where !whole.contains(candidate.word) && offered.insert(candidate.word).inserted {
+                        candidate.distance = beginning.distance
+                        candidate.completes = true
+                        found.append(candidate)
+                    }
+                }
+            }
             return Array(found.sorted {
-                if $0.distance != $1.distance { return $0.distance < $1.distance }
-                if $0.frequency != $1.frequency { return $0.frequency > $1.frequency }
+                let a = $0.frequency - penalty * $0.distance, b = $1.frequency - penalty * $1.distance
+                if a != b { return a > b }
                 return $0.word < $1.word
-            }.prefix(min(limit, 32)))
+            }.prefix(min(limit, 48)))
         }
     }
 

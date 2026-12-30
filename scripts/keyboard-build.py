@@ -39,7 +39,90 @@ REVISIONS = {
 # everyday forms such as «нірвану», «зливаєте», «доїдеш» (owner's chat, 2026-12-06). See
 # scripts/keyboard-build-README.md for the held-out measurement behind each value.
 # Флективним мовам потрібно значно більше словоформ, ніж спільний бюджет.
-LANGUAGE_LIMITS = {"uk": 260_000, **{code: 150_000 for code in ("pl", "cs", "de", "it", "nl", "sv")}}
+LANGUAGE_LIMITS = {"uk": 260_000, "ru": 260_000, **{code: 150_000 for code in ("pl", "cs", "de", "it", "nl", "sv")}}
+
+# A frequency list alone leaves holes: «верифікатор» is a correct word that neither wordfreq nor 15 million
+# words of news contain (owner, 2026-12-30). These languages also take every word form of the corpus the
+# spelling dictionary accepts, every headword of that dictionary at the lowest frequency, and the authored
+# colloquial words of scripts/keyboard-words/<code>.txt.
+# Частотний список лишає прогалини: «верифікатор» — правильне слово, якого немає ні у wordfreq, ні в 15 млн
+# слів новин. Ці мови беруть ще всі форми з корпусу, які приймає правописний словник, усі його заголовні
+# слова з найменшою частотою та авторські розмовні слова зі scripts/keyboard-words/<код>.txt.
+EXTENDED = ("uk", "ru")
+WORDS = ROOT / "scripts/keyboard-words"
+COLLOQUIAL_FREQUENCY = 3000
+
+
+def paradigm(code: str, word: str, kind: str) -> list[str]:
+    """Regular declension of an authored colloquial noun. / Правильне відмінювання авторського розмовного іменника."""
+    if kind == "v":
+        return [word]
+    velar = word[-1] in "гкхжшчщ"
+    if code == "uk":
+        if kind == "m":
+            return [word] + [word + x for x in ("а", "у", "ом", "и", "ів", "ам", "ами", "ах", *(() if velar else ("і",)))]
+        if kind == "mj":
+            stem = word[:-1]
+            return [word] + [stem + x for x in ("ю", "я", "єм", "ї", "їв", "ям", "ями", "ях")]
+        if kind == "f":
+            stem = word[:-1]
+            return [word] + [stem + x for x in ("и", "і", "у", "ою", "ам", "ами", "ах")]
+        if kind == "fk":
+            stem = word[:-2]
+            return [word] + [stem + x for x in ("ки", "ці", "ку", "кою", "ок", "кам", "ками", "ках")]
+    if code == "ru":
+        plural = "и" if velar else "ы"
+        if kind == "m":
+            return [word] + [word + x for x in ("а", "у", "ом", "е", plural, "ов", "ам", "ами", "ах")]
+        if kind == "mj":
+            stem = word[:-1]
+            return [word] + [stem + x for x in ("я", "ю", "ем", "е", "и", "ев", "ям", "ями", "ях")]
+        if kind == "f":
+            stem = word[:-1]
+            soft = "и" if stem[-1] in "гкхжшчщ" else "ы"
+            return [word] + [stem + x for x in (soft, "е", "у", "ой", "ам", "ами", "ах")]
+        if kind == "fk":
+            stem = word[:-2]
+            return [word] + [stem + x for x in ("ки", "ке", "ку", "кой", "ок", "кам", "ками", "ках")]
+    raise ValueError(f"Unknown paradigm / Невідома парадигма: {code}:{word}:{kind}")
+
+
+def colloquial_words(code: str) -> dict[str, int]:
+    """Authored words with their frequency: the dictionary form of a paradigm leads its other forms.
+    Авторські слова з частотою: словникова форма парадигми йде перед рештою її форм."""
+    path = WORDS / f"{code}.txt"
+    result: dict[str, int] = {}
+    for line in path.read_text().splitlines() if path.exists() else []:
+        if line.startswith("#"):
+            continue
+        for item in line.split():
+            word, _, kind = item.partition(":")
+            forms = paradigm(code, normalized(word), kind) if kind else [normalized(word)]
+            for index, form in enumerate(forms):
+                if not valid_word(form):
+                    raise ValueError(f"Invalid colloquial word / Хибне розмовне слово: {code}:{form}")
+                frequency = COLLOQUIAL_FREQUENCY + (500 if kind and index == 0 else -500 if kind else 0)
+                result[form] = max(result.get(form, 0), frequency)
+    return result
+
+
+def corpus_words(code: str, corpus_dir: Path | None) -> dict[str, int]:
+    """Word counts of the approved corpus as Zipf × 1000. / Частоти слів підтвердженого корпусу як Zipf × 1000."""
+    corpus = corpus_dir / f"{code}.tar.gz" if corpus_dir else None
+    if not corpus or not corpus.exists():
+        return {}
+    counts = collections.Counter()
+    with tarfile.open(corpus, "r:gz") as archive:
+        files = [x for x in archive.getmembers() if x.name.endswith("-words.txt")]
+        ensure(len(files) == 1 and files[0].size < 100_000_000, f"Invalid corpus archive / Хибний корпус: {code}")
+        stream = archive.extractfile(files[0])
+        assert stream is not None
+        for line in stream:
+            parts = line.decode("utf-8").rstrip("\n").split("\t")
+            if len(parts) >= 3 and parts[2].isdigit():
+                counts[normalized(parts[1])] += int(parts[2])
+    total = sum(counts.values())
+    return {word: round(math.log10(count / total * 1e9) * 1000) for word, count in counts.items() if valid_word(word)}
 
 
 def normalized(value: str) -> str:
@@ -379,6 +462,26 @@ def build_language(sources: Sources, code: str, seed: dict, maximum: int, corpus
         for word in map(normalized, legacy.read_text().splitlines()):
             if valid_word(word) and checker.accepts(word):
                 entries.setdefault(word, max(1000, round(wordfreq.zipf_frequency(word, code) * 1000)))
+        extended = {"frequency_list": len(entries)}
+        if code in EXTENDED:
+            for word, frequency in sorted(corpus_words(code, corpus_dir).items()):
+                # These forms rank below the whole frequency list (which starts near Zipf 1.2), in corpus
+                # order among themselves; scripts/keyboard-morphology.py induces lemmas from the list only.
+                # Ці форми стоять нижче за весь частотний список (він починається біля Zipf 1,2) і між
+                # собою впорядковані за корпусом; морфологія виводить леми лише з частотного списку.
+                if word not in entries and checker.accepts(word):
+                    entries[word] = 1010 + max(0, min(180, (frequency - 1800) // 10))
+            extended["corpus_forms"] = len(entries) - extended["frequency_list"]
+            before = len(entries)
+            for line in dic.read_text(encoding="utf-8").splitlines()[1:]:
+                word = normalized(line.split("/")[0].split("\t")[0].strip())
+                if valid_word(word) and word not in entries and checker.accepts(word):
+                    entries[word] = 1000
+            extended["dictionary_headwords"] = len(entries) - before
+            before = len(entries)
+            for word, frequency in colloquial_words(code).items():
+                entries[word] = max(entries.get(word, 0), frequency, min(9000, round(wordfreq.zipf_frequency(word, code) * 1000)))
+            extended["colloquial_words"] = len(entries) - before
         for raw in seed.get("words", []):
             word = normalized(raw)
             if not valid_word(word):
@@ -397,6 +500,8 @@ def build_language(sources: Sources, code: str, seed: dict, maximum: int, corpus
     context_file = f"context-{code}.json"
     context_bytes = (json.dumps(context, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
     write_bytes(OUT / context_file, context_bytes)
+    if code in EXTENDED:
+        result["extended"] = extended
     result.update({"file": file, "frequency": "Zipf × 1000; authored seed minimum 4.0", "rejected": rejected,
                    "source_files": [str(x.relative_to(CACHE)) for x in files],
                    "apostrophe_words": sum("'" in w for w in entries),

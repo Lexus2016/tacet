@@ -32,11 +32,18 @@ struct KeyboardMorphology: Sendable {
         /// на відміну від займенника, не опускає невідповідне дієслово нижче контексту.
         case nounSubject(number: String, gender: String)
         case modifier([Tag])
+        /// A noun counted by a numeral or a number: its case and, unless empty, its number (два квитки,
+        /// п'ять хвилин, 3 дні).
+        /// Іменник після числівника чи числа: відмінок і, якщо задано, число.
+        case counted(cases: Set<String>, number: String)
+        /// A verb after a word that takes the infinitive (хочу поїхати, треба зробити).
+        /// Дієслово після слова, що вимагає інфінітива.
+        case infinitive
 
         var isSubject: Bool {
             switch self {
             case .subject, .nounSubject: true
-            case .governedCases, .modifier: false
+            case .governedCases, .modifier, .counted, .infinitive: false
             }
         }
     }
@@ -57,6 +64,8 @@ struct KeyboardMorphology: Sendable {
     private let government: [String: Set<String>]
     private let subjects: [String: (String, String, String)]
     private let standalone: Set<String>
+    private let counted: [String: (cases: Set<String>, number: String)]
+    private let infinitiveAfter: Set<String>
 
     init?(data: Data) {
         guard let file = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -128,6 +137,12 @@ struct KeyboardMorphology: Sendable {
         government = rawGovernment.mapValues(Set.init)
         subjects = parsedSubjects
         standalone = Set(rawStandalone)
+        var parsedCounted: [String: (cases: Set<String>, number: String)] = [:]
+        for (word, value) in file["counted"] as? [String: [String]] ?? [:] where value.count == 2 {
+            parsedCounted[word] = (Set(value[0].split(separator: ",").map(String.init)), value[1])
+        }
+        counted = parsedCounted
+        infinitiveAfter = Set(file["infinitive_after"] as? [String] ?? [])
     }
 
     static func bundled(for layout: KeyboardLayout) -> Self? {
@@ -180,6 +195,8 @@ struct KeyboardMorphology: Sendable {
         let key = Self.key(previous)
         if let cases = government[key] { return .governedCases(cases) }
         if let subject = subjects[key] { return .subject(person: subject.0, number: subject.1, gender: subject.2) }
+        if let count = counted[key] { return .counted(cases: count.cases, number: count.number) }
+        if infinitiveAfter.contains(key) { return .infinitive }
         guard !standalone.contains(key) else { return nil }
         let readings = analyse(key)
         guard !readings.isEmpty, readings.allSatisfy({ $0.tag.pos == "A" }) else { return nil }
@@ -193,7 +210,30 @@ struct KeyboardMorphology: Sendable {
     /// Підмет речення, прочитаний з до десяти попередніх слів. Займенник-підмет має перевагу; без нього
     /// іменник, що однозначно стоїть у називному, задає дієслову рід і число.
     func subjectConstraint(in clause: [String]) -> Constraint? {
-        pronounSubject(in: clause) ?? nounSubject(in: clause)
+        infinitiveConstraint(in: clause) ?? pronounSubject(in: clause) ?? nounSubject(in: clause)
+    }
+
+    /// The noun after a number written in digits: 1 квиток, 3 квитки, 5 квитків, 11 квитків, 21 квиток.
+    /// Іменник після числа цифрами.
+    func constraint(afterNumber number: Int) -> Constraint? {
+        guard !counted.isEmpty else { return nil }
+        let tens = number % 100, units = number % 10
+        let sample = (11...14).contains(tens) || units == 0 || units >= 5 ? ["п'ять", "пять"]
+            : units == 1 ? ["один"] : ["два"]
+        return sample.lazy.compactMap { self.counted[$0] }.first.map { .counted(cases: $0.cases, number: $0.number) }
+    }
+
+    /// A word that takes the infinitive earlier in the clause, with no verb after it yet
+    /// (ти можеш мені … подзвонити): the verb being typed is that infinitive, not a form agreeing with «ти».
+    /// Слово, що вимагає інфінітива, раніше в реченні, після якого ще немає дієслова: дієслово, яке
+    /// набирають, і є цим інфінітивом, а не формою, узгодженою з підметом.
+    private func infinitiveConstraint(in clause: [String]) -> Constraint? {
+        for word in clause.suffix(4).reversed() {
+            let key = Self.key(word)
+            if infinitiveAfter.contains(key) { return .infinitive }
+            if analyse(key).contains(where: { $0.tag.pos == "V" }) || government[key] != nil { return nil }
+        }
+        return nil
     }
 
     /// The nearest subject pronoun, unless a finite verb stands between it and the caret (that verb
@@ -368,6 +408,8 @@ struct KeyboardMorphology: Sendable {
         case .governedCases: ["N", "A", "P"].contains(tag.pos) && !tag.grammaticalCase.isEmpty
         case .subject, .nounSubject: tag.pos == "V" && ["pres", "fut", "past"].contains(tag.tense)
         case .modifier: ["N", "A"].contains(tag.pos) && !tag.grammaticalCase.isEmpty
+        case .counted: tag.pos == "N" && !tag.grammaticalCase.isEmpty
+        case .infinitive: tag.pos == "V" && !tag.tense.isEmpty
         }
     }
 
@@ -385,6 +427,10 @@ struct KeyboardMorphology: Sendable {
                 return tag.number == number && (number == "pl" || gender.isEmpty || tag.gender == gender)
             }
             return tag.person == "3" && tag.number == number
+        case .counted(let cases, let number):
+            return cases.contains(tag.grammaticalCase) && (number.isEmpty || tag.number == number)
+        case .infinitive:
+            return tag.tense == "inf"
         case .modifier(let modifiers):
             // Nouns agree in case and number; adjectives in the singular also agree in gender.
             // Іменник узгоджується у відмінку й числі; прикметник в однині — ще й у роді.

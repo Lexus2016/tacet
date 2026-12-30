@@ -306,6 +306,11 @@ final class KeyboardController: UIInputViewController {
     private var pinyinRefresh: Task<Void, Never>?
     private var touchedKeys: Set<ObjectIdentifier> = []
     private var lastEdit = ContinuousClock.now - .seconds(1)
+    /// The end of the text before the caret right after the last letter key or backspace: while the field
+    /// still ends like this, the word at the caret is being typed, not revisited.
+    /// Кінець тексту перед курсором одразу після останньої літери чи стирання: поки поле закінчується так
+    /// само, слово біля курсора набирають, а не повернулися до нього.
+    private var composedText: String?
     private var proxyCheckAfter = ContinuousClock.now
     private var proxyCheckInterval = Duration.milliseconds(160)
     private var deleteRepeat: Task<Void, Never>?
@@ -737,7 +742,9 @@ final class KeyboardController: UIInputViewController {
             return nil
         default:
             let field = Field(proxy)
-            guard let word = KeyboardWord(before: field.before, after: field.after, selection: field.selection) else { return nil }
+            let typing = composedText.map { field.before?.hasSuffix($0) == true } ?? false
+            guard let word = KeyboardWord(before: field.before, after: field.after, selection: field.selection,
+                                          typing: typing) else { return nil }
             return SuggestionContext(field: field, layout: layout, word: word)
         }
     }
@@ -884,6 +891,7 @@ final class KeyboardController: UIInputViewController {
             return
         }
         let word = suggestions.context.word
+        composedText = nil
         if index == 0, !word.text.isEmpty, suggestions.choices[0] == word.text {
             if word.addsSpace { edit { $0.insertText(" ") } }
             learnChoice(word.text, context: suggestions.context)
@@ -1210,7 +1218,10 @@ final class KeyboardController: UIInputViewController {
     private func insertLetter(_ text: String) {
         Self.wakeRequest = nil
         spaceShortcut.reset()
-        if !appendPinyin(text) { edit { $0.insertText(text) } }
+        if !appendPinyin(text) {
+            composedText = String(((textDocumentProxy.documentContextBeforeInput ?? "") + text).suffix(48))
+            edit { $0.insertText(text) }
+        }
         guard page == .letters else { return }
         manualShift = false
         setUppercase(capitalization == .allCharacters)
@@ -1231,6 +1242,7 @@ final class KeyboardController: UIInputViewController {
             before: proxy.documentContextBeforeInput, after: proxy.documentContextAfterInput,
             selection: proxy.selectedText, document: proxy.documentID, now: ProcessInfo.processInfo.systemUptime)
         let inserted = replace ? ". " : text
+        composedText = nil
         edit(keepingSpaceShortcut: text == " " && !literalSpaces) {
             if replace { $0.deleteBackward() }
             $0.insertText(inserted)
@@ -1261,6 +1273,10 @@ final class KeyboardController: UIInputViewController {
         let proxy = textDocumentProxy
         let before = proxy.documentContextBeforeInput ?? ""
         let hadSelection = proxy.selectedText?.isEmpty == false
+        // Erasing letters of a word and typing others is still writing that word.
+        // Стерти кілька літер слова й набрати інші — це й далі набір того самого слова.
+        let remaining = hadSelection ? before : String(before.dropLast())
+        composedText = remaining.last?.isLetter == true ? String(remaining.suffix(48)) : nil
         edit { $0.deleteBackward() }
         guard page == .letters else { return }
         manualShift = false

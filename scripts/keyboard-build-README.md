@@ -64,6 +64,26 @@ Caveat: these sentences come from the Leipzig 100K corpus the agreement model wa
 the 1M context corpus, so they are in-sample. The agreement-model change shipped in 1.0.5 was reverted
 after a 2,000-word rerun showed it hurt en, fr and ru.
 
+## Українська й російська: три додаткові джерела слів / Ukrainian and Russian: three more word sources
+
+Частотний список сам лишає прогалини: «верифікатор» — правильне слово, якого немає ні у wordfreq, ні в
+15 млн слів корпусу новин (власник, 30 грудня 2026). Тому для `uk` і `ru` (`EXTENDED`) словник бере ще:
+
+1. усі словоформи корпусу Leipzig 1M, які приймає Hunspell (нижче за весь частотний список, 1010–1190);
+2. усі заголовні слова правописного словника Hunspell з найменшою частотою 1000;
+3. авторські розмовні й робочі слова зі `scripts/keyboard-words/<код>.txt` (деплой, продакшн, лайкнути):
+   `слово:клас` розгортає правильну парадигму, словникова форма стоїть вище за решту форм.
+
+Обсяг: uk 260 024 → 613 767 форм (18,0 → 55,6 МБ), ru 75 047 → 421 234 (5,1 → 33,1 МБ); файл відображається
+в пам'ять. Морфологія виводить леми лише з частотного шару (uk — від Zipf 1,2; ru — 75 000 найчастіших форм)
+і зберігає щонайбільше `LEMMA_LIMIT` лем: рідкісні форми добудовували неіснуючі парадигми («мама» як
+родовий від «мам»), а кожна лема коштує розширенню близько 360 байтів пам'яті. Пам'ять тестового процесу на
+Mac: uk 52,9 → 54,7 МБ, ru 45,7 → 47,1 МБ. Виміри — `scripts/keyboard-sim/README.md`.
+
+A frequency list alone leaves holes, so `uk` and `ru` also take every corpus word form Hunspell accepts, every
+Hunspell headword at the lowest frequency, and the authored colloquial words of `scripts/keyboard-words/`.
+Morphology induces lemmas from the frequency list only and keeps at most `LEMMA_LIMIT` lemmas.
+
 ## Ручні доповнення / Authored additions
 
 `keyboard-seeds.json` має ключ мови та поля `words`, `replacements` (помилка → заміна), `contexts` (попереднє слово → наступні слова за пріоритетом). Ручні доповнення позначаються окремо й не видаються за статистику корпусу. Не додавайте сюди особисті повідомлення чи персональні словники користувачів.

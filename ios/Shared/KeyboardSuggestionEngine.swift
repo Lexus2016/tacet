@@ -31,7 +31,7 @@ actor KeyboardCompletionLexicon {
             if word.text.isEmpty { return Array(predictions.prefix(3)) }
             // Revisiting a word prioritizes fixes so completions cannot hide them in the two available slots.
             // При поверненні до слова виправлення мають перевагу, щоб доповнення не займали обидва місця.
-            let revising = !word.canComplete || !word.addsSpace
+            let revising = word.revising
             let split = split.map { [$0] } ?? []
             let ordered = revising || checkerMisspelled ? corrections + checkerWords : checkerWords + corrections
             let fixes = Array(ordered.prefix(splitPosition)) + split + ordered.dropFirst(splitPosition)
@@ -168,8 +168,10 @@ actor KeyboardCompletionLexicon {
         // Граматична вимога попереднього слова (відмінок, особа, узгодження); один раз на виклик.
         // Without a constraint from the previous word, the clause's subject pronoun still governs the verb.
         // Якщо попереднє слово нічого не вимагає, дієслово все одно узгоджується з підметом речення.
-        let constraint = vocabulary.morphology.flatMap {
-            $0.constraint(after: word.previous) ?? $0.subjectConstraint(in: word.clauseWords)
+        let constraint = vocabulary.morphology.flatMap { morphology in
+            morphology.constraint(after: word.previous)
+                ?? word.previousNumber.flatMap { morphology.constraint(afterNumber: $0) }
+                ?? morphology.subjectConstraint(in: word.clauseWords)
         }
         var rankCache: [String: Int] = [:]
         // A subject pronoun settles a verb's person and number; the previous word's ending statistics
@@ -181,6 +183,22 @@ actor KeyboardCompletionLexicon {
             if case .subject = constraint, syntax != 0 { return syntax }
             return syntax + (vocabulary.agreement?.boost(after: word.previous, candidate: key) ?? 0)
         }
+        // A word typed or fixed inside a sentence must also lead to the word after it: how often that word
+        // follows the candidate, and whether it fits the grammar the candidate would impose on it.
+        // Слово, яке набирають чи виправляють усередині речення, має ще й вести до наступного: як часто
+        // воно йде після кандидата і чи пасує до граматики, якої кандидат від нього вимагає.
+        let following = word.following
+        func leadsOn(_ key: String) -> Int {
+            guard let following else { return 0 }
+            var boost = 0
+            if let count = vocabulary.context[key]?.first(where: { $0.word == following })?.count {
+                boost += min(Self.followingWordBoost, Int(log2(Double(max(0, count)) + 1) * 400))
+            }
+            if let morphology = vocabulary.morphology, let imposed = morphology.constraint(after: key) {
+                boost += max(-Self.followingWordBoost, min(1_200, morphology.boost(imposed, candidate: following)))
+            }
+            return boost
+        }
         func rank(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
             if let cached = rankCache[candidate.word] { return cached + candidate.frequency }
             let key = KeyboardWord.completionKey(candidate.word)
@@ -188,7 +206,7 @@ actor KeyboardCompletionLexicon {
             let boost = min(1_600, count * 180) + min(2_400, (selectedContext[key] ?? 0) * 350)
                 + max(phraseWeights[key] ?? 0, authoredContext.contains(key) ? 4_500
                       : min(2_400, Int(log2(Double(max(0, context[key] ?? 0)) + 1) * 400)))
-                + grammar(key)
+                + grammar(key) + leadsOn(key)
             rankCache[candidate.word] = boost
             return candidate.frequency + boost
         }
@@ -273,61 +291,79 @@ actor KeyboardCompletionLexicon {
         let corrected: [String]
         var competingCorrection: String?
         var bestCorrection: KeyboardLexiconIndex.Candidate?
-        if known || word.endsInJoiner { corrected = [] }
+        // A word only the bundled pack knows may still be a slip of a far likelier one (у мена → у мене):
+        // rare forms fill a large pack. Words the user added, learned or the system supplies are never doubted.
+        // Слово, яке знає лише вбудований словник, може бути одруківкою значно ймовірнішого (у мена → у мене):
+        // великий словник повний рідкісних форм. Слова користувача, вивчені й системні сумніву не підлягають.
+        let doubtful = known && !protected && learnedIndex?.contains(prefix) != true && localIndex?.contains(prefix) != true
+        if word.endsInJoiner || (known && !doubtful) { corrected = [] }
         else if let index = vocabulary.index {
+            let typed = Array(prefix)
+            let typedLength = prefix.unicodeScalars.count
             let local = (localIndex?.corrections(for: prefix, limit: 8) ?? [])
                 + (learnedIndex?.corrections(for: prefix, limit: 8) ?? [])
             let contextFixes = contextual.compactMap { candidate -> KeyboardLexiconIndex.Candidate? in
-                guard let distance = word.correctionDistance(to: candidate.word), distance > 0 else { return nil }
+                guard let distance = word.correctionDistance(to: candidate.word), distance > 0,
+                      !known || distance == 1 else { return nil }
                 var value = candidate; value.distance = distance
                 return value
             }
+            var firstLetters = Set(typed.prefix(2).flatMap { $0.unicodeScalars.map(\.value) })
+            if let first = typed.first {
+                for letter in vocabulary.typoModel.near(first) { firstLetters.formUnion(letter.unicodeScalars.map(\.value)) }
+            }
+            let bundled = index.corrections(
+                for: prefix, limit: 32, maximumNodes: Self.correctionSearchNodes, tolerance: known ? 1 : nil,
+                firstLetters: firstLetters,
+                prefixTolerance: known || word.revising ? 0 : KeyboardWord.prefixTolerance(typedLength: typedLength))
+            // One score for every fix: how likely the word is here, minus what its mistakes cost. A likely
+            // word two slips away («зрлити» → «зробити») can outrank a rare one a single slip away («злити»).
+            // Одна оцінка для кожного виправлення: наскільки слово тут імовірне мінус ціна його помилок.
+            // Імовірне слово за дві помилки може випередити рідкісне за одну.
             var scores: [String: Int] = [:]
-            let correctionCandidates = local + index.corrections(for: prefix, limit: 24) + contextFixes
-            for candidate in correctionCandidates {
-                scores[candidate.word] = max(scores[candidate.word] ?? 0,
-                    rank(candidate) + vocabulary.typoModel.bonus(for: prefix, candidate: candidate.word))
+            var best: [String: KeyboardLexiconIndex.Candidate] = [:]
+            for candidate in local + bundled + contextFixes {
+                let cost = vocabulary.typoModel.cost(typed: typed, candidate: Array(KeyboardWord.completionKey(candidate.word)),
+                                                     prefix: candidate.completes)
+                let score = rank(candidate) - Int(cost * Double(Self.mistakePenalty))
+                    - (candidate.completes ? Self.unfinishedFixPenalty : 0)
+                if score > scores[candidate.word] ?? Int.min { scores[candidate.word] = score; best[candidate.word] = candidate }
             }
-            // A word the preceding words predict competes one edit closer: «wellness cneer» is «center»
-            // (two edits, expected after «wellness») before «cheer» (one edit, not expected). It pays
-            // `predictedCorrectionPenalty` rank points for it, so a one-edit word that is nearly as likely
-            // keeps its place (measured on unseen text, see plans/keyboard-small-models.md: without the
-            // penalty one-mistake typos lost 1.3 points of first places). Only the order changes; the
-            // distance itself stays what it is for every other rule below.
-            // Слово, яке передбачають попередні слова, конкурує на одну правку ближче: «wellness cneer» —
-            // це «center» (дві правки, очікуване після «wellness»), а не «cheer» (одна правка, неочікуване).
-            // За це воно віддає `predictedCorrectionPenalty` пунктів рейтингу, тож слово з однією правкою,
-            // майже таке саме ймовірне, лишається на місці. Змінюється лише порядок; відстань для всіх
-            // інших правил нижче лишається справжньою.
-            let predicted = Set(contextual.map(\.word))
-            // A shorter word is not lifted: the frequent short words (the, to, car) follow almost any word.
-            // Коротше слово не піднімаємо: часті короткі слова (the, to, car) стоять майже після будь-якого.
-            let typedLength = prefix.unicodeScalars.count
-            func lifted(_ candidate: KeyboardLexiconIndex.Candidate) -> Bool {
-                candidate.distance > 1 && predicted.contains(candidate.word)
-                    && candidate.word.unicodeScalars.count >= typedLength
+            var pool = Array(best.values)
+            if known {
+                let own = index.candidate(for: prefix).map(rank) ?? 0
+                pool.removeAll { (scores[$0.word] ?? 0) < own + Self.knownWordMargin }
             }
-            func orderingDistance(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
-                lifted(candidate) ? candidate.distance - 1 : candidate.distance
-            }
-            func orderingScore(_ candidate: KeyboardLexiconIndex.Candidate) -> Int {
-                (scores[candidate.word] ?? 0) - (lifted(candidate) ? Self.predictedCorrectionPenalty : 0)
-            }
-            let rankedCorrections = correctionCandidates.sorted {
-                if orderingDistance($0) != orderingDistance($1) { return orderingDistance($0) < orderingDistance($1) }
-                let a = orderingScore($0), b = orderingScore($1)
+            let rankedCorrections = pool.sorted {
+                let a = scores[$0.word] ?? 0, b = scores[$1.word] ?? 0
                 return a == b ? $0.word < $1.word : a > b
             }
             bestCorrection = rankedCorrections.first
+            // What a fix weighs against the continuations of the typed letters: its own likelihood when it is
+            // one plain slip away, less for every further mistake.
+            // Вага виправлення проти продовжень набраного: власна ймовірність, якщо до нього одна звичайна
+            // помилка, і менше за кожну наступну.
+            func standing(_ fix: KeyboardLexiconIndex.Candidate) -> Int {
+                min(rank(fix) + vocabulary.typoModel.bonus(for: prefix, candidate: fix.word),
+                    (scores[fix.word] ?? 0) + Self.mistakePenalty)
+            }
             corrected = rankedCorrections.map { word.matchingCase(localDisplay[$0.word] ?? learnedDisplay[$0.word] ?? $0.word) }
-            // Keep the leading completion. Offer a one-edit fix only if it outranks all continuations
-            // of the typed prefix together by a full Zipf unit: «заг» has many rarer words that are
-            // jointly far likelier than a typo for «за».
-            // Зберігаємо перше доповнення; близьке виправлення показуємо, лише якщо воно на цілу одиницю
-            // Zipf переважає всі продовження набраного початку разом: слова на «заг» разом імовірніші
-            // за одруківку в «за».
-            if completions.count >= 2, prefix.unicodeScalars.count >= 3, explicit.isEmpty, manualCompletions.isEmpty,
-               systemCompletions.isEmpty, let fix = rankedCorrections.first, fix.distance == 1,
+            // Keep the leading completion. Offer a fix beside it only if it outranks all continuations
+            // of the typed prefix together by a full Zipf unit after paying for all but one of its mistakes:
+            // «заг» has many rarer words that are jointly far likelier than a typo for «за».
+            // Зберігаємо перше доповнення; виправлення показуємо поруч, лише якщо воно на цілу одиницю
+            // Zipf переважає всі продовження набраного початку разом, заплативши за всі помилки, крім однієї.
+            // A known word with continuations is most often the beginning of a longer one while it is typed.
+            // Відоме слово з продовженнями під час набору найчастіше є початком довшого.
+            if known {
+                if word.revising || completions.count < 2 { competingCorrection = corrected.first }
+                else if let fix = rankedCorrections.first, let mass = Self.combinedRank(rankedCompletions.map(rank)),
+                        standing(fix) >= mass + Self.correctionMargin {
+                    competingCorrection = word.matchingCase(fix.word)
+                }
+            } else if completions.count >= 2, typedLength >= 3, explicit.isEmpty, manualCompletions.isEmpty,
+               systemCompletions.isEmpty,
+               let fix = rankedCorrections.first(where: { !$0.completes && $0.distance == 1 }),
                !fix.word.unicodeScalars.starts(with: prefix.unicodeScalars),
                // Cutting the typed letters back to a short function word (заг → за) is no fix while letters
                // are still being added; longer words keep their trailing-letter fixes (thinkk → think).
@@ -336,9 +372,8 @@ actor KeyboardCompletionLexicon {
                !(word.canComplete && fix.word.unicodeScalars.count <= 3
                  && prefix.unicodeScalars.starts(with: fix.word.unicodeScalars)),
                let completionMass = Self.combinedRank(rankedCompletions.map(rank)),
-               rank(fix) + vocabulary.typoModel.bonus(for: prefix, candidate: fix.word)
-                >= completionMass + Self.correctionMargin {
-                competingCorrection = corrected.first
+               standing(fix) >= completionMass + Self.correctionMargin {
+                competingCorrection = word.matchingCase(localDisplay[fix.word] ?? learnedDisplay[fix.word] ?? fix.word)
             }
         } else {
             let local = ((localIndex?.corrections(for: prefix, limit: 8) ?? [])
@@ -365,7 +400,7 @@ actor KeyboardCompletionLexicon {
         else if let usableSplit, let fix = bestCorrection, fix.distance == 1, rank(fix) > usableSplit.score + 300 {
             splitPosition = 1
         }
-        let revising = !word.canComplete || !word.addsSpace
+        let revising = word.revising
         var forms: [String] = []
         var formsFirst = false
         if known && revising, let index = vocabulary.index {
@@ -393,13 +428,25 @@ actor KeyboardCompletionLexicon {
     /// Наскільки виправлення однієї літери може поступатися першому доповненню й усе ж посісти друге місце.
     static let correctionMargin = 1_000
 
-    /// What a two-edit word, lifted to one edit because the preceding words predict it, pays in rank points.
-    /// Chosen on the dev half of unseen news (uk, en): 3,500 keeps one-mistake first places within 0.4 points
-    /// while two-mistake first places gain 3.5 (uk) and 5.5 (en); 0 gains 4.5 / 6.4 but loses 1.2 / 1.8.
-    /// Скільки пунктів рейтингу віддає слово з двома правками, підняте на одну, бо його передбачають попередні слова.
-    /// Обрано на половині «dev» незнайомих новин (uk, en): 3 500 тримає перші місця однопомилкових у межах 0,4 п.,
-    /// а двопомилкових додає 3,5 (uk) і 5,5 (en); за 0 було б 4,5 / 6,4, але втрата 1,2 / 1,8.
-    static let predictedCorrectionPenalty = 3_500
+    /// What one mistake costs a fix, in rank points (1000 = ten times rarer); see `KeyboardTypoModel.cost`.
+    /// Скільки коштує виправленню одна помилка, у пунктах рейтингу (1000 = удесятеро рідше).
+    static let mistakePenalty = 3_500
+
+    /// What a fix pays on top when the typed letters only begin it (прогарм → програма).
+    /// Доплата виправлення, якщо набране лише починає слово.
+    static let unfinishedFixPenalty = 1_000
+
+    /// How far a fix must outrank a word the bundled pack knows, after paying for its mistake, to be offered.
+    /// Наскільки виправлення, заплативши за помилку, має випереджати слово з вбудованого словника.
+    static let knownWordMargin = 500
+
+    /// Most trie nodes one correction search may visit.
+    /// Найбільше вузлів дерева на один пошук виправлень.
+    static let correctionSearchNodes = 24_000
+
+    /// Largest rank change from the word after the caret's word.
+    /// Найбільша зміна рейтингу від слова, що йде після слова біля курсора.
+    static let followingWordBoost = 2_400
 
     /// How far below its leading sibling an inherited fitting form starts, before grammar boosts.
     /// На скільки нижче за провідну форму стартує успадкована пасовна форма до граматичних бонусів.

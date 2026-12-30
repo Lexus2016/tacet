@@ -15,7 +15,9 @@ final class KeyboardLexiconTests: XCTestCase {
             await engine.prepare(layout)
             let word = try XCTUnwrap(KeyboardWord(before: before, after: "", selection: nil))
             let match = await engine.match(for: word, layout: layout)
-            XCTAssertTrue(match.choices(for: word).dropFirst().contains(expected), before)
+            // With three or more continuations the strip shows them without the typed beginning.
+            // За трьох і більше продовжень смуга показує їх без набраного початку.
+            XCTAssertTrue(match.choices(for: word).contains(expected), before)
             if word.endsInJoiner { XCTAssertTrue(match.corrections.isEmpty) }
         }
         XCTAssertNil(KeyboardWord(before: "-", after: "", selection: nil))

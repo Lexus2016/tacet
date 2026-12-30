@@ -64,6 +64,41 @@ final class KeyboardMorphologyTests: XCTestCase {
         XCTAssertNil(KeyboardMorphology.bundled(for: .english))
     }
 
+    // Owner, 2026-12-30: words missing from the pack, three wrong letters, a slip at the start of a word
+    // still being typed, a word typed inside a sentence, numerals and words that take the infinitive.
+    // Власник: слова, яких бракувало в словнику, три хибні літери, помилка на початку слова, яке ще
+    // набирають, набір усередині речення, числівники та слова, що вимагають інфінітива.
+    func testOwnerComplaintsOfDecember30() async throws {
+        let engine = KeyboardCompletionLexicon()
+        // (layout, before, after, selection, typing, expected among the alternatives shown)
+        let cases: [(KeyboardLayout, String, String, String?, Bool, String)] = [
+            (.ukrainian, "Нам потрібен верифікато", "", nil, false, "верифікатор"),
+            (.russian, "Нам нужен верификато", "", nil, false, "верификатор"),
+            (.ukrainian, "Завтра буде депло", "", nil, false, "деплой"),
+            (.ukrainian, "Це вже на продакш", "", nil, false, "продакшн"),
+            (.ukrainian, "Я тобі ", " це повідомлення", "напесав", false, "написав"),
+            (.ukrainian, "Це було ", " Дякую", "чудвоо!", false, "чудово"),
+            (.ukrainian, "Це дуже цікаве повідомдлегня", "", nil, false, "повідомлення"),
+            (.russian, "Это очень интересное сообщкгние", "", nil, false, "сообщение"),
+            (.ukrainian, "Мені подобається прогармув", "", nil, false, "програмування"),
+            (.ukrainian, "У мена", " немає часу", nil, false, "мене"),
+            (.ukrainian, "Я хочу поїх", " на море влітку", nil, true, "поїхати"),
+            (.ukrainian, "Зустрінемось через 5 хви", "", nil, false, "хвилин"),
+            (.russian, "Мне нужно 2 час", "", nil, false, "часа"),
+            (.ukrainian, "Купи п'ять ябл", "", nil, false, "яблук"),
+            (.ukrainian, "Ти можеш мені подзв", "", nil, false, "подзвонити"),
+            (.russian, "Ты можешь мне позв", "", nil, false, "позвонить"),
+        ]
+        for (layout, before, after, selection, typing, expected) in cases {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: selection, typing: typing))
+            let match = await engine.match(for: word, layout: layout)
+            let visible = Array(match.choices(for: word).prefix(3)).map(KeyboardWord.completionKey)
+            XCTAssertTrue(visible.contains(expected), "\(before)|\(selection ?? "")|\(after): \(visible)")
+        }
+        await engine.release()
+    }
+
     func testRevisitingOffersTheFormThePreviousWordRequires() async throws {
         let engine = KeyboardCompletionLexicon()
         let cases: [(KeyboardLayout, String, String, String, String?)] = [
