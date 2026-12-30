@@ -189,6 +189,9 @@ final class KeyboardController: UIInputViewController {
         /// Keeps undo away from the wand, which rewrites the whole text (owner, 2026-12-30).
         /// Відсуває «назад» від палички, яка переписує весь текст.
         static let toolGap: CGFloat = 16
+        /// Between the icons of the 123 pages, where the strip holds nothing else.
+        /// Між значками сторінок 123, де в смузі більше нічого немає.
+        static let pageToolSpacing: CGFloat = 8
     }
 
     private enum LandscapeMetrics {
@@ -746,24 +749,20 @@ final class KeyboardController: UIInputViewController {
             ("doc.on.doc", String(localized: "Copy all"), "tacet-copy-all", { [weak self] in self?.copyAll() }),
             ("trash", String(localized: "Erase all"), "tacet-erase-all", { [weak self] in self?.eraseAll() }),
         ] as [(String, String, String, () -> Void)] where identifier != "tacet-erase-all" || layout != .hindi {
-            var configuration = UIButton.Configuration.plain()
-            configuration.image = UIImage(systemName: symbol,
-                                          withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .medium))
-            configuration.imagePadding = 5
-            configuration.contentInsets = .init(top: 0, leading: 4, bottom: 0, trailing: 4)
-            configuration.baseForegroundColor = Palette.micIdle
-            configuration.attributedTitle = AttributedString(title, attributes: .init([.font: UIFont.systemFont(ofSize: 15)]))
-            let button = UIButton(configuration: configuration)
-            button.titleLabel?.numberOfLines = 1
-            button.titleLabel?.adjustsFontSizeToFitWidth = true
-            button.titleLabel?.minimumScaleFactor = 0.7
+            // Icons only, drawn like undo and redo: words broke in the middle in this width (owner, 2026-12-30).
+            // Лише значки, такі самі як «назад» і «вперед»: слова в цій ширині рвалися посередині.
+            let button = UIButton(type: .system)
+            button.setImage(UIImage(systemName: symbol,
+                                    withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)), for: .normal)
+            button.tintColor = Palette.micIdle
+            button.accessibilityLabel = title
+            button.widthAnchor.constraint(equalToConstant: Strip.micWidth).isActive = true
             button.accessibilityIdentifier = identifier
             button.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
             button.addAction(UIAction { _ in action() }, for: .primaryActionTriggered)
             wholeTextTools.addArrangedSubview(button)
         }
-        wholeTextTools.distribution = .fillEqually
-        wholeTextTools.spacing = 12
+        wholeTextTools.spacing = Strip.pageToolSpacing
         wholeTextTools.isHidden = true
         wholeTextTools.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(wholeTextTools)
@@ -773,8 +772,7 @@ final class KeyboardController: UIInputViewController {
             trailing,
             stripTools.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
             stripTools.heightAnchor.constraint(equalToConstant: 40),
-            wholeTextTools.leadingAnchor.constraint(equalTo: suggestionBar.leadingAnchor),
-            wholeTextTools.trailingAnchor.constraint(equalTo: suggestionBar.trailingAnchor, constant: -Strip.toolGap),
+            wholeTextTools.leadingAnchor.constraint(equalTo: suggestionBar.leadingAnchor, constant: Strip.pageToolSpacing),
             wholeTextTools.centerYAnchor.constraint(equalTo: stripTools.centerYAnchor),
             wholeTextTools.heightAnchor.constraint(equalToConstant: 40),
             fixCenter,
@@ -1096,6 +1094,8 @@ final class KeyboardController: UIInputViewController {
         if redoButton.isEnabled != history.canRedo { redoButton.isEnabled = history.canRedo }
         let trailing = -Strip.toolWidth * CGFloat([hideHistory, hideRedo, hideWand].filter { !$0 }.count)
             - (hideHistory ? 0 : Strip.toolGap)
+        let gap = page == .letters ? Strip.toolGap : Strip.pageToolSpacing
+        if stripTools.customSpacing(after: undoButton) != gap { stripTools.setCustomSpacing(gap, after: undoButton) }
         let hideWhole = !visible || page == .letters || pending != nil || !statusLabel.isHidden || trackpad != nil
         if wholeTextTools.isHidden != hideWhole { wholeTextTools.isHidden = hideWhole }
         if suggestionTrailing?.constant != trailing { suggestionTrailing?.constant = trailing }
@@ -2115,13 +2115,20 @@ final class KeyboardController: UIInputViewController {
             if let self, self.textDocumentProxy.selectedText?.isEmpty == false {
                 self.textDocumentProxy.adjustTextPosition(byCharacterOffset: 1)
             }
-            var last: String?
-            for _ in 0..<200 {
+            // Nothing after the caret may be the end of a paragraph only, so step over it. Between blank
+            // lines the step changes nothing that can be seen; three such steps in a row are the end.
+            // Порожньо після курсора буває й у кінці абзацу, тож переступаємо далі. Між порожніми рядками
+            // крок нічого видимого не змінює; три такі кроки поспіль — це кінець тексту.
+            var last: [String] = []
+            var still = 0
+            for _ in 0..<400 where still < 3 {
                 guard let keyboard = await ready() else { return }
-                let after = keyboard.textDocumentProxy.documentContextAfterInput ?? ""
-                if after.isEmpty || after == last { break }
-                last = after
-                keyboard.textDocumentProxy.adjustTextPosition(byCharacterOffset: after.utf16.count)
+                let proxy = keyboard.textDocumentProxy
+                let after = proxy.documentContextAfterInput ?? ""
+                let place = [proxy.documentContextBeforeInput ?? "", after]
+                still = place == last ? still + 1 : 0
+                last = place
+                proxy.adjustTextPosition(byCharacterOffset: max(1, after.utf16.count))
             }
             guard let keyboard = await ready() else { return }
             // A caret that could not be moved leaves text after it; nothing is erased then.
@@ -2138,24 +2145,35 @@ final class KeyboardController: UIInputViewController {
             keyboard.history.seal()
             var erased: String?
             for _ in 0..<400 {
-                guard let keyboard = await ready(), keyboard.textDocumentProxy.hasText else { break }
-                var before = keyboard.textDocumentProxy.documentContextBeforeInput ?? ""
-                // The same text again, or none although the field is not empty, may be an answer the app has
-                // not updated yet: recording it would bring a paragraph back twice.
-                // Той самий текст або жодного в непорожньому полі може бути ще не оновленою відповіддю
-                // застосунку: записавши її, ми повернули б абзац двічі.
-                if before.isEmpty || before == erased {
-                    do { try await Task.sleep(for: .milliseconds(130)) } catch { break }
-                    guard keyboard.visible, keyboard.textDocumentProxy.documentID == document,
-                          keyboard.textDocumentProxy.hasText else { break }
-                    before = keyboard.textDocumentProxy.documentContextBeforeInput ?? ""
+                guard let keyboard = await ready() else { break }
+                let proxy = keyboard.textDocumentProxy
+                var before = proxy.documentContextBeforeInput ?? ""
+                // The same text again may be an answer the app has not updated yet: recording it would bring
+                // it back twice. / Той самий текст може бути ще не оновленою відповіддю застосунку.
+                if before == erased {
+                    guard await ready() != nil, await ready() != nil else { break }
+                    before = proxy.documentContextBeforeInput ?? ""
                 }
                 erased = before
-                if before.isEmpty {
-                    keyboard.edit(.init(removed: "\n", kind: .deleting)) { $0.deleteBackward() }
-                } else {
+                if !before.isEmpty {
                     keyboard.erase(before: before, selected: nil, count: before.count)
+                    continue
                 }
+                // At the edge of a sentence iOS shows no text before the caret and even says the field is
+                // empty (seen 2026-12-30). Step back once to see what is really there.
+                // На межі речення iOS не показує тексту перед курсором і навіть каже, що поле порожнє.
+                // Відступаємо на крок, щоб побачити, що там насправді.
+                proxy.adjustTextPosition(byCharacterOffset: -1)
+                guard await ready() != nil else { break }
+                // A line break is not shown after the caret, but the paragraph before it is; nothing on
+                // either side is the start of the text.
+                // Розрив рядка після курсора не показується, зате видно абзац перед ним; порожньо з обох
+                // боків — це початок тексту.
+                let crossed = proxy.documentContextAfterInput?.first
+                guard let hidden = crossed ?? (proxy.documentContextBeforeInput?.isEmpty == false ? "\n" : nil) else { break }
+                proxy.adjustTextPosition(byCharacterOffset: String(hidden).utf16.count)
+                guard await ready() != nil, proxy.documentContextAfterInput?.isEmpty != false else { break }
+                keyboard.edit(.init(removed: String(hidden), kind: .deleting)) { $0.deleteBackward() }
             }
             guard let self else { return }
             self.manualShift = false
