@@ -14,6 +14,8 @@ import json
 import math
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import struct
 import sys
 import tarfile
@@ -104,6 +106,47 @@ def colloquial_words(code: str) -> dict[str, int]:
                 frequency = COLLOQUIAL_FREQUENCY + (500 if kind and index == 0 else -500 if kind else 0)
                 result[form] = max(result.get(form, 0), frequency)
     return result
+
+
+# Words of a used lemma get all their forms: «підказка» was known but «підказці» was not, so the strip read
+# it as «під казці» (owner, 2026-12-30). A lemma counts as used when one of its forms reaches this frequency.
+# Вживана лема отримує всі свої форми: «підказка» була відома, а «підказці» — ні, і смуга читала її як
+# «під казці». Лема вважається вживаною, якщо одна з її форм має таку частоту.
+USED_LEMMA_FREQUENCY = 2500
+UNSEEN_FORM_GAP = 1600
+# The frequency list of one language is polluted by text in the other: «только», «потому», «конечно» stood
+# at Zipf 4+ in the Ukrainian pack. A word this much likelier in the neighbouring language keeps only the
+# frequency it has in this language's own corpus.
+# Частотний список однієї мови засмічений текстом іншою: «только», «потому», «конечно» мали Zipf 4+ в
+# українському словнику. Слово, настільки ймовірніше в сусідній мові, зберігає лише частоту з корпусу своєї.
+NEIGHBOUR = {"uk": "ru", "ru": "uk"}
+NEIGHBOUR_LEAD = 0.7
+
+
+def lemma_forms(code: str, aff: Path, dic: Path) -> list[list[str]]:
+    """Every form of every headword, as Hunspell's unmunch expands them; cached beside the dictionary.
+    Усі форми кожного заголовного слова, як їх розгортає unmunch із Hunspell; кешуються поруч зі словником."""
+    cache = dic.parent / "forms.txt"
+    if not cache.exists() or cache.stat().st_mtime < dic.stat().st_mtime:
+        tool = shutil.which("unmunch")
+        ensure(tool is not None, "unmunch (brew install hunspell) is required / Потрібен unmunch із Hunspell")
+        with cache.open("wb") as output:
+            subprocess.run([tool, str(dic), str(aff)], stdout=output, stderr=subprocess.DEVNULL, check=True)
+    stems = [normalized(line.split("/")[0].split("\t")[0].strip()) for line in dic.read_text(encoding="utf-8").splitlines()[1:]]
+    groups: list[list[str]] = []
+    position = 0
+    current = None
+    for line in cache.read_text(encoding="utf-8", errors="ignore").splitlines():
+        word = normalized(line.strip())
+        for ahead in range(position, min(position + 3, len(stems))):
+            if stems[ahead] == word:
+                current = []
+                groups.append(current)
+                position = ahead + 1
+                break
+        if current is not None and valid_word(word):
+            current.append(word)
+    return groups
 
 
 def corpus_words(code: str, corpus_dir: Path | None) -> dict[str, int]:
@@ -464,7 +507,17 @@ def build_language(sources: Sources, code: str, seed: dict, maximum: int, corpus
                 entries.setdefault(word, max(1000, round(wordfreq.zipf_frequency(word, code) * 1000)))
         extended = {"frequency_list": len(entries)}
         if code in EXTENDED:
-            for word, frequency in sorted(corpus_words(code, corpus_dir).items()):
+            corpus = corpus_words(code, corpus_dir)
+            lowered = 0
+            if corpus:
+                for word, frequency in entries.items():
+                    if frequency >= 2000 and wordfreq.zipf_frequency(word, NEIGHBOUR[code]) >= frequency / 1000 + NEIGHBOUR_LEAD:
+                        own = max(1000, min(frequency, corpus.get(word, 1000)))
+                        if own < frequency:
+                            entries[word] = own
+                            lowered += 1
+            extended["neighbour_language_lowered"] = lowered
+            for word, frequency in sorted(corpus.items()):
                 # These forms rank below the whole frequency list (which starts near Zipf 1.2), in corpus
                 # order among themselves; scripts/keyboard-morphology.py induces lemmas from the list only.
                 # Ці форми стоять нижче за весь частотний список (він починається біля Zipf 1,2) і між
@@ -478,6 +531,25 @@ def build_language(sources: Sources, code: str, seed: dict, maximum: int, corpus
                 if valid_word(word) and word not in entries and checker.accepts(word):
                     entries[word] = 1000
             extended["dictionary_headwords"] = len(entries) - before
+            before = len(entries)
+            counted = dict(entries)
+            unseen: list[str] = []
+            for group in lemma_forms(code, aff, dic):
+                best = max((counted.get(word, 0) for word in group), default=0)
+                if best >= USED_LEMMA_FREQUENCY:
+                    # A form nobody counted is still a form of a used word: ten times rarer than its
+                    # most frequent form, not as rare as an unseen word.
+                    # Форма, якої ніхто не порахував, — усе одно форма вживаного слова: удесятеро рідша
+                    # за найчастішу його форму, а не така рідкісна, як небачене слово.
+                    for word in group:
+                        if word not in entries:
+                            entries[word] = max(1005, best - UNSEEN_FORM_GAP)
+                            unseen.append(word)
+            extended["forms_of_used_lemmas"] = len(entries) - before
+            # scripts/keyboard-morphology.py leaves these out: their frequency is assumed, not counted, and
+            # with it «пошлы» made «пошел» a noun (gold test, 2026-12-30).
+            # Морфологія їх не враховує: їхня частота припущена, а не порахована.
+            write_bytes(OUT / f"unseen-forms-{code}.txt", ("\n".join(sorted(unseen)) + "\n").encode())
             before = len(entries)
             for word, frequency in colloquial_words(code).items():
                 entries[word] = max(entries.get(word, 0), frequency, min(9000, round(wordfreq.zipf_frequency(word, code) * 1000)))

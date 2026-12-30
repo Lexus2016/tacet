@@ -452,7 +452,7 @@
         "words": 600
       },
       "apostrophe_words": 0,
-      "bytes": 33146238,
+      "bytes": 36943544,
       "context": {
         "data_id": "rus_news_2021_1M",
         "file": "context-ru.json",
@@ -469,30 +469,32 @@
         "year": "2021"
       },
       "extended": {
-        "colloquial_words": 1266,
+        "colloquial_words": 1242,
         "corpus_forms": 70189,
         "dictionary_headwords": 89727,
-        "frequency_list": 260044
+        "forms_of_used_lemmas": 75422,
+        "frequency_list": 260044,
+        "neighbour_language_lowered": 894
       },
       "file": "lexicon-ru.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
       "morphology": {
         "builder": "scripts/keyboard-morphology.py",
         "file": "morphology-ru.json",
-        "lemmas": 11763,
-        "sha256": "bf1c1f08cc61fb8da0b0a0c07d74b4be349741bb3b9afe2bd7740dbb262239a5",
+        "lemmas": 11667,
+        "sha256": "5f5278e8ed975ee327874e21336a58ae82d8fcf741fdaea492f1569e4ffa7c55",
         "source": "authored paradigms applied to lexicon-ru.twlx forms; no external morphology data"
       },
-      "nodes": 978916,
+      "nodes": 1052578,
       "rejected": 87619,
-      "sha256": "68b38ab896120eeec52a5f5ffc6f628114a3c473992eca63c0cf5762a6bdff0a",
+      "sha256": "6f0e4fd188eb46eeded26266a1359c8b8999cbd7e89c4db1ae7bcc416657f210",
       "source_files": [
         "ru/index.aff",
         "ru/index.dic",
         "ru/license",
         "ru/readme.md"
       ],
-      "terms": 421226
+      "terms": 496624
     },
     "sv": {
       "agreement": {
@@ -550,8 +552,8 @@
         "weight": 300,
         "words": 600
       },
-      "apostrophe_words": 8535,
-      "bytes": 55602497,
+      "apostrophe_words": 9975,
+      "bytes": 61257874,
       "context": {
         "data_id": "ukr_news_2020_1M",
         "file": "context-uk.json",
@@ -568,30 +570,32 @@
         "year": "2020"
       },
       "extended": {
-        "colloquial_words": 1023,
+        "colloquial_words": 914,
         "corpus_forms": 116916,
         "dictionary_headwords": 235796,
-        "frequency_list": 260024
+        "forms_of_used_lemmas": 106149,
+        "frequency_list": 260024,
+        "neighbour_language_lowered": 1629
       },
       "file": "lexicon-uk.twlx",
       "frequency": "Zipf × 1000; authored seed minimum 4.0",
       "morphology": {
         "builder": "scripts/keyboard-morphology.py",
         "file": "morphology-uk.json",
-        "lemmas": 35014,
-        "sha256": "0a77aef52eaa264c778720df8469dd08382134128f46a5dfe1c1a6e7c99ecb5b",
+        "lemmas": 36000,
+        "sha256": "a38f4ef2da440e46f812fd2229f79f8e30b98821380e3276269e045f8691c782",
         "source": "authored paradigms applied to lexicon-uk.twlx forms; no external morphology data"
       },
-      "nodes": 1794808,
+      "nodes": 1914514,
       "rejected": 37364,
-      "sha256": "5af94231dbc1aa5939af4663c64c9eee7ef2cf760e5b75901d01ef3fcf5aae65",
+      "sha256": "c25a24790c4a880a9363a9b94deab3d8fee71021a427c079b81afae11a8d3250",
       "source_files": [
         "uk/index.aff",
         "uk/index.dic",
         "uk/license",
         "uk/readme.md"
       ],
-      "terms": 613759
+      "terms": 719799
     }
   },
   "overrides": {

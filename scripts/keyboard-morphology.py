@@ -493,6 +493,7 @@ LEMMA_LIMIT = {"uk": 36_000, "ru": 26_000}
 # «друг» втрачав розбори іменника, а «пошел» набував розбору іменника.
 INDUCTION_FLOOR = {"uk": 1200, "ru": 1200}
 INDUCTION_LIMIT = {"ru": 75_000}
+UNSEEN_EXCLUDED = {"ru"}
 
 
 def position(label: str) -> str:
@@ -672,7 +673,16 @@ def build(code: str) -> dict:
     # genitive of a masculine «мам», measured 2026-12-30).
     # Леми виводяться лише з частотного списку й авторських слів: рідкісні форми корпусу та заголовні
     # слова нижче Zipf 1,2 добудовують парадигми, яких не існує («мама» як родовий від «мам»).
-    lexicon = {word: frequency for word, frequency in read_lexicon(code).items() if frequency >= INDUCTION_FLOOR[code]}
+    # Forms the pack builder added with an assumed frequency are not evidence of a paradigm.
+    # Форми, які збирач словника додав із припущеною частотою, не є доказом парадигми.
+    unseen_path = LEXICONS / f"unseen-forms-{code}.txt"
+    # Ukrainian keeps them: they come from the spelling dictionary's own paradigms and complete lemmas
+    # («підказка» needs «підказці» for its к→ц forms). Russian drops them: «пошлы» made «пошел» a noun.
+    # Українська їх лишає: вони походять із парадигм правописного словника й доповнюють леми
+    # («підказка» потребує «підказці» для форм із к→ц). Російська відкидає: «пошлы» робило «пошел» іменником.
+    unseen = set(map(fold, unseen_path.read_text().split())) if unseen_path.exists() and code in UNSEEN_EXCLUDED else set()
+    lexicon = {word: frequency for word, frequency in read_lexicon(code).items()
+               if frequency >= INDUCTION_FLOOR[code] and word not in unseen}
     if code in INDUCTION_LIMIT:
         lexicon = dict(sorted(lexicon.items(), key=lambda pair: (-pair[1], pair[0]))[:INDUCTION_LIMIT[code]])
     lemmas = induce(code, lexicon, paradigms, closed)

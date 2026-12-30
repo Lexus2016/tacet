@@ -202,6 +202,34 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    // Owner, 2026-12-30: «підказці» was unknown and read as «під казці»; the case form after «при» was not
+    // offered; Russian words stood high in the Ukrainian pack.
+    // Власник: «підказці» було невідоме й читалося як «під казці»; відмінкова форма після «при» не
+    // пропонувалася; російські слова стояли високо в українському словнику.
+    func testEveryFormOfAUsedWordIsKnownAndNeighbourLanguageWordsAreRare() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        func match(_ before: String, _ after: String = "") async throws -> (KeyboardCompletionLexicon.Match, [String]) {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            return (match, match.choices(for: word))
+        }
+        let known = try await match("відмінками слів при підказці")
+        XCTAssertTrue(known.0.known)
+        XCTAssertFalse(known.1.contains("під казці"))
+        let typing = try await match("відмінками слів при підказ")
+        XCTAssertTrue(typing.1.contains("підказці"), "\(typing.1)")
+        let revisited = try await match("при підказка", " і")
+        XCTAssertEqual(revisited.1.dropFirst().first, "підказці")
+        let index = try KeyboardLexiconIndex(url: try XCTUnwrap(KeyboardLexiconIndex.bundledURL(for: .ukrainian)))
+        for word in ["конечно", "после"] {
+            XCTAssertLessThan(try XCTUnwrap(index.candidate(for: word)).frequency, 2_500, word)
+        }
+        XCTAssertGreaterThan(try XCTUnwrap(index.candidate(for: "уже")).frequency, 5_000)
+        XCTAssertTrue(index.contains("автозаміна"))
+        await engine.release()
+    }
+
     func testRevisitingOffersTheFormThePreviousWordRequires() async throws {
         let engine = KeyboardCompletionLexicon()
         let cases: [(KeyboardLayout, String, String, String, String?)] = [
