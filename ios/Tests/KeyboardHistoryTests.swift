@@ -121,4 +121,24 @@ final class KeyboardHistoryTests: XCTestCase {
         history.sync(before: "", hasText: false)
         XCTAssertFalse(history.canUndo)
     }
+
+    // «Erase all» in an app that shows one paragraph at a time comes back as one step.
+    // «Стерти все» в застосунку, що показує по одному абзацу, повертається однією дією.
+    func testErasingParagraphByParagraphIsOneStep() {
+        var host = Host(paragraphOnly: true)
+        host.type("щось")
+        host.replace("щось", with: "Перший.\nДругий.\nТретій.")
+        let full = host.text
+        host.history.seal()
+        while !host.text.isEmpty {
+            let removed = host.before.isEmpty ? "\n" : host.before
+            host.text = String(host.text.dropLast(removed.count))
+            host.history.record(.init(removed: removed, kind: .deleting,
+                                      context: removed == "\n" ? nil : ""))
+        }
+        XCTAssertTrue(host.undo())
+        XCTAssertEqual(host.text, full)
+        XCTAssertTrue(host.redo())
+        XCTAssertEqual(host.text, "")
+    }
 }

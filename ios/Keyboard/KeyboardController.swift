@@ -186,6 +186,9 @@ final class KeyboardController: UIInputViewController {
         static let text = UIColor.label.withAlphaComponent(0.72)
         static let micWidth: CGFloat = 44
         static let toolWidth: CGFloat = 40
+        /// Keeps undo away from the wand, which rewrites the whole text (owner, 2026-12-30).
+        /// Відсуває «назад» від палички, яка переписує весь текст.
+        static let toolGap: CGFloat = 16
     }
 
     private enum LandscapeMetrics {
@@ -291,6 +294,10 @@ final class KeyboardController: UIInputViewController {
     private let stripTools = UIStackView()
     private let undoButton = UIButton(type: .system)
     private let redoButton = UIButton(type: .system)
+    /// «Copy all» and «Erase all», in the strip of the 123 pages, where there are no suggestions.
+    /// «Скопіювати все» і «Стерти все» — у смузі сторінок 123, де немає підказок.
+    private let wholeTextTools = UIStackView()
+    private var eraseAllTask: Task<Void, Never>?
     private var history = KeyboardHistory()
     private var historyDocument: UUID?
     private var recordsHistory = true
@@ -477,6 +484,7 @@ final class KeyboardController: UIInputViewController {
         heldLetters.removeAll()
         committedEarly.removeAll()
         endDeleteRepeat()
+        eraseAllTask?.cancel()
         endTrackpad()
         verticalCursorMove?.cancel()
         cancelSuggestionRefresh()
@@ -730,13 +738,45 @@ final class KeyboardController: UIInputViewController {
             width.priority = .init(999)
             width.isActive = true
         }
+        // The gap is the same before redo, so undo does not move when redo takes the wand's place.
+        // Проміжок такий самий і перед «вперед», тож «назад» не зсувається, коли та стає замість палички.
+        stripTools.setCustomSpacing(Strip.toolGap, after: undoButton)
         view.addSubview(stripTools)
+        for (symbol, title, identifier, action) in [
+            ("doc.on.doc", String(localized: "Copy all"), "tacet-copy-all", { [weak self] in self?.copyAll() }),
+            ("trash", String(localized: "Erase all"), "tacet-erase-all", { [weak self] in self?.eraseAll() }),
+        ] as [(String, String, String, () -> Void)] where identifier != "tacet-erase-all" || layout != .hindi {
+            var configuration = UIButton.Configuration.plain()
+            configuration.image = UIImage(systemName: symbol,
+                                          withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .medium))
+            configuration.imagePadding = 5
+            configuration.contentInsets = .init(top: 0, leading: 4, bottom: 0, trailing: 4)
+            configuration.baseForegroundColor = Palette.micIdle
+            configuration.attributedTitle = AttributedString(title, attributes: .init([.font: UIFont.systemFont(ofSize: 15)]))
+            let button = UIButton(configuration: configuration)
+            button.titleLabel?.numberOfLines = 1
+            button.titleLabel?.adjustsFontSizeToFitWidth = true
+            button.titleLabel?.minimumScaleFactor = 0.7
+            button.accessibilityIdentifier = identifier
+            button.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
+            button.addAction(UIAction { _ in action() }, for: .primaryActionTriggered)
+            wholeTextTools.addArrangedSubview(button)
+        }
+        wholeTextTools.distribution = .fillEqually
+        wholeTextTools.spacing = 12
+        wholeTextTools.isHidden = true
+        wholeTextTools.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(wholeTextTools)
         let fixCenter = stripTools.centerYAnchor.constraint(equalTo: view.topAnchor, constant: PortraitMetrics.stripCenter)
         dividerCenters.append(fixCenter)
         NSLayoutConstraint.activate([
             trailing,
             stripTools.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
             stripTools.heightAnchor.constraint(equalToConstant: 40),
+            wholeTextTools.leadingAnchor.constraint(equalTo: suggestionBar.leadingAnchor),
+            wholeTextTools.trailingAnchor.constraint(equalTo: suggestionBar.trailingAnchor, constant: -Strip.toolGap),
+            wholeTextTools.centerYAnchor.constraint(equalTo: stripTools.centerYAnchor),
+            wholeTextTools.heightAnchor.constraint(equalToConstant: 40),
             fixCenter,
         ])
         for index in 0..<3 {
@@ -1055,6 +1095,9 @@ final class KeyboardController: UIInputViewController {
         if undoButton.isEnabled != history.canUndo { undoButton.isEnabled = history.canUndo }
         if redoButton.isEnabled != history.canRedo { redoButton.isEnabled = history.canRedo }
         let trailing = -Strip.toolWidth * CGFloat([hideHistory, hideRedo, hideWand].filter { !$0 }.count)
+            - (hideHistory ? 0 : Strip.toolGap)
+        let hideWhole = !visible || page == .letters || pending != nil || !statusLabel.isHidden || trackpad != nil
+        if wholeTextTools.isHidden != hideWhole { wholeTextTools.isHidden = hideWhole }
         if suggestionTrailing?.constant != trailing { suggestionTrailing?.constant = trailing }
         let recording = pending?.state == .recording
         let waveHidden = !visible || !statusLabel.isHidden
@@ -2036,8 +2079,93 @@ final class KeyboardController: UIInputViewController {
         }
     }
 
+    /// Copies the text the app shows to the keyboard, and says how much that was: some apps show only the
+    /// current paragraph. / Копіює текст, який застосунок показує клавіатурі, і каже, скільки його було.
+    private func copyAll() {
+        let proxy = textDocumentProxy
+        guard pending == nil, trackpad == nil, proxy.isSecureTextEntry != true else { return }
+        guard hasFullAccess else {
+            showError(String(localized: "Allow Full Access in Settings to copy text."))
+            renderState()
+            return
+        }
+        let text = (proxy.documentContextBeforeInput ?? "") + (proxy.selectedText ?? "") + (proxy.documentContextAfterInput ?? "")
+        guard !text.isEmpty else { return }
+        UIPasteboard.general.string = text
+        showError(String(localized: "Copied characters: \(text.count)"), seconds: 1.5)
+        renderState()
+    }
+
+    /// Erases the whole field as one step of the history. Apps that show one paragraph at a time are
+    /// erased piece by piece, giving each a moment to show the next piece.
+    /// Стирає все поле однією дією журналу. Застосунки, що показують по одному абзацу, стираються частинами
+    /// з короткою паузою, щоб показали наступну.
+    private func eraseAll() {
+        guard pending == nil, trackpad == nil, eraseAllTask == nil, textDocumentProxy.isSecureTextEntry != true else { return }
+        let document = textDocumentProxy.documentID
+        eraseAllTask = Task { [weak self] in
+            defer { self?.eraseAllTask = nil }
+            func ready() async -> KeyboardController? {
+                do { try await Task.sleep(for: .milliseconds(60)) } catch { return nil }
+                guard let self, self.visible, self.touchedKeys.isEmpty,
+                      self.textDocumentProxy.documentID == document else { return nil }
+                return self
+            }
+            // To the end of the text first. / Спершу в кінець тексту.
+            if let self, self.textDocumentProxy.selectedText?.isEmpty == false {
+                self.textDocumentProxy.adjustTextPosition(byCharacterOffset: 1)
+            }
+            var last: String?
+            for _ in 0..<200 {
+                guard let keyboard = await ready() else { return }
+                let after = keyboard.textDocumentProxy.documentContextAfterInput ?? ""
+                if after.isEmpty || after == last { break }
+                last = after
+                keyboard.textDocumentProxy.adjustTextPosition(byCharacterOffset: after.utf16.count)
+            }
+            guard let keyboard = await ready() else { return }
+            // A caret that could not be moved leaves text after it; nothing is erased then.
+            // Якщо курсор не вдалося пересунути, після нього лишається текст; тоді не стираємо нічого.
+            guard keyboard.textDocumentProxy.documentContextAfterInput?.isEmpty != false,
+                  keyboard.textDocumentProxy.selectedText?.isEmpty != false else {
+                keyboard.showError(String(localized: "Put the cursor at the end of the text and try again."))
+                keyboard.renderState()
+                return
+            }
+            keyboard.composedText = nil
+            keyboard.composedLetter = nil
+            keyboard.wordErased = false
+            keyboard.history.seal()
+            var erased: String?
+            for _ in 0..<400 {
+                guard let keyboard = await ready(), keyboard.textDocumentProxy.hasText else { break }
+                var before = keyboard.textDocumentProxy.documentContextBeforeInput ?? ""
+                // The same text again, or none although the field is not empty, may be an answer the app has
+                // not updated yet: recording it would bring a paragraph back twice.
+                // Той самий текст або жодного в непорожньому полі може бути ще не оновленою відповіддю
+                // застосунку: записавши її, ми повернули б абзац двічі.
+                if before.isEmpty || before == erased {
+                    do { try await Task.sleep(for: .milliseconds(130)) } catch { break }
+                    guard keyboard.visible, keyboard.textDocumentProxy.documentID == document,
+                          keyboard.textDocumentProxy.hasText else { break }
+                    before = keyboard.textDocumentProxy.documentContextBeforeInput ?? ""
+                }
+                erased = before
+                if before.isEmpty {
+                    keyboard.edit(.init(removed: "\n", kind: .deleting)) { $0.deleteBackward() }
+                } else {
+                    keyboard.erase(before: before, selected: nil, count: before.count)
+                }
+            }
+            guard let self else { return }
+            self.manualShift = false
+            self.refreshAutomaticCase()
+            self.updateSuggestionVisibility()
+        }
+    }
+
     private func stepThroughHistory(back: Bool) {
-        guard pending == nil, trackpad == nil else { return }
+        guard pending == nil, trackpad == nil, eraseAllTask == nil else { return }
         commitPinyin()
         let proxy = textDocumentProxy
         if proxy.documentID != historyDocument {
@@ -2335,9 +2463,9 @@ final class KeyboardController: UIInputViewController {
         }
     }
 
-    private func showError(_ message: String) {
+    private func showError(_ message: String, seconds: TimeInterval = 6) {
         errorMessage = message
-        errorUntil = Date().addingTimeInterval(6)
+        errorUntil = Date().addingTimeInterval(seconds)
         UIAccessibility.post(notification: .announcement, argument: message)
         renderState()
     }

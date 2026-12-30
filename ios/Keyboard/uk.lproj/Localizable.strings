@@ -30,3 +30,7 @@
 "Undo" = "Скасувати дію";
 "Redo" = "Повернути дію";
 "Put the cursor back where the change was and try again." = "Поверніть курсор на місце зміни й спробуйте ще раз.";
+"Copy all" = "Скопіювати все";
+"Erase all" = "Стерти все";
+"Copied characters: %lld" = "Скопійовано символів: %lld";
+"Allow Full Access in Settings to copy text." = "Щоб копіювати текст, дозвольте повний доступ у Налаштуваннях.";

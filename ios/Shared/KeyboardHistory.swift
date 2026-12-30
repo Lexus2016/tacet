@@ -51,6 +51,7 @@ struct KeyboardHistory {
         case .single: break
         }
     }
+    mutating func seal() { sealed = true }
     mutating func clear() { self = Self() }
 
     /// One typed word with its space, one run of deletions, or one replacement is one step.
