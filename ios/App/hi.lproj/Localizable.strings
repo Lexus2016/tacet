@@ -85,3 +85,5 @@
 "The TinyASR package is damaged. Download it again." = "TinyASR का पैकेज क्षतिग्रस्त है। इसे फिर से डाउनलोड करें।";
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR किसी समर्थित भाषा की पहचान नहीं कर सका। योजना और उपयोग में डिक्टेशन की भाषा चुनें।";
 "Source code and licenses" = "स्रोत कोड और लाइसेंस";
+"Correct words automatically" = "शब्द अपने आप ठीक करें";
+"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "जब आप स्पेस या विराम चिह्न से शब्द पूरा करते हैं, तो कीबोर्ड साफ़ दिखने वाली टाइपिंग की गलती खुद बदल देता है। अपना शब्द वापस पाने के लिए तुरंत डिलीट दबाएँ; Tacet उसे याद रखेगा।";

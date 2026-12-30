@@ -85,3 +85,5 @@
 "The TinyASR package is damaged. Download it again." = "Balíček TinyASR je poškozený. Stáhněte jej znovu.";
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR nerozpoznal podporovaný jazyk. Vyberte jazyk diktování v části Tarif a využití.";
 "Source code and licenses" = "Zdrojový kód a licence";
+"Correct words automatically" = "Opravovat slova automaticky";
+"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Když slovo ukončíte mezerou nebo interpunkčním znaménkem, klávesnice sama nahradí zjevný překlep. Hned poté stiskněte mazání a vrátí se vaše slovo; Tacet si ho zapamatuje.";

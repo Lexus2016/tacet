@@ -85,3 +85,5 @@
 "The TinyASR package is damaged. Download it again." = "Пакет TinyASR повреждён. Загрузите его снова.";
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR не удалось определить поддерживаемый язык. Выберите язык диктовки в разделе «Тариф и использование».";
 "Source code and licenses" = "Исходный код и лицензии";
+"Correct words automatically" = "Исправлять слова автоматически";
+"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Когда вы завершаете слово пробелом или знаком препинания, клавиатура сама заменяет очевидную опечатку. Нажмите удаление сразу после этого, чтобы вернуть своё слово; Tacet его запомнит.";

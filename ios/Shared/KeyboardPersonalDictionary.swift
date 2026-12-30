@@ -38,6 +38,10 @@ enum KeyboardDictionaryError: LocalizedError {
 struct KeyboardDictionarySettings: Codable, Equatable, Sendable {
     static let maximumEntries = 256
     var learningEnabled = true
+    /// Nil (settings saved before this existed) means on.
+    /// Nil (налаштування, збережені до появи цього поля) означає «увімкнено».
+    var automaticCorrection: Bool?
+    var correctsAutomatically: Bool { automaticCorrection ?? true }
     var generation = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
     var entries: [KeyboardDictionaryEntry] = []
 

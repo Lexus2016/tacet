@@ -30,6 +30,35 @@ actor KeyboardCompletionLexicon {
         /// Після пробілу: щойно завершене слово, як його набрано, і найкраще виправлення.
         var finishedWord: String?
         var finishedFix: String?
+        /// The best whole-word fix of an unknown word with what its confidence rests on.
+        /// Найкраще виправлення невідомого слова цілим словом і те, на чому тримається впевненість.
+        struct Confident: Sendable {
+            let word: String
+            /// Lead over the next best whole-word fix, in rank points (1000 = ten times likelier).
+            let margin: Int
+            /// Mistakes it assumes, by `KeyboardTypoModel.cost`.
+            let cost: Double
+            /// How likely the word is here: frequency plus context and grammar.
+            let rank: Int
+        }
+        var confident: Confident?
+        /// The fix the keyboard may put in place of the typed word by itself when the word is finished
+        /// (owner, 2026-12-30: correct automatically at 99% confidence). On unseen sentences with simulated
+        /// slips these limits were right in 99.2–99.6% of the replacements (test half) and replaced about a
+        /// fifth of one-slip words and a seventh of two-slip words; 1 of 7,059 correctly typed words was
+        /// changed. A lead of 3,500 replaced a third of one-slip words but was right in 98.8%.
+        /// Виправлення, яке клавіатура може сама поставити замість набраного, коли слово завершено.
+        /// На незнайомих реченнях із модельованими одруківками ці межі дали 99,2–99,6% правильних замін і
+        /// замінили близько п'ятої частини слів з однією помилкою; з 7 059 правильно набраних слів змінено 1.
+        func autocorrection(for word: KeyboardWord) -> String? {
+            guard let confident, !known, word.canComplete, !word.revising, word.text.count >= 4,
+                  confident.margin >= Self.confidentMargin, confident.cost <= Self.confidentCost,
+                  confident.rank >= Self.confidentRank else { return nil }
+            return confident.word
+        }
+        static let confidentMargin = 4_500
+        static let confidentCost = 1.5
+        static let confidentRank = 3_500
 
         func choices(for word: KeyboardWord, checkerWords: [String] = [], checkerMisspelled: Bool = false) -> [String] {
             if word.text.isEmpty { return Array(((finishedFix.map { [$0] } ?? []) + predictions).prefix(3)) }
@@ -340,6 +369,7 @@ actor KeyboardCompletionLexicon {
         // The best fix that reads the typed letters as a whole word, and its place among the fixes.
         // Найкраще виправлення, що читає набране як ціле слово, та його місце серед виправлень.
         var wholeFix: (place: Int, candidate: KeyboardLexiconIndex.Candidate)?
+        var confidentFix: Match.Confident?
         // A word only the bundled pack knows may still be a slip of a far likelier one (у мена → у мене):
         // rare forms fill a large pack. Words the user added, learned or the system supplies are never doubted.
         // Слово, яке знає лише вбудований словник, може бути одруківкою значно ймовірнішого (у мена → у мене):
@@ -386,6 +416,17 @@ actor KeyboardCompletionLexicon {
             let rankedCorrections = pool.sorted {
                 let a = scores[$0.word] ?? 0, b = scores[$1.word] ?? 0
                 return a == b ? $0.word < $1.word : a > b
+            }
+            if !known {
+                let whole = rankedCorrections.filter { !$0.completes }
+                if let top = whole.first {
+                    let next = whole.dropFirst().first.map { scores[$0.word] ?? 0 } ?? -10_000
+                    confidentFix = .init(
+                        word: word.matchingCase(localDisplay[top.word] ?? learnedDisplay[top.word] ?? top.word),
+                        margin: (scores[top.word] ?? 0) - next,
+                        cost: vocabulary.typoModel.cost(typed: typed, candidate: Array(KeyboardWord.completionKey(top.word))),
+                        rank: rank(top))
+                }
             }
             bestCorrection = rankedCorrections.first
             wholeFix = rankedCorrections.enumerated().first { !$0.element.completes }.map { ($0.offset, $0.element) }
@@ -494,7 +535,11 @@ actor KeyboardCompletionLexicon {
                      competingCorrection: competingCorrection, split: usableSplit?.text,
                      splitPosition: splitPosition, splitCompetes: splitCompetes, forms: word.options(forms),
                      formsFirst: formsFirst,
-                     indexed: vocabulary.index != nil)
+                     indexed: vocabulary.index != nil,
+                     // Not a name in the middle of a sentence, not two words, not a shortcut of the user's.
+                     // Не ім'я посеред речення, не два слова, не власне скорочення користувача.
+                     confident: usableSplit == nil && explicit.isEmpty && word.text.allSatisfy(\.isLetter)
+                        && !(word.text.first?.isUppercase == true && word.previous != nil) ? confidentFix : nil)
     }
 
     /// How much a one-edit fix of an unknown word may trail the leading completion and still take the

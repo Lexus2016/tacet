@@ -85,3 +85,5 @@
 "The TinyASR package is damaged. Download it again." = "TinyASR 模型包已损坏。请重新下载。";
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR 无法识别受支持的语言。请在「套餐和用量」中选择听写语言。";
 "Source code and licenses" = "源代码和许可证";
+"Correct words automatically" = "自动更正单词";
+"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "当您用空格或标点结束一个单词时，键盘会自行替换明显的拼写错误。随后立即按删除键即可恢复您输入的单词，Tacet 会记住它。";

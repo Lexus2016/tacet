@@ -174,6 +174,34 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    // Owner, 2026-12-30: replace a word by itself only when the fix is all but certain.
+    // Власник: замінювати слово самостійно лише тоді, коли виправлення майже напевно правильне.
+    func testOnlyASureFixReplacesTheWordByItself() async throws {
+        let engine = KeyboardCompletionLexicon()
+        await engine.prepare(.ukrainian)
+        func automatic(_ before: String, after: String = "") async throws -> String? {
+            let word = try XCTUnwrap(KeyboardWord(before: before, after: after, selection: nil))
+            return await engine.match(for: word, layout: .ukrainian).autocorrection(for: word)
+        }
+        let sure = try await automatic("Це дуже важлтво")
+        XCTAssertEqual(sure, "важливо")
+        // Known words, short words, names inside a sentence, words that read as two, a word the user
+        // came back to, and slips with several equally likely fixes are left alone.
+        // Відомі слова, короткі, імена посеред речення, злиті слова, слово, до якого повернулися,
+        // та одруківки з кількома рівноймовірними виправленнями не чіпаємо.
+        for before in ["Це було дуже цікаво", "Я так", "Ми бачили Олексаандра", "Скажи можливонам", "Він знаб"] {
+            let fix = try await automatic(before)
+            XCTAssertNil(fix, before)
+        }
+        let revisited = try await automatic("Це дуже важлтво", after: " вчора")
+        XCTAssertNil(revisited)
+        var settings = KeyboardDictionarySettings()
+        XCTAssertTrue(settings.correctsAutomatically)
+        settings.automaticCorrection = false
+        XCTAssertFalse(try JSONDecoder().decode(KeyboardDictionarySettings.self, from: JSONEncoder().encode(settings)).correctsAutomatically)
+        await engine.release()
+    }
+
     func testRevisitingOffersTheFormThePreviousWordRequires() async throws {
         let engine = KeyboardCompletionLexicon()
         let cases: [(KeyboardLayout, String, String, String, String?)] = [

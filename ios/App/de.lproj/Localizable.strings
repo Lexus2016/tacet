@@ -85,3 +85,5 @@
 "The TinyASR package is damaged. Download it again." = "Das TinyASR-Paket ist beschädigt. Lade es erneut herunter.";
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR konnte keine unterstützte Sprache bestimmen. Wählen Sie unter „Tarif und Nutzung“ die Diktiersprache.";
 "Source code and licenses" = "Quellcode und Lizenzen";
+"Correct words automatically" = "Wörter automatisch korrigieren";
+"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Wenn Sie ein Wort mit einem Leerzeichen oder Satzzeichen beenden, ersetzt die Tastatur einen offensichtlichen Tippfehler selbst. Drücken Sie direkt danach die Löschtaste, um Ihr Wort zurückzuholen; Tacet merkt es sich dann.";

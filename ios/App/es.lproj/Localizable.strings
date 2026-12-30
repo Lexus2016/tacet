@@ -85,3 +85,5 @@
 "The TinyASR package is damaged. Download it again." = "El paquete de TinyASR está dañado. Descárgalo de nuevo.";
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR no pudo detectar un idioma compatible. Elige el idioma del dictado en «Plan y uso».";
 "Source code and licenses" = "Código fuente y licencias";
+"Correct words automatically" = "Corregir palabras automáticamente";
+"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Cuando terminas una palabra con un espacio o un signo de puntuación, el teclado sustituye por sí solo una errata evidente. Pulsa borrar justo después para recuperar tu palabra; Tacet la recordará.";

@@ -338,6 +338,18 @@ final class KeyboardController: UIInputViewController {
     /// Letters of the word being written were erased: the user is correcting it by hand.
     /// У слові, яке пишуть, стирали літери: користувач виправляє його власноруч.
     private var wordErased = false
+    /// A fix sure enough to replace the word at the caret when it is finished, with the text before the
+    /// caret it was computed for. It outlives a switch to the numbers page, where the strip is hidden.
+    /// Виправлення, достатньо певне, щоб замінити слово біля курсора, коли його завершено, і текст перед
+    /// курсором, для якого його пораховано. Переживає перехід на сторінку цифр, де смуги немає.
+    private var sureFix: (before: String, typed: String, fix: String)?
+    /// The last automatic replacement, so the next backspace brings the typed word back.
+    /// Остання автоматична заміна: наступне стирання повертає набране слово.
+    private var undoableFix: (typed: String, replaced: String, previous: String?)?
+    private var correctsAutomatically = true
+    /// Characters that finish a word and let a sure fix replace it (owner, 2026-12-30).
+    /// Символи, що завершують слово й дозволяють певному виправленню його замінити.
+    private static let correctingMarks: Set<String> = [" ", ",", ".", "!", "?", "-", ":"]
     /// When the idle keyboard next reads the dictation status from the shared keychain.
     /// Коли клавіатура в спокої наступного разу прочитає стан диктування зі спільного сховища.
     private var statusCheckAfter = ContinuousClock.now
@@ -390,6 +402,7 @@ final class KeyboardController: UIInputViewController {
         spaceLanguageUntil = nil
         primaryLanguage = layout.speechLocale
         supplementaryRequested = false
+        correctsAutomatically = (try? DictationBridge.keyboardDictionarySettings())?.correctsAutomatically ?? true
         prepareVocabulary()
         manualShift = false
         refreshAutomaticCase()
@@ -832,6 +845,9 @@ final class KeyboardController: UIInputViewController {
         // A change made while the engine worked raises the generation; the field is not read a second time.
         // Зміна під час роботи рушія підвищує покоління; поле вдруге не читається.
         guard !Task.isCancelled, generation == suggestionGeneration, canShowSuggestions else { return }
+        if let fix = match.autocorrection(for: context.word), let before = context.field.before {
+            sureFix = (before, context.word.text, fix)
+        }
         // Like the system keyboard, always offer the word at the caret, then refine the alternatives in place.
         // Як системна клавіатура, завжди показуємо слово біля курсора й уточнюємо варіанти на місці.
         let key = "\(context.layout.rawValue)|\(context.word.canComplete)|\(context.word.text)|\(context.word.previous ?? "")"
@@ -1310,6 +1326,23 @@ final class KeyboardController: UIInputViewController {
         Self.wakeRequest = nil
         spaceShortcut.reset()
         if !appendPinyin(text) {
+            if Self.correctingMarks.contains(text), sureFix != nil {
+                let proxy = textDocumentProxy
+                if let fix = automaticFix(before: proxy.documentContextBeforeInput ?? "", in: proxy) {
+                    composedText = nil
+                    composedLetter = nil
+                    wordErased = false
+                    edit { proxy in
+                        for _ in fix.typed { proxy.deleteBackward() }
+                        proxy.insertText(fix.fix + text)
+                    }
+                    undoableFix = (fix.typed, fix.fix + text, fix.previous)
+                    guard page == .letters else { return }
+                    manualShift = false
+                    setUppercase(capitalization == .allCharacters)
+                    return
+                }
+            }
             composedLetter = text.last
             edit { $0.insertText(text) }
         }
@@ -1326,16 +1359,20 @@ final class KeyboardController: UIInputViewController {
             return
         }
         let proxy = textDocumentProxy
-        let before = proxy.documentContextBeforeInput ?? ""
+        let typedBefore = proxy.documentContextBeforeInput ?? ""
         let literalSpaces = proxy.keyboardType == .URL || proxy.keyboardType == .emailAddress
             || proxy.isSecureTextEntry == true
+        let fix = text == " " && !literalSpaces ? automaticFix(before: typedBefore, in: proxy) : nil
+        // Everything below sees the text as it will be once the word is replaced.
+        // Усе нижче бачить текст таким, яким він стане після заміни слова.
+        let before = fix.map { String(typedBefore.dropLast($0.typed.count)) + $0.fix } ?? typedBefore
         let replace = text == " " && !literalSpaces && spaceShortcut.replacesSpace(
-            before: proxy.documentContextBeforeInput, after: proxy.documentContextAfterInput,
+            before: before, after: proxy.documentContextAfterInput,
             selection: proxy.selectedText, document: proxy.documentID, now: ProcessInfo.processInfo.systemUptime)
         let inserted = replace ? ". " : text
         // A word corrected by hand and finished here is learned if no dictionary has it.
         // Слово, виправлене власноруч і завершене тут, вивчається, якщо його немає в жодному словнику.
-        if wordErased, composedLetter != nil || composedText.map({ before.hasSuffix($0) }) == true,
+        if fix == nil, wordErased, composedLetter != nil || composedText.map({ before.hasSuffix($0) }) == true,
            proxy.isSecureTextEntry != true, !literalSpaces,
            let typed = KeyboardWord(before: before, after: "", selection: nil), !typed.text.isEmpty {
             let activeLayout = layout
@@ -1344,10 +1381,15 @@ final class KeyboardController: UIInputViewController {
         wordErased = false
         composedText = nil
         composedLetter = nil
-        edit(keepingSpaceShortcut: text == " " && !literalSpaces) {
-            if replace { $0.deleteBackward() }
-            $0.insertText(inserted)
+        edit(keepingSpaceShortcut: text == " " && !literalSpaces) { proxy in
+            if let fix {
+                for _ in fix.typed { proxy.deleteBackward() }
+                proxy.insertText(fix.fix)
+            }
+            if replace { proxy.deleteBackward() }
+            proxy.insertText(inserted)
         }
+        if let fix, !replace { undoableFix = (fix.typed, fix.fix + inserted, fix.previous) }
         if page != .letters {
             returnToLetters()
         } else {
@@ -1374,6 +1416,22 @@ final class KeyboardController: UIInputViewController {
         let proxy = textDocumentProxy
         let before = proxy.documentContextBeforeInput ?? ""
         let hadSelection = proxy.selectedText?.isEmpty == false
+        // Right after an automatic replacement, backspace brings back what was typed, and the word is
+        // learned so that it is never replaced again.
+        // Одразу після автоматичної заміни стирання повертає набране, а слово запам'ятовується, щоб
+        // більше ніколи не замінюватися.
+        if let undo = undoableFix, !hadSelection, before.hasSuffix(undo.replaced) {
+            composedText = nil
+            composedLetter = nil
+            wordErased = false
+            edit { proxy in
+                for _ in undo.replaced { proxy.deleteBackward() }
+                proxy.insertText(undo.typed)
+            }
+            let activeLayout = layout
+            Task { [lexicon] in await lexicon.learnTyped(undo.typed, after: undo.previous, layout: activeLayout) }
+            return
+        }
         // Erasing letters of a word and typing others is still writing that word.
         // Стерти кілька літер слова й набрати інші — це й далі набір того самого слова.
         let remaining = hadSelection ? before : String(before.dropLast())
@@ -1789,7 +1847,21 @@ final class KeyboardController: UIInputViewController {
         return button
     }
 
+    /// The sure fix for the word that ends the text before the caret, if the field is still as it was
+    /// when the fix was computed and nothing is selected.
+    /// Певне виправлення слова, яким закінчується текст перед курсором, якщо поле не змінилося відтоді,
+    /// як виправлення пораховано, і нічого не виділено.
+    private func automaticFix(before: String, in proxy: UITextDocumentProxy) -> (typed: String, fix: String, previous: String?)? {
+        guard correctsAutomatically, let sure = sureFix, sure.before == before, before.hasSuffix(sure.typed),
+              proxy.selectedText?.isEmpty != false, proxy.isSecureTextEntry != true,
+              proxy.autocorrectionType != .no else { return nil }
+        let previous = KeyboardWord.precedingWord(in: String(before.dropLast(sure.typed.count)))
+        return (sure.typed, sure.fix, previous)
+    }
+
     private func edit(keepingSpaceShortcut: Bool = false, _ action: (UITextDocumentProxy) -> Void) {
+        sureFix = nil
+        undoableFix = nil
         Self.wakeRequest = nil
         if !keepingSpaceShortcut { spaceShortcut.reset() }
         cancelPending()

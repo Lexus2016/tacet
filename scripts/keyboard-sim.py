@@ -209,6 +209,13 @@ def generate(args):
         typing, typos = rows[:args.typing], rows[args.typing:args.typing + args.typos]
         for sid, sentence in typing:
             typing_cases(lang, sid, tokens(sentence, lang), add)
+        # Every word typed correctly and whole: a fix forced on it would be a wrong one.
+        for sid, sentence in typos:
+            parsed = tokens(sentence, lang)
+            for index, (_, core, _, plain) in enumerate(parsed):
+                if plain and len(core) >= 3:
+                    before, core, _, _ = parts_of(parsed, index)
+                    add('whole', {'before': before + core}, {'sid': sid, 'target': key(core)})
         for sid, sentence in typos:
             parsed = tokens(sentence, lang)
             usable = [i for i, (_, core, _, plain) in enumerate(parsed) if plain and len(core) >= 4 and i > 0]

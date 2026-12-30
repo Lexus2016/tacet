@@ -35,6 +35,10 @@ struct SimResult: Encodable {
     let shown: [String]
     /// Milliseconds from the field state to the choices, engine only.
     var ms: Double?
+    var fix: String?
+    var margin: Int?
+    var cost: Double?
+    var rank: Int?
 }
 
 func footprint() -> Double {
@@ -78,7 +82,9 @@ func footprint() -> Double {
                 guard match.indexed else { fatalError("Missing language pack \(test.lang)") }
                 let choices = match.choices(for: word)
                 let shown = !word.text.isEmpty && choices.first == word.text ? Array(choices.dropFirst()) : choices
-                result = .init(id: test.id, valid: true, word: word.text, known: match.known, choices: choices, shown: shown)
+                result = .init(id: test.id, valid: true, word: word.text, known: match.known, choices: choices, shown: shown,
+                               fix: match.confident?.word, margin: match.confident?.margin, cost: match.confident?.cost,
+                               rank: match.confident?.rank)
             } else {
                 result = .init(id: test.id, valid: false, word: "", known: false, choices: [], shown: [])
             }
