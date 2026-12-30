@@ -294,6 +294,14 @@ final class KeyboardController: UIInputViewController {
     private var history = KeyboardHistory()
     private var historyDocument: UUID?
     private var recordsHistory = true
+    /// A word is being typed: the strip's tools give their width to suggestions. With two tools on a
+    /// 393-point phone the wanted word dropped out of the strip up to 5 points more often (2026-12-30).
+    /// Набирають слово: кнопки смуги віддають свою ширину підказкам. З двома кнопками потрібне слово
+    /// випадало зі смуги до 5 п. частіше.
+    private var composing = false
+    /// The word the user brought back after an automatic fix; the next space must not fix it again.
+    /// Слово, яке користувач повернув після автозаміни; наступний пробіл не має замінити його знову.
+    private var rejectedFix: String?
     private var fieldHasText = false
     private let localBadge = UIView()
     private var stripCenter: CGFloat? = PortraitMetrics.stripCenter
@@ -886,6 +894,10 @@ final class KeyboardController: UIInputViewController {
                 composedLetter = nil
             }
             let typing = composedLetter != nil || composedText.map { field.before?.hasSuffix($0) == true } ?? false
+            if composing, !typing {
+                composing = false
+                updateSuggestionVisibility()
+            }
             guard let word = KeyboardWord(before: field.before, after: field.after, selection: field.selection,
                                           typing: typing) else { return nil }
             return SuggestionContext(field: field, layout: layout, word: word)
@@ -957,7 +969,10 @@ final class KeyboardController: UIInputViewController {
     /// Довге слово не вміщується в одне з трьох місць без зменшення шрифту, тож смуга показує дві
     /// найкращі підказки в ширших місцях. Міряємо шрифтом смуги; перше місце — з лапками навколо набраного.
     private func fitToStrip(_ choices: [String], word: KeyboardWord) -> [String] {
-        let strip = suggestionBar.bounds.width > 0 ? suggestionBar.bounds.width : view.bounds.width - Strip.micWidth
+        // The width the strip is about to have: its tools may have just come or gone, before layout.
+        // Ширина, яку смуга зараз отримає: кнопки могли щойно з'явитися чи зникнути, ще до розкладки.
+        let whole = keys.bounds.width > 0 ? keys.bounds.width : view.bounds.width
+        let strip = whole - Strip.micWidth + (suggestionTrailing?.constant ?? 0)
         let literal = !word.text.isEmpty && choices.first == word.text
         // The slot title keeps 5 pt of air on each side (SuggestionKey.titleRect).
         // Назва в місці лишає по 5 пунктів повітря з кожного боку (SuggestionKey.titleRect).
@@ -1026,9 +1041,9 @@ final class KeyboardController: UIInputViewController {
         if micDivider.isHidden != hidden { micDivider.isHidden = hidden }
         dictationButton.isHidden = false
         let hideFix = !visible || page != .letters || pending != nil || !statusLabel.isHidden || !fieldHasText
-            || trackpad != nil
+            || trackpad != nil || composing
         let hideHistory = !visible || pending != nil || !statusLabel.isHidden || trackpad != nil
-            || !(history.canUndo || history.canRedo)
+            || composing || !(history.canUndo || history.canRedo)
         // Undo must stay under the finger while it is tapped again and again, so the place beside it is
         // always taken: by redo when there is something to redo, else by the wand, else by a dimmed redo.
         // «Назад» має лишатися під пальцем, коли його натискають поспіль, тож місце поруч завжди зайняте:
@@ -1432,6 +1447,7 @@ final class KeyboardController: UIInputViewController {
                     return
                 }
             }
+            if Self.correctingMarks.contains(text) { rejectedFix = nil }
             composedLetter = text.last
             edit(.init(inserted: text, kind: .typing)) { $0.insertText(text) }
         }
@@ -1481,6 +1497,7 @@ final class KeyboardController: UIInputViewController {
             if replace { proxy.deleteBackward() }
             proxy.insertText(inserted)
         }
+        rejectedFix = nil
         if let fix, !replace { undoableFix = (fix.typed, fix.fix + inserted, fix.previous) }
         if page != .letters {
             returnToLetters()
@@ -1516,6 +1533,7 @@ final class KeyboardController: UIInputViewController {
             composedText = nil
             composedLetter = nil
             wordErased = false
+            rejectedFix = undo.typed
             edit(.init(removed: undo.replaced, inserted: undo.typed)) { proxy in
                 for _ in undo.replaced { proxy.deleteBackward() }
                 proxy.insertText(undo.typed)
@@ -1943,7 +1961,7 @@ final class KeyboardController: UIInputViewController {
     /// Певне виправлення слова, яким закінчується текст перед курсором, якщо поле не змінилося відтоді,
     /// як виправлення пораховано, і нічого не виділено.
     private func automaticFix(before: String, in proxy: UITextDocumentProxy) -> (typed: String, fix: String, previous: String?)? {
-        guard correctsAutomatically, let sure = sureFix, sure.before == before, before.hasSuffix(sure.typed),
+        guard correctsAutomatically, let sure = sureFix, sure.typed != rejectedFix, sure.before == before, before.hasSuffix(sure.typed),
               proxy.selectedText?.isEmpty != false, proxy.isSecureTextEntry != true,
               proxy.autocorrectionType != .no else { return nil }
         let previous = KeyboardWord.precedingWord(in: String(before.dropLast(sure.typed.count)))
@@ -1963,6 +1981,9 @@ final class KeyboardController: UIInputViewController {
         if !keepingSpaceShortcut { spaceShortcut.reset() }
         cancelPending()
         lastEdit = .now
+        let wasComposing = composing
+        composing = step?.kind == .typing && step?.inserted.last.map { $0.isLetter || "'’ʼ-".contains($0) } == true
+        defer { if composing != wasComposing { updateSuggestionVisibility() } }
         action(textDocumentProxy)
         if var step {
             // Typing over a selection removes it. / Набір поверх виділення вилучає його.
@@ -2025,6 +2046,13 @@ final class KeyboardController: UIInputViewController {
             return
         }
         let before = proxy.documentContextBeforeInput ?? ""
+        // A message sent with Return empties the field too soon for the usual check.
+        // Повідомлення, надіслане клавішею Enter, спорожняє поле зарано для звичайної перевірки.
+        history.sync(before: before, hasText: proxy.hasText)
+        guard back ? history.canUndo : history.canRedo else {
+            updateSuggestionVisibility()
+            return
+        }
         let move = proxy.selectedText?.isEmpty != false
             ? (back ? history.undo(before: before, hasText: proxy.hasText) : history.redo(before: before, hasText: proxy.hasText))
             : nil
@@ -2038,6 +2066,8 @@ final class KeyboardController: UIInputViewController {
         composedText = nil
         composedLetter = nil
         wordErased = false
+        let restored = String(move.insert.reversed().prefix(while: \.isLetter).reversed())
+        if !restored.isEmpty { rejectedFix = restored }
         // The history already describes the field after this move; it must not be compared with the field
         // before it, or bringing back an emptied text would wipe the history.
         // Журнал уже описує поле після цього кроку; порівняння з полем до нього стерло б журнал.
@@ -2283,7 +2313,8 @@ final class KeyboardController: UIInputViewController {
                 else {
                     if text.isEmpty { textDocumentProxy.deleteBackward() }
                     else { textDocumentProxy.insertText(text) }
-                    remember(.init(removed: request.field.selection ?? "", inserted: text))
+                    remember(.init(removed: request.field.selection ?? "", inserted: text,
+                                   context: String((request.field.before ?? "").suffix(KeyboardHistory.contextLength))))
                 }
                 manualShift = false
                 refreshAutomaticCase()
