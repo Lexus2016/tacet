@@ -25,5 +25,5 @@
 "Close" = "Закрити";
 "The selected text is too long." = "Текст занадто довгий.";
 "Fix the text" = "Виправити текст";
-"Corrects mistakes and punctuation in the whole text. Paid plans." = "Виправляє помилки й пунктуацію в усьому тексті. Платні тарифи.";
+"Corrects mistakes and punctuation in the whole text and puts it into this keyboard’s language. Paid plans." = "Виправляє помилки й пунктуацію в усьому тексті та перекладає його мовою цієї клавіатури. Платні тарифи.";
 "Put the cursor at the end of the text and try again." = "Поставте курсор у кінець тексту й спробуйте ще раз.";

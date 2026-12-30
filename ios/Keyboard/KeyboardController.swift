@@ -681,7 +681,7 @@ final class KeyboardController: UIInputViewController {
         fixButton.tintColor = Palette.micIdle
         fixButton.isHidden = true
         fixButton.accessibilityLabel = String(localized: "Fix the text")
-        fixButton.accessibilityHint = String(localized: "Corrects mistakes and punctuation in the whole text. Paid plans.")
+        fixButton.accessibilityHint = String(localized: "Corrects mistakes and punctuation in the whole text and puts it into this keyboard’s language. Paid plans.")
         fixButton.accessibilityIdentifier = "tacet-fix-text"
         fixButton.translatesAutoresizingMaskIntoConstraints = false
         fixButton.addTarget(self, action: #selector(keyFeedback), for: .touchDown)

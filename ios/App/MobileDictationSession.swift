@@ -198,13 +198,27 @@ final class MobileDictationSession: ObservableObject {
     static let fixInstruction = """
     Fix the spelling, typos, grammar and punctuation of the selected text and tidy its formatting: capital \
     letters, spaces, line breaks and lists. Keep the language, the meaning, the wording and the tone. \
-    Do not translate, shorten, expand or answer it.
+    Do not shorten, expand or answer it.
     """
+    /// The keyboard the button was pressed on decides the language of the result (owner, 2026-12-30):
+    /// a text in another language is corrected and translated into it.
+    /// Мову результату визначає клавіатура, на якій натиснули кнопку: текст іншою мовою виправляється
+    /// й перекладається на неї.
+    static func fixInstruction(for layout: KeyboardLayout?) -> String {
+        let names: [KeyboardLayout: String] = [
+            .english: "English", .ukrainian: "Ukrainian", .german: "German", .spanish: "Spanish", .french: "French",
+            .italian: "Italian", .polish: "Polish", .portuguese: "Portuguese", .russian: "Russian", .czech: "Czech",
+            .chinesePinyin: "Simplified Chinese", .hindi: "Hindi", .dutch: "Dutch", .swedish: "Swedish",
+        ]
+        guard let layout, let name = names[layout] else { return fixInstruction + " Do not translate it." }
+        return fixInstruction + " The result must be in \(name): if the text is in another language, translate it "
+            + "into natural \(name); if it is already in \(name), do not translate it."
+    }
     /// Paid plans only (owner, 2026-12-30); the answer is remembered for ten minutes.
     /// Лише платні тарифи; відповідь пам'ятаємо десять хвилин.
     private var paidUntil = Date.distantPast
 
-    private func fixText(_ text: String, request: UUID) {
+    private func fixText(_ text: String, layout: KeyboardLayout?, request: UUID) {
         modelUnload?.cancel()
         phase = .processing
         phaseUntil = .distantFuture
@@ -221,7 +235,7 @@ final class MobileDictationSession: ObservableObject {
                     paidUntil = Date().addingTimeInterval(600)
                 }
                 try Task.checkCancellation()
-                let fixed = try await MobileTextOutput().editSelection(text, instruction: Self.fixInstruction)
+                let fixed = try await MobileTextOutput().editSelection(text, instruction: Self.fixInstruction(for: layout))
                 if fixed == text.trimmingCharacters(in: .whitespacesAndNewlines) {
                     complete(request: request, phase: .error, text: String(localized: "No mistakes found in the text."))
                 } else {
@@ -252,7 +266,7 @@ final class MobileDictationSession: ObservableObject {
                 complete(request: command.request, phase: .error, text: DictationBridge.BridgeError.selectionTooLong.localizedDescription)
                 return
             }
-            fixText(text, request: command.request)
+            fixText(text, layout: command.layout, request: command.request)
             return
         }
         if command.action == .start, phase == .ready {
