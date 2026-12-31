@@ -294,11 +294,11 @@ final class HUDController {
         startTicking()
     }
 
-    func showProcessing(theme: IndicatorTheme? = nil) {
+    func showProcessing(theme: IndicatorTheme? = nil, title: String = String(localized: "Transcribing…")) {
         stopTicking()
         startedAt = nil
         model.subtitle = nil
-        show(title: String(localized: "Transcribing…"), symbol: "waveform", tint: Theme.accent,
+        show(title: title, symbol: "waveform", tint: Theme.accent,
              level: false, autoHide: nil, spinner: true, theme: theme)
     }
 

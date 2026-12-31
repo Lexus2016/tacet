@@ -514,7 +514,8 @@ enum CLIHarness {
                 audioPath: nil,
                 status: status,
                 inserted: status == .ok,
-                cleanupEngine: cleanup
+                cleanupEngine: cleanup,
+                original: status == .ok ? text.lowercased() : nil
             )
         }
 

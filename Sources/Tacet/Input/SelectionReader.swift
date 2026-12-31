@@ -118,6 +118,66 @@ enum SelectionReader {
         return !text.dropLast().contains(where: \.isNewline)
     }
 
+    /// The characters on both sides of the caret; nil when the app does not say or text is selected.
+    /// Символи обабіч курсора; nil, якщо застосунок не каже або текст виділено.
+    static func neighbours(in focus: Focus) -> (before: Character?, after: Character?)? {
+        guard let element = focus.element, let range = selectedRange(element), range.length == 0, range.location >= 0 else { return nil }
+        // Two units hold a whole emoji. / Дві одиниці вміщують цілий емодзі.
+        let back = min(2, range.location)
+        let before = back == 0 ? "" : text(of: element, in: CFRange(location: range.location - back, length: back))
+        guard let before else { return nil }
+        let after = text(of: element, in: CFRange(location: range.location, length: 1)) ?? ""
+        return (before.last, after.first)
+    }
+
+    private static func text(of element: AXUIElement, in range: CFRange) -> String? {
+        var range = range
+        guard let parameter = AXValueCreate(.cfRange, &range) else { return nil }
+        var result: CFTypeRef?
+        guard AXUIElementCopyParameterizedAttributeValue(element, kAXStringForRangeParameterizedAttribute as CFString,
+                                                         parameter, &result) == .success else { return nil }
+        return result as? String
+    }
+
+    /// In a terminal «select all» takes the whole output, not the line being typed.
+    /// У терміналі «вибрати все» захоплює весь вивід, а не рядок, який набирають.
+    private static let terminals: Set<String> = [
+        "com.apple.Terminal", "com.googlecode.iterm2", "dev.warp.Warp-Stable", "com.mitchellh.ghostty",
+        "net.kovidgoyal.kitty", "org.alacritty", "com.github.wez.wezterm", "co.zeit.hyper",
+    ]
+
+    /// Selects everything in the focused text field; nil when the focus is not in one.
+    /// Виділяє все в текстовому полі; nil, якщо фокус не в ньому.
+    static func selectAll(in focus: Focus) async -> Selection? {
+        guard let element = focus.element, focus.isCurrent,
+              let role = value(of: element, attribute: kAXRoleAttribute) as? String,
+              [kAXTextAreaRole, kAXTextFieldRole, kAXComboBoxRole].contains(role),
+              value(of: element, attribute: kAXSubroleAttribute) as? String != kAXSecureTextFieldSubrole,
+              !terminals.contains(focus.application.bundleIdentifier ?? ""),
+              TextInserter.sendKey(0x00, command: true, to: focus.application) else { return nil }
+        var selection = Selection.none
+        for pause in [80, 160, 320] {
+            try? await Task.sleep(for: .milliseconds(pause))
+            selection = await read(in: focus)
+            if case .text = selection { break }
+        }
+        return selection
+    }
+
+    static func caret(in focus: Focus) -> CFRange? { focus.element.flatMap(selectedRange) }
+
+    /// Puts the caret back after a «select all» that led to nothing.
+    /// Повертає курсор після «вибрати все», яке ні до чого не привело.
+    static func restore(_ caret: CFRange?, from selection: Selection, in focus: Focus) async {
+        // Only while our own selection is still there: the user may have clicked or typed meanwhile.
+        // Лише доки там наше виділення: користувач міг тим часом клацнути чи набрати щось.
+        guard selection != .none, await read(in: focus) == selection, focus.isCurrent else { return }
+        if var caret, let element = focus.element, let value = AXValueCreate(.cfRange, &caret),
+           AXUIElementSetAttributeValue(element, kAXSelectedTextRangeAttribute as CFString, value) == .success { return }
+        // The right arrow drops the selection. / Стрілка вправо знімає виділення.
+        _ = TextInserter.sendKey(0x7C, to: focus.application)
+    }
+
     private static func selectedRange(_ element: AXUIElement) -> CFRange? {
         guard let value = value(of: element, attribute: kAXSelectedTextRangeAttribute),
               CFGetTypeID(value) == AXValueGetTypeID() else { return nil }

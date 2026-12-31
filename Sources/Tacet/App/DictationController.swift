@@ -29,6 +29,7 @@ final class DictationController: ObservableObject {
     /// Обрано окремий модифікатор, а macOS ще не надала дозволу Accessibility.
     @Published private(set) var hotkeyNeedsAccessibility = false
     @Published private(set) var pasteHotkeyAvailable = false
+    @Published private(set) var fixHotkeyAvailable = false
     @Published private(set) var statusNote = String(localized: "Ready")
     @Published private(set) var lastFailure: String?
 
@@ -45,7 +46,10 @@ final class DictationController: ObservableObject {
     private let pasteHotkey = HotkeyManager(identifier: 2)
     /// Esc, listened to only while a recording is running. / Esc, який слухаємо лише під час запису.
     private let cancelHotkey = HotkeyManager(identifier: 3)
+    private let fixHotkey = HotkeyManager(identifier: 4)
     private var pastingLast = false
+    /// The paid plan was confirmed; asked again after ten minutes. / Платний тариф підтверджено; питаємо знову за десять хвилин.
+    private var paidUntil = Date.distantPast
     private let languageMemory = LanguageMemory()
 
     /// A recording left running by accident ends here and is transcribed, not thrown away.
@@ -236,6 +240,7 @@ final class DictationController: ObservableObject {
         if recording {
             hotkey.unregister()
             pasteHotkey.unregister()
+            fixHotkey.unregister()
         } else {
             configureHotkey()
         }
@@ -247,7 +252,11 @@ final class DictationController: ObservableObject {
         accessibilityWatch = nil
         hotkeyNeedsAccessibility = false
         pasteHotkey.unregister()
+        fixHotkey.unregister()
         defer {
+            fixHotkey.onPress = { [weak self] in self?.fixText() }
+            fixHotkeyAvailable = fixHotkey.register(keyCode: UInt32(kVK_ANSI_F),
+                                                    modifiers: UInt32(controlKey | optionKey | cmdKey))
             pasteHotkey.onPress = { [weak self] in self?.pasteLast() }
             pasteHotkeyAvailable = pasteHotkey.register(keyCode: UInt32(kVK_ANSI_V),
                                                        modifiers: UInt32(controlKey | optionKey | cmdKey))
@@ -786,7 +795,8 @@ final class DictationController: ObservableObject {
                                                                 instruction: text,
                                                                 configuration: configuration) {
                             guard !Task.isCancelled else { return }
-                            await applySelectionEdit(outcome.text,
+                            await applySelectionEdit(outcome.text.isEmpty ? "" : TextJoin.keepingEdges(of: selectedText, in: outcome.text),
+                                                 original: selectedText,
                                                  instruction: text,
                                                  selection: selection,
                                                  focus: focus,
@@ -855,6 +865,7 @@ final class DictationController: ObservableObject {
     /// Replaces the selection with the result of the spoken instruction. An
     /// empty result removes the selection.
     private func applySelectionEdit(_ replacement: String,
+                                    original: String,
                                     instruction: String,
                                     selection: SelectionReader.Selection,
                                     focus: SelectionReader.Focus?,
@@ -866,7 +877,13 @@ final class DictationController: ObservableObject {
                                     note: String?) async {
         var pasted = false
         var copied = false
-        if Onboarding.shared.isPracticing {
+        // Saying «replaced» when nothing changed hides a command that was not carried out.
+        // «Замінено», коли нічого не змінилося, приховує невиконану команду.
+        let unchanged = !Onboarding.shared.isPracticing && TextJoin.same(replacement, original)
+        let unchangedMessage = String(localized: "The command changed nothing in the selected text.")
+        if unchanged {
+            // Nothing to put in place. / Нема чого замінювати.
+        } else if Onboarding.shared.isPracticing {
             Onboarding.shared.put(replacement, replacingAll: true)
             pasted = true
         } else if settings.pasteAutomatically {
@@ -883,7 +900,7 @@ final class DictationController: ObservableObject {
 
         let finalNote = pasted || copied ? note : [
             note,
-            String(localized: "Selection left unchanged. Result kept in History.")
+            unchanged ? unchangedMessage : String(localized: "Selection left unchanged. Result kept in History.")
         ].compactMap { $0 }.joined(separator: "; ")
         let displayed = replacement.isEmpty && pasted ? "(selection removed)" : replacement
         let entry = store.insert(text: displayed,
@@ -896,10 +913,13 @@ final class DictationController: ObservableObject {
                                  audioPath: clip.url.path,
                                  status: .ok,
                                  cleanupEngine: cleanupEngine,
-                                 error: finalNote)
+                                 error: finalNote,
+                                 original: unchanged ? nil : original)
 
         let message: String
-        if pasted {
+        if unchanged {
+            message = unchangedMessage
+        } else if pasted {
             store.markInserted(id: entry.id)
             message = replacement.isEmpty ? String(localized: "Selection removed") : String(localized: "Selection replaced")
         } else if copied {
@@ -910,7 +930,8 @@ final class DictationController: ObservableObject {
         status(message)
         lastFailure = nil
         refreshHistory()
-        conclude(alert: pasted || copied ? nil : message, sound: pasted || copied ? .success : .error)
+        if unchanged { conclude(notice: message, sound: .error) }
+        else { conclude(alert: pasted || copied ? nil : message, sound: pasted || copied ? .success : .error) }
     }
 
     private func deliver(text: String,
@@ -947,7 +968,9 @@ final class DictationController: ObservableObject {
         } else if allowPaste, let focus, focus.application.processIdentifier != ProcessInfo.processInfo.processIdentifier,
                   focus.isCurrent, TextInserter.isAccessibilityTrusted() {
             if !settings.selectionEditing || !SelectionReader.hasNewSelection(in: focus) {
-                pasted = await TextInserter.paste(text, in: focus)
+                let sides = SelectionReader.neighbours(in: focus)
+                pasted = await TextInserter.paste(TextJoin.joined(text, before: sides?.before, after: sides?.after,
+                                                                  language: translated ? settings.outputLanguage : transcript.language), in: focus)
             }
         }
 
@@ -1146,6 +1169,117 @@ final class DictationController: ObservableObject {
                 tell(String(localized: "Could not paste the last dictation"))
             }
         }
+    }
+
+    static let fixShortcut = "⌃⌥⌘F"
+
+    /// Corrects the selection, or the whole field when nothing is selected, with no speaking.
+    /// Виправляє виділене, а без виділення — весь текст поля, нічого не диктуючи.
+    func fixText() {
+        guard phase == .idle, !isStarting, !pastingLast, !updateRestart.isRestarting else { return }
+        guard settings.hostedGatewayEnabled else {
+            tell(LocalFallback.editsNeedCloud)
+            return
+        }
+        guard TextInserter.isAccessibilityTrusted() else {
+            tell(String(localized: "Enable Accessibility in Settings to fix text"))
+            return
+        }
+        guard let focus = SelectionReader.Focus(),
+              focus.application.processIdentifier != ProcessInfo.processInfo.processIdentifier else {
+            tell(Self.nothingToFix)
+            return
+        }
+        phase = .processing
+        status(String(localized: "Fixing the text…"))
+        if settings.showHUD { HUDController.shared.showProcessing(title: String(localized: "Fixing the text…")) }
+        enqueue { [self] in
+            updateRestart.activeTranscriptions += 1
+            defer { updateRestart.activeTranscriptions -= 1 }
+            await fix(in: focus)
+        }
+    }
+
+    private static var nothingToFix: String {
+        String(localized: "Click in a text field or select text, then press \(fixShortcut).")
+    }
+
+    private func fix(in focus: SelectionReader.Focus) async {
+        let started = Date()
+        let caret = SelectionReader.caret(in: focus)
+        var selection = await SelectionReader.read(in: focus)
+        var whole = false
+        if selection == .none, let all = await SelectionReader.selectAll(in: focus) {
+            selection = all
+            whole = true
+        }
+        /// Ends without touching the text. / Завершує, не чіпаючи тексту.
+        func stop(alert: String? = nil, notice: String? = nil) async {
+            if whole { await SelectionReader.restore(caret, from: selection, in: focus) }
+            if let message = alert ?? notice { status(message) }
+            conclude(alert: alert, notice: notice, sound: alert == nil ? .success : .error)
+        }
+        guard case .text(let original, _) = selection, original.contains(where: { $0.isLetter }) else {
+            await stop(alert: Self.nothingToFix)
+            return
+        }
+        guard !TextFix.hasAttachments(original) else {
+            await stop(alert: String(localized: "There are pictures or files in the text. Select only the words."))
+            return
+        }
+        guard !SelectionEditLimits.isTooLong(original) else {
+            await stop(alert: SelectionEditLimits.tooLongMessage)
+            return
+        }
+        let answer: String
+        do {
+            if paidUntil < Date() {
+                guard TextFix.isIncluded(in: try await AccountPlansClient.request().plan) else {
+                    await stop(alert: String(localized: "Fixing a whole text is part of paid plans: Connection → Plan and usage."))
+                    return
+                }
+                paidUntil = Date().addingTimeInterval(600)
+            }
+            guard let outcome = try await selectionEditor.edit(selection: original, instruction: TextFix.instruction,
+                                                               configuration: settings.cleanupConfiguration),
+                  !outcome.text.isEmpty, TextFix.isPlausible(outcome.text, for: original) else {
+                await stop(alert: String(localized: "Could not fix the text. Try again."))
+                return
+            }
+            answer = TextJoin.keepingEdges(of: original, in: outcome.text)
+        } catch {
+            await stop(alert: error.localizedDescription)
+            return
+        }
+        guard !TextJoin.same(answer, original) else {
+            await stop(notice: String(localized: "No mistakes found in the text."))
+            return
+        }
+        // The text may have changed while the answer was on its way. / Поки йшла відповідь, текст міг змінитися.
+        var pasted = false
+        if await SelectionReader.read(in: focus) == selection, focus.isCurrent {
+            pasted = await TextInserter.paste(answer, in: focus)
+        }
+        let failure = String(localized: "The text could not be replaced. The result is in History.")
+        let entry = store.insert(text: answer, rawText: nil, engine: nil, language: nil, duration: 0,
+                                 latency: Date().timeIntervalSince(started), appName: focus.application.localizedName,
+                                 audioPath: nil, status: .ok, cleanupEngine: settings.cleanupConfiguration.provider,
+                                 error: pasted ? nil : failure, original: original)
+        if pasted { store.markInserted(id: entry.id) }
+        refreshHistory()
+        if pasted {
+            status(String(localized: "Text fixed"))
+            conclude(sound: .success)
+        } else {
+            status(failure)
+            conclude(alert: failure, sound: .error)
+        }
+    }
+
+    func copyOriginal(_ entry: HistoryEntry) {
+        guard let original = entry.original else { return }
+        TextInserter.copy(original)
+        status(String(localized: "Copied"))
     }
 
     private func tell(_ text: String) {

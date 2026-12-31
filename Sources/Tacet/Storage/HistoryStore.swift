@@ -24,9 +24,12 @@ struct HistoryEntry: Identifiable, Equatable, Sendable {
     var cleanupEngine: String?
     /// Why the attempt failed, when it did. Shown in History.
     var error: String?
+    /// The text a voice edit or a fix replaced. / Текст, який замінила голосова правка або виправлення.
+    var original: String? = nil
 
     func matches(_ query: String) -> Bool {
         text.localizedCaseInsensitiveContains(query) || rawText?.localizedCaseInsensitiveContains(query) == true
+            || original?.localizedCaseInsensitiveContains(query) == true
     }
 
     var audioURL: URL? {
@@ -79,6 +82,9 @@ final class HistoryStore {
             if !columnExists("error") {
                 exec("ALTER TABLE entries ADD COLUMN error TEXT;")
             }
+            if !columnExists("original") {
+                exec("ALTER TABLE entries ADD COLUMN original TEXT;")
+            }
         }
     }
 
@@ -110,7 +116,8 @@ final class HistoryStore {
                 audioPath: String?,
                 status: HistoryEntry.Status,
                 cleanupEngine: String?,
-                error: String? = nil) -> HistoryEntry {
+                error: String? = nil,
+                original: String? = nil) -> HistoryEntry {
         let entry = HistoryEntry(
             id: UUID().uuidString,
             createdAt: Date(),
@@ -125,14 +132,15 @@ final class HistoryStore {
             status: status,
             inserted: false,
             cleanupEngine: cleanupEngine,
-            error: error
+            error: error,
+            original: original
         )
 
         queue.sync {
             let sql = """
             INSERT INTO entries
-            (id, created_at, text, raw_text, engine, language, duration, latency, app_name, audio_path, status, inserted, cleanup_engine, error)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+            (id, created_at, text, raw_text, engine, language, duration, latency, app_name, audio_path, status, inserted, cleanup_engine, error, original)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
             """
             guard let stmt = prepare(sql) else { return }
             defer { sqlite3_finalize(stmt) }
@@ -151,6 +159,7 @@ final class HistoryStore {
             sqlite3_bind_int(stmt, 12, entry.inserted ? 1 : 0)
             bind(stmt, 13, entry.cleanupEngine)
             bind(stmt, 14, entry.error)
+            bind(stmt, 15, entry.original)
             sqlite3_step(stmt)
         }
 
@@ -382,7 +391,8 @@ final class HistoryStore {
             status: HistoryEntry.Status(rawValue: column(stmt, 10) ?? "ok") ?? .ok,
             inserted: sqlite3_column_int(stmt, 11) != 0,
             cleanupEngine: column(stmt, 12),
-            error: column(stmt, 13)
+            error: column(stmt, 13),
+            original: column(stmt, 14)
         )
     }
 }

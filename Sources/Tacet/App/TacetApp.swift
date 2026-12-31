@@ -152,6 +152,13 @@ struct MenuBarView: View {
             }
             .disabled(controller.phase != .idle)
 
+            Button(controller.fixHotkeyAvailable
+                   ? String(localized: "Fix text") + "   " + DictationController.fixShortcut
+                   : String(localized: "Fix text")) {
+                controller.fixText()
+            }
+            .disabled(controller.phase != .idle)
+
             Button("History…") {
                 AppWindows.shared.showHistory()
             }

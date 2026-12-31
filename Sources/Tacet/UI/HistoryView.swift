@@ -218,6 +218,12 @@ struct HistoryView: View {
                         .buttonStyle(SoftProminentButtonStyle())
                         .disabled(entry.text.isEmpty)
 
+                    if entry.original != nil {
+                        Button("Copy original") { controller.copyOriginal(entry) }
+                            .buttonStyle(SoftButtonStyle())
+                            .help("The text as it was before the change")
+                    }
+
                     if entry.status == .unrecovered {
                         Button("Retry") { controller.retry(entry) }
                             .buttonStyle(SoftButtonStyle())

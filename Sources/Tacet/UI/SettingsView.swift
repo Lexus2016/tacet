@@ -167,6 +167,15 @@ struct GeneralSettingsView: View {
                     Text(DictationController.pasteShortcut)
                         .foregroundStyle(controller.pasteHotkeyAvailable ? Color.secondary : Theme.warning)
                 }
+
+                SoftDivider()
+                SoftRow("Fix text",
+                        subtitle: controller.fixHotkeyAvailable
+                            ? "Corrects mistakes and punctuation in the selection, or in the whole field when nothing is selected. Paid plans."
+                            : "This shortcut is in use. You can still fix text from the menu bar.") {
+                    Text(DictationController.fixShortcut)
+                        .foregroundStyle(controller.fixHotkeyAvailable ? Color.secondary : Theme.warning)
+                }
             }
 
             SoftCard(title: "Language", systemImage: "globe") {
