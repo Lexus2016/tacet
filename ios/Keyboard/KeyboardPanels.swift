@@ -143,6 +143,8 @@ final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDe
     var onTouch: (() -> Void)?
     var onChange: ((KeyboardClipboard) -> Void)?
     var onEnable: (() -> Void)?
+    /// Shows saved dictations instead of copied texts. / Показує збережені диктування замість скопійованих текстів.
+    private(set) var showsDictations = false
     private var clipboard = KeyboardClipboard()
     private let table = UITableView(frame: .zero, style: .plain)
     private let note = UILabel()
@@ -181,13 +183,15 @@ final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDe
     }
     required init?(coder: NSCoder) { nil }
 
-    func show(_ clipboard: KeyboardClipboard, enabled: Bool) {
+    func show(_ clipboard: KeyboardClipboard, enabled: Bool, dictations: Bool = false) {
+        showsDictations = dictations
         self.clipboard = clipboard
         table.reloadData()
         table.isHidden = clipboard.items.isEmpty
         enable.isHidden = enabled
         note.isHidden = !clipboard.items.isEmpty
-        note.text = enabled ? String(localized: "Copy something and it will appear here. Texts stay on this iPhone for a day, pinned ones until you remove them.")
+        note.text = dictations ? String(localized: "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone.")
+            : enabled ? String(localized: "Copy something and it will appear here. Texts stay on this iPhone for a day, pinned ones until you remove them.")
             : String(localized: "Tacet can remember the texts you copy. They stay on this iPhone for a day. iOS may ask you to allow pasting.")
     }
 
@@ -234,7 +238,7 @@ final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDe
 
     private func change(_ edit: (inout KeyboardClipboard) -> Void) {
         edit(&clipboard)
-        show(clipboard, enabled: true)
+        show(clipboard, enabled: true, dictations: showsDictations)
         onChange?(clipboard)
     }
 }
@@ -358,5 +362,71 @@ final class KeyboardSettingsPanel: UIView, UITableViewDataSource {
         }, for: .valueChanged)
         cell.accessoryView = toggle
         return cell
+    }
+}
+
+/// The whole text of the field, held as if it were selected: iOS lets no keyboard select text itself.
+/// Увесь текст поля, який клавіатура тримає як виділений: iOS не дає клавіатурам виділяти самостійно.
+final class KeyboardWholeTextPanel: UIView {
+    enum State { case reading, ready(String), listening(String), working(String) }
+
+    var onSpeak: (() -> Void)?
+    private let title = UILabel()
+    private let preview = UILabel()
+    private let speak = UIButton(configuration: .filled())
+    private let tools: [UIView]
+
+    init(bar: UIStackView, tools: [UIView]) {
+        self.tools = tools
+        super.init(frame: .zero)
+        title.font = .systemFont(ofSize: 15, weight: .semibold)
+        title.accessibilityIdentifier = "tacet-whole-title"
+        preview.font = .systemFont(ofSize: 14)
+        preview.textColor = .secondaryLabel
+        preview.numberOfLines = 0
+        preview.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        preview.setContentHuggingPriority(.defaultLow, for: .vertical)
+        speak.configuration?.image = UIImage(systemName: "mic.fill")
+        speak.configuration?.imagePadding = 8
+        speak.configuration?.cornerStyle = .large
+        speak.configuration?.titleLineBreakMode = .byTruncatingTail
+        speak.accessibilityIdentifier = "tacet-whole-speak"
+        speak.addAction(UIAction { [weak self] _ in self?.onSpeak?() }, for: .primaryActionTriggered)
+        let stack = UIStackView(arrangedSubviews: [title, preview, speak, bar])
+        stack.axis = .vertical
+        stack.spacing = 6
+        stack.setCustomSpacing(8, after: preview)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.topAnchor.constraint(equalTo: topAnchor), stack.bottomAnchor.constraint(equalTo: bottomAnchor),
+            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4), stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -4),
+            speak.heightAnchor.constraint(equalToConstant: 44), bar.heightAnchor.constraint(equalToConstant: 43),
+        ])
+        show(.reading)
+    }
+    required init?(coder: NSCoder) { nil }
+
+    func show(_ state: State) {
+        var busy = true
+        switch state {
+        case .reading:
+            title.text = String(localized: "Selecting the text…")
+            preview.text = nil
+            speak.configuration?.title = String(localized: "Say what to do")
+        case .ready(let text), .listening(let text), .working(let text):
+            title.text = String(localized: "All text selected: \(text.count)")
+            if case .ready = state {
+                busy = false
+                speak.configuration?.title = String(localized: "Say what to do")
+                preview.text = text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\n", with: " ")
+            } else {
+                preview.text = String(localized: "For example: translate into English, make it shorter, rewrite politely, fix the mistakes.")
+                if case .listening = state { speak.configuration?.title = String(localized: "Done") }
+                else { speak.configuration?.title = String(localized: "Working…") }
+            }
+        }
+        if case .listening = state { speak.isEnabled = true } else { speak.isEnabled = !busy }
+        for tool in tools { tool.alpha = busy ? 0.35 : 1; tool.isUserInteractionEnabled = !busy }
     }
 }

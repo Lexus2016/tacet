@@ -80,6 +80,34 @@ struct KeyboardClipboard: Codable, Equatable, Sendable {
     var ordered: [Item] { items.filter(\.pinned) + items.filter { !$0.pinned } }
 }
 
+/// Texts dictated on the keyboard, and texts a voice edit replaced: the safety net when the field lost them.
+/// Kept in the device keychain for a week, never sent anywhere.
+/// Тексти, продиктовані з клавіатури, і тексти, які замінила голосова правка: страховка, коли поле їх
+/// утратило. Лежать у сховищі ключів пристрою тиждень і нікуди не надсилаються.
+struct KeyboardDictations: Codable, Equatable, Sendable {
+    static let maximumItems = 30
+    static let maximumCharacters = 60_000
+    static let lifetime: TimeInterval = 7 * 86_400
+    var items: [KeyboardClipboard.Item] = []
+
+    mutating func add(_ text: String, now: Date = Date()) {
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        items.removeAll { $0.text == text && !$0.pinned }
+        items.insert(.init(text: text, date: now), at: 0)
+        self = pruned(now: now)
+    }
+
+    func pruned(now: Date = Date()) -> Self {
+        var result = self
+        result.items.removeAll { !$0.pinned && now.timeIntervalSince($0.date) > Self.lifetime }
+        while result.items.count > 1, result.items.count > Self.maximumItems
+                || result.items.reduce(0, { $0 + $1.text.count }) > Self.maximumCharacters {
+            result.items.remove(at: result.items.lastIndex { !$0.pinned } ?? result.items.count - 1)
+        }
+        return result
+    }
+}
+
 /// What a held key gives: the signs of the Mac key in the same place (owner, 2026-12-31). The digit above a
 /// letter comes with its Shift sign; keys the phone does not have go to the letter in their place or, when
 /// the row is shorter, to its last letter. Letters whose Mac key carries no sign give none.

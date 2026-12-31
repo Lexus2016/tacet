@@ -112,6 +112,14 @@ enum DictationBridge {
         if let query = try? query("voice-grant") { SecItemDelete(query as CFDictionary) }
     }
 
+    static func dictations() throws -> KeyboardDictations { (try read("keyboard-dictations") ?? KeyboardDictations()).pruned() }
+    static func setDictations(_ value: KeyboardDictations) throws { try write(value.pruned(), account: "keyboard-dictations") }
+    static func addDictation(_ text: String) throws {
+        var all = try dictations()
+        all.add(text)
+        try setDictations(all)
+    }
+
     static func clipboard() throws -> KeyboardClipboard { (try read("keyboard-clipboard") ?? KeyboardClipboard()).pruned() }
     static func setClipboard(_ value: KeyboardClipboard) throws { try write(value.pruned(), account: "keyboard-clipboard") }
     static func clearClipboard() { if let query = try? query("keyboard-clipboard") { SecItemDelete(query as CFDictionary) } }

@@ -141,4 +141,47 @@ final class KeyboardHistoryTests: XCTestCase {
         XCTAssertTrue(host.redo())
         XCTAssertEqual(host.text, "")
     }
+
+    // Owner, 2026-12-31: undo after a long deletion brought back only part of the text.
+    // Власник: «назад» після довгого стирання повертало лише частину тексту.
+    func testOneLongDeletionOverParagraphsComesBackWhole() {
+        var history = KeyboardHistory()
+        var text = "Перший абзац.\n\nДругий, довший.\nТретій"
+        let full = text
+        while let last = text.last {
+            let paragraph = String(text.reversed().prefix { !$0.isNewline }.reversed())
+            // The app shows only the current paragraph, and the keyboard looks after a short pause.
+            // Застосунок показує лише поточний абзац, а клавіатура дивиться після короткої паузи.
+            history.sync(before: paragraph, hasText: true, pause: .milliseconds(400))
+            text.removeLast()
+            let rest = String(text.reversed().prefix { !$0.isNewline }.reversed())
+            history.record(.init(removed: String(last), kind: .deleting, context: String(rest.suffix(KeyboardHistory.contextLength))))
+        }
+        XCTAssertEqual(history.undoSteps.count, 1)
+        XCTAssertEqual(history.undo(before: "", hasText: false), .init(erase: 0, insert: full))
+    }
+
+    func testAReplacedWholeTextIsOneStep() {
+        var history = KeyboardHistory()
+        history.seal()
+        history.record(.init(removed: "другий", kind: .deleting, context: ""))
+        history.record(.init(removed: "перший\n", kind: .deleting, context: ""))
+        history.replaceErased(with: "first\nsecond")
+        XCTAssertEqual(history.undoSteps.count, 1)
+        XCTAssertEqual(history.undo(before: "second", hasText: true), .init(erase: 12, insert: "перший\nдругий"))
+        XCTAssertEqual(history.redo(before: "другий", hasText: true), .init(erase: 13, insert: "first\nsecond"))
+    }
+
+    func testDictationsAreKeptForAWeek() {
+        var saved = KeyboardDictations()
+        let now = Date()
+        saved.add("старе", now: now.addingTimeInterval(-8 * 86_400))
+        saved.add(String(repeating: "довге диктування ", count: 1_000), now: now)
+        saved.add("  \n", now: now)
+        XCTAssertEqual(saved.items.count, 1)
+        XCTAssertEqual(saved.items[0].text.count, 17_000)
+        for number in 0..<50 { saved.add("текст \(number)", now: now) }
+        XCTAssertEqual(saved.items.count, KeyboardDictations.maximumItems)
+        XCTAssertEqual(saved.items[0].text, "текст 49")
+    }
 }

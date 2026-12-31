@@ -9,3 +9,16 @@
 "Clipboard" = "Appunti";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "La correzione di un intero testo fa parte dei piani a pagamento. Apri Tacet per scegliere un piano.";
 "No mistakes found in the text." = "Nessun errore trovato nel testo.";
+"Select all" = "Seleziona tutto";
+"Selecting the text…" = "Selezione del testo…";
+"Say what to do" = "Di’ cosa fare";
+"Done" = "Fatto";
+"Working…" = "Elaborazione…";
+"All text selected: %lld" = "Tutto il testo selezionato, caratteri: %lld";
+"For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "Per esempio: traduci in inglese, accorcialo, riscrivilo con cortesia, correggi gli errori.";
+"Could not read the text. Put the cursor in it and try again." = "Impossibile leggere il testo. Metti il cursore nel testo e riprova.";
+"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "Impossibile sostituire il testo. Il risultato è in 123 → Appunti → Dettature.";
+"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "Il campo di testo è cambiato. La dettatura sarà in 123 → Appunti → Dettature.";
+"Copied" = "Copiati";
+"Dictations" = "Dettature";
+"Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "I testi dettati con questa tastiera restano qui per una settimana, anche se non li hai inviati. Rimangono su questo iPhone.";

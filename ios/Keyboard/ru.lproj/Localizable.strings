@@ -10,3 +10,16 @@
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Исправление всего текста входит в платные тарифы. Откройте Tacet, чтобы выбрать тариф.";
 "No mistakes found in the text." = "Ошибок в тексте не найдено.";
 "The text changed meanwhile, so it was left as it is." = "Текст тем временем изменился, поэтому он оставлен как есть.";
+"Select all" = "Выбрать всё";
+"Selecting the text…" = "Выбираю текст…";
+"Say what to do" = "Скажите, что сделать";
+"Done" = "Готово";
+"Working…" = "Обрабатываю…";
+"All text selected: %lld" = "Выбран весь текст, символов: %lld";
+"For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "Например: переведи на английский, сделай короче, перепиши вежливо, исправь ошибки.";
+"Could not read the text. Put the cursor in it and try again." = "Не удалось прочитать текст. Поставьте в него курсор и попробуйте ещё раз.";
+"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "Не удалось заменить текст. Результат: 123 → Буфер обмена → Диктовки.";
+"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "Текстовое поле изменилось. Диктовка появится здесь: 123 → Буфер обмена → Диктовки.";
+"Copied" = "Скопированное";
+"Dictations" = "Диктовки";
+"Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "Тексты, продиктованные с этой клавиатуры, хранятся здесь неделю, даже если вы их не отправили. Они остаются на этом iPhone.";

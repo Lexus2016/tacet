@@ -42,12 +42,18 @@ struct KeyboardHistory {
     /// text is forgotten; a caret that is no longer where the last step ended starts a new step.
     /// Викликається після паузи з поточним станом поля. Поле, яке спорожнив хтось інший, надіслано, тож його
     /// текст забуваємо; курсор, що вже не там, де закінчилася остання дія, починає нову.
-    mutating func sync(before: String, hasText: Bool) {
+    mutating func sync(before: String, hasText: Bool, pause: Duration = .zero) {
         if !hasText, !mayHaveEmptiedField { clear(); return }
         guard let last = undoSteps.last else { return }
         switch last.kind {
         case .typing: if !before.hasSuffix(last.inserted) { sealed = true }
-        case .deleting: if String(before.suffix(Self.contextLength)) != last.context { sealed = true }
+        case .deleting:
+            // At the edge of a paragraph many apps show nothing before the caret: that alone does not mean
+            // another place. Cutting here made one long deletion come back only in part (owner, 2026-12-31).
+            // На межі абзацу багато застосунків нічого не показують перед курсором: саме це ще не інше місце.
+            // Поділ тут призводив до того, що одне довге стирання поверталося лише частково.
+            let now = String(before.suffix(Self.contextLength)), known = last.context ?? ""
+            if now != known, (!now.isEmpty && !known.isEmpty) || pause > .seconds(2) { sealed = true }
         case .single: break
         }
     }
@@ -76,6 +82,20 @@ struct KeyboardHistory {
         }
         sealed = false
         undoSteps.append(step)
+        trim()
+    }
+
+    /// Everything just erased gives way to a new text: one step, so one undo brings the old text back.
+    /// Щойно стертий текст поступається новому: це одна дія, тож одне «назад» повертає старий текст.
+    mutating func replaceErased(with text: String) {
+        guard let last = undoSteps.last, last.kind == .deleting, last.inserted.isEmpty else {
+            record(.init(inserted: text))
+            return
+        }
+        undoSteps[undoSteps.count - 1].inserted = text
+        undoSteps[undoSteps.count - 1].kind = .single
+        mayHaveEmptiedField = text.isEmpty
+        sealed = true
         trim()
     }
 

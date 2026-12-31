@@ -9,3 +9,16 @@
 "Clipboard" = "Schránka";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Oprava celého textu je součástí placených tarifů. Otevřete Tacet a vyberte si tarif.";
 "No mistakes found in the text." = "V textu nebyly nalezeny žádné chyby.";
+"Select all" = "Vybrat vše";
+"Selecting the text…" = "Vybírám text…";
+"Say what to do" = "Řekněte, co udělat";
+"Done" = "Hotovo";
+"Working…" = "Zpracovávám…";
+"All text selected: %lld" = "Vybrán celý text, znaků: %lld";
+"For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "Například: přelož do angličtiny, zkrať to, přepiš zdvořile, oprav chyby.";
+"Could not read the text. Put the cursor in it and try again." = "Text se nepodařilo přečíst. Umístěte do něj kurzor a zkuste to znovu.";
+"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "Text se nepodařilo nahradit. Výsledek je v 123 → Schránka → Diktáty.";
+"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "Textové pole se změnilo. Diktát najdete v 123 → Schránka → Diktáty.";
+"Copied" = "Zkopírované";
+"Dictations" = "Diktáty";
+"Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "Texty nadiktované touto klávesnicí zde zůstávají týden, i když jste je neodeslali. Zůstávají v tomto iPhonu.";
