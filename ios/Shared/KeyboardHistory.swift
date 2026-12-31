@@ -45,7 +45,7 @@ struct KeyboardHistory {
     /// Викликається після паузи з поточним станом поля. Поле, яке спорожнив хтось інший, надіслано, тож його
     /// текст забуваємо; курсор, що вже не там, де закінчилася остання дія, починає нову.
     mutating func sync(before: String, hasText: Bool, pause: Duration = .zero) {
-        if !hasText, !mayHaveEmptiedField { clear(); return }
+        if !hasText, !mayHaveEmptiedField { forgetSent(); return }
         guard let last = undoSteps.last else { return }
         switch last.kind {
         case .typing: if !before.hasSuffix(last.inserted) { sealed = true }
@@ -58,6 +58,17 @@ struct KeyboardHistory {
             if now != known, (!now.isEmpty && !known.isEmpty) || pause > .seconds(2) { sealed = true }
         case .single, .whole: break
         }
+    }
+    /// The field looks empty, as after sending a message: the steps are forgotten, so that sent text never comes
+    /// back. Whole-field steps stay, because they read the field before changing anything, and iOS reports an
+    /// empty field at the end of a sentence too.
+    /// Поле здається порожнім, як після надсилання: кроки забуваються, щоб надіслане не поверталося. Кроки з
+    /// усім текстом лишаються, бо перед будь-якою зміною читають поле, а iOS повідомляє про порожнє поле й на
+    /// кінці речення.
+    mutating func forgetSent() {
+        undoSteps.removeAll { $0.kind != .whole }
+        redoSteps.removeAll { $0.kind != .whole }
+        sealed = true
     }
     mutating func seal() { sealed = true }
     mutating func clear() { self = Self() }

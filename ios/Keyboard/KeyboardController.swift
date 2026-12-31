@@ -729,7 +729,7 @@ final class KeyboardController: UIInputViewController {
         // Поле, яке спорожнив хтось інший, надіслано: його текст не має повертатися в наступне повідомлення.
         if fieldTask == nil, history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
            !textDocumentProxy.hasText {
-            history.clear()
+            history.forgetSent()
             updateSuggestionVisibility()
         }
         clearPinyinIfFieldChanged()
@@ -2757,16 +2757,20 @@ final class KeyboardController: UIInputViewController {
             updateSuggestionVisibility()
             return
         }
+        // A whole-field step is checked by reading the field itself, so it goes before the quick comparison:
+        // at the end of a sentence iOS may report an empty field, and that would forget the step.
+        // Крок з усім текстом перевіряється читанням самого поля, тож він іде до швидкого порівняння: на кінці
+        // речення iOS може повідомити, що поле порожнє, і крок забувся б.
+        if let step = back ? history.undoSteps.last : history.redoSteps.last, step.kind == .whole {
+            swapHistory(step, back: back)
+            return
+        }
         let before = proxy.documentContextBeforeInput ?? ""
         // A message sent with Return empties the field too soon for the usual check.
         // Повідомлення, надіслане клавішею Enter, спорожняє поле зарано для звичайної перевірки.
         history.sync(before: before, hasText: proxy.hasText)
         guard back ? history.canUndo : history.canRedo else {
             updateSuggestionVisibility()
-            return
-        }
-        if let step = back ? history.undoSteps.last : history.redoSteps.last, step.kind == .whole {
-            swapHistory(step, back: back)
             return
         }
         let move = proxy.selectedText?.isEmpty != false
