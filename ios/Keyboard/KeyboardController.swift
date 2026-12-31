@@ -2319,6 +2319,7 @@ final class KeyboardController: UIInputViewController {
     /// Nil — лише коли дію записує сам виклик.
     private func edit(_ step: KeyboardHistory.Step?, keepingSpaceShortcut: Bool = false,
                       _ action: (UITextDocumentProxy) -> Void) {
+        guard fieldTask == nil else { return }
         let selection = syncHistory()
         sureFix = nil
         undoableFix = nil
@@ -2587,7 +2588,8 @@ final class KeyboardController: UIInputViewController {
         let changed = String(localized: "The text changed meanwhile, so it was left as it is.")
         guard visible, textDocumentProxy.documentID == document, Field(textDocumentProxy) == field,
               textDocumentProxy.hasText == hadText else { return changed }
-        guard (try? DictationBridge.addDictation(old)) != nil else { return changed }
+        // Both texts are kept, so that neither is lost if the field fails. / Зберігаємо обидва тексти.
+        guard (try? DictationBridge.addDictation(old)) != nil, (try? DictationBridge.addDictation(new)) != nil else { return changed }
         if let stage = await swapWhole(old, for: new, document) {
             return String(localized: "The text could not be replaced (\(stage)). The original is in Actions ⊞ → Dictation history.")
         }
@@ -2615,6 +2617,7 @@ final class KeyboardController: UIInputViewController {
             guard await keyboard.readWhole(document) == from else {
                 return String(localized: "The text changed meanwhile, so it was left as it is.")
             }
+            try? DictationBridge.addDictation(to)
             if let stage = await keyboard.swapWhole(from, for: to, document) {
                 return String(localized: "The text could not be replaced (\(stage)). The original is in Actions ⊞ → Dictation history.")
             }
@@ -2940,7 +2943,7 @@ final class KeyboardController: UIInputViewController {
     /// Sends the text of the field (or the selection) to the app to be corrected as a whole.
     /// Надсилає текст поля (або виділення) застосунку, щоб виправити його цілком.
     private func fixTapped() {
-        guard trackpad == nil, pending == nil else { return }
+        guard trackpad == nil, pending == nil, fieldTask == nil, readCheck == nil else { return }
         commitPinyin()
         guard hasFullAccess else {
             showError(String(localized: "Allow Full Access in Settings for dictation."))
@@ -3041,7 +3044,8 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func poll() async {
-        guard visible else { return }
+        // While the whole field is walked the caret is ours and nothing else may act. / Під час проходу поля ніщо інше не діє.
+        guard visible, fieldTask == nil, readCheck == nil else { return }
         // Not every host reports a caret move (a tap on a word) to the keyboard, so also notice here
         // that the word at the caret is no longer the one the strip shows.
         // Не кожен застосунок повідомляє клавіатурі про рух курсора (дотик до слова), тож і тут
@@ -3195,8 +3199,13 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func cancelPending() {
-        fieldTask?.cancel()
-        fieldTask = nil
+        // A walk over the field that is stopped must not leave the keys locked. / Перерваний прохід не лишає клавіші вимкненими.
+        if fieldTask != nil {
+            fieldTask?.cancel()
+            fieldTask = nil
+            keys.isUserInteractionEnabled = true
+            errorUntil = .distantPast
+        }
         if let request = pending {
             pending = nil
             if request.inPlace {
