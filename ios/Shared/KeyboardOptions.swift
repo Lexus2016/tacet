@@ -92,7 +92,7 @@ enum KeyboardHeldSymbols {
     /// the keys beside M. / Праворуч від літер: дві останні клавіші цифрового ряду з дужками під ними;
     /// клавіші біля L; клавіші біля M.
     private static let beside: [(first: Int, keys: [String])] = [
-        (10, ["-_[{", "=+]}\\|"]), (9, [";:", "'\"’«»"]), (7, [",.<", ".,>", "/?"]),
+        (10, ["-_[{", "=+]}\\|"]), (9, [";:", "'\"’«»"]), (7, [",.<", ".,>", "/?.,"]),
     ]
     private static let guests: [KeyboardLayout: [Character: String]] = [
         .ukrainian: ["и": "ы", "е": "ёэ", "ь": "ъ"],
@@ -123,6 +123,14 @@ enum KeyboardHeldSymbols {
         return result
     }
 
+    /// What a digit key itself gives when held. The Mac's minus and plus stand right of the zero, and here
+    /// the zero is the last key of its row, so it takes them (owner, 2026-12-31).
+    /// Що дає утримана клавіша-цифра. Мінус і плюс на Mac стоять праворуч від нуля, а тут нуль — остання
+    /// клавіша ряду, тож вони дістаються йому.
+    static func options(forDigit digit: Character, layout: KeyboardLayout) -> [String] {
+        shifted(digit, layout: layout) + (digit == "0" ? ["-", "+", "=", "_"] : []) + punctuation(for: digit)
+    }
+
     static func symbols(row: Int, index: Int, layout: KeyboardLayout, digits showsDigits: Bool) -> [String] {
         guard beside.indices.contains(row), layout.letters.indices.contains(row) else { return [] }
         let count = layout.letters[row].count
@@ -131,6 +139,7 @@ enum KeyboardHeldSymbols {
             let digit = Array(digits)[index]
             result = [String(digit)] + shifted(digit, layout: layout)
             if index == 0 { result += ["~", "`"] }
+            if digit == "0" { result += ["-", "+"] }
         }
         let (first, keys) = beside[row]
         for (place, signs) in keys.enumerated() where min(first + place, count - 1) == index {

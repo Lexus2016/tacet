@@ -66,16 +66,18 @@ final class KeyboardFeatureTests: XCTestCase {
         }
         // The signs of the Mac key in the same place. / Знаки клавіші Mac на тому самому місці.
         for (letter, signs) in ["й": "1!~`", "ц": "2\"@", "у": "3№#", "к": "4;$₴", "е": "5%ёэ", "н": "6:^", "г": "7?&", "ш": "8*", "щ": "9(",
-                                "з": "0)", "х": "-_[{", "ї": "=+]}\\|", "ж": ";:", "є": "'\"’«»", "б": ",.<", "ю": ".,>", "ґ": "/?",
+                                "з": "0)-+", "х": "-_[{", "ї": "=+]}\\|", "ж": ";:", "є": "'\"’«»", "б": ",.<", "ю": ".,>", "ґ": "/?.,",
                                 "ф": "", "і": "", "в": "", "а": ""] as [Character: String] {
             XCTAssertEqual(held(letter, .ukrainian), signs, String(letter))
         }
         XCTAssertEqual(held("э", .russian), "'\"’«»")
         XCTAssertEqual(held("ю", .russian), ".,>")
         XCTAssertEqual(held("w", .english), "2@")
-        XCTAssertEqual(held("p", .english), "0)-_[{=+]}\\|")
+        XCTAssertEqual(held("p", .english), "0)-+_[{=]}\\|")
         XCTAssertEqual(held("l", .english), ";:'\"’«»")
         XCTAssertEqual(held("m", .english), ",.<>/?")
+        XCTAssertEqual(KeyboardHeldSymbols.options(forDigit: "0", layout: .ukrainian).joined(), ")-+=_°")
+        XCTAssertEqual(KeyboardHeldSymbols.options(forDigit: "1", layout: .ukrainian).joined(), "!")
         XCTAssertEqual(held("a", .english), "")
         XCTAssertTrue(KeyboardHeldSymbols.symbols(row: 0, index: 0, layout: .english, digits: false).isEmpty)
         let old = try JSONDecoder().decode(KeyboardOptions.self, from: Data(#"{"numberRow":true}"#.utf8))

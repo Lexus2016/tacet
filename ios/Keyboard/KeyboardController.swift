@@ -1305,7 +1305,7 @@ final class KeyboardController: UIInputViewController {
             for digit in "1234567890" {
                 let button = key(String(digit), showsPreview: true) { [weak self] in self?.insertLetter(String(digit)) }
                 let signs = KeyboardHeldSymbols.shifted(digit, layout: layout)
-                addHeldOptions(signs + KeyboardHeldSymbols.punctuation(for: digit), to: button)
+                addHeldOptions(KeyboardHeldSymbols.options(forDigit: digit, layout: layout), to: button)
                 if let sign = signs.first { (button as? TypingKey)?.hints = (nil, sign) }
                 row.addArrangedSubview(button)
             }
@@ -1353,7 +1353,10 @@ final class KeyboardController: UIInputViewController {
                     let symbols = letters && options.symbols
                         ? KeyboardHeldSymbols.symbols(row: index, index: place, layout: layout, digits: !showsNumberRow) : []
                     addHeldOptions(letters ? KeyboardHeldSymbols.options(for: character, layout: layout, symbols: symbols)
-                        : KeyboardHeldSymbols.shifted(character, layout: layout) + KeyboardHeldSymbols.punctuation(for: character), to: button)
+                        : KeyboardHeldSymbols.options(forDigit: character, layout: layout), to: button)
+                    if !letters, let sign = KeyboardHeldSymbols.shifted(character, layout: layout).first {
+                        (button as? TypingKey)?.hints = (nil, sign)
+                    }
                     // As on a Mac key: the plain sign in one corner, its Shift sign in the other.
                     // Як на клавіші Mac: звичайний знак в одному куті, знак із Shift — в іншому.
                     if let first = symbols.first { (button as? TypingKey)?.hints = (first, symbols.dropFirst().first) }
