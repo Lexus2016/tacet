@@ -66,3 +66,9 @@
 "iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS показує клавіатурі лише частину довгого виділення, тому його не взято в лапки чи дужки.";
 "Long selection: tap «Copy» above it, then tap again." = "Довге виділення: торкніться «Скопіювати» над ним і повторіть.";
 "Select the text first: tap in it, then «Select All»." = "Спершу виділіть текст: торкніться його, потім «Вибрати все».";
+"Doing it: “%@”. Don’t touch the text." = "Виконую: «%@». Не торкайтеся тексту.";
+"Fixing the text. Don’t touch it." = "Виправляю текст. Не торкайтеся його.";
+"Restoring the text. Don’t touch it." = "Повертаю текст. Не торкайтеся його.";
+"Could not read the whole text. Nothing was changed." = "Не вдалося прочитати весь текст. Нічого не змінено.";
+"The command could not be done. The text was left as it is." = "Команду не вдалося виконати. Текст лишився як був.";
+"The text could not be replaced (%@). The original is in Actions ⊞ → Dictation history." = "Не вдалося замінити текст (%@). Оригінал: Дії ⊞ → Історія диктувань.";

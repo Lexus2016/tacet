@@ -9,6 +9,8 @@ final class KeyboardVoice {
     enum Event {
         case recording, processing
         case finished(String, warning: String?)
+        /// The words were a command about the text of the field. / Слова були командою щодо тексту поля.
+        case command(String)
         case failed(String)
         /// The microphone did not start here. / Мікрофон тут не запустився.
         case unavailable
@@ -21,6 +23,9 @@ final class KeyboardVoice {
         /// The field it was started in: an unsent recording never goes into another one.
         /// Поле, у якому почато диктування: ненадісланий запис ніколи не потрапляє в інше.
         let document: UUID?
+        /// The field has text and nothing is selected, so the words may be a command about it.
+        /// У полі є текст і нічого не виділено, тож слова можуть бути командою щодо нього.
+        var mayCommand = false
     }
 
     static let longest: TimeInterval = 15 * 60
@@ -107,7 +112,7 @@ final class KeyboardVoice {
         processing = Task { [weak self] in
             let release = Self.stayAwake()
             defer { release() }
-            let result: Result<(text: String, warning: String?), Error>
+            let result: Result<(text: String, warning: String?, command: Bool), Error>
             do { result = .success(try await Self.text(for: recording, job: job, early: early)) } catch { result = .failure(error) }
             var failure: Error?
             switch result {
@@ -123,7 +128,9 @@ final class KeyboardVoice {
             guard turn == generation else { return }
             processing = nil
             guard let failure else {
-                if case .success(let done) = result { onEvent?(.finished(done.text, warning: done.warning)) }
+                if case .success(let done) = result {
+                    onEvent?(done.command ? .command(done.text) : .finished(done.text, warning: done.warning))
+                }
                 return
             }
             if case RecognitionError.http(let status, _) = failure, status == 401 {
@@ -167,6 +174,21 @@ final class KeyboardVoice {
 
     /// Paid plans only; the answer is remembered for ten minutes. / Лише платні тарифи; пам'ятаємо десять хвилин.
     private static var paidUntil = Date.distantPast
+
+    /// The new text for a command about everything in the field, or a fix of it; nil: nothing to change.
+    /// Новий текст за командою щодо всього поля або його виправлення; nil — змінювати нічого.
+    func rewrite(_ text: String, command: String?, layout: KeyboardLayout) async throws -> String? {
+        if command == nil, Self.paidUntil < Date() {
+            guard WholeTextFix.isIncluded(in: try await AccountPlansClient.request().plan) else {
+                throw RecognitionError.failed(String(localized: "Fixing a whole text is part of paid plans. Open Tacet to choose a plan."))
+            }
+            Self.paidUntil = Date().addingTimeInterval(600)
+        }
+        let edited = try await SelectionEditor(session: SharedSession.cloud)
+            .edit(selection: text, instruction: command ?? WholeTextFix.instruction(for: layout), configuration: Self.textConfiguration)
+        guard let edited, !edited.isDictation, edited.text != text.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        return KeyboardSelection.keepingEdges(of: text, in: edited.text)
+    }
 
     /// Corrects a whole text for the wand; needs no microphone and no app.
     /// Виправляє цілий текст для палички; не потребує ні мікрофона, ні застосунку.
@@ -308,7 +330,7 @@ final class KeyboardVoice {
     }
 
     private nonisolated static func text(for recording: KeyboardRecording, job: Job,
-                                         early: [URL: Task<Transcript, Error>]) async throws -> (text: String, warning: String?) {
+                                         early: [URL: Task<Transcript, Error>]) async throws -> (text: String, warning: String?, command: Bool) {
         var heard: [Transcript] = []
         for part in await recording.parts {
             do {
@@ -330,8 +352,25 @@ final class KeyboardVoice {
             }
             // Not a command: the dictation itself, corrected below, takes the place of the selection.
             // Не команда: на місце виділеного стає саме диктування, виправлене нижче.
-            if !edited.isDictation { return (edited.text, nil) }
+            if !edited.isDictation { return (edited.text, nil, false) }
         }
+        if job.mayCommand, job.selection == nil, FieldCommand.isCandidate(words) {
+            // Both at once, so ordinary dictation does not wait longer. / Обидва разом, щоб диктування не чекало довше.
+            async let command = FieldCommand.isCommand(words, configuration: configuration)
+            async let typed = typedText(transcript.text, reported: transcript.language, target: target, configuration: configuration)
+            if await command { return (words, nil, true) }
+            let done = await typed
+            return (done.text, done.warning, false)
+        }
+        let done = await typedText(transcript.text, reported: transcript.language, target: target, configuration: configuration)
+        return (done.text, done.warning, false)
+    }
+
+    /// Dictation made ready to type: translated to the keyboard's language or cleaned.
+    /// Диктування, готове до вставки: перекладене мовою клавіатури або очищене.
+    private nonisolated static func typedText(_ words: String, reported: String?, target: String?,
+                                              configuration: CleanupConfiguration) async -> (text: String, warning: String?) {
+        let transcript = (text: words, language: reported)
         let source = TextLanguage.source(in: transcript.text, reported: transcript.language)
         if let target, source != target {
             let translated = await Translator(session: SharedSession.cloud).translate(

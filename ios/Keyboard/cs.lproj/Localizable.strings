@@ -66,3 +66,9 @@
 "iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS ukazuje klávesnici jen část dlouhého výběru, proto nebyl uzavřen do uvozovek ani závorek.";
 "Long selection: tap «Copy» above it, then tap again." = "Dlouhý výběr: nad ním klepněte na «Kopírovat» a zopakujte.";
 "Select the text first: tap in it, then «Select All»." = "Nejdřív vyberte text: klepněte do něj a pak «Vybrat vše».";
+"Doing it: “%@”. Don’t touch the text." = "Provádím: „%@“. Nedotýkejte se textu.";
+"Fixing the text. Don’t touch it." = "Opravuji text. Nedotýkejte se ho.";
+"Restoring the text. Don’t touch it." = "Obnovuji text. Nedotýkejte se ho.";
+"Could not read the whole text. Nothing was changed." = "Celý text se nepodařilo přečíst. Nic nebylo změněno.";
+"The command could not be done. The text was left as it is." = "Příkaz se nepodařilo provést. Text zůstal beze změny.";
+"The text could not be replaced (%@). The original is in Actions ⊞ → Dictation history." = "Text se nepodařilo nahradit (%@). Originál: Akce ⊞ → Historie diktování.";

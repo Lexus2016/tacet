@@ -66,3 +66,9 @@
 "iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS 只向键盘显示长选区的一部分，因此未给它加引号或括号。";
 "Long selection: tap «Copy» above it, then tap again." = "选中内容较长：请先点上方的«拷贝»，然后再点一次。";
 "Select the text first: tap in it, then «Select All»." = "请先选择文本：点按文本，然后点«全选»。";
+"Doing it: “%@”. Don’t touch the text." = "正在执行：“%@”。请勿触碰文本。";
+"Fixing the text. Don’t touch it." = "正在修正文本。请勿触碰。";
+"Restoring the text. Don’t touch it." = "正在恢复文本。请勿触碰。";
+"Could not read the whole text. Nothing was changed." = "无法读取全部文本。未做任何更改。";
+"The command could not be done. The text was left as it is." = "无法执行该指令。文本保持不变。";
+"The text could not be replaced (%@). The original is in Actions ⊞ → Dictation history." = "无法替换文本（%@）。原文在：操作 ⊞ → 听写历史。";

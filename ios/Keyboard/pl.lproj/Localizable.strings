@@ -66,3 +66,9 @@
 "iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS pokazuje klawiaturze tylko część długiego zaznaczenia, więc nie ujęto go w cudzysłów ani nawias.";
 "Long selection: tap «Copy» above it, then tap again." = "Długie zaznaczenie: stuknij nad nim «Kopiuj» i powtórz.";
 "Select the text first: tap in it, then «Select All»." = "Najpierw zaznacz tekst: stuknij go, potem «Zaznacz wszystko».";
+"Doing it: “%@”. Don’t touch the text." = "Wykonuję: „%@”. Nie dotykaj tekstu.";
+"Fixing the text. Don’t touch it." = "Poprawiam tekst. Nie dotykaj go.";
+"Restoring the text. Don’t touch it." = "Przywracam tekst. Nie dotykaj go.";
+"Could not read the whole text. Nothing was changed." = "Nie udało się odczytać całego tekstu. Niczego nie zmieniono.";
+"The command could not be done. The text was left as it is." = "Nie udało się wykonać polecenia. Tekst pozostał bez zmian.";
+"The text could not be replaced (%@). The original is in Actions ⊞ → Dictation history." = "Nie udało się podmienić tekstu (%@). Oryginał: Działania ⊞ → Historia dyktowania.";

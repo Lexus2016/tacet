@@ -7,7 +7,9 @@ import Foundation
 /// застосунку, тож вона веде власний список вилученого й вставленого. Він живе лише в пам'яті й не бачить
 /// змін, зроблених самим застосунком (вставлення, вирізання, перетягування).
 struct KeyboardHistory {
-    enum Kind { case typing, deleting, single }
+    /// `whole` is a replacement of everything in the field; the keyboard walks it itself, step by step.
+    /// `whole` — заміна всього тексту поля; клавіатура проходить її сама, крок за кроком.
+    enum Kind { case typing, deleting, single, whole }
 
     struct Step: Equatable {
         var removed = ""
@@ -54,7 +56,7 @@ struct KeyboardHistory {
             // Поділ тут призводив до того, що одне довге стирання поверталося лише частково.
             let now = String(before.suffix(Self.contextLength)), known = last.context ?? ""
             if now != known, (!now.isEmpty && !known.isEmpty) || pause > .seconds(2) { sealed = true }
-        case .single: break
+        case .single, .whole: break
         }
     }
     mutating func seal() { sealed = true }
@@ -114,6 +116,14 @@ struct KeyboardHistory {
         sealed = true
         mayHaveEmptiedField = step.inserted.isEmpty
         return Move(erase: step.removed.count, insert: step.inserted)
+    }
+
+    /// Moves a whole-field step to the other list once the keyboard has replaced the text itself.
+    /// Переносить дію з усім текстом до іншого списку, коли клавіатура вже сама замінила текст.
+    mutating func moveWhole(back: Bool) {
+        if back, let step = undoSteps.popLast() { redoSteps.append(step); mayHaveEmptiedField = step.removed.isEmpty }
+        else if !back, let step = redoSteps.popLast() { undoSteps.append(step); mayHaveEmptiedField = step.inserted.isEmpty }
+        sealed = true
     }
 
     /// Checks that `before` ends with `text` standing after `context`. Many apps expose only the current

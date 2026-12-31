@@ -66,3 +66,9 @@
 "iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS zeigt der Tastatur nur einen Teil einer langen Auswahl, daher wurde sie nicht eingefasst.";
 "Long selection: tap «Copy» above it, then tap again." = "Lange Auswahl: Tippen Sie darüber auf «Kopieren» und dann erneut.";
 "Select the text first: tap in it, then «Select All»." = "Wählen Sie zuerst den Text aus: antippen, dann «Alles auswählen».";
+"Doing it: “%@”. Don’t touch the text." = "Wird ausgeführt: „%@“. Den Text nicht berühren.";
+"Fixing the text. Don’t touch it." = "Text wird korrigiert. Nicht berühren.";
+"Restoring the text. Don’t touch it." = "Text wird wiederhergestellt. Nicht berühren.";
+"Could not read the whole text. Nothing was changed." = "Der ganze Text konnte nicht gelesen werden. Nichts wurde geändert.";
+"The command could not be done. The text was left as it is." = "Der Befehl konnte nicht ausgeführt werden. Der Text blieb unverändert.";
+"The text could not be replaced (%@). The original is in Actions ⊞ → Dictation history." = "Der Text konnte nicht ersetzt werden (%@). Original: Aktionen ⊞ → Diktatverlauf.";

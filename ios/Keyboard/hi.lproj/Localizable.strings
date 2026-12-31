@@ -66,3 +66,9 @@
 "iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS कीबोर्ड को लंबे चयन का केवल एक हिस्सा दिखाता है, इसलिए उसे कोष्ठक या उद्धरण में नहीं रखा गया।";
 "Long selection: tap «Copy» above it, then tap again." = "लंबा चयन: उसके ऊपर «कॉपी करें» दबाएँ, फिर दोबारा दबाएँ।";
 "Select the text first: tap in it, then «Select All»." = "पहले टेक्स्ट चुनें: उस पर टैप करें, फिर «सभी चुनें»।";
+"Doing it: “%@”. Don’t touch the text." = "कर रहा हूँ: “%@”। टेक्स्ट को न छुएँ।";
+"Fixing the text. Don’t touch it." = "टेक्स्ट ठीक कर रहा हूँ। उसे न छुएँ।";
+"Restoring the text. Don’t touch it." = "टेक्स्ट वापस ला रहा हूँ। उसे न छुएँ।";
+"Could not read the whole text. Nothing was changed." = "पूरा टेक्स्ट पढ़ा नहीं जा सका। कुछ नहीं बदला गया।";
+"The command could not be done. The text was left as it is." = "आदेश पूरा नहीं हो सका। टेक्स्ट वैसा ही है।";
+"The text could not be replaced (%@). The original is in Actions ⊞ → Dictation history." = "टेक्स्ट बदला नहीं जा सका (%@)। मूल: क्रियाएँ ⊞ → डिक्टेशन इतिहास।";

@@ -66,3 +66,9 @@
 "iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS показывает клавиатуре только часть длинного выделения, поэтому оно не взято в кавычки или скобки.";
 "Long selection: tap «Copy» above it, then tap again." = "Длинное выделение: нажмите «Скопировать» над ним и повторите.";
 "Select the text first: tap in it, then «Select All»." = "Сначала выделите текст: коснитесь его, затем «Выбрать все».";
+"Doing it: “%@”. Don’t touch the text." = "Выполняю: «%@». Не трогайте текст.";
+"Fixing the text. Don’t touch it." = "Исправляю текст. Не трогайте его.";
+"Restoring the text. Don’t touch it." = "Возвращаю текст. Не трогайте его.";
+"Could not read the whole text. Nothing was changed." = "Не удалось прочитать весь текст. Ничего не изменено.";
+"The command could not be done. The text was left as it is." = "Команду выполнить не удалось. Текст оставлен как был.";
+"The text could not be replaced (%@). The original is in Actions ⊞ → Dictation history." = "Не удалось заменить текст (%@). Оригинал: Действия ⊞ → История диктовок.";
