@@ -85,20 +85,6 @@ struct KeyboardHistory {
         trim()
     }
 
-    /// Everything just erased gives way to a new text: one step, so one undo brings the old text back.
-    /// Щойно стертий текст поступається новому: це одна дія, тож одне «назад» повертає старий текст.
-    mutating func replaceErased(with text: String) {
-        guard let last = undoSteps.last, last.kind == .deleting, last.inserted.isEmpty else {
-            record(.init(inserted: text))
-            return
-        }
-        undoSteps[undoSteps.count - 1].inserted = text
-        undoSteps[undoSteps.count - 1].kind = .single
-        mayHaveEmptiedField = text.isEmpty
-        sealed = true
-        trim()
-    }
-
     private mutating func trim() {
         var size = undoSteps.reduce(0) { $0 + $1.removed.count + $1.inserted.count }
         while undoSteps.count > Self.maximumSteps || (size > Self.maximumCharacters && undoSteps.count > 1) {

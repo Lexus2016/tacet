@@ -388,75 +388,6 @@ final class KeyboardSettingsPanel: UIView, UITableViewDataSource {
     }
 }
 
-/// The whole text of the field, held as if it were selected: iOS lets no keyboard select text itself.
-/// Увесь текст поля, який клавіатура тримає як виділений: iOS не дає клавіатурам виділяти самостійно.
-final class KeyboardWholeTextPanel: UIView {
-    enum State { case reading, ready(String), listening(String), working(String) }
-
-    var onSpeak: (() -> Void)?
-    /// The text is a selected part of the field, not all of it. / Це виділена частина поля, а не все.
-    var isPart = false
-    private let title = UILabel()
-    private let preview = UILabel()
-    private let speak = UIButton(configuration: .filled())
-    private let tools: [UIView]
-
-    init(bar: UIStackView, tools: [UIView]) {
-        self.tools = tools
-        super.init(frame: .zero)
-        title.font = .systemFont(ofSize: 15, weight: .semibold)
-        title.accessibilityIdentifier = "tacet-whole-title"
-        preview.font = .systemFont(ofSize: 14)
-        preview.textColor = .secondaryLabel
-        preview.numberOfLines = 0
-        preview.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
-        preview.setContentHuggingPriority(.defaultLow, for: .vertical)
-        speak.configuration?.image = UIImage(systemName: "mic.fill")
-        speak.configuration?.imagePadding = 8
-        speak.configuration?.cornerStyle = .large
-        speak.configuration?.titleLineBreakMode = .byTruncatingTail
-        speak.accessibilityIdentifier = "tacet-whole-speak"
-        speak.addAction(UIAction { [weak self] _ in self?.onSpeak?() }, for: .primaryActionTriggered)
-        let stack = UIStackView(arrangedSubviews: [title, preview, speak, bar])
-        stack.axis = .vertical
-        stack.spacing = 6
-        stack.setCustomSpacing(8, after: preview)
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(stack)
-        NSLayoutConstraint.activate([
-            stack.topAnchor.constraint(equalTo: topAnchor), stack.bottomAnchor.constraint(equalTo: bottomAnchor),
-            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4), stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -4),
-            speak.heightAnchor.constraint(equalToConstant: 44), bar.heightAnchor.constraint(equalToConstant: 43),
-        ])
-        show(.reading)
-    }
-    required init?(coder: NSCoder) { nil }
-
-    func show(_ state: State) {
-        var busy = true
-        switch state {
-        case .reading:
-            title.text = String(localized: "Selecting the text…")
-            preview.text = nil
-            speak.configuration?.title = String(localized: "Say what to do")
-        case .ready(let text), .listening(let text), .working(let text):
-            title.text = isPart ? String(localized: "Selected text: \(text.count)")
-                : String(localized: "All text selected: \(text.count)")
-            if case .ready = state {
-                busy = false
-                speak.configuration?.title = String(localized: "Say what to do")
-                preview.text = text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\n", with: " ")
-            } else {
-                preview.text = String(localized: "For example: translate into English, make it shorter, rewrite politely, fix the mistakes.")
-                if case .listening = state { speak.configuration?.title = String(localized: "Done") }
-                else { speak.configuration?.title = String(localized: "Working…") }
-            }
-        }
-        if case .listening = state { speak.isEnabled = true } else { speak.isEnabled = !busy }
-        for tool in tools { tool.alpha = busy ? 0.35 : 1; tool.isUserInteractionEnabled = !busy }
-    }
-}
-
 /// Named actions as large tiles, three in a row. / Дії з назвами великими плитками, по три в ряд.
 final class KeyboardActionsPanel: UIView {
     struct Tile {
@@ -471,8 +402,9 @@ final class KeyboardActionsPanel: UIView {
 
     init(bar: UIStackView, tiles: [Tile], color: UIColor, tint: UIColor) {
         super.init(frame: .zero)
-        let rows = stride(from: 0, to: tiles.count, by: 3).map { start -> UIStackView in
-            let row = UIStackView(arrangedSubviews: tiles[start..<min(start + 3, tiles.count)].map { tile in
+        let columns = tiles.count == 4 ? 2 : 3
+        let rows = stride(from: 0, to: tiles.count, by: columns).map { start -> UIStackView in
+            let row = UIStackView(arrangedSubviews: tiles[start..<min(start + columns, tiles.count)].map { tile in
                 var look = UIButton.Configuration.filled()
                 look.baseBackgroundColor = color
                 look.baseForegroundColor = .label

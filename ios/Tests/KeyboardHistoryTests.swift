@@ -161,17 +161,6 @@ final class KeyboardHistoryTests: XCTestCase {
         XCTAssertEqual(history.undo(before: "", hasText: false), .init(erase: 0, insert: full))
     }
 
-    func testAReplacedWholeTextIsOneStep() {
-        var history = KeyboardHistory()
-        history.seal()
-        history.record(.init(removed: "другий", kind: .deleting, context: ""))
-        history.record(.init(removed: "перший\n", kind: .deleting, context: ""))
-        history.replaceErased(with: "first\nsecond")
-        XCTAssertEqual(history.undoSteps.count, 1)
-        XCTAssertEqual(history.undo(before: "second", hasText: true), .init(erase: 12, insert: "перший\nдругий"))
-        XCTAssertEqual(history.redo(before: "другий", hasText: true), .init(erase: 13, insert: "first\nsecond"))
-    }
-
     func testDictationsAreKeptForAWeek() {
         var saved = KeyboardDictations()
         let now = Date()

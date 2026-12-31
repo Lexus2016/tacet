@@ -12,7 +12,7 @@ final class KeyboardTextsTests: XCTestCase {
             return Set(try XCTUnwrap(NSDictionary(contentsOf: url) as? [String: String], language).keys)
         }
         let all = try keys("uk")
-        XCTAssertGreaterThan(all.count, 70)
+        XCTAssertGreaterThan(all.count, 60)
         for language in ["cs", "de", "es", "fr", "hi", "it", "pl", "pt", "ru", "zh-Hans"] {
             XCTAssertEqual(all.subtracting(try keys(language)), [], language)
         }

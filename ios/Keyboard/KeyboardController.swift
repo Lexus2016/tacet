@@ -268,13 +268,10 @@ final class KeyboardController: UIInputViewController {
         /// The keyboard records and sends this dictation itself; the app takes no part.
         /// Клавіатура записує й надсилає це диктування сама, без участі застосунку.
         var inPlace = false
-        /// Every paragraph of the field, when the request is about the whole text.
-        /// Усі абзаци поля, коли запит стосується всього тексту.
-        var whole: String?
-        /// The rest of the field when `whole` is only a part of it. / Решта поля, коли `whole` лише його частина.
-        var around = Around()
+        /// The selected text in full, when iOS shows only a part of it. / Виділене повністю, коли iOS показує лише частину.
+        var full: String?
         /// What a voice command is applied to. / До чого застосовується голосова команда.
-        var target: String? { whole ?? field.selection.flatMap { $0.isEmpty ? nil : $0 } }
+        var target: String? { full ?? field.selection.flatMap { $0.isEmpty ? nil : $0 } }
 
         var changedMessage: String {
             fixesText || target != nil ? String(localized: "The text changed meanwhile, so it was left as it is.")
@@ -322,7 +319,7 @@ final class KeyboardController: UIInputViewController {
     private var spaceShortcut = KeyboardSpaceShortcut()
     private static var wakeRequest: WakeRequest?
 
-    private enum KeyPage { case letters, numbers, extended, emoji, clipboard, settings, whole, actions }
+    private enum KeyPage { case letters, numbers, extended, emoji, clipboard, settings, actions }
 
     /// A word just written by a swipe: its other readings are offered in the strip, a backspace removes all of
     /// it, and the next letter starts a new word.
@@ -360,18 +357,19 @@ final class KeyboardController: UIInputViewController {
     private let stripTools = UIStackView()
     private let undoButton = UIButton(type: .system)
     private let redoButton = UIButton(type: .system)
-    /// «Copy all» and «Erase all», in the strip of the 123 pages, where there are no suggestions.
-    /// «Скопіювати все» і «Стерти все» — у смузі сторінок 123, де немає підказок.
-    private var eraseAllTask: Task<Void, Never>?
-    /// The whole text while the «select all» panel is open. / Увесь текст, доки відкрито «вибрати все».
-    private var wholeText: String?
-    /// The field's text on both sides of `wholeText` when only a part of it is selected.
-    /// Текст поля по обидва боки `wholeText`, коли виділено лише його частину.
-    private var around = Around()
-    private struct Around: Equatable {
-        var before = "", after = ""
-        var isBlank: Bool { (before + after).allSatisfy(\.isWhitespace) }
-    }
+    /// A long selection as the user copied it, with what iOS shows of it and the clipboard's count.
+    /// Довге виділення, як його скопіював користувач, разом із тим, що з нього показує iOS, і лічильником буфера.
+    private var copied: (shown: String, text: String, count: Int)?
+    private var copyTask: Task<Void, Never>?
+    /// The clipboard's count after the last change made here. / Лічильник буфера після останньої зміни тут.
+    private var countBeforeEdit: Int?
+    private var countPending = false
+    /// The text before the caret that the last deletion started from and left behind. The field answers late:
+    /// counting the next deletion from its stale answer recorded the wrong letters, and undo then put back
+    /// garbled text (measured with a 50 ms delay, 2026-12-31).
+    /// Текст перед курсором, з якого почалося останнє стирання, і той, що мав лишитися. Поле відповідає із
+    /// запізненням: лічба від старої відповіді записувала не ті літери, і «назад» повертало зіпсований текст.
+    private var erased: (from: String, to: String, at: ContinuousClock.Instant)?
     private var history = KeyboardHistory()
     private var historyDocument: UUID?
     private var recordsHistory = true
@@ -617,7 +615,9 @@ final class KeyboardController: UIInputViewController {
         statusSignal = nil
         cancelPending()
         voice.discardUnsent()
-        wholeText = nil
+        copied = nil
+        copyTask?.cancel()
+        copyTask = nil
         endHeldKey()
         glideTask?.cancel()
         glided = nil
@@ -627,7 +627,6 @@ final class KeyboardController: UIInputViewController {
         heldLetters.removeAll()
         committedEarly.removeAll()
         endDeleteRepeat()
-        eraseAllTask?.cancel()
         endTrackpad()
         verticalCursorMove?.cancel()
         cancelSuggestionRefresh()
@@ -722,10 +721,10 @@ final class KeyboardController: UIInputViewController {
         noteActivity()
         // Hosts can send using their own button and clear the field without a Return event.
         // Застосунок може надіслати власною кнопкою й очистити поле без події Enter.
-        if page != .letters, eraseAllTask == nil, !textDocumentProxy.hasText { returnToLetters() }
+        if page != .letters, !textDocumentProxy.hasText { returnToLetters() }
         // A field emptied by someone else was sent: its text must not come back into the next message.
         // Поле, яке спорожнив хтось інший, надіслано: його текст не має повертатися в наступне повідомлення.
-        if eraseAllTask == nil, history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
+        if history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
            !textDocumentProxy.hasText {
             history.clear()
             updateSuggestionVisibility()
@@ -1329,7 +1328,7 @@ final class KeyboardController: UIInputViewController {
         while let row = keys.arrangedSubviews.first { row.removeFromSuperview() }
         let rows: [[KeyboardLayout.Key]]
         switch page {
-        case .emoji, .clipboard, .settings, .whole, .actions: return
+        case .emoji, .clipboard, .settings, .actions: return
         case .letters: rows = layout.keys
         case .numbers: rows = ["1234567890", "-/:;()₴&@“", ".,?!'"].map { $0.map { .init(String($0)) } }
         case .extended: rows = ["[]{}#%^*+=", "_\\|~<>€£¥•", "…!?“”"].map { $0.map { .init(String($0)) } }
@@ -1828,11 +1827,6 @@ final class KeyboardController: UIInputViewController {
     /// Пробіл і всі дії Enter (зокрема надсилання) однаково повертають до літер.
     private func returnToLetters() {
         guard page != .letters else { return }
-        if page == .whole {
-            wholeText = nil
-            if eraseAllTask != nil, pending == nil { eraseAllTask?.cancel() }
-            cancelPending()
-        }
         closePanel()
         page = .letters
         manualShift = false
@@ -2103,6 +2097,7 @@ final class KeyboardController: UIInputViewController {
             displaySuggestions(nil)
             deleteRepeat = Task { [weak self] in
                 var crossedEmptyContext = false
+                var waits = 0
                 while !Task.isCancelled {
                     guard let self, visible, textDocumentProxy.documentID == document else {
                         self?.endDeleteRepeat()
@@ -2111,6 +2106,20 @@ final class KeyboardController: UIInputViewController {
                     let unit = KeyboardDeletion.unit(after: .now - start + .seconds(KeyboardDeletion.holdSeconds))
                     let proxy = textDocumentProxy
                     let selected = proxy.selectedText?.isEmpty == false
+                    // The next step is counted only from what the field shows after the previous one.
+                    // Наступний крок рахується лише від того, що поле показує після попереднього.
+                    if !selected, isBehind(proxy.documentContextBeforeInput ?? "") {
+                        waits += 1
+                        if waits < 60 {
+                            do { try await Task.sleep(for: .milliseconds(15)) } catch { return }
+                            continue
+                        }
+                        // The field does not say what goes: no undo is better than a wrong one.
+                        // Поле не каже, що стирається: краще без «назад», ніж із хибним.
+                        history.clear()
+                        erased = nil
+                    }
+                    waits = 0
                     let count = selected ? 1 : KeyboardDeletion.count(in: proxy.documentContextBeforeInput ?? "", unit: unit)
                     guard count > 0 || !crossedEmptyContext else {
                         endDeleteRepeat()
@@ -2315,6 +2324,8 @@ final class KeyboardController: UIInputViewController {
         Self.wakeRequest = nil
         if !keepingSpaceShortcut { spaceShortcut.reset() }
         cancelPending()
+        noteEdit()
+        erased = nil
         lastEdit = .now
         let wasComposing = composing
         composing = step?.kind == .typing && step?.inserted.last.map { $0.isLetter || "'’ʼ-".contains($0) } == true
@@ -2361,8 +2372,20 @@ final class KeyboardController: UIInputViewController {
     /// before the caret although a line break is there.
     /// Стирає назад і запам'ятовує вилучене. На початку абзацу багато застосунків не показують тексту
     /// перед курсором, хоча там є розрив рядка.
-    private func erase(before: String, selected: String?, count: Int) {
+    /// Whether `before` still shows text the last deletion took away. / Чи `before` ще показує вже стерте.
+    private func isBehind(_ before: String) -> Bool {
+        guard let erased else { return false }
+        return before.count > erased.to.count && erased.from.hasPrefix(before) && before.hasPrefix(erased.to)
+    }
+
+    private func erase(before shown: String, selected: String?, count: Int) {
         let selection = selected.flatMap { $0.isEmpty ? nil : $0 }
+        var before = shown
+        if selection == nil, isBehind(shown), let erased, .now - erased.at < .seconds(1) {
+            // Nothing is known about what lies further back. / Що лежить далі, невідомо.
+            if erased.to.isEmpty { history.clear() }
+            before = erased.to
+        }
         if let selection, KeyboardSelection.mayBeCut(selection) {
             history.clear()
             edit(nil) { $0.deleteBackward() }
@@ -2377,95 +2400,71 @@ final class KeyboardController: UIInputViewController {
                            context: String(rest.suffix(KeyboardHistory.contextLength))) : nil) { proxy in
             for _ in 0..<repeats { proxy.deleteBackward() }
         }
+        if selection == nil { erased = (before, rest, .now) }
         if !known, textDocumentProxy.documentContextBeforeInput?.isEmpty == false {
             remember(.init(removed: "\n", kind: .deleting))
         }
     }
 
-    /// «Select all»: reads every paragraph and holds the text, so that a voice command, a fix, copying or
-    /// erasing applies to all of it (owner, 2026-12-31: selecting a long text by hand is too hard).
-    /// «Вибрати все»: читає всі абзаци й тримає текст, тож голосова команда, виправлення, копіювання чи
-    /// стирання стосуються його цілком.
-    private func selectAllText(part: (selected: String, before: String?, after: String?)? = nil, then action: (() -> Void)? = nil) {
-        guard pending == nil, trackpad == nil, eraseAllTask == nil, textDocumentProxy.isSecureTextEntry != true else { return }
-        func tool(_ symbol: String, _ title: String, _ full: String, _ identifier: String, _ action: @escaping () -> Void) -> UIButton {
-            let button = key(title, accessibility: full, isModifier: true, action: action)
-            button.configuration?.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .medium))
-            button.configuration?.imagePadding = 5
-            button.configuration?.titleLineBreakMode = .byTruncatingTail
-            button.configuration?.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
-                var attributes = attributes
-                attributes.font = .systemFont(ofSize: 14)
-                return attributes
-            }
-            button.titleLabel?.adjustsFontSizeToFitWidth = true
-            button.titleLabel?.minimumScaleFactor = 0.7
-            button.accessibilityIdentifier = identifier
-            return button
-        }
-        let tools = [
-            tool("wand.and.stars", String(localized: "Fix"), String(localized: "Fix the text"), "tacet-whole-fix") { [weak self] in self?.fixTapped() },
-            tool("doc.on.doc", String(localized: "Copy"), String(localized: "Copy all"), "tacet-copy-all") { [weak self] in self?.copyAll() },
-            tool("trash", String(localized: "Erase"), String(localized: "Erase all"), "tacet-erase-all") { [weak self] in self?.eraseAll() },
-        ]
-        let row = UIStackView(arrangedSubviews: tools)
-        row.distribution = .fillEqually
-        row.spacing = 6
-        let panel = KeyboardWholeTextPanel(bar: panelBar(trailing: [row]), tools: tools)
-        panel.onSpeak = { [weak self] in
-            self?.keyFeedback()
-            self?.dictationTapped()
-        }
-        wholeText = nil
-        around = Around()
-        show(panel, as: .whole)
-        let document = textDocumentProxy.documentID
-        eraseAllTask = Task { [weak self] in
-            let text = await self?.readWhole(document)
-            guard let self else { return }
-            eraseAllTask = nil
-            guard page == .whole else { return }
-            guard let text, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-                returnToLetters()
-                showError(String(localized: "Could not read the text. Put the cursor in it and try again."))
-                return
-            }
-            var held = text
-            if let part {
-                guard let range = KeyboardSelection.locate(part.selected, before: part.before, after: part.after, in: text) else {
-                    returnToLetters()
-                    showError(String(localized: "Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all."))
-                    return
-                }
-                held = String(text[range])
-                around = Around(before: String(text[..<range.lowerBound]), after: String(text[range.upperBound...]))
-                (self.panel as? KeyboardWholeTextPanel)?.isPart = !around.isBlank
-            }
-            wholeText = held
-            renderState()
-            action?()
-        }
-    }
-
-    /// iOS hands over only the start and the end of a long selection, so whatever would replace one reads it
-    /// from the field first. True when it took the action over.
-    /// iOS віддає з довгого виділення лише початок і кінець, тож усе, що його замінило б, спершу читає його з
-    /// поля. Істина, коли дію перебрано на себе.
+    /// iOS hands over only the start and the end of a long selection. The whole of it therefore comes from the
+    /// clipboard: the user copies it, the keyboard checks that it is the selected text, and the answer goes over
+    /// the selection as one insertion. Nothing moves the caret or deletes by count (owner, 2026-12-31: every
+    /// attempt to do so damaged text). True when the action waits for that or was refused.
+    /// iOS віддає з довгого виділення лише початок і кінець. Тому цілим його беремо з буфера: користувач його
+    /// копіює, клавіатура перевіряє, що це саме виділене, і відповідь лягає поверх виділення однією вставкою.
+    /// Ніщо не водить курсором і не стирає за лічбою: кожна така спроба псувала текст. Істина, коли дія
+    /// чекає на це або відхилена.
     private func readsSelectionFirst(then action: @escaping () -> Void) -> Bool {
         let proxy = textDocumentProxy
-        guard wholeText == nil, pending == nil, proxy.isSecureTextEntry != true,
-              let selected = proxy.selectedText, KeyboardSelection.mayBeCut(selected) else { return false }
-        // Hindi keeps no undo, so its text is never rewritten as a whole. / Для гінді немає «назад».
-        guard layout != .hindi else {
-            showError(String(localized: "Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all."))
+        guard pending == nil, let selected = proxy.selectedText, KeyboardSelection.mayBeCut(selected) else { return false }
+        let board = UIPasteboard.general
+        let count = board.changeCount
+        if copied?.shown == selected, copied?.count == count { return false }
+        guard copyTask == nil else { return true }
+        let ask = String(localized: "Long selection: tap «Copy» above it, then tap again.")
+        // A copy made before the last change here may be an older version of the text.
+        // Копія, зроблена до останньої зміни тут, може бути старою версією тексту.
+        guard count != countBeforeEdit, board.hasStrings else {
+            showError(ask, seconds: 6)
             return true
         }
-        selectAllText(part: (selected, proxy.documentContextBeforeInput, proxy.documentContextAfterInput), then: action)
+        let document = proxy.documentID
+        copyTask = Task { [weak self] in
+            let text = await Task.detached(priority: .userInitiated) { UIPasteboard.general.string }.value
+            guard let self else { return }
+            copyTask = nil
+            guard !Task.isCancelled, visible, textDocumentProxy.documentID == document,
+                  textDocumentProxy.selectedText == selected else { return }
+            guard let text else {
+                showError(String(localized: "iOS did not allow pasting."))
+                return
+            }
+            guard KeyboardSelection.isWhole(text, of: selected) else {
+                showError(ask, seconds: 6)
+                return
+            }
+            copied = (selected, text, count)
+            action()
+        }
         return true
     }
 
-    private func replaceHeld(_ held: String, around: Around, with text: String, warning: String?) {
-        replaceWhole(around.before + held + around.after, with: around.before + text + around.after, warning: warning)
+    /// After a change made here a copy taken earlier may be out of date. The count is read once per burst of keys.
+    /// Після зміни тут зроблена раніше копія може бути застарілою. Лічильник читаємо раз на серію натискань.
+    private func noteEdit() {
+        copied = nil
+        guard !countPending, hasFullAccess else { return }
+        countPending = true
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(300))
+            guard let self else { return }
+            countBeforeEdit = UIPasteboard.general.changeCount
+            countPending = false
+        }
+    }
+
+    private func fullText(of field: Field) -> String? {
+        copied.flatMap { $0.shown == field.selection ? $0.text : nil }
     }
 
     private func actionsTapped() {
@@ -2478,33 +2477,11 @@ final class KeyboardController: UIInputViewController {
         let proxy = textDocumentProxy
         let hasText = proxy.isSecureTextEntry != true && (proxy.hasText || proxy.documentContextBeforeInput?.isEmpty == false
             || proxy.documentContextAfterInput?.isEmpty == false)
-        // Hindi keeps no undo, so its text is never read and replaced as a whole.
-        // Для гінді немає «назад», тож її текст цілком не читається й не замінюється.
-        let whole = layout != .hindi
-        var tiles: [KeyboardActionsPanel.Tile] = []
-        if whole {
-            tiles.append(.init(id: "tacet-select-all", symbol: "selection.pin.in.out", title: String(localized: "Select all"), isEnabled: hasText) { [weak self] in
-                self?.selectAllText()
-            })
-        }
-        tiles.append(.init(id: "tacet-fix-text", symbol: "wand.and.stars", title: String(localized: "Fix the text"), isEnabled: hasText) { [weak self] in
-            guard let self else { return }
-            if whole, textDocumentProxy.selectedText?.isEmpty != false {
-                selectAllText { [weak self] in self?.fixTapped() }
-            } else {
-                returnToLetters()
-                fixTapped()
-            }
-        })
-        if whole {
-            tiles.append(.init(id: "tacet-copy-text", symbol: "doc.on.doc", title: String(localized: "Copy all"), isEnabled: hasText) { [weak self] in
-                self?.selectAllText { [weak self] in
-                    self?.copyAll()
-                    self?.returnToLetters()
-                }
-            })
-        }
-        tiles += [
+        let tiles: [KeyboardActionsPanel.Tile] = [
+            .init(id: "tacet-fix-text", symbol: "wand.and.stars", title: String(localized: "Fix the text"), isEnabled: hasText) { [weak self] in
+                self?.returnToLetters()
+                self?.fixTapped()
+            },
             .init(id: "tacet-clipboard", symbol: "list.clipboard", title: String(localized: "Clipboard")) { [weak self] in self?.showClipboard(dictations: false) },
             .init(id: "tacet-dictations", symbol: "text.bubble", title: String(localized: "Dictation history")) { [weak self] in self?.showClipboard(dictations: true) },
             .init(id: "tacet-settings", symbol: "gearshape", title: String(localized: "Settings")) { [weak self] in self?.showSettings() },
@@ -2514,200 +2491,8 @@ final class KeyboardController: UIInputViewController {
         show(panel, as: .actions)
     }
 
-    private func copyAll() {
-        guard pending == nil, let text = wholeText else { return }
-        guard hasFullAccess else {
-            showError(String(localized: "Allow Full Access in Settings to copy text."))
-            return
-        }
-        UIPasteboard.general.string = text
-        if options.clipboardHistory {
-            UserDefaults.standard.set(UIPasteboard.general.changeCount, forKey: Self.clipboardCountKey)
-            var clipboard = (try? DictationBridge.clipboard()) ?? KeyboardClipboard()
-            clipboard.add(text)
-            try? DictationBridge.setClipboard(clipboard)
-        }
-        showError(String(localized: "Copied characters: \(text.count)"), seconds: 1.5)
-    }
-
-    private func eraseAll() {
-        guard pending == nil, trackpad == nil, eraseAllTask == nil else { return }
-        if let held = wholeText, !around.isBlank {
-            replaceHeld(held, around: around, with: "", warning: nil)
-            return
-        }
-        returnToLetters()
-        let document = textDocumentProxy.documentID
-        eraseAllTask = Task { [weak self] in
-            _ = await self?.eraseWhole(document)
-            guard let self else { return }
-            eraseAllTask = nil
-            manualShift = false
-            refreshAutomaticCase()
-            updateSuggestionVisibility()
-        }
-    }
-
-    /// Puts a new text in place of everything in the field. The old text is saved first, and if what was
-    /// erased is not what was read, it is put back.
-    /// Ставить новий текст замість усього в полі. Старий спершу зберігається, а якщо стерто не те, що було
-    /// прочитано, повертається на місце.
-    private func replaceWhole(_ old: String, with text: String, warning: String?) {
-        if hasFullAccess { try? DictationBridge.addDictation(old) }
-        returnToLetters()
-        keys.isUserInteractionEnabled = false
-        let document = textDocumentProxy.documentID
-        eraseAllTask = Task { [weak self] in
-            let erased = await self?.eraseWhole(document)
-            guard let self else { return }
-            eraseAllTask = nil
-            keys.isUserInteractionEnabled = true
-            func letters(_ value: String) -> String { value.filter { !$0.isWhitespace } }
-            guard visible, let erased, letters(erased) == letters(old) else {
-                if erased?.isEmpty == false, visible { stepThroughHistory(back: true) }
-                showError(String(localized: "The text could not be replaced. The result is in Actions ⊞ → Dictation history."))
-                return
-            }
-            edit(nil) { $0.insertText(text) }
-            if recordsHistory { history.replaceErased(with: text) }
-            manualShift = false
-            refreshAutomaticCase()
-            scheduleSuggestions()
-            updateSuggestionVisibility()
-            if let warning { showError(warning) }
-        }
-    }
-
-    /// Gives the host time to answer; nil when the user went on typing or left the field.
-    /// Дає застосунку час відповісти; nil, коли користувач друкує далі або залишив поле.
-    private func ready(_ document: UUID?, _ pause: Duration = .milliseconds(60)) async -> KeyboardController? {
-        do { try await Task.sleep(for: pause) } catch { return nil }
-        guard visible, touchedKeys.isEmpty, textDocumentProxy.documentID == document else { return nil }
-        return self
-    }
-
-    /// Waits until the text around the caret differs from `old`. False: it did not change; nil: stop.
-    /// Чекає, доки текст довкола курсора зміниться. False — не змінився; nil — зупинитися.
-    private func moved(from old: [String], _ document: UUID?) async -> Bool? {
-        for _ in 0..<8 {
-            guard await ready(document, .milliseconds(15)) != nil else { return nil }
-            if [textDocumentProxy.documentContextBeforeInput ?? "", textDocumentProxy.documentContextAfterInput ?? ""] != old { return true }
-        }
-        return false
-    }
-
-    private func caretToEnd(_ document: UUID?) async -> Bool {
-        if textDocumentProxy.selectedText?.isEmpty == false { textDocumentProxy.adjustTextPosition(byCharacterOffset: 1) }
-        // Nothing after the caret may be the end of a paragraph only, so step over it. Between blank
-        // lines the step changes nothing that can be seen; three such steps in a row are the end.
-        // Порожньо після курсора буває й у кінці абзацу, тож переступаємо далі. Між порожніми рядками
-        // крок нічого видимого не змінює; три такі кроки поспіль — це кінець тексту.
-        var last: [String] = []
-        var still = 0
-        for _ in 0..<400 where still < 3 {
-            guard await ready(document) != nil else { return false }
-            let proxy = textDocumentProxy
-            let after = proxy.documentContextAfterInput ?? ""
-            let place = [proxy.documentContextBeforeInput ?? "", after]
-            still = place == last ? still + 1 : 0
-            last = place
-            proxy.adjustTextPosition(byCharacterOffset: max(1, after.utf16.count))
-        }
-        guard await ready(document) != nil else { return false }
-        // A caret that could not be moved leaves text after it.
-        // Якщо курсор не вдалося пересунути, після нього лишається текст.
-        return textDocumentProxy.documentContextAfterInput?.isEmpty != false && textDocumentProxy.selectedText?.isEmpty != false
-    }
-
-    /// Walks the caret from the end to the start, reading what each app shows around it, and back.
-    /// Веде курсор від кінця до початку, читаючи те, що застосунок показує довкола нього, і повертає.
-    private func readWhole(_ document: UUID?) async -> String? {
-        guard await caretToEnd(document) else { return nil }
-        let proxy = textDocumentProxy
-        var text = "", breaks = "", complete = false
-        for _ in 0..<800 {
-            let before = proxy.documentContextBeforeInput ?? "", after = proxy.documentContextAfterInput ?? ""
-            if !before.isEmpty {
-                text = before + breaks + text
-                breaks = ""
-                proxy.adjustTextPosition(byCharacterOffset: -before.utf16.count)
-                guard let changed = await moved(from: [before, after], document) else { return nil }
-                // The caret does not obey here. / Курсор тут не слухається.
-                if !changed { return nil }
-                continue
-            }
-            proxy.adjustTextPosition(byCharacterOffset: -1)
-            guard let changed = await moved(from: [before, after], document) else { return nil }
-            if changed {
-                // A line break is not shown after the caret; any other character is.
-                // Розрив рядка після курсора не показується; будь-який інший символ — так.
-                let hidden = proxy.documentContextAfterInput?.first.map(String.init) ?? "\n"
-                text = hidden + breaks + text
-                breaks = ""
-            } else {
-                // No text on either side: a run of blank lines, or the start of the text.
-                // Порожньо з обох боків: кілька порожніх рядків або початок тексту.
-                if !after.isEmpty || breaks.count >= 8 { complete = true; break }
-                breaks += "\n"
-            }
-        }
-        guard complete else { return nil }
-        proxy.adjustTextPosition(byCharacterOffset: text.utf16.count)
-        guard await caretToEnd(document) else { return nil }
-        return text
-    }
-
-    /// Erases every paragraph and returns what was erased; nil when nothing could be started.
-    /// Стирає всі абзаци й повертає стерте; nil, якщо почати не вдалося.
-    private func eraseWhole(_ document: UUID?) async -> String? {
-        guard await caretToEnd(document) else {
-            showError(String(localized: "Put the cursor at the end of the text and try again."))
-            return nil
-        }
-        composedText = nil
-        composedLetter = nil
-        wordErased = false
-        history.seal()
-        var erased: String?
-        var all = ""
-        for _ in 0..<400 {
-            guard let keyboard = await ready(document) else { break }
-            let proxy = keyboard.textDocumentProxy
-            var before = proxy.documentContextBeforeInput ?? ""
-            // The same text again may be an answer the app has not updated yet: recording it would bring
-            // it back twice. / Той самий текст може бути ще не оновленою відповіддю застосунку.
-            if before == erased {
-                guard await ready(document) != nil, await ready(document) != nil else { break }
-                before = proxy.documentContextBeforeInput ?? ""
-            }
-            erased = before
-            if !before.isEmpty {
-                keyboard.erase(before: before, selected: nil, count: before.count)
-                all = before + all
-                continue
-            }
-            // At the edge of a sentence iOS shows no text before the caret and even says the field is
-            // empty (seen 2026-12-30). Step back once to see what is really there.
-            // На межі речення iOS не показує тексту перед курсором і навіть каже, що поле порожнє.
-            // Відступаємо на крок, щоб побачити, що там насправді.
-            proxy.adjustTextPosition(byCharacterOffset: -1)
-            guard await ready(document) != nil else { break }
-            // A line break is not shown after the caret, but the paragraph before it is; nothing on
-            // either side is the start of the text.
-            // Розрив рядка після курсора не показується, зате видно абзац перед ним; порожньо з обох
-            // боків — це початок тексту.
-            let crossed = proxy.documentContextAfterInput?.first
-            guard let hidden = crossed ?? (proxy.documentContextBeforeInput?.isEmpty == false ? "\n" : nil) else { break }
-            proxy.adjustTextPosition(byCharacterOffset: String(hidden).utf16.count)
-            guard await ready(document) != nil, proxy.documentContextAfterInput?.isEmpty != false else { break }
-            keyboard.edit(.init(removed: String(hidden), kind: .deleting)) { $0.deleteBackward() }
-            all = String(hidden) + all
-        }
-        return all
-    }
-
     private func stepThroughHistory(back: Bool) {
-        guard pending == nil, trackpad == nil, eraseAllTask == nil else { return }
+        guard pending == nil, trackpad == nil else { return }
         commitPinyin()
         let proxy = textDocumentProxy
         if proxy.documentID != historyDocument {
@@ -2752,8 +2537,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     @objc private func dictationTapped() {
-        // Still reading the text for «select all». / Ще читаємо текст для «вибрати все».
-        guard trackpad == nil, !(page == .whole && wholeText == nil) else { return }
+        guard trackpad == nil else { return }
         commitPinyin()
         latestTouch = nil
         clearPreview()
@@ -2802,8 +2586,7 @@ final class KeyboardController: UIInputViewController {
         if readsSelectionFirst(then: { [weak self] in self?.dictationTapped() }) { return }
         let field = Field(textDocumentProxy)
         var request = Request(session: UUID(), id: UUID(), field: field)
-        request.whole = wholeText
-        request.around = around
+        request.full = fullText(of: request.field)
         let selection = request.target
         if let selection, SelectionEditLimits.isTooLong(selection) { throw DictationBridge.BridgeError.selectionTooLong }
         request.inPlace = true
@@ -2845,10 +2628,16 @@ final class KeyboardController: UIInputViewController {
             showError(String(localized: "Allow Full Access in Settings for dictation."))
             return
         }
+        // Only a selection is fixed: around the caret iOS shows no more than a sentence or a paragraph.
+        // Виправляється лише виділене: довкола курсора iOS показує не більше речення чи абзацу.
+        guard textDocumentProxy.selectedText?.isEmpty == false else {
+            showError(String(localized: "Select the text first: tap in it, then «Select All»."), seconds: 6)
+            return
+        }
         if readsSelectionFirst(then: { [weak self] in self?.fixTapped() }) { return }
         do {
             let field = Field(textDocumentProxy)
-            let text = wholeText ?? field.selection.flatMap { $0.isEmpty ? nil : $0 } ?? (field.before ?? "") + (field.after ?? "")
+            guard let text = fullText(of: field) ?? field.selection else { return }
             guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
             if SelectionEditLimits.isTooLong(text) { throw DictationBridge.BridgeError.selectionTooLong }
             // No microphone is involved, so this works here whenever the app has left its permission.
@@ -2857,8 +2646,7 @@ final class KeyboardController: UIInputViewController {
                 var request = Request(session: UUID(), id: UUID(), field: field)
                 request.state = .finishing
                 request.fixesText = true
-                request.whole = wholeText
-                request.around = around
+                request.full = fullText(of: request.field)
                 request.inPlace = true
                 pending = request
                 displaySuggestions(nil)
@@ -2880,8 +2668,7 @@ final class KeyboardController: UIInputViewController {
             var request = Request(session: status.session, id: UUID(), field: field)
             request.state = .finishing
             request.fixesText = true
-            request.whole = wholeText
-            request.around = around
+            request.full = fullText(of: request.field)
             request.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: text))
             try DictationBridge.send(.init(session: request.session, request: request.id, action: .fix,
                                           layout: layout, selection: text))
@@ -2895,37 +2682,10 @@ final class KeyboardController: UIInputViewController {
         }
     }
 
-    /// Replaces the text the fix was asked for. The field is known to be unchanged since then.
-    /// Замінює текст, для якого просили виправлення. Поле відтоді не змінювалося.
-    private func applyFixedText(_ text: String, request: Request) {
-        let proxy = textDocumentProxy
-        if request.field.selection?.isEmpty == false {
-            proxy.insertText(text)
-            remember(.init(removed: request.field.selection ?? "", inserted: text))
-            return
-        }
-        let before = request.field.before ?? "", after = request.field.after ?? ""
-        if !after.isEmpty {
-            proxy.adjustTextPosition(byCharacterOffset: after.utf16.count)
-            // Some hosts move the caret later; deleting now would remove the wrong text.
-            // Деякі застосунки пересувають курсор пізніше; стирання зараз прибрало б не той текст.
-            guard proxy.documentContextAfterInput?.isEmpty != false,
-                  proxy.documentContextBeforeInput?.hasSuffix(after) == true else {
-                proxy.adjustTextPosition(byCharacterOffset: -after.utf16.count)
-                showError(String(localized: "Put the cursor at the end of the text and try again."))
-                return
-            }
-        }
-        for _ in before + after { proxy.deleteBackward() }
-        proxy.insertText(text)
-        remember(.init(removed: before + after, inserted: text))
-    }
-
     private func beginDictation(_ status: DictationBridge.Status, layout: KeyboardLayout) throws {
         if readsSelectionFirst(then: { [weak self] in self?.dictationTapped() }) { return }
         var request = Request(session: status.session, id: UUID(), field: Field(textDocumentProxy))
-        request.whole = wholeText
-        request.around = around
+        request.full = fullText(of: request.field)
         let selection = request.target
         if let selection, SelectionEditLimits.isTooLong(selection) {
             throw DictationBridge.BridgeError.selectionTooLong
@@ -3083,23 +2843,27 @@ final class KeyboardController: UIInputViewController {
         _ = syncHistory()
         lastEdit = .now
         glided = nil
-        if let whole = request.whole {
-            replaceHeld(whole, around: request.around, with: text, warning: warning)
+        // The selection the answer was made for must still be there, or nothing is inserted.
+        // Виділення, для якого зроблено відповідь, має бути на місці, інакше нічого не вставляємо.
+        if let selection = request.field.selection, !selection.isEmpty, textDocumentProxy.selectedText != selection {
+            try? DictationBridge.addDictation(text)
+            showError(request.changedMessage)
             return
         }
-        // The version before the change, also when the wand took the text around the caret.
-        // Версія до зміни, також коли паличка взяла текст довкола курсора.
-        let original = request.target ?? (request.fixesText ? (request.field.before ?? "") + (request.field.after ?? "") : "")
-        try? DictationBridge.addDictation(original)
-        if request.fixesText { applyFixedText(text, request: request) }
-        else {
-            let text = request.target == nil && !layout.usesPinyin
-                ? KeyboardSpacing.joined(text, before: request.field.before ?? "", after: request.field.after ?? "") : text
-            if text.isEmpty { textDocumentProxy.deleteBackward() }
-            else { textDocumentProxy.insertText(text) }
-            remember(.init(removed: request.field.selection ?? "", inserted: text,
-                           context: String((request.field.before ?? "").suffix(KeyboardHistory.contextLength))))
+        // The version before the change. / Версія до зміни.
+        try? DictationBridge.addDictation(request.target ?? "")
+        var text = text
+        if let target = request.target { text = KeyboardSelection.keepingEdges(of: target, in: text) }
+        else if !layout.usesPinyin {
+            text = KeyboardSpacing.joined(text, before: request.field.before ?? "", after: request.field.after ?? "")
         }
+        // Over a selection this is one operation of the field, however long the selection is.
+        // Поверх виділення це одна операція поля, хоч яке воно довге.
+        if text.isEmpty { textDocumentProxy.deleteBackward() }
+        else { textDocumentProxy.insertText(text) }
+        remember(.init(removed: request.target ?? "", inserted: text,
+                       context: String((request.field.before ?? "").suffix(KeyboardHistory.contextLength))))
+        noteEdit()
         manualShift = false
         refreshAutomaticCase()
         scheduleSuggestions()
@@ -3139,9 +2903,6 @@ final class KeyboardController: UIInputViewController {
         if statusLabel.text != message { statusLabel.text = message }
         let hideStatus = message == nil
         if statusLabel.isHidden != hideStatus { statusLabel.isHidden = hideStatus }
-        if page == .whole, let panel = panel as? KeyboardWholeTextPanel {
-            panel.show(wholeText.map { pending == nil ? .ready($0) : pending?.state == .recording ? .listening($0) : .working($0) } ?? .reading)
-        }
         updateSuggestionVisibility()
     }
 

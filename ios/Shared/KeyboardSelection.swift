@@ -27,47 +27,29 @@ enum KeyboardSelection {
         return false
     }
 
-    /// Where the selection really lies in the text of the field: it starts and ends like what iOS showed and
-    /// agrees with the text around it. Nil when it is not there, or could be in two places.
-    /// Де виділене справді лежить у тексті поля: починається й закінчується так, як показала iOS, і
-    /// узгоджується з текстом довкола. Nil, коли його там немає або воно може бути у двох місцях.
-    static func locate(_ selected: String, before: String?, after: String?, in whole: String) -> Range<String.Index>? {
-        func trimmed(_ value: Substring) -> String { value.trimmingCharacters(in: .whitespacesAndNewlines) }
-        let text = trimmed(selected[...])
-        guard !text.isEmpty else { return nil }
-        // Whole as shown, or cut at any pair of spaces. / Ціле, як показано, або розрізане на будь-якій парі пробілів.
-        var readings: [(head: String, tail: String?)] = [(text, nil)]
-        var from = text.startIndex
-        while let gap = text.range(of: "  ", range: from..<text.endIndex) {
-            let head = trimmed(text[..<gap.lowerBound]), tail = trimmed(text[gap.upperBound...])
-            if !head.isEmpty, !tail.isEmpty { readings.append((head, tail)) }
-            from = text.index(after: gap.lowerBound)
-        }
-        // Empty around the selection means only «unknown»: a paragraph edge looks the same as the field's.
-        // Порожньо довкола означає лише «невідомо»: край абзацу виглядає так само, як край поля.
-        let lead = String((before ?? "").reversed().drop(while: \.isWhitespace).reversed())
-        let trail = String((after ?? "").drop(while: \.isWhitespace))
-        func places(_ part: String, from start: String.Index) -> [Range<String.Index>] {
-            var found: [Range<String.Index>] = [], from = start
-            while found.count < 50, let place = whole.range(of: part, options: .literal, range: from..<whole.endIndex) {
-                found.append(place)
-                from = whole.index(after: place.lowerBound)
+    /// Whether `full` is the text iOS showed the start and the end of. Spaces and line breaks are not compared.
+    /// Чи є `full` тим текстом, початок і кінець якого показала iOS. Пробіли й переноси не порівнюються.
+    static func isWhole(_ full: String, of shown: String) -> Bool {
+        func bare(_ value: Substring) -> String { String(value.filter { !$0.isWhitespace }) }
+        let whole = bare(full[...])
+        if whole == bare(shown[...]) { return true }
+        var from = shown.startIndex
+        while let gap = shown.range(of: "  ", range: from..<shown.endIndex) {
+            let head = bare(shown[..<gap.lowerBound]), tail = bare(shown[gap.upperBound...])
+            if !head.isEmpty, !tail.isEmpty, whole.count >= head.count + tail.count, whole.hasPrefix(head), whole.hasSuffix(tail) {
+                return true
             }
-            return found
+            from = shown.index(after: gap.lowerBound)
         }
-        var result: Range<String.Index>?
-        for reading in readings {
-            for head in places(reading.head, from: whole.startIndex) {
-                if !lead.isEmpty, !String(whole[..<head.lowerBound].reversed().drop(while: \.isWhitespace).reversed()).hasSuffix(lead) { continue }
-                let endings = reading.tail.map { places($0, from: head.upperBound) } ?? [head]
-                for ending in endings {
-                    if !trail.isEmpty, !String(whole[ending.upperBound...].drop(while: \.isWhitespace)).hasPrefix(trail) { continue }
-                    let found = head.lowerBound..<ending.upperBound
-                    if let result, result != found { return nil }
-                    result = found
-                }
-            }
-        }
-        return result
+        return false
+    }
+
+    /// The answer keeps the spaces and line breaks caught at the ends of the selection.
+    /// Відповідь зберігає пробіли й переноси, захоплені з країв виділення.
+    static func keepingEdges(of selection: String, in replacement: String) -> String {
+        let core = replacement.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !core.isEmpty, selection.contains(where: { !$0.isWhitespace }) else { return replacement }
+        return String(selection.prefix(while: \.isWhitespace)) + core
+            + String(selection.reversed().prefix(while: \.isWhitespace).reversed())
     }
 }
