@@ -142,7 +142,7 @@ final class Translator {
     private static func systemPrompt(target: String, sourceLanguage: String?, correctRecognition: Bool) -> String {
         let source = sourceLanguage.map { "\nLikely source language: \(TextLanguage.name(of: $0))." } ?? ""
         let correction = correctRecognition
-            ? "\nFix clear transcription mistakes using the closest existing word in context. Preserve unclear words exactly as written. Never invent words."
+            ? "\nFix clear transcription mistakes using the closest existing word in context. Preserve unclear words exactly as written. Never invent words.\n" + SpeechFillers.rule + " Never carry them over into the translation."
             : "\nPreserve any source word you cannot understand in context exactly as written."
         return """
         Translate the user's text into \(languageName(target)).

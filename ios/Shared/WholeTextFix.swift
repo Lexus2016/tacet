@@ -7,8 +7,8 @@ enum WholeTextFix {
     /// Що модель має зробити з цілим текстом, надісланим кнопкою «виправити текст».
     private static let instruction = """
     Fix the spelling, typos, grammar and punctuation of the selected text and tidy its formatting: capital \
-    letters, spaces, line breaks and lists. Keep the language, the meaning, the wording and the tone. \
-    Do not shorten, expand or answer it.
+    letters, spaces, line breaks and lists. \(SpeechFillers.rule) Otherwise keep the language, the meaning, the \
+    wording and the tone. Do not summarise, expand or answer it.
     """
     /// The keyboard the button was pressed on decides the language of the result (owner, 2026-12-30):
     /// a text in another language is corrected and translated into it.

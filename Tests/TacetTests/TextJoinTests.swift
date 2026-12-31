@@ -44,4 +44,12 @@ final class TextJoinTests: XCTestCase {
         XCTAssertTrue(TextFix.hasAttachments("фото \u{FFFC} тут"))
         XCTAssertFalse(TextFix.hasAttachments(text))
     }
+
+    // Owner, 2026-12-31: «e-e» stayed after the fix button and in translated dictation.
+    // Власник: «е-е» лишалося після кнопки виправлення та в перекладеному диктуванні.
+    func testTheFixRemovesHesitationSounds() {
+        XCTAssertTrue(TextFix.instruction.contains(SpeechFillers.rule))
+        let spoken = "Ну, е-е, я хотів, е, сказати, е-е, що завтра, а-а, зустріч, ем, у четвер."
+        XCTAssertTrue(TextFix.isPlausible("Я хотів сказати, що завтра зустріч у четвер.", for: spoken))
+    }
 }

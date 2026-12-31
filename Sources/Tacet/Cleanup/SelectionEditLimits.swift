@@ -50,3 +50,16 @@ enum SelectionEditLimits {
         min(standardMaximumOutputTokens, 2_048 + inputBytes / 2)
     }
 }
+
+/// What a dictation leaves behind and nobody wants to send. Used where the cleanup of a dictation does not run:
+/// its translation and the fix-text button (owner, 2026-12-31: «e-e» stayed in both).
+/// Те, що лишається після диктування і чого ніхто не хоче надсилати. Діє там, де немає звичайного виправлення
+/// диктування: у його перекладі та в кнопці «виправити текст».
+enum SpeechFillers {
+    static let rule = """
+    Remove every hesitation sound in any language, also between commas (э, э-э, е-е, а-а, эм, ем, e-e, yyy, um, uh, er), \
+    empty filler words that only fill a pause (ну, типа, типу, like, no), accidental repeats and abandoned starts, \
+    and repair the punctuation around them. Keep such sounds only when they are quoted, and keep words that carry \
+    meaning, such as the conjunctions «а» and «і».
+    """
+}

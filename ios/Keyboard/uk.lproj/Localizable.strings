@@ -2,7 +2,6 @@
 "Shift" = "Велика літера";
 "Delete" = "Видалити";
 "Space" = "Пробіл";
-"Keyboard language" = "Мова клавіатури";
 "Return" = "Новий рядок";
 "Starting…" = "Починаємо…";
 "Stop dictation" = "Зупинити диктування";
@@ -20,8 +19,6 @@
 "Insert this Chinese candidate." = "Вставити цей китайський варіант.";
 "Hold and drag to move the cursor." = "Утримуйте й перетягніть, щоб перемістити курсор.";
 "Trackpad · Drag to move the cursor" = "Трекпад · Проведіть, щоб перемістити курсор";
-"Keyboard languages" = "Мови клавіатури";
-"Hold to see all enabled keyboard languages." = "Затисніть, щоб побачити всі ввімкнені мови клавіатури.";
 "Close" = "Закрити";
 "The selected text is too long." = "Текст занадто довгий.";
 "Fix the text" = "Виправити текст";
@@ -39,8 +36,9 @@
 "Clear" = "Очистити";
 "Pin" = "Закріпити";
 "Turn on clipboard history" = "Увімкнути історію буфера";
-"Copy something and it will appear here. Texts stay on this iPhone for a day, pinned ones until you remove them." = "Скопіюйте щось, і воно з'явиться тут. Тексти лишаються на цьому iPhone добу, закріплені — доки ви їх не приберете.";
-"Tacet can remember the texts you copy. They stay on this iPhone for a day. iOS may ask you to allow pasting." = "Tacet може запам'ятовувати скопійовані тексти. Вони лишаються на цьому iPhone добу. iOS може спитати дозволу на вставлення.";
+"Copied texts you insert from here stay on this iPhone for a day, pinned ones until you remove them." = "Скопійовані тексти, які ви вставляєте звідси, лишаються на цьому iPhone добу, закріплені — доки ви їх не приберете.";
+"Insert copied text" = "Вставити скопійоване";
+"Tacet can keep the copied texts you insert from here. They stay on this iPhone for a day. iOS may ask you to allow pasting." = "Tacet може зберігати скопійовані тексти, які ви вставляєте звідси. Вони лишаються на цьому iPhone добу. iOS може спитати дозволу на вставлення.";
 "No speech was recorded. Try a longer phrase." = "Мовлення не записано. Спробуйте довшу фразу.";
 "Open Tacet and sign in to dictate." = "Відкрийте Tacet і ввійдіть, щоб диктувати.";
 "Could not reach Tacet. Tap the microphone to send the recording again." = "Немає зв'язку з Tacet. Торкніться мікрофона, щоб надіслати запис ще раз.";
@@ -78,3 +76,4 @@
 "The text could not be replaced. The result is in Actions ⊞ → Dictation history." = "Не вдалося замінити текст. Результат: Дії ⊞ → Історія диктувань.";
 "The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "Поле змінилося. Диктування з'явиться тут: Дії ⊞ → Історія диктувань.";
 "Space after punctuation" = "Пробіл після розділових знаків";
+"iOS did not allow pasting." = "iOS не дозволила вставлення.";

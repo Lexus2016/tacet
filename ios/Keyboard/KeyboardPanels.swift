@@ -143,6 +143,10 @@ final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDe
     var onTouch: (() -> Void)?
     var onChange: ((KeyboardClipboard) -> Void)?
     var onEnable: (() -> Void)?
+    /// The first row stands for a text copied elsewhere that has not been read yet.
+    /// Перший рядок — це текст, скопійований деінде, якого ще не прочитано.
+    var onPickNew: (() -> Void)?
+    private var hasNew = false
     /// Shows saved dictations instead of copied texts. / Показує збережені диктування замість скопійованих текстів.
     private(set) var showsDictations = false
     private var clipboard = KeyboardClipboard()
@@ -183,21 +187,39 @@ final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDe
     }
     required init?(coder: NSCoder) { nil }
 
-    func show(_ clipboard: KeyboardClipboard, enabled: Bool, dictations: Bool = false) {
+    func show(_ clipboard: KeyboardClipboard, enabled: Bool, dictations: Bool = false, hasNew: Bool = false) {
+        self.hasNew = hasNew && !dictations
         showsDictations = dictations
         self.clipboard = clipboard
         table.reloadData()
-        table.isHidden = clipboard.items.isEmpty
+        table.isHidden = clipboard.items.isEmpty && !self.hasNew
         enable.isHidden = enabled
-        note.isHidden = !clipboard.items.isEmpty
+        note.isHidden = !table.isHidden
         note.text = dictations ? String(localized: "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone.")
-            : enabled ? String(localized: "Copy something and it will appear here. Texts stay on this iPhone for a day, pinned ones until you remove them.")
-            : String(localized: "Tacet can remember the texts you copy. They stay on this iPhone for a day. iOS may ask you to allow pasting.")
+            : enabled ? String(localized: "Copied texts you insert from here stay on this iPhone for a day, pinned ones until you remove them.")
+            : String(localized: "Tacet can keep the copied texts you insert from here. They stay on this iPhone for a day. iOS may ask you to allow pasting.")
     }
 
-    func tableView(_ view: UITableView, numberOfRowsInSection section: Int) -> Int { clipboard.items.count }
+    func numberOfSections(in view: UITableView) -> Int { 2 }
+    func tableView(_ view: UITableView, numberOfRowsInSection section: Int) -> Int {
+        section == 0 ? (hasNew ? 1 : 0) : clipboard.items.count
+    }
     func tableView(_ view: UITableView, cellForRowAt path: IndexPath) -> UITableViewCell {
         let cell = view.dequeueReusableCell(withIdentifier: "item", for: path)
+        if path.section == 0 {
+            var content = cell.defaultContentConfiguration()
+            content.text = String(localized: "Insert copied text")
+            content.textProperties.font = .systemFont(ofSize: 15, weight: .medium)
+            content.textProperties.color = .tintColor
+            content.image = UIImage(systemName: "doc.on.clipboard")
+            content.directionalLayoutMargins = .init(top: 4, leading: 10, bottom: 4, trailing: 4)
+            cell.contentConfiguration = content
+            cell.backgroundColor = .clear
+            cell.accessoryView = nil
+            cell.accessibilityIdentifier = "tacet-clipboard-new"
+            return cell
+        }
+        cell.accessibilityIdentifier = nil
         let item = clipboard.ordered[path.row]
         var content = cell.defaultContentConfiguration()
         content.text = item.text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\n", with: " ")
@@ -224,9 +246,10 @@ final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDe
     func tableView(_ view: UITableView, didSelectRowAt path: IndexPath) {
         view.deselectRow(at: path, animated: true)
         onTouch?()
-        onPick?(clipboard.ordered[path.row].text)
+        if path.section == 0 { onPickNew?() } else { onPick?(clipboard.ordered[path.row].text) }
     }
     func tableView(_ view: UITableView, trailingSwipeActionsConfigurationForRowAt path: IndexPath) -> UISwipeActionsConfiguration? {
+        guard path.section == 1 else { return nil }
         let item = clipboard.ordered[path.row]
         let delete = UIContextualAction(style: .destructive, title: nil) { [weak self] _, _, done in
             self?.change { $0.items.removeAll { $0.id == item.id } }
@@ -238,7 +261,7 @@ final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDe
 
     private func change(_ edit: (inout KeyboardClipboard) -> Void) {
         edit(&clipboard)
-        show(clipboard, enabled: true, dictations: showsDictations)
+        show(clipboard, enabled: true, dictations: showsDictations, hasNew: hasNew)
         onChange?(clipboard)
     }
 }

@@ -2949,7 +2949,6 @@ final class KeyboardController: UIInputViewController {
             }
             return
         }
-        rememberCopiedText()
         do {
             let updated = try await Task.detached(priority: .utility) { try DictationBridge.status() }.value
             guard visible, !Task.isCancelled else { return }
@@ -3364,13 +3363,8 @@ final class KeyboardController: UIInputViewController {
             self?.refreshClipboardPanel(dictations: kinds?.selectedSegmentIndex == 1)
         }, for: .valueChanged)
         panel.onTouch = { [weak self] in self?.keyFeedback() }
-        panel.onPick = { [weak self] text in
-            guard let self else { return }
-            composedText = nil
-            composedLetter = nil
-            edit(.init(inserted: text)) { $0.insertText(text) }
-            returnToLetters()
-        }
+        panel.onPick = { [weak self] text in self?.insertFromPanel(text) }
+        panel.onPickNew = { [weak self] in self?.insertCopiedText() }
         panel.onChange = { [weak panel] value in
             if panel?.showsDictations == true { try? DictationBridge.setDictations(.init(items: value.items)) }
             else { try? DictationBridge.setClipboard(value) }
@@ -3380,12 +3374,10 @@ final class KeyboardController: UIInputViewController {
             options.clipboardHistory = true
             try? DictationBridge.setKeyboardOptions(options)
             UserDefaults.standard.removeObject(forKey: Self.clipboardCountKey)
-            rememberCopiedText()
             refreshClipboardPanel()
         }
         show(panel, as: .clipboard)
         refreshClipboardPanel(dictations: kinds.selectedSegmentIndex == 1)
-        rememberCopiedText()
     }
 
     /// The keyboard's switches at hand, without leaving the text; each works at once.
@@ -3454,31 +3446,54 @@ final class KeyboardController: UIInputViewController {
         if dictations ?? panel.showsDictations {
             panel.show(.init(items: (try? DictationBridge.dictations())?.items ?? []), enabled: true, dictations: true)
         } else {
-            panel.show((try? DictationBridge.clipboard()) ?? KeyboardClipboard(), enabled: options.clipboardHistory)
+            panel.show((try? DictationBridge.clipboard()) ?? KeyboardClipboard(), enabled: options.clipboardHistory, hasNew: hasNewCopiedText)
         }
     }
 
-    /// Reads the pasteboard only after it changed and only when the user switched the history on: iOS may ask
-    /// for permission, and the read waits for the answer, so it stays off the main thread.
-    /// Читає буфер лише після зміни й лише коли користувач увімкнув історію: iOS може спитати дозволу, і
-    /// читання чекає на відповідь, тож воно не йде в головному потоці.
-    private func rememberCopiedText() {
-        guard options.clipboardHistory, hasFullAccess, clipboardRead == nil else { return }
+    /// Something was copied that the keyboard has not taken yet. Asks only for the count and the kind of
+    /// content: neither makes iOS show its permission alert.
+    /// Скопійовано щось, чого клавіатура ще не взяла. Питає лише лічильник і вид вмісту: ні те, ні інше не
+    /// викликає вікна дозволу iOS.
+    private var hasNewCopiedText: Bool {
+        guard options.clipboardHistory, hasFullAccess else { return false }
+        let board = UIPasteboard.general
+        return UserDefaults.standard.object(forKey: Self.clipboardCountKey) as? Int != board.changeCount && board.hasStrings
+            && !board.contains(pasteboardTypes: ["org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType"])
+    }
+
+    /// The only place that reads the pasteboard, and only after a tap: iOS asks for permission at that moment.
+    /// It used to be read whenever the keyboard opened, and the alert came up with nothing to paste (owner,
+    /// 2026-12-31). The read waits for the answer, so it stays off the main thread.
+    /// Єдине місце, що читає буфер, і лише після дотику: саме тоді iOS питає дозволу. Раніше буфер читався
+    /// при кожному відкритті клавіатури, і вікно з'являлося, хоча нічого не вставляли. Читання чекає на
+    /// відповідь, тож не йде в головному потоці.
+    private func insertCopiedText() {
+        guard hasNewCopiedText, clipboardRead == nil else { return }
         let count = UIPasteboard.general.changeCount
-        guard UserDefaults.standard.object(forKey: Self.clipboardCountKey) as? Int != count else { return }
-        UserDefaults.standard.set(count, forKey: Self.clipboardCountKey)
-        let concealed = ["org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType"]
-        guard UIPasteboard.general.hasStrings, !UIPasteboard.general.contains(pasteboardTypes: concealed) else { return }
+        let document = textDocumentProxy.documentID
         clipboardRead = Task { [weak self] in
-            let text = await Task.detached(priority: .utility) { UIPasteboard.general.string }.value
+            let text = await Task.detached(priority: .userInitiated) { UIPasteboard.general.string }.value
             guard let self else { return }
             clipboardRead = nil
-            guard let text, !Task.isCancelled else { return }
+            guard !Task.isCancelled else { return }
+            guard let text, !text.isEmpty else {
+                showError(String(localized: "iOS did not allow pasting."))
+                return
+            }
+            UserDefaults.standard.set(count, forKey: Self.clipboardCountKey)
             var clipboard = (try? DictationBridge.clipboard()) ?? KeyboardClipboard()
             clipboard.add(text)
             try? DictationBridge.setClipboard(clipboard)
-            refreshClipboardPanel()
+            guard visible, page == .clipboard, textDocumentProxy.documentID == document else { return }
+            insertFromPanel(text)
         }
+    }
+
+    private func insertFromPanel(_ text: String) {
+        composedText = nil
+        composedLetter = nil
+        edit(.init(inserted: text)) { $0.insertText(text) }
+        returnToLetters()
     }
 }
 
