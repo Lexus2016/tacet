@@ -1628,6 +1628,7 @@ final class KeyboardController: UIInputViewController {
             }
         }
         if commaAfterDigit, text == typed, typed.first?.isLetter == true { text = " " + typed }
+        if !typed.isEmpty, "()[]{}«»“”„\"'".contains(typed), wrapSelection(in: typed) { return }
         if KeyboardSpacing.handles(text) {
             if insertMark(text) { return }
         }
@@ -1684,6 +1685,21 @@ final class KeyboardController: UIInputViewController {
 
     private func hasAutomaticSpace(_ before: String) -> Bool {
         automaticSpace.map { before.hasSuffix($0) } == true && textDocumentProxy.selectedText?.isEmpty != false
+    }
+
+    /// Quotes or a bracket typed over a selection go around it. / Лапки чи дужка поверх виділення стають довкола нього.
+    private func wrapSelection(in mark: String) -> Bool {
+        let proxy = textDocumentProxy
+        // A long selection may reach the keyboard cut short; replacing it would lose text.
+        // Довге виділення може дійти до клавіатури обрізаним; заміна втратила б текст.
+        guard proxy.isSecureTextEntry != true, let selection = proxy.selectedText, !selection.isEmpty, selection.count <= 1_000,
+              let wrapped = KeyboardSpacing.wrapped(selection, in: mark, layout: layout) else { return false }
+        composedText = nil
+        composedLetter = nil
+        wordErased = false
+        edit(.init(removed: selection, inserted: wrapped)) { $0.insertText(wrapped) }
+        returnToLetters()
+        return true
     }
 
     /// A punctuation mark with its spaces; false when there is nothing to do about them.
@@ -1756,7 +1772,9 @@ final class KeyboardController: UIInputViewController {
             return
         }
         let trims = text == "\n" && spaceIsOurs
-        let fix = text == " " && !literalSpaces ? automaticFix(before: typedBefore, in: proxy) : nil
+        var fix = text == " " && !literalSpaces ? automaticFix(before: typedBefore, in: proxy) : nil
+        if fix == nil, text == " ", spacesItself, rejectedFix != "-", proxy.selectedText?.isEmpty != false,
+           KeyboardSpacing.isDash(typedBefore) { fix = ("-", "–", nil) }
         // Everything below sees the text as it will be once the word is replaced.
         // Усе нижче бачить текст таким, яким він стане після заміни слова.
         let before = fix.map { String(typedBefore.dropLast($0.typed.count)) + $0.fix } ?? typedBefore

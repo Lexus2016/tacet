@@ -470,18 +470,20 @@ enum KeyboardDeletion {
     static let holdSeconds: TimeInterval = 0.32
 
     static func unit(after held: Duration) -> Unit {
-        if held >= .milliseconds(3_800) { return .paragraph }
-        if held >= .milliseconds(2_500) { return .sentence }
-        if held >= .milliseconds(1_200) { return .word }
+        // Words come early and slowly enough to stop at the one you want (owner, 2026-12-31).
+        // Слова починаються рано й ідуть так повільно, щоб зупинитися на потрібному.
+        if held >= .milliseconds(5_500) { return .paragraph }
+        if held >= .milliseconds(3_800) { return .sentence }
+        if held >= .milliseconds(800) { return .word }
         return .character
     }
 
     static func interval(for unit: Unit) -> Duration {
         switch unit {
         case .character: .milliseconds(55)
-        case .word: .milliseconds(110)
-        case .sentence: .milliseconds(170)
-        case .paragraph: .milliseconds(230)
+        case .word: .milliseconds(220)
+        case .sentence: .milliseconds(320)
+        case .paragraph: .milliseconds(400)
         }
     }
 
@@ -491,7 +493,9 @@ enum KeyboardDeletion {
         let isBoundary: (Character) -> Bool
         switch unit {
         case .character: return before.isEmpty ? 0 : 1
-        case .word: isBoundary = { $0.isWhitespace || $0.isPunctuation }
+        case .word:
+            // An apostrophe is part of the word: п'ять. / Апостроф — частина слова: п'ять.
+            isBoundary = { $0.isWhitespace || ($0.isPunctuation && !"'’ʼ".contains($0)) }
         case .sentence: isBoundary = { $0.isNewline || ".!?…".contains($0) }
         case .paragraph: isBoundary = { $0.isNewline }
         }

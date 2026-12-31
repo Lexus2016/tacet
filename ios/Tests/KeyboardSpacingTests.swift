@@ -64,4 +64,18 @@ final class KeyboardSpacingTests: XCTestCase {
     func testOldSettingsKeepTheSpaceOn() throws {
         XCTAssertTrue(try JSONDecoder().decode(KeyboardOptions.self, from: Data("{}".utf8)).smartSpacing)
     }
+
+    func testAHyphenBetweenWordsIsADash() {
+        for text in ["слово -", "так, -", "«він» -"] { XCTAssertTrue(KeyboardSpacing.isDash(text), text) }
+        for text in ["-", "рядок\n-", "рядок\n -", "5 -", "будь-", "слово --", "слово  -"] { XCTAssertFalse(KeyboardSpacing.isDash(text), text) }
+    }
+
+    func testQuotesGoAroundTheSelection() {
+        XCTAssertEqual(KeyboardSpacing.wrapped("слово", in: "«", layout: .ukrainian), "«слово»")
+        XCTAssertEqual(KeyboardSpacing.wrapped(" два слова ", in: ")", layout: .ukrainian), " (два слова) ")
+        XCTAssertEqual(KeyboardSpacing.wrapped("wort", in: "„", layout: .german), "„wort“")
+        XCTAssertEqual(KeyboardSpacing.wrapped("słowo", in: "„", layout: .polish), "„słowo”")
+        XCTAssertNil(KeyboardSpacing.wrapped("слово", in: ",", layout: .ukrainian))
+        XCTAssertNil(KeyboardSpacing.wrapped("  ", in: "«", layout: .ukrainian))
+    }
 }

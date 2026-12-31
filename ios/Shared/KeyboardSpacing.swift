@@ -66,6 +66,31 @@ enum KeyboardSpacing {
         return (lead ? " " : "") + text + (trail ? " " : "")
     }
 
+    /// «слово - слово»: the hyphen between words is a dash. Not at the start of a line (a list), not between
+    /// numbers (a minus). / Дефіс між словами — це тире. Не на початку рядка (список) і не між числами (мінус).
+    static func isDash(_ before: String) -> Bool {
+        guard before.hasSuffix(" -"), let word = before.dropLast(2).last else { return false }
+        return word.isLetter || closing.contains(word) || straight.contains(word) || ",.?!…%".contains(word)
+    }
+
+    /// The selected text in the quotes or brackets just typed; nil when the key is neither. Spaces caught at
+    /// the ends of the selection stay outside.
+    /// Виділений текст у щойно набраних лапках чи дужках; nil, якщо це не вони. Пробіли, захоплені з країв
+    /// виділення, лишаються зовні.
+    static func wrapped(_ selection: String, in mark: String, layout: KeyboardLayout) -> String? {
+        let pairs: [String: (String, String)] = [
+            "(": ("(", ")"), ")": ("(", ")"), "[": ("[", "]"), "]": ("[", "]"), "{": ("{", "}"), "}": ("{", "}"),
+            "«": ("«", "»"), "»": ("«", "»"), "“": ("“", "”"), "”": ("“", "”"), "\"": ("\"", "\""), "'": ("'", "'"),
+            "„": ("„", layout == .polish ? "”" : "“"),
+        ]
+        guard let (left, right) = pairs[mark] else { return nil }
+        let start = selection.prefix(while: \.isWhitespace)
+        let core = selection.dropFirst(start.count)
+        let end = String(core.reversed().prefix(while: \.isWhitespace).reversed())
+        guard !core.isEmpty else { return nil }
+        return start + left + core.dropLast(end.count) + right + end
+    }
+
     /// «ПРивіт» → «Привіт»: Shift held a moment too long. / Shift утримано на мить довше.
     static func withoutDoubleCapital(_ word: String) -> String? {
         let letters = Array(word)
