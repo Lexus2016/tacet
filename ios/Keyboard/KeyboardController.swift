@@ -394,8 +394,6 @@ final class KeyboardController: UIInputViewController {
     private let localBadge = UIView()
     private var stripCenter: CGFloat? = PortraitMetrics.stripCenter
     private let statusLabel = UILabel()
-    /// How often the host reported a change; for the reading check. / Скільки разів застосунок повідомив про зміну.
-    private var hostEvents = 0
     private let keyPreview = UILabel()
     private let suggestionBar = UIStackView()
     private let pinyinBar = KeyboardPinyinBar()
@@ -723,14 +721,13 @@ final class KeyboardController: UIInputViewController {
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
-        hostEvents += 1
         noteActivity()
         // Hosts can send using their own button and clear the field without a Return event.
         // Застосунок може надіслати власною кнопкою й очистити поле без події Enter.
         if page != .letters, !textDocumentProxy.hasText { returnToLetters() }
         // A field emptied by someone else was sent: its text must not come back into the next message.
         // Поле, яке спорожнив хтось інший, надіслано: його текст не має повертатися в наступне повідомлення.
-        if history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
+        if readCheck == nil, history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
            !textDocumentProxy.hasText {
             history.clear()
             updateSuggestionVisibility()
@@ -747,7 +744,6 @@ final class KeyboardController: UIInputViewController {
 
     override func selectionDidChange(_ textInput: UITextInput?) {
         super.selectionDidChange(textInput)
-        hostEvents += 1
         noteActivity()
         clearPinyinIfFieldChanged()
         refreshCaseAfterExternalChange()
@@ -2474,43 +2470,115 @@ final class KeyboardController: UIInputViewController {
         copied.flatMap { $0.shown == field.selection ? $0.text : nil }
     }
 
-    // MARK: Reading check (temporary, remove before the App Store)
-    // Перевірка читання (тимчасова, прибрати перед App Store). Нічого в полі не змінює: лише водить курсором.
+    // MARK: Replacement check (temporary, remove before the App Store)
+    // Перевірка заміни (тимчасова, прибрати перед App Store): стирає весь текст поля й вставляє його ж назад.
 
     private var readCheck: Task<Void, Never>?
-    private var readStats = (steps: 0, silent: 0, slowest: 0, events: 0)
+    /// The slowest answer of the field in this run, ms. The waits for silence follow it.
+    /// Найповільніша відповідь поля за цей запуск, мс. Від неї залежать паузи очікування.
+    private var fieldLag = 0
+    private var patience: Int { max(300, fieldLag * 4) }
 
-    /// Reads the whole field twice by moving the caret and says whether both readings agree. The text goes to
-    /// the dictation history so that it can be compared with the original; lengths and times go to a file.
-    /// Двічі читає все поле, водячи курсором, і каже, чи збіглися обидва читання. Текст потрапляє в історію
-    /// диктувань, щоб порівняти з оригіналом; довжини й час — у файл.
-    private func checkReading() {
+    /// Reads the whole field twice, saves it to the dictation history, erases it, puts the very same text back
+    /// and reads it again. Nothing is erased unless both readings agree and the text is saved.
+    /// Двічі читає все поле, зберігає в історію диктувань, стирає, вставляє той самий текст і читає знову.
+    /// Нічого не стирається, доки обидва читання не збіглися й текст не збережено.
+    private func checkReplacing() {
         guard pending == nil, trackpad == nil, readCheck == nil, textDocumentProxy.isSecureTextEntry != true else { return }
-        readStats = (0, 0, 0, hostEvents)
-        showError("Читаю поле… не торкайтесь клавіатури", seconds: 90)
+        showError("Перевіряю заміну… не торкайтесь клавіатури", seconds: 180)
+        keys.isUserInteractionEnabled = false
+        fieldLag = 0
         let document = textDocumentProxy.documentID
         readCheck = Task { [weak self] in
             let started = ContinuousClock.now
-            let first = await self?.readWhole(document)
-            let second = first == nil ? nil : await self?.readWhole(document)
+            let (stage, first, after) = await self?.roundTrip(document) ?? ("gone", nil, nil)
             guard let self else { return }
             readCheck = nil
+            keys.isUserInteractionEnabled = true
             let spent = started.duration(to: .now).components
             let seconds = Double(spent.seconds) + Double(spent.attoseconds) / 1e18
-            let report = String(format: "first %d second %d same %@ seconds %.1f steps %d silent %d slowest_ms %d events %d",
-                                first?.count ?? -1, second?.count ?? -1, first != nil && first == second ? "yes" : "no",
-                                seconds, readStats.steps, readStats.silent, readStats.slowest, hostEvents - readStats.events)
+            let lines = first.map { $0.filter(\.isNewline).count } ?? -1
+            let report = String(format: "stage %@ first %d after %d lines %d lag_ms %d seconds %.1f",
+                                stage, first?.count ?? -1, after?.count ?? -1, lines, fieldLag, seconds)
             if let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first {
                 try? (report + "\n").write(to: cache.appendingPathComponent("read-check.txt"), atomically: true, encoding: .utf8)
             }
-            guard let first else {
-                showError("Не вдалося прочитати поле. Нічого не змінено.", seconds: 20)
-                return
-            }
-            try? DictationBridge.addDictation(first)
-            let verdict = first == second ? "обидва рази однаково" : "ДВА РАЗИ ПО-РІЗНОМУ (\(second?.count ?? 0))"
-            showError("Прочитано \(first.count) зн., \(verdict), \(Int(seconds.rounded())) с. Текст — в історії диктувань.", seconds: 30)
+            showError(stage == "ok" ? "Заміна точна: \(first?.count ?? 0) зн., переносів \(lines), \(Int(seconds.rounded())) с."
+                      : "ЗБІЙ \(stage) \(first?.count ?? -1)/\(after?.count ?? -1). Нічого не надсилайте; оригінал (якщо прочитано) в історії диктувань.",
+                      seconds: 60)
         }
+    }
+
+    private func roundTrip(_ document: UUID?) async -> (String, String?, String?) {
+        // One step back and forth times the field. / Крок назад і вперед вимірює швидкість поля.
+        _ = await step(-1, document, patience: 1_500)
+        _ = await step(1, document, patience: 1_500)
+        guard let first = await readWhole(document), !first.isEmpty else { return ("read", nil, nil) }
+        let second = await readWhole(document)
+        guard second == first else { return ("read-twice", first, second) }
+        guard (try? DictationBridge.addDictation(first)) != nil else { return ("save", first, nil) }
+        guard await erase(first, document) else { return ("erase", first, nil) }
+        textDocumentProxy.insertText(first)
+        guard await shows(first, document) else { return ("insert", first, nil) }
+        let back = await readWhole(document)
+        return (back == first ? "ok" : "compare", first, back)
+    }
+
+    /// Deletes exactly `old.count` characters from the end of the field in portions, each only after the field
+    /// shows what should be left. The count comes from `old`, never from what the field shows. On any doubt
+    /// puts the deleted part back and returns false.
+    /// Стирає з кінця поля рівно `old.count` знаків порціями, кожну лише після того, як поле показало решту.
+    /// Кількість береться з `old`, а не з відповіді поля. За будь-якого сумніву повертає стерте й дає false.
+    private func erase(_ old: String, _ document: UUID?) async -> Bool {
+        let proxy = textDocumentProxy
+        // The caret must stand right after the end of what was read. / Курсор має стояти одразу після прочитаного.
+        guard old.hasSuffix(proxy.documentContextBeforeInput ?? ""), proxy.documentContextAfterInput?.isEmpty != false else { return false }
+        var left = old
+        func putBack() -> Bool {
+            let gone = String(old.dropFirst(left.count))
+            if !gone.isEmpty { textDocumentProxy.insertText(gone) }
+            return false
+        }
+        while !left.isEmpty {
+            guard visible, textDocumentProxy.documentID == document else { return putBack() }
+            let portion = min(20, left.count)
+            for _ in 0..<portion { textDocumentProxy.deleteBackward() }
+            left.removeLast(portion)
+            guard await shows(left, document) else { return putBack() }
+        }
+        // Nothing may be left before the caret. / Перед курсором не має лишитися нічого.
+        guard let more = await step(-1, document, patience: patience) else { return false }
+        if more {
+            textDocumentProxy.adjustTextPosition(byCharacterOffset: 1)
+            _ = await stillReading(document, .milliseconds(patience))
+            return putBack()
+        }
+        return true
+    }
+
+    /// Waits until the text before the caret settles on the end of `text`. Where the field shows nothing there
+    /// (the edge of a paragraph, the start), the whole patience passes first.
+    /// Чекає, доки текст перед курсором не стане кінцем `text`. Де поле нічого не показує (край абзацу,
+    /// початок), спершу минає вся пауза.
+    private func shows(_ text: String, _ document: UUID?) async -> Bool {
+        var last: String?
+        var waited = 0
+        while waited < patience * 3 {
+            guard await stillReading(document, .milliseconds(20)) else { return false }
+            waited += 20
+            let now = textDocumentProxy.documentContextBeforeInput ?? ""
+            if now == last, text.hasSuffix(now), !now.isEmpty || waited >= patience { return true }
+            last = now
+            // iOS sometimes holds the last deletion back until another operation arrives. A step back and
+            // forth pushes it through without changing the text.
+            // iOS іноді притримує останнє стирання, доки не прийде наступна операція. Крок назад і вперед
+            // проштовхує його, нічого не змінюючи.
+            if waited % patience == 0 {
+                textDocumentProxy.adjustTextPosition(byCharacterOffset: -1)
+                textDocumentProxy.adjustTextPosition(byCharacterOffset: 1)
+            }
+        }
+        return false
     }
 
     /// Gives the field time to answer; false when the user went on typing or left the field.
@@ -2525,47 +2593,56 @@ final class KeyboardController: UIInputViewController {
     private func step(_ offset: Int, _ document: UUID?, patience: Int) async -> Bool? {
         let proxy = textDocumentProxy
         let old = [proxy.documentContextBeforeInput ?? "", proxy.documentContextAfterInput ?? ""]
-        readStats.steps += 1
         proxy.adjustTextPosition(byCharacterOffset: offset)
         for tick in 1...(patience / 10) {
             guard await stillReading(document, .milliseconds(10)) else { return nil }
             if [textDocumentProxy.documentContextBeforeInput ?? "", textDocumentProxy.documentContextAfterInput ?? ""] != old {
-                readStats.slowest = max(readStats.slowest, tick * 10)
+                fieldLag = max(fieldLag, tick * 10)
                 // The two sides may arrive one after another. / Два боки можуть оновитися не разом.
                 guard await stillReading(document, .milliseconds(30)) else { return nil }
                 return true
             }
         }
-        readStats.silent += 1
         return false
     }
 
     private func caretToEnd(_ document: UUID?) async -> Bool {
         if textDocumentProxy.selectedText?.isEmpty == false { textDocumentProxy.adjustTextPosition(byCharacterOffset: 1) }
-        // Nothing after the caret may be only the end of a paragraph: three silent steps in a row are the end.
-        // Порожньо після курсора буває й у кінці абзацу: кінець — це три кроки поспіль без змін.
+        // Nothing after the caret may be only the end of a paragraph, so step over it. Blank lines look all
+        // alike, so among them it takes more silent steps in a row to call it the end.
+        // Порожньо після курсора буває й у кінці абзацу, тож переступаємо далі. Порожні рядки всі однакові,
+        // тому серед них кінцем вважаємо лише більше кроків без змін поспіль.
         var still = 0
-        for _ in 0..<400 where still < 3 {
+        for _ in 0..<400 {
             let after = textDocumentProxy.documentContextAfterInput ?? ""
-            guard let moved = await step(max(1, after.utf16.count), document, patience: 600) else { return false }
+            guard let moved = await step(max(1, after.utf16.count), document, patience: patience) else { return false }
             still = moved ? 0 : still + 1
+            let onBlankLine = textDocumentProxy.documentContextBeforeInput?.last?.isNewline ?? true
+            if still >= (onBlankLine ? 6 : 2) { return textDocumentProxy.documentContextAfterInput?.isEmpty != false }
         }
-        return textDocumentProxy.documentContextAfterInput?.isEmpty != false
+        return false
     }
 
     private func readWhole(_ document: UUID?) async -> String? {
         guard await caretToEnd(document) else { return nil }
         var text = "", breaks = "", complete = false
+        var unseen = 0
         for _ in 0..<800 {
             let proxy = textDocumentProxy
             let before = proxy.documentContextBeforeInput ?? "", after = proxy.documentContextAfterInput ?? ""
             if !before.isEmpty {
                 text = before + breaks + text
                 breaks = ""
-                guard await step(-before.utf16.count, document, patience: 1_500) == true else { return nil }
+                // Between blank lines the caret moves but nothing on screen of the keyboard changes.
+                // Між порожніми рядками курсор рухається, а те, що бачить клавіатура, не змінюється.
+                let blank = before.allSatisfy(\.isNewline)
+                guard let moved = await step(-before.utf16.count, document, patience: blank ? patience : 1_500),
+                      moved || blank else { return nil }
+                unseen = moved ? 0 : unseen + 1
+                guard unseen < 12 else { return nil }
                 continue
             }
-            guard let moved = await step(-1, document, patience: 1_200) else { return nil }
+            guard let moved = await step(-1, document, patience: patience) else { return nil }
             if moved {
                 // A line break is not shown after the caret; any other character is.
                 // Розрив рядка після курсора не показується; будь-який інший символ — так.
@@ -2595,9 +2672,9 @@ final class KeyboardController: UIInputViewController {
         let hasText = proxy.isSecureTextEntry != true && (proxy.hasText || proxy.documentContextBeforeInput?.isEmpty == false
             || proxy.documentContextAfterInput?.isEmpty == false)
         let tiles: [KeyboardActionsPanel.Tile] = [
-            .init(id: "tacet-read-check", symbol: "text.magnifyingglass", title: "Перевірка читання", isEnabled: hasText) { [weak self] in
+            .init(id: "tacet-replace-check", symbol: "arrow.triangle.2.circlepath", title: "Перевірка заміни", isEnabled: hasText) { [weak self] in
                 self?.returnToLetters()
-                self?.checkReading()
+                self?.checkReplacing()
             },
             .init(id: "tacet-fix-text", symbol: "wand.and.stars", title: String(localized: "Fix the text"), isEnabled: hasText) { [weak self] in
                 self?.returnToLetters()
