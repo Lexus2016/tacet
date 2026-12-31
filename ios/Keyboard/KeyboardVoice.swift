@@ -114,6 +114,49 @@ final class KeyboardVoice {
         }
     }
 
+    /// Paid plans only; the answer is remembered for ten minutes. / Лише платні тарифи; пам'ятаємо десять хвилин.
+    private static var paidUntil = Date.distantPast
+
+    /// Corrects a whole text for the wand; needs no microphone and no app.
+    /// Виправляє цілий текст для палички; не потребує ні мікрофона, ні застосунку.
+    func fix(_ text: String, layout: KeyboardLayout, grant: DictationBridge.VoiceGrant) {
+        cancel()
+        processing = Task { [weak self] in
+            do {
+                if Self.paidUntil < Date() {
+                    guard WholeTextFix.isIncluded(in: try await AccountPlansClient.request().plan) else {
+                        throw RecognitionError.failed(String(localized: "Fixing a whole text is part of paid plans. Open Tacet to choose a plan."))
+                    }
+                    Self.paidUntil = Date().addingTimeInterval(600)
+                }
+                let edited = try await SelectionEditor(session: SharedSession.cloud)
+                    .edit(selection: text, instruction: WholeTextFix.instruction(for: layout), configuration: Self.textConfiguration)
+                guard let self, !Task.isCancelled else { return }
+                processing = nil
+                guard let edited, edited.text != text.trimmingCharacters(in: .whitespacesAndNewlines) else {
+                    onEvent?(.failed(String(localized: "No mistakes found in the text.")))
+                    return
+                }
+                onEvent?(.finished(edited.text, warning: nil))
+            } catch {
+                guard let self, !Task.isCancelled else { return }
+                processing = nil
+                if case RecognitionError.http(let status, _) = error, status == 401 {
+                    DictationBridge.clearVoiceGrant(token: grant.token)
+                    onEvent?(.failed(String(localized: "Open Tacet and sign in to dictate.")))
+                } else {
+                    onEvent?(.failed(error.localizedDescription))
+                }
+            }
+        }
+    }
+
+    private nonisolated static var textConfiguration: CleanupConfiguration {
+        CleanupConfiguration(provider: EngineID.hostedGateway, baseURL: "",
+                             model: ProviderCatalog.defaultChatModel(for: EngineID.hostedGateway),
+                             timeout: ProviderCatalog.gatewayRequestTimeout)
+    }
+
     func cancel() {
         stopCapture()
         processing?.cancel()
@@ -175,8 +218,7 @@ final class KeyboardVoice {
                                                      language: target != nil || job.selection != nil ? nil : language)
         guard transcript.text.contains(where: { $0.isLetter || $0.isNumber }) else { throw RecognitionError.noSpeech }
         try Task.checkCancellation()
-        let configuration = CleanupConfiguration(provider: spec.id, baseURL: "", model: ProviderCatalog.defaultChatModel(for: spec.id),
-                                                 timeout: ProviderCatalog.gatewayRequestTimeout)
+        let configuration = textConfiguration
         if let selection = job.selection {
             let edited = try await SelectionEditor(session: SharedSession.cloud)
                 .edit(selection: selection, instruction: transcript.text, configuration: configuration)

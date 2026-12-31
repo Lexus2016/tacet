@@ -55,3 +55,7 @@
 "Clipboard history" = "Історія буфера обміну";
 "Dictate without opening Tacet" = "Диктувати, не відкриваючи Tacet";
 "Settings" = "Налаштування";
+"Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Виправлення всього тексту входить до платних тарифів. Відкрийте Tacet, щоб обрати тариф.";
+"No mistakes found in the text." = "Помилок у тексті не знайдено.";
+"Could not load the Tacet plan. Check the connection and try again." = "Не вдалося завантажити тариф. Перевірте підключення й повторіть спробу.";
+"The text changed meanwhile, so it was left as it is." = "Текст тим часом змінився, тому його залишено як є.";

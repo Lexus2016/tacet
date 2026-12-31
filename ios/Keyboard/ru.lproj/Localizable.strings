@@ -7,3 +7,6 @@
 "Dictate without opening Tacet" = "Диктовать, не открывая Tacet";
 "Settings" = "Настройки";
 "Clipboard" = "Буфер обмена";
+"Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Исправление всего текста входит в платные тарифы. Откройте Tacet, чтобы выбрать тариф.";
+"No mistakes found in the text." = "Ошибок в тексте не найдено.";
+"The text changed meanwhile, so it was left as it is." = "Текст тем временем изменился, поэтому он оставлен как есть.";

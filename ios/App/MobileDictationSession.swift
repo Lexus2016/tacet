@@ -193,27 +193,6 @@ final class MobileDictationSession: ObservableObject {
         }
     }
 
-    /// What the model is told to do with a whole text sent by the keyboard's «fix the text» button.
-    /// Що модель має зробити з цілим текстом, надісланим кнопкою «виправити текст».
-    static let fixInstruction = """
-    Fix the spelling, typos, grammar and punctuation of the selected text and tidy its formatting: capital \
-    letters, spaces, line breaks and lists. Keep the language, the meaning, the wording and the tone. \
-    Do not shorten, expand or answer it.
-    """
-    /// The keyboard the button was pressed on decides the language of the result (owner, 2026-12-30):
-    /// a text in another language is corrected and translated into it.
-    /// Мову результату визначає клавіатура, на якій натиснули кнопку: текст іншою мовою виправляється
-    /// й перекладається на неї.
-    static func fixInstruction(for layout: KeyboardLayout?) -> String {
-        let names: [KeyboardLayout: String] = [
-            .english: "English", .ukrainian: "Ukrainian", .german: "German", .spanish: "Spanish", .french: "French",
-            .italian: "Italian", .polish: "Polish", .portuguese: "Portuguese", .russian: "Russian", .czech: "Czech",
-            .chinesePinyin: "Simplified Chinese", .hindi: "Hindi", .dutch: "Dutch", .swedish: "Swedish",
-        ]
-        guard let layout, let name = names[layout] else { return fixInstruction + " Do not translate it." }
-        return fixInstruction + " The result must be in \(name): if the text is in another language, translate it "
-            + "into natural \(name); if it is already in \(name), do not translate it."
-    }
     /// Paid plans only (owner, 2026-12-30); the answer is remembered for ten minutes.
     /// Лише платні тарифи; відповідь пам'ятаємо десять хвилин.
     private var paidUntil = Date.distantPast
@@ -227,7 +206,7 @@ final class MobileDictationSession: ObservableObject {
             do {
                 if paidUntil < Date() {
                     let plan = try await AccountPlansClient.request()
-                    guard plan.plan != "free", plan.plan != "paused" else {
+                    guard WholeTextFix.isIncluded(in: plan.plan) else {
                         complete(request: request, phase: .error,
                                  text: String(localized: "Fixing a whole text is part of paid plans. Open Tacet to choose a plan."))
                         return
@@ -235,7 +214,7 @@ final class MobileDictationSession: ObservableObject {
                     paidUntil = Date().addingTimeInterval(600)
                 }
                 try Task.checkCancellation()
-                let fixed = try await MobileTextOutput().editSelection(text, instruction: Self.fixInstruction(for: layout))
+                let fixed = try await MobileTextOutput().editSelection(text, instruction: WholeTextFix.instruction(for: layout))
                 if fixed == text.trimmingCharacters(in: .whitespacesAndNewlines) {
                     complete(request: request, phase: .error, text: String(localized: "No mistakes found in the text."))
                 } else {

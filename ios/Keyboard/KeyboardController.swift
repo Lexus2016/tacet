@@ -268,6 +268,11 @@ final class KeyboardController: UIInputViewController {
         /// The keyboard records and sends this dictation itself; the app takes no part.
         /// Клавіатура записує й надсилає це диктування сама, без участі застосунку.
         var inPlace = false
+
+        var changedMessage: String {
+            fixesText ? String(localized: "The text changed meanwhile, so it was left as it is.")
+                : String(localized: "The text field changed. Dictate again.")
+        }
     }
 
     private struct WakeRequest {
@@ -661,7 +666,7 @@ final class KeyboardController: UIInputViewController {
         clearPinyinIfFieldChanged()
         if let pending, pending.field != Field(textDocumentProxy) {
             cancelPending()
-            showError(pending.inPlace ? String(localized: "The text field changed. Dictate again.")
+            showError(pending.inPlace ? pending.changedMessage
                 : String(localized: "The text field changed. Your dictation is saved in Tacet."))
         }
         refreshCaseAfterExternalChange()
@@ -2450,6 +2455,24 @@ final class KeyboardController: UIInputViewController {
             return
         }
         do {
+            let field = Field(textDocumentProxy)
+            let text = field.selection.flatMap { $0.isEmpty ? nil : $0 } ?? (field.before ?? "") + (field.after ?? "")
+            guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+            if SelectionEditLimits.isTooLong(text) { throw DictationBridge.BridgeError.selectionTooLong }
+            // No microphone is involved, so this works here whenever the app has left its permission.
+            // Мікрофон тут не потрібен, тож це працює тут завжди, коли застосунок лишив свій дозвіл.
+            if let grant = (try? DictationBridge.voiceGrant()) ?? nil {
+                var request = Request(session: UUID(), id: UUID(), field: field)
+                request.state = .finishing
+                request.fixesText = true
+                request.inPlace = true
+                pending = request
+                displaySuggestions(nil)
+                errorMessage = nil
+                renderState()
+                voice.fix(text, layout: layout, grant: grant)
+                return
+            }
             status = try DictationBridge.status().flatMap { $0.expires > Date() ? $0 : nil }
             guard let status else {
                 try openTacet()
@@ -2460,10 +2483,6 @@ final class KeyboardController: UIInputViewController {
                 renderState()
                 return
             }
-            let field = Field(textDocumentProxy)
-            let text = field.selection.flatMap { $0.isEmpty ? nil : $0 } ?? (field.before ?? "") + (field.after ?? "")
-            guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-            if SelectionEditLimits.isTooLong(text) { throw DictationBridge.BridgeError.selectionTooLong }
             var request = Request(session: status.session, id: UUID(), field: field)
             request.state = .finishing
             request.fixesText = true
@@ -2583,7 +2602,7 @@ final class KeyboardController: UIInputViewController {
         if let pending, pending.inPlace {
             if pending.field != Field(textDocumentProxy) {
                 cancelPending()
-                showError(String(localized: "The text field changed. Dictate again."))
+                showError(pending.changedMessage)
             }
             return
         }
