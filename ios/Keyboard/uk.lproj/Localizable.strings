@@ -77,3 +77,6 @@
 "The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "Поле змінилося. Диктування з'явиться тут: Дії ⊞ → Історія диктувань.";
 "Space after punctuation" = "Пробіл після розділових знаків";
 "iOS did not allow pasting." = "iOS не дозволила вставлення.";
+"Selected text: %lld" = "Вибраний текст, символів: %lld";
+"Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all." = "Не вдалося визначити, який текст виділено, тому нічого не змінено. Скористайтеся: Дії ⊞ → Вибрати все.";
+"iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS показує клавіатурі лише частину довгого виділення, тому його не взято в лапки чи дужки.";

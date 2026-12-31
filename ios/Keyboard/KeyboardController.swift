@@ -271,6 +271,8 @@ final class KeyboardController: UIInputViewController {
         /// Every paragraph of the field, when the request is about the whole text.
         /// Усі абзаци поля, коли запит стосується всього тексту.
         var whole: String?
+        /// The rest of the field when `whole` is only a part of it. / Решта поля, коли `whole` лише його частина.
+        var around = Around()
         /// What a voice command is applied to. / До чого застосовується голосова команда.
         var target: String? { whole ?? field.selection.flatMap { $0.isEmpty ? nil : $0 } }
 
@@ -363,6 +365,13 @@ final class KeyboardController: UIInputViewController {
     private var eraseAllTask: Task<Void, Never>?
     /// The whole text while the «select all» panel is open. / Увесь текст, доки відкрито «вибрати все».
     private var wholeText: String?
+    /// The field's text on both sides of `wholeText` when only a part of it is selected.
+    /// Текст поля по обидва боки `wholeText`, коли виділено лише його частину.
+    private var around = Around()
+    private struct Around: Equatable {
+        var before = "", after = ""
+        var isBlank: Bool { (before + after).allSatisfy(\.isWhitespace) }
+    }
     private var history = KeyboardHistory()
     private var historyDocument: UUID?
     private var recordsHistory = true
@@ -1698,6 +1707,10 @@ final class KeyboardController: UIInputViewController {
         // Довге виділення може дійти до клавіатури обрізаним; заміна втратила б текст.
         guard proxy.isSecureTextEntry != true, let selection = proxy.selectedText, !selection.isEmpty, selection.count <= 1_000,
               let wrapped = KeyboardSpacing.wrapped(selection, in: mark, layout: layout) else { return false }
+        if KeyboardSelection.mayBeCut(selection) {
+            showError(String(localized: "iOS shows the keyboard only part of a long selection, so it was not wrapped."))
+            return true
+        }
         composedText = nil
         composedLetter = nil
         wordErased = false
@@ -2307,7 +2320,12 @@ final class KeyboardController: UIInputViewController {
         composing = step?.kind == .typing && step?.inserted.last.map { $0.isLetter || "'’ʼ-".contains($0) } == true
         defer { if composing != wasComposing { updateSuggestionVisibility() } }
         action(textDocumentProxy)
-        if var step {
+        if let selection, KeyboardSelection.mayBeCut(selection) {
+            // Only part of what has just gone is known: an undo would bring back a mangled text.
+            // Відома лише частина щойно вилученого: «назад» повернув би покалічений текст.
+            history.clear()
+            updateSuggestionVisibility()
+        } else if var step {
             // Typing over a selection removes it. / Набір поверх виділення вилучає його.
             if step.removed.isEmpty, let selection, !selection.isEmpty {
                 step.removed = selection
@@ -2345,6 +2363,12 @@ final class KeyboardController: UIInputViewController {
     /// перед курсором, хоча там є розрив рядка.
     private func erase(before: String, selected: String?, count: Int) {
         let selection = selected.flatMap { $0.isEmpty ? nil : $0 }
+        if let selection, KeyboardSelection.mayBeCut(selection) {
+            history.clear()
+            edit(nil) { $0.deleteBackward() }
+            updateSuggestionVisibility()
+            return
+        }
         let repeats = selection == nil ? max(1, count) : 1
         let removed = selection ?? String(before.suffix(repeats))
         let known = !removed.isEmpty
@@ -2362,7 +2386,7 @@ final class KeyboardController: UIInputViewController {
     /// erasing applies to all of it (owner, 2026-12-31: selecting a long text by hand is too hard).
     /// «Вибрати все»: читає всі абзаци й тримає текст, тож голосова команда, виправлення, копіювання чи
     /// стирання стосуються його цілком.
-    private func selectAllText(then action: (() -> Void)? = nil) {
+    private func selectAllText(part: (selected: String, before: String?, after: String?)? = nil, then action: (() -> Void)? = nil) {
         guard pending == nil, trackpad == nil, eraseAllTask == nil, textDocumentProxy.isSecureTextEntry != true else { return }
         func tool(_ symbol: String, _ title: String, _ full: String, _ identifier: String, _ action: @escaping () -> Void) -> UIButton {
             let button = key(title, accessibility: full, isModifier: true, action: action)
@@ -2393,6 +2417,7 @@ final class KeyboardController: UIInputViewController {
             self?.dictationTapped()
         }
         wholeText = nil
+        around = Around()
         show(panel, as: .whole)
         let document = textDocumentProxy.documentID
         eraseAllTask = Task { [weak self] in
@@ -2405,10 +2430,42 @@ final class KeyboardController: UIInputViewController {
                 showError(String(localized: "Could not read the text. Put the cursor in it and try again."))
                 return
             }
-            wholeText = text
+            var held = text
+            if let part {
+                guard let range = KeyboardSelection.locate(part.selected, before: part.before, after: part.after, in: text) else {
+                    returnToLetters()
+                    showError(String(localized: "Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all."))
+                    return
+                }
+                held = String(text[range])
+                around = Around(before: String(text[..<range.lowerBound]), after: String(text[range.upperBound...]))
+                (self.panel as? KeyboardWholeTextPanel)?.isPart = !around.isBlank
+            }
+            wholeText = held
             renderState()
             action?()
         }
+    }
+
+    /// iOS hands over only the start and the end of a long selection, so whatever would replace one reads it
+    /// from the field first. True when it took the action over.
+    /// iOS віддає з довгого виділення лише початок і кінець, тож усе, що його замінило б, спершу читає його з
+    /// поля. Істина, коли дію перебрано на себе.
+    private func readsSelectionFirst(then action: @escaping () -> Void) -> Bool {
+        let proxy = textDocumentProxy
+        guard wholeText == nil, pending == nil, proxy.isSecureTextEntry != true,
+              let selected = proxy.selectedText, KeyboardSelection.mayBeCut(selected) else { return false }
+        // Hindi keeps no undo, so its text is never rewritten as a whole. / Для гінді немає «назад».
+        guard layout != .hindi else {
+            showError(String(localized: "Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all."))
+            return true
+        }
+        selectAllText(part: (selected, proxy.documentContextBeforeInput, proxy.documentContextAfterInput), then: action)
+        return true
+    }
+
+    private func replaceHeld(_ held: String, around: Around, with text: String, warning: String?) {
+        replaceWhole(around.before + held + around.after, with: around.before + text + around.after, warning: warning)
     }
 
     private func actionsTapped() {
@@ -2475,6 +2532,10 @@ final class KeyboardController: UIInputViewController {
 
     private func eraseAll() {
         guard pending == nil, trackpad == nil, eraseAllTask == nil else { return }
+        if let held = wholeText, !around.isBlank {
+            replaceHeld(held, around: around, with: "", warning: nil)
+            return
+        }
         returnToLetters()
         let document = textDocumentProxy.documentID
         eraseAllTask = Task { [weak self] in
@@ -2691,7 +2752,8 @@ final class KeyboardController: UIInputViewController {
     }
 
     @objc private func dictationTapped() {
-        guard trackpad == nil else { return }
+        // Still reading the text for «select all». / Ще читаємо текст для «вибрати все».
+        guard trackpad == nil, !(page == .whole && wholeText == nil) else { return }
         commitPinyin()
         latestTouch = nil
         clearPreview()
@@ -2737,9 +2799,11 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func dictateInPlace(_ grant: DictationBridge.VoiceGrant) throws {
+        if readsSelectionFirst(then: { [weak self] in self?.dictationTapped() }) { return }
         let field = Field(textDocumentProxy)
         var request = Request(session: UUID(), id: UUID(), field: field)
         request.whole = wholeText
+        request.around = around
         let selection = request.target
         if let selection, SelectionEditLimits.isTooLong(selection) { throw DictationBridge.BridgeError.selectionTooLong }
         request.inPlace = true
@@ -2781,6 +2845,7 @@ final class KeyboardController: UIInputViewController {
             showError(String(localized: "Allow Full Access in Settings for dictation."))
             return
         }
+        if readsSelectionFirst(then: { [weak self] in self?.fixTapped() }) { return }
         do {
             let field = Field(textDocumentProxy)
             let text = wholeText ?? field.selection.flatMap { $0.isEmpty ? nil : $0 } ?? (field.before ?? "") + (field.after ?? "")
@@ -2793,6 +2858,7 @@ final class KeyboardController: UIInputViewController {
                 request.state = .finishing
                 request.fixesText = true
                 request.whole = wholeText
+                request.around = around
                 request.inPlace = true
                 pending = request
                 displaySuggestions(nil)
@@ -2815,6 +2881,7 @@ final class KeyboardController: UIInputViewController {
             request.state = .finishing
             request.fixesText = true
             request.whole = wholeText
+            request.around = around
             request.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: text))
             try DictationBridge.send(.init(session: request.session, request: request.id, action: .fix,
                                           layout: layout, selection: text))
@@ -2855,8 +2922,10 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func beginDictation(_ status: DictationBridge.Status, layout: KeyboardLayout) throws {
+        if readsSelectionFirst(then: { [weak self] in self?.dictationTapped() }) { return }
         var request = Request(session: status.session, id: UUID(), field: Field(textDocumentProxy))
         request.whole = wholeText
+        request.around = around
         let selection = request.target
         if let selection, SelectionEditLimits.isTooLong(selection) {
             throw DictationBridge.BridgeError.selectionTooLong
@@ -3015,7 +3084,7 @@ final class KeyboardController: UIInputViewController {
         lastEdit = .now
         glided = nil
         if let whole = request.whole {
-            replaceWhole(whole, with: text, warning: warning)
+            replaceHeld(whole, around: request.around, with: text, warning: warning)
             return
         }
         // The version before the change, also when the wand took the text around the caret.

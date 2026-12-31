@@ -394,6 +394,8 @@ final class KeyboardWholeTextPanel: UIView {
     enum State { case reading, ready(String), listening(String), working(String) }
 
     var onSpeak: (() -> Void)?
+    /// The text is a selected part of the field, not all of it. / Це виділена частина поля, а не все.
+    var isPart = false
     private let title = UILabel()
     private let preview = UILabel()
     private let speak = UIButton(configuration: .filled())
@@ -438,7 +440,8 @@ final class KeyboardWholeTextPanel: UIView {
             preview.text = nil
             speak.configuration?.title = String(localized: "Say what to do")
         case .ready(let text), .listening(let text), .working(let text):
-            title.text = String(localized: "All text selected: \(text.count)")
+            title.text = isPart ? String(localized: "Selected text: \(text.count)")
+                : String(localized: "All text selected: \(text.count)")
             if case .ready = state {
                 busy = false
                 speak.configuration?.title = String(localized: "Say what to do")

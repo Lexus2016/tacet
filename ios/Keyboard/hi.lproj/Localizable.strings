@@ -77,3 +77,6 @@
 "Could not load the Tacet plan. Check the connection and try again." = "Tacet प्लान लोड नहीं हो सका। कनेक्शन जाँचें और फिर कोशिश करें।";
 "The text changed meanwhile, so it was left as it is." = "इस बीच टेक्स्ट बदल गया, इसलिए उसे वैसा ही छोड़ दिया गया।";
 "iOS did not allow pasting." = "iOS ने पेस्ट करने की अनुमति नहीं दी।";
+"Selected text: %lld" = "चुना हुआ टेक्स्ट, अक्षर: %lld";
+"Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all." = "पता नहीं चल सका कि कौन सा टेक्स्ट चुना गया है, इसलिए कुछ नहीं बदला गया। इस्तेमाल करें: क्रियाएँ ⊞ → सब चुनें।";
+"iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS कीबोर्ड को लंबे चयन का केवल एक हिस्सा दिखाता है, इसलिए उसे कोष्ठक या उद्धरण में नहीं रखा गया।";

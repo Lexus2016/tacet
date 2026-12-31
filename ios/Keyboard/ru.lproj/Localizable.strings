@@ -77,3 +77,6 @@
 "The text field changed. Dictate again." = "Текстовое поле изменилось. Продиктуйте ещё раз.";
 "Could not load the Tacet plan. Check the connection and try again." = "Не удалось загрузить тариф. Проверьте подключение и попробуйте ещё раз.";
 "iOS did not allow pasting." = "iOS не разрешила вставку.";
+"Selected text: %lld" = "Выбранный текст, символов: %lld";
+"Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all." = "Не удалось определить, какой текст выделен, поэтому ничего не изменено. Используйте: Действия ⊞ → Выбрать всё.";
+"iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS показывает клавиатуре только часть длинного выделения, поэтому оно не взято в кавычки или скобки.";

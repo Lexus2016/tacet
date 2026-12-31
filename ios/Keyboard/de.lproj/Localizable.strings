@@ -77,3 +77,6 @@
 "Could not load the Tacet plan. Check the connection and try again." = "Der Tacet-Tarif konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.";
 "The text changed meanwhile, so it was left as it is." = "Der Text hat sich inzwischen geändert und wurde deshalb nicht angetastet.";
 "iOS did not allow pasting." = "iOS hat das Einsetzen nicht erlaubt.";
+"Selected text: %lld" = "Ausgewählter Text, Zeichen: %lld";
+"Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all." = "Es ließ sich nicht erkennen, welcher Text ausgewählt ist, daher wurde nichts geändert. Nutzen Sie: Aktionen ⊞ → Alles auswählen.";
+"iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS zeigt der Tastatur nur einen Teil einer langen Auswahl, daher wurde sie nicht eingefasst.";

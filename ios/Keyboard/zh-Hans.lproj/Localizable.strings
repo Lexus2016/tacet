@@ -77,3 +77,6 @@
 "Could not load the Tacet plan. Check the connection and try again." = "无法加载 Tacet 方案。请检查连接后重试。";
 "The text changed meanwhile, so it was left as it is." = "文本在此期间已更改，因此保持原样。";
 "iOS did not allow pasting." = "iOS 未允许粘贴。";
+"Selected text: %lld" = "所选文本，字符数：%lld";
+"Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all." = "无法确定选中了哪些文本，因此未做任何更改。请使用：操作 ⊞ → 全选。";
+"iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS 只向键盘显示长选区的一部分，因此未给它加引号或括号。";

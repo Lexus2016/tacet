@@ -77,3 +77,6 @@
 "Could not load the Tacet plan. Check the connection and try again." = "Tarif Tacet se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.";
 "The text changed meanwhile, so it was left as it is." = "Text se mezitím změnil, proto zůstal tak, jak je.";
 "iOS did not allow pasting." = "iOS nepovolil vložení.";
+"Selected text: %lld" = "Vybraný text, znaků: %lld";
+"Could not tell which text is selected, so nothing was changed. Use Actions ⊞ → Select all." = "Nepodařilo se zjistit, který text je vybraný, proto se nic nezměnilo. Použijte: Akce ⊞ → Vybrat vše.";
+"iOS shows the keyboard only part of a long selection, so it was not wrapped." = "iOS ukazuje klávesnici jen část dlouhého výběru, proto nebyl uzavřen do uvozovek ani závorek.";
