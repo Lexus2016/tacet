@@ -67,8 +67,13 @@
 "All text selected: %lld" = "Вибрано весь текст, символів: %lld";
 "For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "Наприклад: переклади англійською, зроби стислішим, перепиши ввічливо, виправ помилки.";
 "Could not read the text. Put the cursor in it and try again." = "Не вдалося прочитати текст. Поставте в нього курсор і спробуйте ще раз.";
-"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "Не вдалося замінити текст. Результат: 123 → Буфер обміну → Диктування.";
-"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "Текстове поле змінилося. Диктування з'явиться тут: 123 → Буфер обміну → Диктування.";
 "Copied" = "Скопійоване";
 "Dictations" = "Диктування";
 "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "Тексти, продиктовані з цієї клавіатури, зберігаються тут тиждень, навіть якщо ви їх не надіслали. Вони лишаються на цьому iPhone.";
+"Actions" = "Дії";
+"Dictation history" = "Історія диктувань";
+"Fix" = "Виправити";
+"Copy" = "Копіювати";
+"Erase" = "Стерти";
+"The text could not be replaced. The result is in Actions ⊞ → Dictation history." = "Не вдалося замінити текст. Результат: Дії ⊞ → Історія диктувань.";
+"The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "Поле змінилося. Диктування з'явиться тут: Дії ⊞ → Історія диктувань.";

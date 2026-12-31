@@ -98,7 +98,7 @@
 "Clipboard history" = "Historial del portapapeles";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Los textos copiados quedan en este iPhone un día; los fijados, hasta que los quites. Al desactivarlo se borran.";
 "Try the keyboard here" = "Prueba el teclado aquí";
-"The same switches are on the keyboard: tap 123, then the gear." = "Los mismos interruptores están en el teclado: toca 123 y luego el engranaje.";
+"The same switches are on the keyboard: Actions ⊞ → Settings." = "Los mismos ajustes están en el teclado: Acciones ⊞ → Ajustes.";
 "Typing" = "Escritura";
 "Voice" = "Voz";
 "Clipboard" = "Portapapeles";

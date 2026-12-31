@@ -17,8 +17,13 @@
 "All text selected: %lld" = "Tout le texte est sélectionné, caractères : %lld";
 "For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "Par exemple : traduis en anglais, raccourcis, réécris poliment, corrige les fautes.";
 "Could not read the text. Put the cursor in it and try again." = "Impossible de lire le texte. Placez-y le curseur et réessayez.";
-"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "Impossible de remplacer le texte. Le résultat est dans 123 → Presse-papiers → Dictées.";
-"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "Le champ de texte a changé. La dictée sera dans 123 → Presse-papiers → Dictées.";
 "Copied" = "Copiés";
 "Dictations" = "Dictées";
 "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "Les textes dictés avec ce clavier sont conservés ici une semaine, même si vous ne les avez pas envoyés. Ils restent sur cet iPhone.";
+"Actions" = "Actions";
+"Dictation history" = "Historique des dictées";
+"Fix" = "Corriger";
+"Copy" = "Copier";
+"Erase" = "Effacer";
+"The text could not be replaced. The result is in Actions ⊞ → Dictation history." = "Impossible de remplacer le texte. Résultat : Actions ⊞ → Historique des dictées.";
+"The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "Le champ a changé. La dictée sera dans Actions ⊞ → Historique des dictées.";

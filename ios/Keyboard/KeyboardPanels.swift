@@ -430,3 +430,70 @@ final class KeyboardWholeTextPanel: UIView {
         for tool in tools { tool.alpha = busy ? 0.35 : 1; tool.isUserInteractionEnabled = !busy }
     }
 }
+
+/// Named actions as large tiles, three in a row. / Дії з назвами великими плитками, по три в ряд.
+final class KeyboardActionsPanel: UIView {
+    struct Tile {
+        let id: String
+        let symbol: String
+        let title: String
+        var isEnabled = true
+        let action: () -> Void
+    }
+
+    var onTouch: (() -> Void)?
+
+    init(bar: UIStackView, tiles: [Tile], color: UIColor, tint: UIColor) {
+        super.init(frame: .zero)
+        let rows = stride(from: 0, to: tiles.count, by: 3).map { start -> UIStackView in
+            let row = UIStackView(arrangedSubviews: tiles[start..<min(start + 3, tiles.count)].map { tile in
+                var look = UIButton.Configuration.filled()
+                look.baseBackgroundColor = color
+                look.baseForegroundColor = .label
+                look.background.cornerRadius = 10
+                look.cornerStyle = .fixed
+                look.image = UIImage(systemName: tile.symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .medium))
+                look.imageColorTransformer = UIConfigurationColorTransformer { _ in tile.isEnabled ? tint : .tertiaryLabel }
+                look.imagePlacement = .top
+                look.imagePadding = 6
+                look.contentInsets = .init(top: 4, leading: 4, bottom: 4, trailing: 4)
+                look.titleAlignment = .center
+                look.title = tile.title
+                look.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+                    var attributes = attributes
+                    attributes.font = .systemFont(ofSize: 14)
+                    let centred = NSMutableParagraphStyle()
+                    centred.alignment = .center
+                    attributes.paragraphStyle = centred
+                    return attributes
+                }
+                let button = UIButton(configuration: look)
+                button.isEnabled = tile.isEnabled
+                button.titleLabel?.adjustsFontSizeToFitWidth = true
+                button.titleLabel?.minimumScaleFactor = 0.75
+                button.accessibilityIdentifier = tile.id
+                button.addAction(UIAction { [weak self] _ in self?.onTouch?() }, for: .touchDown)
+                button.addAction(UIAction { _ in tile.action() }, for: .primaryActionTriggered)
+                return button
+            })
+            row.distribution = .fillEqually
+            row.spacing = 6
+            return row
+        }
+        let grid = UIStackView(arrangedSubviews: rows)
+        grid.axis = .vertical
+        grid.distribution = .fillEqually
+        grid.spacing = 6
+        for view in [grid, bar] as [UIView] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(view)
+        }
+        NSLayoutConstraint.activate([
+            grid.topAnchor.constraint(equalTo: topAnchor), grid.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 3),
+            grid.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -3), grid.bottomAnchor.constraint(equalTo: bar.topAnchor, constant: -8),
+            bar.leadingAnchor.constraint(equalTo: leadingAnchor), bar.trailingAnchor.constraint(equalTo: trailingAnchor),
+            bar.bottomAnchor.constraint(equalTo: bottomAnchor), bar.heightAnchor.constraint(equalToConstant: 43),
+        ])
+    }
+    required init?(coder: NSCoder) { nil }
+}

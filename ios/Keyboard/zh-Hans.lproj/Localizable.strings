@@ -17,8 +17,13 @@
 "All text selected: %lld" = "已选择全部文本，字符数：%lld";
 "For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "例如：翻译成英文、缩短、改得更礼貌、修正错误。";
 "Could not read the text. Put the cursor in it and try again." = "无法读取文本。请将光标放入文本后重试。";
-"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "无法替换文本。结果在 123 → 剪贴板 → 听写。";
-"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "文本框已更改。听写内容将出现在 123 → 剪贴板 → 听写。";
 "Copied" = "已拷贝";
 "Dictations" = "听写";
 "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "用此键盘听写的文本会在这里保留一周，即使您没有发送。它们只保存在这部 iPhone 上。";
+"Actions" = "操作";
+"Dictation history" = "听写历史";
+"Fix" = "修正";
+"Copy" = "拷贝";
+"Erase" = "清除";
+"The text could not be replaced. The result is in Actions ⊞ → Dictation history." = "无法替换文本。结果在：操作 ⊞ → 听写历史。";
+"The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "文本框已更改。听写内容将在：操作 ⊞ → 听写历史。";

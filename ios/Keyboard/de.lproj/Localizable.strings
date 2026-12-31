@@ -17,8 +17,13 @@
 "All text selected: %lld" = "Ganzer Text ausgewählt, Zeichen: %lld";
 "For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "Zum Beispiel: ins Englische übersetzen, kürzen, höflich umschreiben, Fehler korrigieren.";
 "Could not read the text. Put the cursor in it and try again." = "Der Text konnte nicht gelesen werden. Setzen Sie den Cursor hinein und versuchen Sie es erneut.";
-"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "Der Text konnte nicht ersetzt werden. Das Ergebnis finden Sie unter 123 → Zwischenablage → Diktate.";
-"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "Das Textfeld hat sich geändert. Das Diktat finden Sie unter 123 → Zwischenablage → Diktate.";
 "Copied" = "Kopiert";
 "Dictations" = "Diktate";
 "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "Mit dieser Tastatur diktierte Texte bleiben hier eine Woche, auch wenn Sie sie nicht gesendet haben. Sie bleiben auf diesem iPhone.";
+"Actions" = "Aktionen";
+"Dictation history" = "Diktatverlauf";
+"Fix" = "Korrigieren";
+"Copy" = "Kopieren";
+"Erase" = "Löschen";
+"The text could not be replaced. The result is in Actions ⊞ → Dictation history." = "Der Text konnte nicht ersetzt werden. Ergebnis: Aktionen ⊞ → Diktatverlauf.";
+"The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "Das Textfeld hat sich geändert. Diktat: Aktionen ⊞ → Diktatverlauf.";

@@ -17,8 +17,13 @@
 "All text selected: %lld" = "Vybrán celý text, znaků: %lld";
 "For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "Například: přelož do angličtiny, zkrať to, přepiš zdvořile, oprav chyby.";
 "Could not read the text. Put the cursor in it and try again." = "Text se nepodařilo přečíst. Umístěte do něj kurzor a zkuste to znovu.";
-"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "Text se nepodařilo nahradit. Výsledek je v 123 → Schránka → Diktáty.";
-"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "Textové pole se změnilo. Diktát najdete v 123 → Schránka → Diktáty.";
 "Copied" = "Zkopírované";
 "Dictations" = "Diktáty";
 "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "Texty nadiktované touto klávesnicí zde zůstávají týden, i když jste je neodeslali. Zůstávají v tomto iPhonu.";
+"Actions" = "Akce";
+"Dictation history" = "Historie diktátů";
+"Fix" = "Opravit";
+"Copy" = "Kopírovat";
+"Erase" = "Smazat";
+"The text could not be replaced. The result is in Actions ⊞ → Dictation history." = "Text se nepodařilo nahradit. Výsledek: Akce ⊞ → Historie diktátů.";
+"The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "Pole se změnilo. Diktát: Akce ⊞ → Historie diktátů.";

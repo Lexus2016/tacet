@@ -98,7 +98,7 @@
 "Clipboard history" = "История буфера обмена";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Скопированные тексты остаются на этом iPhone сутки, закреплённые — пока вы их не удалите. Выключение удаляет их.";
 "Try the keyboard here" = "Попробуйте клавиатуру здесь";
-"The same switches are on the keyboard: tap 123, then the gear." = "Те же переключатели есть в клавиатуре: нажмите 123, затем шестерёнку.";
+"The same switches are on the keyboard: Actions ⊞ → Settings." = "Те же переключатели есть на клавиатуре: Действия ⊞ → Настройки.";
 "Typing" = "Набор";
 "Voice" = "Голос";
 "Clipboard" = "Буфер обмена";

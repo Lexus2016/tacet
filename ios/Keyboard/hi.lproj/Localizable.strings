@@ -17,8 +17,13 @@
 "All text selected: %lld" = "पूरा टेक्स्ट चुना गया, अक्षर: %lld";
 "For example: translate into English, make it shorter, rewrite politely, fix the mistakes." = "उदाहरण: अंग्रेज़ी में अनुवाद करो, छोटा करो, विनम्रता से लिखो, गलतियाँ ठीक करो।";
 "Could not read the text. Put the cursor in it and try again." = "टेक्स्ट पढ़ा नहीं जा सका। उसमें कर्सर रखें और फिर कोशिश करें।";
-"The text could not be replaced. The result is in 123 → Clipboard → Dictations." = "टेक्स्ट बदला नहीं जा सका। परिणाम 123 → क्लिपबोर्ड → डिक्टेशन में है।";
-"The text field changed. The dictation will be in 123 → Clipboard → Dictations." = "टेक्स्ट फ़ील्ड बदल गई। डिक्टेशन 123 → क्लिपबोर्ड → डिक्टेशन में मिलेगा।";
 "Copied" = "कॉपी किए गए";
 "Dictations" = "डिक्टेशन";
 "Texts you dictate with this keyboard are kept here for a week, even if you did not send them. They stay on this iPhone." = "इस कीबोर्ड से बोले गए टेक्स्ट यहाँ एक सप्ताह रहते हैं, भले ही आपने उन्हें न भेजा हो। वे इसी iPhone पर रहते हैं।";
+"Actions" = "क्रियाएँ";
+"Dictation history" = "डिक्टेशन इतिहास";
+"Fix" = "सुधारें";
+"Copy" = "कॉपी करें";
+"Erase" = "मिटाएँ";
+"The text could not be replaced. The result is in Actions ⊞ → Dictation history." = "टेक्स्ट बदला नहीं जा सका। परिणाम: क्रियाएँ ⊞ → डिक्टेशन इतिहास।";
+"The text field changed. The dictation will be in Actions ⊞ → Dictation history." = "फ़ील्ड बदल गई। डिक्टेशन: क्रियाएँ ⊞ → डिक्टेशन इतिहास।";

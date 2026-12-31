@@ -98,7 +98,7 @@
 "Clipboard history" = "剪贴板历史";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "复制的文本在此 iPhone 上保留一天，固定的文本保留到您移除为止。关闭后会将其删除。";
 "Try the keyboard here" = "在此试用键盘";
-"The same switches are on the keyboard: tap 123, then the gear." = "键盘上也有相同的开关：轻点 123，再轻点齿轮。";
+"The same switches are on the keyboard: Actions ⊞ → Settings." = "键盘上也有相同的开关：操作 ⊞ → 设置。";
 "Typing" = "输入";
 "Voice" = "语音";
 "Clipboard" = "剪贴板";

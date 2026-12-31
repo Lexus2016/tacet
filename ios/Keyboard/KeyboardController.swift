@@ -211,14 +211,11 @@ final class KeyboardController: UIInputViewController {
     private enum Strip {
         static let font = UIFont.systemFont(ofSize: 21, weight: .regular)
         static let text = UIColor.label.withAlphaComponent(0.72)
-        static let micWidth: CGFloat = 44
+        static let micWidth: CGFloat = 40
+        /// The microphone and «Actions» stand here on every page; undo and redo at the other end.
+        /// Мікрофон і «Дії» стоять тут на кожній сторінці; «назад» і «вперед» — з іншого краю.
+        static let actionsWidth: CGFloat = 38
         static let toolWidth: CGFloat = 40
-        /// Keeps undo away from the wand, which rewrites the whole text (owner, 2026-12-30).
-        /// Відсуває «назад» від палички, яка переписує весь текст.
-        static let toolGap: CGFloat = 16
-        /// Between the icons of the 123 pages, where the strip holds nothing else.
-        /// Між значками сторінок 123, де в смузі більше нічого немає.
-        static let pageToolSpacing: CGFloat = 8
     }
 
     private enum LandscapeMetrics {
@@ -279,7 +276,7 @@ final class KeyboardController: UIInputViewController {
 
         var changedMessage: String {
             fixesText || target != nil ? String(localized: "The text changed meanwhile, so it was left as it is.")
-                : String(localized: "The text field changed. The dictation will be in 123 → Clipboard → Dictations.")
+                : String(localized: "The text field changed. The dictation will be in Actions ⊞ → Dictation history.")
         }
     }
 
@@ -323,7 +320,7 @@ final class KeyboardController: UIInputViewController {
     private var spaceShortcut = KeyboardSpaceShortcut()
     private static var wakeRequest: WakeRequest?
 
-    private enum KeyPage { case letters, numbers, extended, emoji, clipboard, settings, whole }
+    private enum KeyPage { case letters, numbers, extended, emoji, clipboard, settings, whole, actions }
 
     /// A word just written by a swipe: its other readings are offered in the strip, a backspace removes all of
     /// it, and the next letter starts a new word.
@@ -351,18 +348,18 @@ final class KeyboardController: UIInputViewController {
     private let dictationButton = UIButton(configuration: .plain())
     private let dictationWave = DictationWave()
     private let micDivider = UIView()
-    /// «Fix the whole text» at the strip's trailing corner; shown while the field has text.
-    /// «Виправити весь текст» у правому куті смуги; видно, доки в полі є текст.
-    private let fixButton = UIButton(type: .system)
+    /// Opens the page of named actions; on every page in the same place (owner, 2026-12-31: the controls were
+    /// scattered over two pages and had no names).
+    /// Відкриває сторінку дій із назвами; на кожній сторінці на тому самому місці.
+    private let actionsButton = UIButton(type: .system)
+    private var actionsShown: Bool?
     private var suggestionTrailing: NSLayoutConstraint?
-    /// Undo, then redo or the wand, at the strip's trailing corner.
-    /// «Назад», далі «вперед» або паличка — у правому куті смуги.
+    /// Undo and redo at the strip's trailing corner. / «Назад» і «вперед» у правому куті смуги.
     private let stripTools = UIStackView()
     private let undoButton = UIButton(type: .system)
     private let redoButton = UIButton(type: .system)
     /// «Copy all» and «Erase all», in the strip of the 123 pages, where there are no suggestions.
     /// «Скопіювати все» і «Стерти все» — у смузі сторінок 123, де немає підказок.
-    private let wholeTextTools = UIStackView()
     private var eraseAllTask: Task<Void, Never>?
     /// The whole text while the «select all» panel is open. / Увесь текст, доки відкрито «вибрати все».
     private var wholeText: String?
@@ -377,7 +374,6 @@ final class KeyboardController: UIInputViewController {
     /// The word the user brought back after an automatic fix; the next space must not fix it again.
     /// Слово, яке користувач повернув після автозаміни; наступний пробіл не має замінити його знову.
     private var rejectedFix: String?
-    private var fieldHasText = false
     private let localBadge = UIView()
     private var stripCenter: CGFloat? = PortraitMetrics.stripCenter
     private let statusLabel = UILabel()
@@ -774,7 +770,7 @@ final class KeyboardController: UIInputViewController {
         view.addSubview(statusLabel)
         NSLayoutConstraint.activate([
             statusLabel.topAnchor.constraint(equalTo: suggestionBar.topAnchor),
-            statusLabel.leadingAnchor.constraint(equalTo: dictationButton.trailingAnchor, constant: 4),
+            statusLabel.leadingAnchor.constraint(equalTo: suggestionBar.leadingAnchor, constant: 4),
             statusLabel.trailingAnchor.constraint(equalTo: keys.trailingAnchor, constant: -12),
             statusLabel.bottomAnchor.constraint(equalTo: suggestionBar.bottomAnchor)
         ])
@@ -818,7 +814,7 @@ final class KeyboardController: UIInputViewController {
         micDivider.isHidden = true
         micDivider.backgroundColor = Palette.caption.withAlphaComponent(0.22)
         micDivider.translatesAutoresizingMaskIntoConstraints = false
-        dictationButton.addSubview(micDivider)
+        actionsButton.addSubview(micDivider)
         dictationWave.isUserInteractionEnabled = false
         dictationWave.isHidden = true
         dictationWave.isAccessibilityElement = false
@@ -826,19 +822,17 @@ final class KeyboardController: UIInputViewController {
         dictationWave.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(dictationWave)
         let bottom = suggestionBar.bottomAnchor.constraint(equalTo: keys.topAnchor, constant: rowPadding - 3)
-        let micCenter = micDivider.centerYAnchor.constraint(equalTo: dictationButton.topAnchor,
-                                                            constant: PortraitMetrics.stripCenter)
-        dividerCenters.append(micCenter)
+        let micCenter = micDivider.centerYAnchor.constraint(equalTo: actionsButton.centerYAnchor)
         suggestionBottom = bottom
         NSLayoutConstraint.activate([
             suggestionBar.topAnchor.constraint(equalTo: view.topAnchor),
             bottom,
-            suggestionBar.leadingAnchor.constraint(equalTo: dictationButton.trailingAnchor),
+            suggestionBar.leadingAnchor.constraint(equalTo: dictationButton.trailingAnchor, constant: Strip.actionsWidth),
             dictationButton.leadingAnchor.constraint(equalTo: keys.leadingAnchor),
             dictationButton.topAnchor.constraint(equalTo: view.topAnchor),
             dictationButton.bottomAnchor.constraint(equalTo: suggestionBar.bottomAnchor),
             dictationButton.widthAnchor.constraint(equalToConstant: Strip.micWidth),
-            micDivider.trailingAnchor.constraint(equalTo: dictationButton.trailingAnchor),
+            micDivider.trailingAnchor.constraint(equalTo: actionsButton.trailingAnchor),
             micCenter,
             micDivider.heightAnchor.constraint(equalToConstant: 22),
             micDivider.widthAnchor.constraint(equalToConstant: 1),
@@ -849,16 +843,13 @@ final class KeyboardController: UIInputViewController {
         ])
         let trailing = suggestionBar.trailingAnchor.constraint(equalTo: keys.trailingAnchor)
         suggestionTrailing = trailing
-        fixButton.setImage(UIImage(systemName: "wand.and.stars",
-                                   withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)), for: .normal)
-        fixButton.tintColor = Palette.micIdle
-        fixButton.isHidden = true
-        fixButton.accessibilityLabel = String(localized: "Fix the text")
-        fixButton.accessibilityHint = String(localized: "Corrects mistakes and punctuation in the whole text and puts it into this keyboard’s language. Paid plans.")
-        fixButton.accessibilityIdentifier = "tacet-fix-text"
-        fixButton.translatesAutoresizingMaskIntoConstraints = false
-        fixButton.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
-        fixButton.addAction(UIAction { [weak self] _ in self?.fixTapped() }, for: .primaryActionTriggered)
+        actionsButton.tintColor = Palette.micIdle
+        actionsButton.accessibilityLabel = String(localized: "Actions")
+        actionsButton.accessibilityIdentifier = "tacet-actions"
+        actionsButton.translatesAutoresizingMaskIntoConstraints = false
+        actionsButton.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
+        actionsButton.addAction(UIAction { [weak self] _ in self?.actionsTapped() }, for: .primaryActionTriggered)
+        view.addSubview(actionsButton)
         for (button, symbol, label, identifier, back) in [
             (undoButton, "arrow.uturn.backward", String(localized: "Undo"), "tacet-undo", true),
             (redoButton, "arrow.uturn.forward", String(localized: "Redo"), "tacet-redo", false),
@@ -873,47 +864,23 @@ final class KeyboardController: UIInputViewController {
             button.addAction(UIAction { [weak self] _ in self?.stepThroughHistory(back: back) }, for: .primaryActionTriggered)
         }
         stripTools.translatesAutoresizingMaskIntoConstraints = false
-        for button in [undoButton, redoButton, fixButton] {
+        for button in [undoButton, redoButton] {
             stripTools.addArrangedSubview(button)
             let width = button.widthAnchor.constraint(equalToConstant: Strip.toolWidth)
             width.priority = .init(999)
             width.isActive = true
         }
-        // The gap is the same before redo, so undo does not move when redo takes the wand's place.
-        // Проміжок такий самий і перед «вперед», тож «назад» не зсувається, коли та стає замість палички.
-        stripTools.setCustomSpacing(Strip.toolGap, after: undoButton)
         view.addSubview(stripTools)
-        for (symbol, title, identifier, action) in [
-            ("selection.pin.in.out", String(localized: "Select all"), "tacet-select-all", { [weak self] in self?.selectAllText() }),
-            ("list.clipboard", String(localized: "Clipboard"), "tacet-clipboard", { [weak self] in self?.showClipboard() }),
-            ("gearshape", String(localized: "Settings"), "tacet-settings", { [weak self] in self?.showSettings() }),
-        ] as [(String, String, String, () -> Void)] where identifier != "tacet-select-all" || layout != .hindi {
-            // Icons only, drawn like undo and redo: words broke in the middle in this width (owner, 2026-12-30).
-            // Лише значки, такі самі як «назад» і «вперед»: слова в цій ширині рвалися посередині.
-            let button = UIButton(type: .system)
-            button.setImage(UIImage(systemName: symbol,
-                                    withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)), for: .normal)
-            button.tintColor = Palette.micIdle
-            button.accessibilityLabel = title
-            button.widthAnchor.constraint(equalToConstant: Strip.micWidth).isActive = true
-            button.accessibilityIdentifier = identifier
-            button.addTarget(self, action: #selector(keyFeedback), for: .touchDown)
-            button.addAction(UIAction { _ in action() }, for: .primaryActionTriggered)
-            wholeTextTools.addArrangedSubview(button)
-        }
-        wholeTextTools.spacing = Strip.pageToolSpacing
-        wholeTextTools.isHidden = true
-        wholeTextTools.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(wholeTextTools)
         let fixCenter = stripTools.centerYAnchor.constraint(equalTo: view.topAnchor, constant: PortraitMetrics.stripCenter)
         dividerCenters.append(fixCenter)
         NSLayoutConstraint.activate([
             trailing,
             stripTools.trailingAnchor.constraint(equalTo: keys.trailingAnchor),
             stripTools.heightAnchor.constraint(equalToConstant: 40),
-            wholeTextTools.leadingAnchor.constraint(equalTo: suggestionBar.leadingAnchor, constant: Strip.pageToolSpacing),
-            wholeTextTools.centerYAnchor.constraint(equalTo: stripTools.centerYAnchor),
-            wholeTextTools.heightAnchor.constraint(equalToConstant: 40),
+            actionsButton.leadingAnchor.constraint(equalTo: dictationButton.trailingAnchor),
+            actionsButton.widthAnchor.constraint(equalToConstant: Strip.actionsWidth),
+            actionsButton.centerYAnchor.constraint(equalTo: stripTools.centerYAnchor),
+            actionsButton.heightAnchor.constraint(equalToConstant: 40),
             fixCenter,
         ])
         for index in 0..<3 {
@@ -1059,18 +1026,13 @@ final class KeyboardController: UIInputViewController {
 
     private func suggestionContext(in proxy: UITextDocumentProxy) -> SuggestionContext? {
         guard proxy.autocorrectionType != .no, proxy.spellCheckingType != .no, proxy.isSecureTextEntry != true else {
-            fieldHasText = false
             return nil
         }
         switch proxy.keyboardType {
         case .URL, .emailAddress, .numberPad, .phonePad, .decimalPad, .asciiCapableNumberPad:
-            fieldHasText = false
             return nil
         default:
             let field = Field(proxy)
-            // Worth fixing from a few words on, not a single word the strip already handles.
-            // Виправляти варто від кількох слів, а не одне слово, з яким уже працює смуга.
-            fieldHasText = ((field.before ?? "") + (field.after ?? "")).contains(" ") || field.selection?.contains(" ") == true
             if let letter = composedLetter, let before = field.before, before.last == letter {
                 composedText = String(before.suffix(48))
                 composedLetter = nil
@@ -1158,7 +1120,7 @@ final class KeyboardController: UIInputViewController {
         // The width the strip is about to have: its tools may have just come or gone, before layout.
         // Ширина, яку смуга зараз отримає: кнопки могли щойно з'явитися чи зникнути, ще до розкладки.
         let whole = keys.bounds.width > 0 ? keys.bounds.width : view.bounds.width
-        let strip = whole - Strip.micWidth + (suggestionTrailing?.constant ?? 0)
+        let strip = whole - Strip.micWidth - Strip.actionsWidth + (suggestionTrailing?.constant ?? 0)
         let literal = !word.text.isEmpty && choices.first == word.text
         // The slot title keeps 5 pt of air on each side (SuggestionKey.titleRect).
         // Назва в місці лишає по 5 пунктів повітря з кожного боку (SuggestionKey.titleRect).
@@ -1226,26 +1188,21 @@ final class KeyboardController: UIInputViewController {
         if pinyinBar.isHidden != pinyinHidden { pinyinBar.isHidden = pinyinHidden }
         if micDivider.isHidden != hidden { micDivider.isHidden = hidden }
         dictationButton.isHidden = false
-        let hideFix = !visible || page != .letters || pending != nil || !statusLabel.isHidden || !fieldHasText
-            || trackpad != nil || composing
         let hideHistory = !visible || pending != nil || !statusLabel.isHidden || trackpad != nil
-            || composing || !(history.canUndo || history.canRedo)
-        // Undo must stay under the finger while it is tapped again and again, so the place beside it is
-        // always taken: by redo when there is something to redo, else by the wand, else by a dimmed redo.
-        // «Назад» має лишатися під пальцем, коли його натискають поспіль, тож місце поруч завжди зайняте:
-        // кнопкою «вперед», коли є що повертати, інакше паличкою, інакше приглушеною «вперед».
-        let hideRedo = hideHistory || (!history.canRedo && !hideFix)
-        let hideWand = hideFix || !hideRedo
-        for (button, hidden) in [(undoButton, hideHistory), (redoButton, hideRedo), (fixButton, hideWand)]
-        where button.isHidden != hidden { button.isHidden = hidden }
+            || (composing && page == .letters) || !(history.canUndo || history.canRedo)
+        // Always the pair, so neither ever moves from under the finger.
+        // Завжди парою, тож жодна не зсувається з-під пальця.
+        for button in [undoButton, redoButton] where button.isHidden != hideHistory { button.isHidden = hideHistory }
         if undoButton.isEnabled != history.canUndo { undoButton.isEnabled = history.canUndo }
         if redoButton.isEnabled != history.canRedo { redoButton.isEnabled = history.canRedo }
-        let trailing = -Strip.toolWidth * CGFloat([hideHistory, hideRedo, hideWand].filter { !$0 }.count)
-            - (hideHistory ? 0 : Strip.toolGap)
-        let gap = page == .letters ? Strip.toolGap : Strip.pageToolSpacing
-        if stripTools.customSpacing(after: undoButton) != gap { stripTools.setCustomSpacing(gap, after: undoButton) }
-        let hideWhole = !visible || page == .letters || page == .emoji || page == .whole || pending != nil || !statusLabel.isHidden || trackpad != nil
-        if wholeTextTools.isHidden != hideWhole { wholeTextTools.isHidden = hideWhole }
+        let trailing = hideHistory ? 0 : -Strip.toolWidth * 2
+        let actionsEnabled = visible && pending == nil && trackpad == nil
+        if actionsButton.isEnabled != actionsEnabled { actionsButton.isEnabled = actionsEnabled }
+        if actionsShown != (page == .actions) {
+            actionsShown = page == .actions
+            actionsButton.setImage(UIImage(systemName: page == .actions ? "square.grid.2x2.fill" : "square.grid.2x2",
+                                           withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)), for: .normal)
+        }
         if suggestionTrailing?.constant != trailing { suggestionTrailing?.constant = trailing }
         let recording = pending?.state == .recording
         let waveHidden = !visible || !statusLabel.isHidden
@@ -1350,7 +1307,7 @@ final class KeyboardController: UIInputViewController {
         while let row = keys.arrangedSubviews.first { row.removeFromSuperview() }
         let rows: [[KeyboardLayout.Key]]
         switch page {
-        case .emoji, .clipboard, .settings, .whole: return
+        case .emoji, .clipboard, .settings, .whole, .actions: return
         case .letters: rows = layout.keys
         case .numbers: rows = ["1234567890", "-/:;()₴&@“", ".,?!'"].map { $0.map { .init(String($0)) } }
         case .extended: rows = ["[]{}#%^*+=", "_\\|~<>€£¥•", "…!?“”"].map { $0.map { .init(String($0)) } }
@@ -2282,20 +2239,32 @@ final class KeyboardController: UIInputViewController {
     /// erasing applies to all of it (owner, 2026-12-31: selecting a long text by hand is too hard).
     /// «Вибрати все»: читає всі абзаци й тримає текст, тож голосова команда, виправлення, копіювання чи
     /// стирання стосуються його цілком.
-    private func selectAllText() {
+    private func selectAllText(then action: (() -> Void)? = nil) {
         guard pending == nil, trackpad == nil, eraseAllTask == nil, textDocumentProxy.isSecureTextEntry != true else { return }
-        func tool(_ symbol: String, _ title: String, _ identifier: String, _ action: @escaping () -> Void) -> UIView {
-            let button = key("", symbol: symbol, accessibility: title, isModifier: true, action: action)
+        func tool(_ symbol: String, _ title: String, _ full: String, _ identifier: String, _ action: @escaping () -> Void) -> UIButton {
+            let button = key(title, accessibility: full, isModifier: true, action: action)
+            button.configuration?.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 14, weight: .medium))
+            button.configuration?.imagePadding = 5
+            button.configuration?.titleLineBreakMode = .byTruncatingTail
+            button.configuration?.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+                var attributes = attributes
+                attributes.font = .systemFont(ofSize: 14)
+                return attributes
+            }
+            button.titleLabel?.adjustsFontSizeToFitWidth = true
+            button.titleLabel?.minimumScaleFactor = 0.7
             button.accessibilityIdentifier = identifier
-            button.widthAnchor.constraint(equalToConstant: 60).isActive = true
             return button
         }
         let tools = [
-            tool("wand.and.stars", String(localized: "Fix the text"), "tacet-whole-fix") { [weak self] in self?.fixTapped() },
-            tool("doc.on.doc", String(localized: "Copy all"), "tacet-copy-all") { [weak self] in self?.copyAll() },
-            tool("trash", String(localized: "Erase all"), "tacet-erase-all") { [weak self] in self?.eraseAll() },
+            tool("wand.and.stars", String(localized: "Fix"), String(localized: "Fix the text"), "tacet-whole-fix") { [weak self] in self?.fixTapped() },
+            tool("doc.on.doc", String(localized: "Copy"), String(localized: "Copy all"), "tacet-copy-all") { [weak self] in self?.copyAll() },
+            tool("trash", String(localized: "Erase"), String(localized: "Erase all"), "tacet-erase-all") { [weak self] in self?.eraseAll() },
         ]
-        let panel = KeyboardWholeTextPanel(bar: panelBar(trailing: [UIView()] + tools), tools: tools)
+        let row = UIStackView(arrangedSubviews: tools)
+        row.distribution = .fillEqually
+        row.spacing = 6
+        let panel = KeyboardWholeTextPanel(bar: panelBar(trailing: [row]), tools: tools)
         panel.onSpeak = { [weak self] in
             self?.keyFeedback()
             self?.dictationTapped()
@@ -2315,7 +2284,54 @@ final class KeyboardController: UIInputViewController {
             }
             wholeText = text
             renderState()
+            action?()
         }
+    }
+
+    private func actionsTapped() {
+        if page == .actions { returnToLetters() } else { showActions() }
+    }
+
+    /// Everything the keyboard does besides typing, by name. / Усе, що клавіатура вміє, крім набору, — з назвами.
+    private func showActions() {
+        guard pending == nil, trackpad == nil else { return }
+        let proxy = textDocumentProxy
+        let hasText = proxy.isSecureTextEntry != true && (proxy.hasText || proxy.documentContextBeforeInput?.isEmpty == false
+            || proxy.documentContextAfterInput?.isEmpty == false)
+        // Hindi keeps no undo, so its text is never read and replaced as a whole.
+        // Для гінді немає «назад», тож її текст цілком не читається й не замінюється.
+        let whole = layout != .hindi
+        var tiles: [KeyboardActionsPanel.Tile] = []
+        if whole {
+            tiles.append(.init(id: "tacet-select-all", symbol: "selection.pin.in.out", title: String(localized: "Select all"), isEnabled: hasText) { [weak self] in
+                self?.selectAllText()
+            })
+        }
+        tiles.append(.init(id: "tacet-fix-text", symbol: "wand.and.stars", title: String(localized: "Fix the text"), isEnabled: hasText) { [weak self] in
+            guard let self else { return }
+            if whole, textDocumentProxy.selectedText?.isEmpty != false {
+                selectAllText { [weak self] in self?.fixTapped() }
+            } else {
+                returnToLetters()
+                fixTapped()
+            }
+        })
+        if whole {
+            tiles.append(.init(id: "tacet-copy-text", symbol: "doc.on.doc", title: String(localized: "Copy all"), isEnabled: hasText) { [weak self] in
+                self?.selectAllText { [weak self] in
+                    self?.copyAll()
+                    self?.returnToLetters()
+                }
+            })
+        }
+        tiles += [
+            .init(id: "tacet-clipboard", symbol: "list.clipboard", title: String(localized: "Clipboard")) { [weak self] in self?.showClipboard(dictations: false) },
+            .init(id: "tacet-dictations", symbol: "text.bubble", title: String(localized: "Dictation history")) { [weak self] in self?.showClipboard(dictations: true) },
+            .init(id: "tacet-settings", symbol: "gearshape", title: String(localized: "Settings")) { [weak self] in self?.showSettings() },
+        ]
+        let panel = KeyboardActionsPanel(bar: panelBar(trailing: [UIView()]), tiles: tiles, color: Palette.key, tint: Palette.micIdle)
+        panel.onTouch = { [weak self] in self?.keyFeedback() }
+        show(panel, as: .actions)
     }
 
     private func copyAll() {
@@ -2365,7 +2381,7 @@ final class KeyboardController: UIInputViewController {
             func letters(_ value: String) -> String { value.filter { !$0.isWhitespace } }
             guard visible, let erased, letters(erased) == letters(old) else {
                 if erased?.isEmpty == false, visible { stepThroughHistory(back: true) }
-                showError(String(localized: "The text could not be replaced. The result is in 123 → Clipboard → Dictations."))
+                showError(String(localized: "The text could not be replaced. The result is in Actions ⊞ → Dictation history."))
                 return
             }
             edit(nil) { $0.insertText(text) }
@@ -3195,7 +3211,7 @@ final class KeyboardController: UIInputViewController {
         show(panel, as: .emoji)
     }
 
-    private func showClipboard() {
+    private func showClipboard(dictations: Bool) {
         guard hasFullAccess else {
             showError(String(localized: "Allow Full Access in Settings to copy text."))
             return
@@ -3215,7 +3231,7 @@ final class KeyboardController: UIInputViewController {
         }
         clear.widthAnchor.constraint(equalToConstant: 54).isActive = true
         let kinds = UISegmentedControl(items: [String(localized: "Copied"), String(localized: "Dictations")])
-        kinds.selectedSegmentIndex = options.clipboardHistory ? 0 : 1
+        kinds.selectedSegmentIndex = dictations ? 1 : 0
         kinds.accessibilityIdentifier = "tacet-clipboard-kind"
         let panel = KeyboardClipboardPanel(bar: panelBar(trailing: [kinds, clear]))
         kinds.addAction(UIAction { [weak self, weak kinds] _ in

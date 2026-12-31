@@ -154,7 +154,7 @@ private struct MobileKeyboardSettings: View {
             Section {
                 TextField("Try the keyboard here", text: $sample, axis: .vertical)
                     .lineLimit(2...4).focused($trying).accessibilityIdentifier("keyboard-sample")
-            } footer: { Text("The same switches are on the keyboard: tap 123, then the gear.") }
+            } footer: { Text("The same switches are on the keyboard: Actions ⊞ → Settings.") }
             if let error { Section { Text(error).foregroundStyle(.red) } }
             Section("Typing") {
                 toggle("Correct words automatically", "Replaces an obvious typo when you finish a word. Delete right after brings your word back.", "checkmark.circle", correction)
