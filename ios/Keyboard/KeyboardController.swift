@@ -9,6 +9,24 @@ import UIKit
 /// iPhone 15 Pro показав ~10 мс головного потоку на кожне натискання для цієї системної роботи.
 private final class TypingKey: UIButton {
     private let face = UIView()
+    /// The symbol the key gives when held. / Символ, який клавіша дає при утриманні.
+    var hint: String? {
+        didSet {
+            guard hint != oldValue else { return }
+            if hintLabel == nil {
+                let label = UILabel()
+                label.font = .systemFont(ofSize: 9.5, weight: .medium)
+                label.textColor = .secondaryLabel
+                label.isUserInteractionEnabled = false
+                label.isAccessibilityElement = false
+                addSubview(label)
+                hintLabel = label
+            }
+            hintLabel?.text = hint
+            setNeedsLayout()
+        }
+    }
+    private var hintLabel: UILabel?
     var faceInset: CGFloat {
         didSet { if faceInset != oldValue { setNeedsLayout() } }
     }
@@ -32,6 +50,10 @@ private final class TypingKey: UIButton {
     override func layoutSubviews() {
         super.layoutSubviews()
         face.frame = bounds.insetBy(dx: 0, dy: faceInset)
+        if let hintLabel {
+            let size = hintLabel.intrinsicContentSize
+            hintLabel.frame = CGRect(x: bounds.maxX - size.width - 3, y: faceInset + 1.5, width: size.width, height: size.height)
+        }
         sendSubviewToBack(face)
     }
 
@@ -241,6 +263,9 @@ final class KeyboardController: UIInputViewController {
         /// The request fixes the whole text of the field instead of dictating into it.
         /// Запит виправляє весь текст поля, а не диктує в нього.
         var fixesText = false
+        /// The keyboard records and sends this dictation itself; the app takes no part.
+        /// Клавіатура записує й надсилає це диктування сама, без участі застосунку.
+        var inPlace = false
     }
 
     private struct WakeRequest {
@@ -283,7 +308,30 @@ final class KeyboardController: UIInputViewController {
     private var spaceShortcut = KeyboardSpaceShortcut()
     private static var wakeRequest: WakeRequest?
 
-    private enum KeyPage { case letters, numbers, extended }
+    private enum KeyPage { case letters, numbers, extended, emoji, clipboard }
+
+    /// A word just written by a swipe: its other readings are offered in the strip, a backspace removes all of
+    /// it, and the next letter starts a new word.
+    /// Слово, щойно написане свайпом: інші прочитання пропонує смуга, стирання прибирає його цілком, а
+    /// наступна літера починає нове слово.
+    private struct Glided { let word: String; let options: [String] }
+    private var glided: Glided?
+    private var glidePoints: [CGPoint] = []
+    private var glideTask: Task<Void, Never>?
+    private let glideTrail = CAShapeLayer()
+    private var options = KeyboardOptions()
+    private var held: (view: KeyboardHeldKeys, document: UUID?)?
+    private var panel: UIView?
+    private lazy var voice: KeyboardVoice = {
+        let voice = KeyboardVoice()
+        voice.onEvent = { [weak self] in self?.voiceChanged($0) }
+        return voice
+    }()
+    /// After the microphone failed to start here, use the app for a while instead of waiting each time.
+    /// Після невдалого запуску мікрофона тут якийсь час користуємося застосунком, а не чекаємо щоразу.
+    private static var inPlaceRetryAfter = Date.distantPast
+    private static let clipboardCountKey = "keyboard.clipboard-count"
+    private var clipboardRead: Task<Void, Never>?
 
     private let dictationButton = UIButton(configuration: .plain())
     private let dictationWave = DictationWave()
@@ -394,6 +442,7 @@ final class KeyboardController: UIInputViewController {
     private var deletedOnTouchDown = false
     private var heldLetters: [UIButton] = []
     private var committedEarly: Set<ObjectIdentifier> = []
+    private weak var glideGesture: GlideGesture?
     private var trackpad: Trackpad?
     private var verticalCursorMove: Task<Void, Never>?
     private var renderedDictation: DictationButtonState?
@@ -427,6 +476,17 @@ final class KeyboardController: UIInputViewController {
         super.viewDidLoad()
         configureView()
         keys.retarget = { [weak self] key, point in self?.neighbour(of: key, at: point) }
+        let glide = GlideGesture(target: self, action: #selector(glideMoved(_:)))
+        glide.maximumNumberOfTouches = 1
+        glide.delegate = self
+        keys.addGestureRecognizer(glide)
+        glideGesture = glide
+        glideTrail.fillColor = nil
+        glideTrail.strokeColor = Palette.accent.withAlphaComponent(0.55).cgColor
+        glideTrail.lineWidth = 5
+        glideTrail.lineCap = .round
+        glideTrail.lineJoin = .round
+        view.layer.addSublayer(glideTrail)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -438,6 +498,8 @@ final class KeyboardController: UIInputViewController {
         primaryLanguage = layout.speechLocale
         supplementaryRequested = false
         correctsAutomatically = (try? DictationBridge.keyboardDictionarySettings())?.correctsAutomatically ?? true
+        options = (try? DictationBridge.keyboardOptions()) ?? KeyboardOptions()
+        closePanel()
         prepareVocabulary()
         manualShift = false
         refreshAutomaticCase()
@@ -482,6 +544,11 @@ final class KeyboardController: UIInputViewController {
         pollTask?.cancel()
         pollTask = nil
         cancelPending()
+        voice.discardUnsent()
+        endHeldKey()
+        glideTask?.cancel()
+        glided = nil
+        clipboardRead?.cancel()
         clearPreview()
         touchedKeys.removeAll()
         heldLetters.removeAll()
@@ -523,7 +590,7 @@ final class KeyboardController: UIInputViewController {
         }
         // Reserve the top strip even when there are no suggestions.
         // Резервуємо місце для верхньої смуги, навіть коли підказок немає.
-        let height = landscape ? LandscapeMetrics.height : PortraitMetrics.height
+        let height = landscape ? LandscapeMetrics.height : PortraitMetrics.height + numberRowHeight
         let rows = rowsHeight(landscape: landscape)
         if keyboardHeight?.constant != height { keyboardHeight?.constant = height }
         if rowsHeightConstraint?.constant != rows { rowsHeightConstraint?.constant = rows }
@@ -535,8 +602,15 @@ final class KeyboardController: UIInputViewController {
     /// Ряди зберігають розмір і притиснуті донизу; смуга забирає решту висоти.
     private func rowsHeight(landscape: Bool) -> CGFloat {
         landscape ? LandscapeMetrics.height - LandscapeMetrics.top + LandscapeMetrics.gap - 8
-            : PortraitMetrics.height - PortraitMetrics.top + PortraitMetrics.gap
+            : PortraitMetrics.height - PortraitMetrics.top + PortraitMetrics.gap + numberRowHeight
     }
+
+    /// The extra row of digits above the letters; portrait only, where there is height for it. The keyboard
+    /// keeps this height on every page so that it does not jump.
+    /// Додатковий ряд цифр над літерами; лише у портреті, де вистачає висоти. Клавіатура тримає цю висоту на
+    /// всіх сторінках, щоб не стрибати.
+    private var numberRowHeight: CGFloat { options.numberRow && layout != .hindi ? 44 : 0 }
+    private var showsNumberRow: Bool { numberRowHeight > 0 && page == .letters && view.bounds.width <= 480 }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
@@ -585,7 +659,8 @@ final class KeyboardController: UIInputViewController {
         clearPinyinIfFieldChanged()
         if let pending, pending.field != Field(textDocumentProxy) {
             cancelPending()
-            showError(String(localized: "The text field changed. Your dictation is saved in Tacet."))
+            showError(pending.inPlace ? String(localized: "The text field changed. Dictate again.")
+                : String(localized: "The text field changed. Your dictation is saved in Tacet."))
         }
         refreshCaseAfterExternalChange()
         scheduleSuggestions()
@@ -746,6 +821,7 @@ final class KeyboardController: UIInputViewController {
         stripTools.setCustomSpacing(Strip.toolGap, after: undoButton)
         view.addSubview(stripTools)
         for (symbol, title, identifier, action) in [
+            ("list.clipboard", String(localized: "Clipboard"), "tacet-clipboard", { [weak self] in self?.showClipboard() }),
             ("doc.on.doc", String(localized: "Copy all"), "tacet-copy-all", { [weak self] in self?.copyAll() }),
             ("trash", String(localized: "Erase all"), "tacet-erase-all", { [weak self] in self?.eraseAll() }),
         ] as [(String, String, String, () -> Void)] where identifier != "tacet-erase-all" || layout != .hindi {
@@ -899,7 +975,12 @@ final class KeyboardController: UIInputViewController {
             Task(priority: .utility) { [pinyinLexicon] in await pinyinLexicon.prepare() }
         } else {
             Task { [pinyinLexicon] in await pinyinLexicon.release() }
-            Task(priority: .utility) { [lexicon] in await lexicon.prepare(activeLayout) }
+            let companions = options.mixesLanguages
+                ? KeyboardOptions.companions(of: activeLayout, among: (try? DictationBridge.keyboardLayouts()) ?? []) : []
+            Task(priority: .utility) { [lexicon] in
+                await lexicon.setCompanions(companions)
+                await lexicon.prepare(activeLayout)
+            }
         }
         if !supplementaryRequested {
             supplementaryRequested = true
@@ -960,6 +1041,10 @@ final class KeyboardController: UIInputViewController {
             letterWeights = weights.isEmpty ? nil : weights
         }
         if let suggestions, suggestions.context == context { return }
+        if let glided, context.word.text == glided.word {
+            displaySuggestions(Suggestions(context: context, choices: fitToStrip([glided.word] + glided.options, word: context.word)))
+            return
+        }
         let match = await lexicon.match(for: context.word, layout: context.layout)
         // A change made while the engine worked raises the generation; the field is not read a second time.
         // Зміна під час роботи рушія підвищує покоління; поле вдруге не читається.
@@ -1096,7 +1181,7 @@ final class KeyboardController: UIInputViewController {
             - (hideHistory ? 0 : Strip.toolGap)
         let gap = page == .letters ? Strip.toolGap : Strip.pageToolSpacing
         if stripTools.customSpacing(after: undoButton) != gap { stripTools.setCustomSpacing(gap, after: undoButton) }
-        let hideWhole = !visible || page == .letters || pending != nil || !statusLabel.isHidden || trackpad != nil
+        let hideWhole = !visible || page == .letters || page == .emoji || pending != nil || !statusLabel.isHidden || trackpad != nil
         if wholeTextTools.isHidden != hideWhole { wholeTextTools.isHidden = hideWhole }
         if suggestionTrailing?.constant != trailing { suggestionTrailing?.constant = trailing }
         let recording = pending?.state == .recording
@@ -1130,6 +1215,7 @@ final class KeyboardController: UIInputViewController {
         composedText = nil
         composedLetter = nil
         wordErased = false
+        glided = nil
         if index == 0, let finished = suggestions.finishedWord {
             // Replace the word before the space and keep the space after it.
             // Замінюємо слово перед пробілом і лишаємо пробіл після нього.
@@ -1198,11 +1284,23 @@ final class KeyboardController: UIInputViewController {
         while let row = keys.arrangedSubviews.first { row.removeFromSuperview() }
         let rows: [[KeyboardLayout.Key]]
         switch page {
+        case .emoji, .clipboard: return
         case .letters: rows = layout.keys
         case .numbers: rows = ["1234567890", "-/:;()₴&@“", ".,?!'"].map { $0.map { .init(String($0)) } }
         case .extended: rows = ["[]{}#%^*+=", "_\\|~<>€£¥•", "…!?“”"].map { $0.map { .init(String($0)) } }
         }
         let letters = page == .letters
+        if showsNumberRow {
+            let row = UIStackView()
+            row.distribution = .fillEqually
+            row.spacing = 6
+            for digit in "1234567890" {
+                let button = key(String(digit), showsPreview: true) { [weak self] in self?.insertLetter(String(digit)) }
+                addHeldOptions(KeyboardHeldSymbols.punctuation(for: digit), to: button)
+                row.addArrangedSubview(button)
+            }
+            keys.addArrangedSubview(row)
+        }
         for (index, characters) in rows.enumerated() {
             let row = UIStackView()
             row.distribution = .fillEqually
@@ -1234,24 +1332,22 @@ final class KeyboardController: UIInputViewController {
                 leadingControl = button
                 row.addArrangedSubview(button)
             }
-            for letter in characters {
+            for (place, letter) in characters.enumerated() {
                 let title = KeyboardLayout.Key.title(for: letter.output(shift: uppercase && letters))
                 let button = key(title, showsPreview: true) { [weak self] in
                     guard let self else { return }
                     insertLetter(letter.output(shift: uppercase && letters))
                 }
                 if letters { letterButtons.append((button, letter)) }
-                let variants = letter.text.first.map { letters ? layout.alternatives(for: $0) : punctuationAlternatives(for: $0) } ?? ""
-                if !variants.isEmpty {
-                    button.menu = UIMenu(children: [
-                        UIDeferredMenuElement.uncached { [weak self] complete in
-                            let capitals = letters && self?.uppercase == true
-                            complete(variants.map { variant in
-                                let text = capitals ? variant.uppercased() : String(variant)
-                                return UIAction(title: text) { [weak self] _ in self?.insertLetter(text) }
-                            })
-                        },
-                    ])
+                if let character = letter.text.first, layout != .hindi || !letters {
+                    let symbol = letters && options.symbols
+                        ? KeyboardHeldSymbols.symbol(row: index, index: place, digits: !showsNumberRow) : nil
+                    let choices = letters ? KeyboardHeldSymbols.options(for: character, layout: layout, symbol: symbol)
+                        : KeyboardHeldSymbols.punctuation(for: character)
+                    addHeldOptions(choices, to: button)
+                    // The corner shows only what lifting the finger at once would give.
+                    // У куті — лише те, що дасть утримання без руху пальця.
+                    if let symbol, choices.first == symbol { (button as? TypingKey)?.hint = symbol }
                 }
                 if firstLetter == nil { firstLetter = button }
                 row.addArrangedSubview(button)
@@ -1276,6 +1372,9 @@ final class KeyboardController: UIInputViewController {
                 let hold = UILongPressGestureRecognizer(target: self, action: #selector(holdDelete(_:)))
                 hold.minimumPressDuration = KeyboardDeletion.holdSeconds
                 button.addGestureRecognizer(hold)
+                let sweep = UIPanGestureRecognizer(target: self, action: #selector(deleteSwept(_:)))
+                sweep.delegate = self
+                button.addGestureRecognizer(sweep)
                 delete = button
                 row.addArrangedSubview(button)
             }
@@ -1303,6 +1402,11 @@ final class KeyboardController: UIInputViewController {
             buildKeys()
         }
         bottom.addArrangedSubview(numbers)
+        let emoji = key("", symbol: "face.smiling", accessibility: String(localized: "Emoji"), isModifier: true) { [weak self] in
+            self?.showEmoji()
+        }
+        emoji.accessibilityIdentifier = "tacet-emoji"
+        bottom.addArrangedSubview(emoji)
         let space = key("", accessibility: String(localized: "Space"), isModifier: true) { [weak self] in
             guard let self else { return }
             insertBoundary(" ")
@@ -1310,6 +1414,9 @@ final class KeyboardController: UIInputViewController {
         let trackpadHold = UILongPressGestureRecognizer(target: self, action: #selector(holdSpace(_:)))
         trackpadHold.minimumPressDuration = 0.38
         space.addGestureRecognizer(trackpadHold)
+        let sweep = UIPanGestureRecognizer(target: self, action: #selector(spaceSwept(_:)))
+        sweep.delegate = self
+        space.addGestureRecognizer(sweep)
         let code = UILabel()
         code.text = layout.rawValue.uppercased()
         code.font = .systemFont(ofSize: 10, weight: .medium)
@@ -1349,6 +1456,7 @@ final class KeyboardController: UIInputViewController {
         NSLayoutConstraint.activate([
             modeWidth,
             numbers.widthAnchor.constraint(greaterThanOrEqualToConstant: 42),
+            emoji.widthAnchor.constraint(equalToConstant: 42),
             returnKey.widthAnchor.constraint(equalToConstant: 90)
         ])
         view.bringSubviewToFront(statusLabel)
@@ -1469,9 +1577,16 @@ final class KeyboardController: UIInputViewController {
         return true
     }
 
-    private func insertLetter(_ text: String) {
+    private func insertLetter(_ typed: String) {
         Self.wakeRequest = nil
         spaceShortcut.reset()
+        var text = typed
+        if let glided {
+            self.glided = nil
+            if typed.first?.isLetter == true, textDocumentProxy.documentContextBeforeInput?.hasSuffix(glided.word) == true {
+                text = " " + typed
+            }
+        }
         if !appendPinyin(text) {
             if Self.correctingMarks.contains(text), sureFix != nil {
                 let proxy = textDocumentProxy
@@ -1492,6 +1607,7 @@ final class KeyboardController: UIInputViewController {
             }
             if Self.correctingMarks.contains(text) { rejectedFix = nil }
             composedLetter = text.last
+            if text != typed { history.seal() }
             edit(.init(inserted: text, kind: .typing)) { $0.insertText(text) }
         }
         guard page == .letters else { return }
@@ -1500,6 +1616,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func insertBoundary(_ text: String) {
+        glided = nil
         if commitPinyin(choice: pinyinCandidates.first,
                         suffix: text == " " && !pinyinCandidates.isEmpty ? "" : text) {
             spaceShortcut.reset()
@@ -1554,6 +1671,7 @@ final class KeyboardController: UIInputViewController {
     /// Пробіл і всі дії Enter (зокрема надсилання) однаково повертають до літер.
     private func returnToLetters() {
         guard page != .letters else { return }
+        closePanel()
         page = .letters
         manualShift = false
         uppercase = false
@@ -1568,6 +1686,17 @@ final class KeyboardController: UIInputViewController {
         let proxy = textDocumentProxy
         let before = proxy.documentContextBeforeInput ?? ""
         let hadSelection = proxy.selectedText?.isEmpty == false
+        if let glided {
+            self.glided = nil
+            if !hadSelection, before.hasSuffix(glided.word) {
+                composedText = nil
+                composedLetter = nil
+                erase(before: before, selected: nil, count: glided.word.count)
+                manualShift = false
+                refreshAutomaticCase()
+                return
+            }
+        }
         // Right after an automatic replacement, backspace brings back what was typed, and the word is
         // learned so that it is never replaced again.
         // Одразу після автоматичної заміни стирання повертає набране, а слово запам'ятовується, щоб
@@ -1940,13 +2069,6 @@ final class KeyboardController: UIInputViewController {
         scheduleSuggestions()
     }
 
-    private func punctuationAlternatives(for character: Character) -> String {
-        guard layout == .spanish else { return "" }
-        if character == "?" { return "¿" }
-        if character == "!" { return "¡" }
-        return ""
-    }
-
     private var keyBackgroundInsets: NSDirectionalEdgeInsets {
         .init(top: rowPadding, leading: 0, bottom: rowPadding, trailing: 0)
     }
@@ -2092,6 +2214,12 @@ final class KeyboardController: UIInputViewController {
         let text = (proxy.documentContextBeforeInput ?? "") + (proxy.selectedText ?? "") + (proxy.documentContextAfterInput ?? "")
         guard !text.isEmpty else { return }
         UIPasteboard.general.string = text
+        if options.clipboardHistory {
+            UserDefaults.standard.set(UIPasteboard.general.changeCount, forKey: Self.clipboardCountKey)
+            var clipboard = (try? DictationBridge.clipboard()) ?? KeyboardClipboard()
+            clipboard.add(text)
+            try? DictationBridge.setClipboard(clipboard)
+        }
         showError(String(localized: "Copied characters: \(text.count)"), seconds: 1.5)
         renderState()
     }
@@ -2242,7 +2370,9 @@ final class KeyboardController: UIInputViewController {
             if pending == nil {
                 status = try DictationBridge.status().flatMap { $0.expires > Date() ? $0 : nil }
             }
-            if var request = pending, request.state == .recording {
+            if let request = pending, request.inPlace {
+                if request.state == .recording { voice.finish() }
+            } else if var request = pending, request.state == .recording {
                 try DictationBridge.send(.init(session: request.session, request: request.id, action: .stop))
                 request.state = .finishing
                 request.expires = Date().addingTimeInterval(DictationBridge.processingTimeout(for: request.field.selection))
@@ -2251,7 +2381,7 @@ final class KeyboardController: UIInputViewController {
                 Self.wakeRequest = nil
                 try beginDictation(status, layout: layout)
             } else if pending == nil, status == nil {
-                try openTacet()
+                if let grant = inPlaceGrant { try dictateInPlace(grant) } else { try openTacet() }
             } else if pending == nil {
                 showError(String(localized: "The previous dictation is finishing."))
             }
@@ -2260,6 +2390,50 @@ final class KeyboardController: UIInputViewController {
             cancelPending()
             showError(error.localizedDescription)
         }
+    }
+
+    /// Nil when this dictation must go through the app: switched off, no permission left by the app, or the
+    /// microphone recently refused to start here.
+    /// Nil, коли це диктування має йти через застосунок: вимкнено, застосунок не лишив дозволу або мікрофон
+    /// тут нещодавно не запустився.
+    private var inPlaceGrant: DictationBridge.VoiceGrant? {
+        guard options.dictatesInPlace, Self.inPlaceRetryAfter < Date() else { return nil }
+        return (try? DictationBridge.voiceGrant()) ?? nil
+    }
+
+    private func dictateInPlace(_ grant: DictationBridge.VoiceGrant) throws {
+        let field = Field(textDocumentProxy)
+        let selection = field.selection.flatMap { $0.isEmpty ? nil : $0 }
+        if let selection, SelectionEditLimits.isTooLong(selection) { throw DictationBridge.BridgeError.selectionTooLong }
+        var request = Request(session: UUID(), id: UUID(), field: field)
+        request.inPlace = true
+        pending = request
+        displaySuggestions(nil)
+        errorMessage = nil
+        keys.isUserInteractionEnabled = false
+        voice.begin(.init(layout: layout, selection: selection, grant: grant, document: textDocumentProxy.documentID), in: view)
+    }
+
+    private func voiceChanged(_ event: KeyboardVoice.Event) {
+        guard let request = pending, request.inPlace else { return }
+        switch event {
+        case .recording: pending?.state = .recording
+        case .processing: pending?.state = .finishing
+        case .finished(let text, let warning):
+            pending = nil
+            keys.isUserInteractionEnabled = true
+            deliver(text, warning: warning, request: request)
+        case .failed(let message):
+            pending = nil
+            keys.isUserInteractionEnabled = true
+            showError(message)
+        case .unavailable:
+            pending = nil
+            keys.isUserInteractionEnabled = true
+            Self.inPlaceRetryAfter = Date().addingTimeInterval(600)
+            do { try openTacet() } catch { showError(error.localizedDescription) }
+        }
+        renderState()
     }
 
     /// Sends the text of the field (or the selection) to the app to be corrected as a whole.
@@ -2402,6 +2576,14 @@ final class KeyboardController: UIInputViewController {
             guard .now >= statusCheckAfter else { return }
             statusCheckAfter = .now + .seconds(1)
         }
+        if let pending, pending.inPlace {
+            if pending.field != Field(textDocumentProxy) {
+                cancelPending()
+                showError(String(localized: "The text field changed. Dictate again."))
+            }
+            return
+        }
+        rememberCopiedText()
         do {
             let updated = try await Task.detached(priority: .utility) { try DictationBridge.status() }.value
             guard visible, !Task.isCancelled else { return }
@@ -2453,19 +2635,7 @@ final class KeyboardController: UIInputViewController {
             try? DictationBridge.send(.init(session: request.session, request: request.id, action: .consume))
             if status.phase == .result, let text = status.text,
                !text.isEmpty || (request.field.selection?.isEmpty == false && !request.fixesText) {
-                _ = syncHistory()
-                lastEdit = .now
-                if request.fixesText { applyFixedText(text, request: request) }
-                else {
-                    if text.isEmpty { textDocumentProxy.deleteBackward() }
-                    else { textDocumentProxy.insertText(text) }
-                    remember(.init(removed: request.field.selection ?? "", inserted: text,
-                                   context: String((request.field.before ?? "").suffix(KeyboardHistory.contextLength))))
-                }
-                manualShift = false
-                refreshAutomaticCase()
-                scheduleSuggestions()
-                if let warning = status.warning { showError(warning) }
+                deliver(text, warning: status.warning, request: request)
             } else {
                 showError(status.text ?? String(localized: "Dictation failed. Try again."))
             }
@@ -2474,9 +2644,31 @@ final class KeyboardController: UIInputViewController {
         }
     }
 
+    private func deliver(_ text: String, warning: String?, request: Request) {
+        _ = syncHistory()
+        lastEdit = .now
+        glided = nil
+        if request.fixesText { applyFixedText(text, request: request) }
+        else {
+            if text.isEmpty { textDocumentProxy.deleteBackward() }
+            else { textDocumentProxy.insertText(text) }
+            remember(.init(removed: request.field.selection ?? "", inserted: text,
+                           context: String((request.field.before ?? "").suffix(KeyboardHistory.contextLength))))
+        }
+        manualShift = false
+        refreshAutomaticCase()
+        scheduleSuggestions()
+        if let warning { showError(warning) }
+    }
+
     private func cancelPending() {
         if let request = pending {
             pending = nil
+            if request.inPlace {
+                keys.isUserInteractionEnabled = true
+                voice.cancel()
+                return
+            }
             try? DictationBridge.send(.init(session: request.session, request: request.id, action: .cancel))
         }
     }
@@ -2551,6 +2743,323 @@ final class KeyboardController: UIInputViewController {
         dictationButton.accessibilityValue = state.local ? String(localized: "Tacet Solo") : nil
         dictationButton.accessibilityLabel = title
         dictationButton.accessibilityHint = !state.hasSession
-            ? String(localized: "Opens Tacet to enable dictation.") : nil
+            && inPlaceGrant == nil ? String(localized: "Opens Tacet to enable dictation.") : nil
+    }
+
+    // MARK: Held keys
+
+    private func addHeldOptions(_ choices: [String], to button: UIButton) {
+        guard !choices.isEmpty else { return }
+        let hold = HeldKeyGesture(target: self, action: #selector(keyHeld(_:)))
+        hold.choices = choices
+        hold.minimumPressDuration = 0.32
+        button.addGestureRecognizer(hold)
+        button.accessibilityCustomActions = choices.map { choice in
+            UIAccessibilityCustomAction(name: choice) { [weak self] _ in self?.insertLetter(choice); return true }
+        }
+    }
+
+    @objc private func keyHeld(_ gesture: HeldKeyGesture) {
+        switch gesture.state {
+        case .began:
+            guard trackpad == nil, pending == nil, let button = gesture.view else { return }
+            clearPreview()
+            let capitals = page == .letters && uppercase
+            let view = KeyboardHeldKeys(options: gesture.choices.map { capitals ? $0.uppercased() : $0 },
+                                        key: button.convert(button.bounds.insetBy(dx: 0, dy: rowPadding), to: self.view),
+                                        inside: self.view.bounds, color: Palette.keyPreview, accent: Palette.accent)
+            self.view.addSubview(view)
+            held = (view, textDocumentProxy.documentID)
+            keyFeedback()
+        case .changed:
+            if held?.view.select(at: gesture.location(in: view).x) == true { keyFeedback() }
+        case .ended:
+            if let held, held.document == textDocumentProxy.documentID { insertLetter(held.view.options[held.view.selected]) }
+            endHeldKey()
+        case .cancelled, .failed:
+            endHeldKey()
+        default:
+            break
+        }
+    }
+
+    private func endHeldKey() {
+        held?.view.removeFromSuperview()
+        held = nil
+    }
+
+    // MARK: Swipes
+
+    /// A sideways sweep of the space bar moves to the next keyboard, a sweep left from delete erases words.
+    /// Змах пробілом убік переходить до наступної клавіатури, змах вліво від стирання прибирає слова.
+    @objc private func spaceSwept(_ gesture: UIPanGestureRecognizer) {
+        guard gesture.state == .ended, trackpad == nil, pending == nil else { return }
+        let moved = gesture.translation(in: view)
+        guard abs(moved.x) >= 60, abs(moved.x) > abs(moved.y) * 2 else { return }
+        keyFeedback()
+        advanceToNextInputMode()
+    }
+
+    private static let sweepStep: CGFloat = 34
+
+    @objc private func deleteSwept(_ gesture: UIPanGestureRecognizer) {
+        guard gesture.state == .changed, trackpad == nil, pending == nil else { return }
+        guard gesture.translation(in: view).x <= -Self.sweepStep else { return }
+        gesture.setTranslation(CGPoint(x: gesture.translation(in: view).x + Self.sweepStep, y: 0), in: view)
+        endDeleteRepeat()
+        glided = nil
+        let proxy = textDocumentProxy
+        let before = proxy.documentContextBeforeInput ?? ""
+        let count = KeyboardDeletion.count(in: before, unit: .word)
+        guard count > 0, proxy.selectedText?.isEmpty != false else { return }
+        composedText = nil
+        composedLetter = nil
+        erase(before: before, selected: nil, count: count)
+        impact(intensity: Self.repeatIntensity)
+        manualShift = false
+        refreshAutomaticCase()
+    }
+
+    @objc private func glideMoved(_ gesture: GlideGesture) {
+        let point = gesture.location(in: keys)
+        switch gesture.state {
+        case .began:
+            glidePoints = gesture.trail + [point]
+            clearPreview()
+            heldLetters.removeAll()
+        case .changed:
+            glidePoints.append(point)
+            drawGlide()
+        case .ended:
+            glidePoints.append(point)
+            let points = glidePoints
+            clearGlide()
+            finishGlide(points)
+        default:
+            clearGlide()
+        }
+    }
+
+    private func drawGlide() {
+        let path = UIBezierPath()
+        for (index, point) in glidePoints.suffix(60).enumerated() {
+            let place = keys.convert(point, to: view)
+            if index == 0 { path.move(to: place) } else { path.addLine(to: place) }
+        }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        glideTrail.path = path.cgPath
+        CATransaction.commit()
+    }
+
+    private func clearGlide() {
+        glidePoints.removeAll()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        glideTrail.path = nil
+        CATransaction.commit()
+    }
+
+    private func finishGlide(_ points: [CGPoint]) {
+        guard let first = letterButtons.first?.0, first.bounds.width > 0 else { return }
+        let pitch = first.bounds.width + 6, height = first.bounds.height
+        func place(_ point: CGPoint) -> KeyboardGlidePath.Point { .init(x: point.x / pitch, y: point.y / height) }
+        var centres: [Character: KeyboardGlidePath.Point] = [:]
+        for (button, letter) in letterButtons {
+            guard let character = letter.text.first else { continue }
+            let centre = place(button.convert(CGPoint(x: button.bounds.midX, y: button.bounds.midY), to: keys))
+            centres[character] = centre
+            for accent in layout.alternatives(for: character) where centres[accent] == nil { centres[accent] = centre }
+        }
+        for (button, letter) in letterButtons {
+            if let character = letter.text.first { centres[character] = place(button.convert(CGPoint(x: button.bounds.midX, y: button.bounds.midY), to: keys)) }
+        }
+        guard let path = KeyboardGlidePath(points: points.map(place), keys: centres) else { return }
+        let proxy = textDocumentProxy
+        let field = Field(proxy)
+        let before = field.before ?? ""
+        let previous = before.last.map { !$0.isWhitespace && !$0.isNewline && !"([{«“„\"'’-–—/".contains($0) } == true
+        let context = before + (previous ? " " : "")
+        let capital = uppercase, shouts = capitalization == .allCharacters
+        glideTask?.cancel()
+        glideTask = Task { [weak self, lexicon, layout] in
+            let words = await lexicon.words(along: path, after: KeyboardWord.precedingWord(in: context),
+                                            clause: KeyboardWord.precedingWords(in: context, count: KeyboardWord.clauseLength), layout: layout)
+            guard let self, !Task.isCancelled, visible, page == .letters, !words.isEmpty, field == Field(textDocumentProxy) else { return }
+            let shown = words.map { shouts ? $0.uppercased() : capital ? $0.prefix(1).uppercased() + $0.dropFirst() : $0 }
+            composedText = nil
+            composedLetter = nil
+            wordErased = false
+            edit(.init(inserted: (previous ? " " : "") + shown[0])) { $0.insertText((previous ? " " : "") + shown[0]) }
+            glided = Glided(word: shown[0], options: Array(shown.dropFirst().prefix(2)))
+            manualShift = false
+            setUppercase(shouts)
+        }
+    }
+
+    // MARK: Panels
+
+    private func panelBar(trailing: [UIView]) -> UIStackView {
+        let alphabet = layout.isCyrillic ? "АБВ" : layout == .hindi ? "अआ" : layout.usesPinyin ? "拼音" : "ABC"
+        let back = key(alphabet, isModifier: true) { [weak self] in self?.returnToLetters() }
+        back.accessibilityIdentifier = "tacet-panel-back"
+        back.widthAnchor.constraint(equalToConstant: 54).isActive = true
+        let bar = UIStackView(arrangedSubviews: [back] + trailing)
+        bar.spacing = 6
+        return bar
+    }
+
+    private func show(_ panel: UIView, as page: KeyPage) {
+        closePanel()
+        commitPinyin()
+        self.page = page
+        self.panel = panel
+        glided = nil
+        keys.isHidden = true
+        displaySuggestions(nil)
+        panel.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(panel)
+        NSLayoutConstraint.activate([
+            panel.topAnchor.constraint(equalTo: keys.topAnchor, constant: rowPadding), panel.leadingAnchor.constraint(equalTo: keys.leadingAnchor),
+            panel.trailingAnchor.constraint(equalTo: keys.trailingAnchor), panel.bottomAnchor.constraint(equalTo: keys.bottomAnchor, constant: -rowPadding),
+        ])
+        updateSuggestionVisibility()
+    }
+
+    private func closePanel() {
+        guard let panel else { return }
+        let wasEmoji = page == .emoji
+        panel.removeFromSuperview()
+        self.panel = nil
+        keys.isHidden = false
+        page = .letters
+        if wasEmoji { prepareVocabulary() }
+    }
+
+    private func showEmoji() {
+        let delete = key("", symbol: "delete.left", accessibility: String(localized: "Delete"), isModifier: true) { [weak self] in self?.deleteLetter() }
+        delete.widthAnchor.constraint(equalToConstant: 54).isActive = true
+        // Emoji glyphs take much memory, and a keyboard that passes its limit is closed: give the
+        // dictionaries' share back while this page is open.
+        // Зображення емодзі займають багато пам'яті, а клавіатуру, що перевищила межу, закривають: доки
+        // відкрита ця сторінка, повертаємо частку словників.
+        Task { [lexicon] in await lexicon.release() }
+        let panel = KeyboardEmojiPanel(bar: panelBar(trailing: [delete]))
+        panel.onTouch = { [weak self] in self?.keyFeedback() }
+        panel.onPick = { [weak self] text in
+            guard let self else { return }
+            composedText = nil
+            composedLetter = nil
+            edit(.init(inserted: text)) { $0.insertText(text) }
+        }
+        show(panel, as: .emoji)
+    }
+
+    private func showClipboard() {
+        guard hasFullAccess else {
+            showError(String(localized: "Allow Full Access in Settings to copy text."))
+            return
+        }
+        let clear = key("", symbol: "trash", accessibility: String(localized: "Clear"), isModifier: true) { [weak self] in
+            guard let self else { return }
+            var clipboard = (try? DictationBridge.clipboard()) ?? KeyboardClipboard()
+            clipboard.items.removeAll { !$0.pinned }
+            try? DictationBridge.setClipboard(clipboard)
+            refreshClipboardPanel()
+        }
+        clear.widthAnchor.constraint(equalToConstant: 54).isActive = true
+        let panel = KeyboardClipboardPanel(bar: panelBar(trailing: [UIView(), clear]))
+        panel.onTouch = { [weak self] in self?.keyFeedback() }
+        panel.onPick = { [weak self] text in
+            guard let self else { return }
+            composedText = nil
+            composedLetter = nil
+            edit(.init(inserted: text)) { $0.insertText(text) }
+            returnToLetters()
+        }
+        panel.onChange = { try? DictationBridge.setClipboard($0) }
+        panel.onEnable = { [weak self] in
+            guard let self else { return }
+            options.clipboardHistory = true
+            try? DictationBridge.setKeyboardOptions(options)
+            UserDefaults.standard.removeObject(forKey: Self.clipboardCountKey)
+            rememberCopiedText()
+            refreshClipboardPanel()
+        }
+        show(panel, as: .clipboard)
+        refreshClipboardPanel()
+        rememberCopiedText()
+    }
+
+    private func refreshClipboardPanel() {
+        (panel as? KeyboardClipboardPanel)?.show((try? DictationBridge.clipboard()) ?? KeyboardClipboard(), enabled: options.clipboardHistory)
+    }
+
+    /// Reads the pasteboard only after it changed and only when the user switched the history on: iOS may ask
+    /// for permission, and the read waits for the answer, so it stays off the main thread.
+    /// Читає буфер лише після зміни й лише коли користувач увімкнув історію: iOS може спитати дозволу, і
+    /// читання чекає на відповідь, тож воно не йде в головному потоці.
+    private func rememberCopiedText() {
+        guard options.clipboardHistory, hasFullAccess, clipboardRead == nil else { return }
+        let count = UIPasteboard.general.changeCount
+        guard UserDefaults.standard.object(forKey: Self.clipboardCountKey) as? Int != count else { return }
+        UserDefaults.standard.set(count, forKey: Self.clipboardCountKey)
+        let concealed = ["org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType"]
+        guard UIPasteboard.general.hasStrings, !UIPasteboard.general.contains(pasteboardTypes: concealed) else { return }
+        clipboardRead = Task { [weak self] in
+            let text = await Task.detached(priority: .utility) { UIPasteboard.general.string }.value
+            guard let self else { return }
+            clipboardRead = nil
+            guard let text, !Task.isCancelled else { return }
+            var clipboard = (try? DictationBridge.clipboard()) ?? KeyboardClipboard()
+            clipboard.add(text)
+            try? DictationBridge.setClipboard(clipboard)
+            refreshClipboardPanel()
+        }
+    }
+}
+
+extension KeyboardController: UIGestureRecognizerDelegate {
+    func gestureRecognizerShouldBegin(_ gesture: UIGestureRecognizer) -> Bool {
+        guard let pan = gesture as? UIPanGestureRecognizer else { return true }
+        guard trackpad == nil, held == nil, pending == nil else { return false }
+        guard pan === glideGesture else { return true }
+        guard options.glide, page == .letters, !layout.usesPinyin, layout != .hindi, textDocumentProxy.isSecureTextEntry != true,
+              let first = letterButtons.first?.0 else { return false }
+        // Only from a letter key. / Лише з літерної клавіші.
+        guard let start = glideGesture?.trail.first else { return false }
+        return letterButtons.contains { $0.0.convert($0.0.bounds.insetBy(dx: -3, dy: 0), to: keys).contains(start) }
+            && first.bounds.width > 0
+    }
+}
+
+private final class HeldKeyGesture: UILongPressGestureRecognizer {
+    var choices: [String] = []
+}
+
+/// Begins only when the finger has gone most of a key away: a tap that slips stays a tap.
+/// Починається, лише коли палець відійшов майже на клавішу: дотик, що зсунувся, лишається дотиком.
+private final class GlideGesture: UIPanGestureRecognizer {
+    static let threshold: CGFloat = 30
+    /// The path before the gesture began, in the coordinates of its view.
+    private(set) var trail: [CGPoint] = []
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        super.touchesBegan(touches, with: event)
+        if trail.isEmpty, let touch = touches.first { trail = [touch.location(in: view)] }
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        if state == .possible, let first = trail.first, let touch = touches.first {
+            let point = touch.location(in: view)
+            trail.append(point)
+            guard hypot(point.x - first.x, point.y - first.y) >= Self.threshold else { return }
+        }
+        super.touchesMoved(touches, with: event)
+    }
+
+    override func reset() {
+        super.reset()
+        trail = []
     }
 }

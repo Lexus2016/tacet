@@ -1,0 +1,284 @@
+import UIKit
+
+/// The emoji page: recent ones first, then the Unicode groups, with a bar to jump between them.
+/// Сторінка емодзі: спершу недавні, далі групи Unicode і смуга для переходу між ними.
+final class KeyboardEmojiPanel: UIView, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
+    private struct Emoji { let text: String; let toned: Bool }
+    private final class Cell: UICollectionViewCell {
+        let label = UILabel()
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            label.font = .systemFont(ofSize: 30)
+            label.textAlignment = .center
+            label.frame = contentView.bounds
+            label.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            contentView.addSubview(label)
+            isAccessibilityElement = true
+        }
+        required init?(coder: NSCoder) { nil }
+    }
+
+    private static let recentKey = "keyboard.recent-emoji"
+    private static let symbols = ["clock", "face.smiling", "hand.raised", "leaf", "fork.knife", "soccerball", "car", "lightbulb", "heart", "flag"]
+    private static let tones: [Unicode.Scalar] = ["\u{1F3FB}", "\u{1F3FC}", "\u{1F3FD}", "\u{1F3FE}", "\u{1F3FF}"]
+
+    var onPick: ((String) -> Void)?
+    var onTouch: (() -> Void)?
+    private var groups: [[Emoji]] = []
+    private let grid: UICollectionView
+    private var tabs: [UIButton] = []
+
+    init(bar: UIStackView) {
+        let layout = UICollectionViewFlowLayout()
+        layout.minimumInteritemSpacing = 0
+        layout.minimumLineSpacing = 0
+        layout.sectionInset = .init(top: 0, left: 0, bottom: 10, right: 0)
+        grid = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        super.init(frame: .zero)
+        let recent = (UserDefaults.standard.stringArray(forKey: Self.recentKey) ?? []).map { Emoji(text: $0, toned: false) }
+        groups = [recent] + Self.load()
+        grid.backgroundColor = .clear
+        grid.dataSource = self
+        grid.delegate = self
+        grid.register(Cell.self, forCellWithReuseIdentifier: "emoji")
+        grid.translatesAutoresizingMaskIntoConstraints = false
+        bar.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(grid)
+        addSubview(bar)
+        let jump = UIStackView()
+        jump.distribution = .fillEqually
+        for (index, symbol) in Self.symbols.enumerated() {
+            let button = UIButton(type: .system)
+            button.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 14)), for: .normal)
+            button.tintColor = .secondaryLabel
+            button.accessibilityIdentifier = "tacet-emoji-group-\(index)"
+            button.addAction(UIAction { [weak self] _ in self?.jump(to: index) }, for: .primaryActionTriggered)
+            tabs.append(button)
+            jump.addArrangedSubview(button)
+        }
+        bar.insertArrangedSubview(jump, at: 1)
+        NSLayoutConstraint.activate([
+            grid.topAnchor.constraint(equalTo: topAnchor), grid.leadingAnchor.constraint(equalTo: leadingAnchor),
+            grid.trailingAnchor.constraint(equalTo: trailingAnchor), grid.bottomAnchor.constraint(equalTo: bar.topAnchor, constant: -4),
+            bar.leadingAnchor.constraint(equalTo: leadingAnchor), bar.trailingAnchor.constraint(equalTo: trailingAnchor),
+            bar.bottomAnchor.constraint(equalTo: bottomAnchor), bar.heightAnchor.constraint(equalToConstant: 43),
+        ])
+    }
+    required init?(coder: NSCoder) { nil }
+
+    private static func load() -> [[Emoji]] {
+        guard let url = Bundle.main.url(forResource: "emoji", withExtension: "txt"),
+              let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
+        var newest = 15
+        if #available(iOS 18.4, *) { newest = 16 }
+        if #available(iOS 26.4, *) { newest = 17 }
+        return text.split(separator: "\n").map { line in
+            line.split(separator: " ").compactMap { item in
+                var item = item
+                if let colon = item.firstIndex(of: ":"), let version = Int(item[..<colon]) {
+                    guard version <= newest else { return nil }
+                    item = item[item.index(after: colon)...]
+                }
+                let toned = item.last == "*"
+                return Emoji(text: String(toned ? item.dropLast() : item), toned: toned)
+            }
+        }
+    }
+
+    private func jump(to index: Int) {
+        onTouch?()
+        guard groups.indices.contains(index), !groups[index].isEmpty else { return }
+        grid.scrollToItem(at: .init(item: 0, section: index), at: .top, animated: false)
+    }
+
+    func collectionView(_ view: UICollectionView, layout: UICollectionViewLayout, sizeForItemAt path: IndexPath) -> CGSize {
+        let columns = max(8, (view.bounds.width / 46).rounded(.down))
+        return CGSize(width: (view.bounds.width / columns).rounded(.down), height: 42)
+    }
+    func numberOfSections(in view: UICollectionView) -> Int { groups.count }
+    func collectionView(_ view: UICollectionView, numberOfItemsInSection section: Int) -> Int { groups[section].count }
+    func collectionView(_ view: UICollectionView, cellForItemAt path: IndexPath) -> UICollectionViewCell {
+        let cell = view.dequeueReusableCell(withReuseIdentifier: "emoji", for: path)
+        (cell as? Cell)?.label.text = groups[path.section][path.item].text
+        cell.accessibilityLabel = groups[path.section][path.item].text
+        return cell
+    }
+    func collectionView(_ view: UICollectionView, didSelectItemAt path: IndexPath) {
+        onTouch?()
+        pick(groups[path.section][path.item].text)
+    }
+    func collectionView(_ view: UICollectionView, contextMenuConfigurationForItemsAt paths: [IndexPath], point: CGPoint) -> UIContextMenuConfiguration? {
+        guard let path = paths.first, groups[path.section][path.item].toned else { return nil }
+        let base = groups[path.section][path.item].text
+        return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
+            UIMenu(options: .displayInline, children: Self.tones.map { tone in
+                let text = Self.toned(base, tone)
+                return UIAction(title: text) { _ in self?.pick(text) }
+            })
+        })
+    }
+
+    static func toned(_ emoji: String, _ tone: Unicode.Scalar) -> String {
+        var scalars = Array(emoji.unicodeScalars)
+        guard !scalars.isEmpty else { return emoji }
+        if scalars.count > 1, scalars[1] == "\u{FE0F}" { scalars[1] = tone } else { scalars.insert(tone, at: 1) }
+        var view = String.UnicodeScalarView()
+        view.append(contentsOf: scalars)
+        return String(view)
+    }
+
+    private func pick(_ text: String) {
+        var recent = UserDefaults.standard.stringArray(forKey: Self.recentKey) ?? []
+        recent.removeAll { $0 == text }
+        recent.insert(text, at: 0)
+        UserDefaults.standard.set(Array(recent.prefix(32)), forKey: Self.recentKey)
+        onPick?(text)
+    }
+}
+
+/// Copied texts: a tap inserts, the pin keeps an item, a swipe removes it.
+/// Скопійовані тексти: дотик вставляє, шпилька закріплює, змахування прибирає.
+final class KeyboardClipboardPanel: UIView, UITableViewDataSource, UITableViewDelegate {
+    var onPick: ((String) -> Void)?
+    var onTouch: (() -> Void)?
+    var onChange: ((KeyboardClipboard) -> Void)?
+    var onEnable: (() -> Void)?
+    private var clipboard = KeyboardClipboard()
+    private let table = UITableView(frame: .zero, style: .plain)
+    private let note = UILabel()
+    private let enable = UIButton(configuration: .tinted())
+
+    init(bar: UIStackView) {
+        super.init(frame: .zero)
+        table.backgroundColor = .clear
+        table.dataSource = self
+        table.delegate = self
+        table.rowHeight = 46
+        table.register(UITableViewCell.self, forCellReuseIdentifier: "item")
+        note.font = .preferredFont(forTextStyle: .footnote)
+        note.textColor = .secondaryLabel
+        note.textAlignment = .center
+        note.numberOfLines = 0
+        enable.configuration?.title = String(localized: "Turn on clipboard history")
+        enable.accessibilityIdentifier = "tacet-clipboard-enable"
+        enable.addAction(UIAction { [weak self] _ in self?.onEnable?() }, for: .primaryActionTriggered)
+        let empty = UIStackView(arrangedSubviews: [note, enable])
+        empty.axis = .vertical
+        empty.alignment = .center
+        empty.spacing = 10
+        for view in [table, empty, bar] as [UIView] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(view)
+        }
+        NSLayoutConstraint.activate([
+            table.topAnchor.constraint(equalTo: topAnchor), table.leadingAnchor.constraint(equalTo: leadingAnchor),
+            table.trailingAnchor.constraint(equalTo: trailingAnchor), table.bottomAnchor.constraint(equalTo: bar.topAnchor, constant: -4),
+            empty.centerYAnchor.constraint(equalTo: table.centerYAnchor), empty.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
+            empty.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20),
+            bar.leadingAnchor.constraint(equalTo: leadingAnchor), bar.trailingAnchor.constraint(equalTo: trailingAnchor),
+            bar.bottomAnchor.constraint(equalTo: bottomAnchor), bar.heightAnchor.constraint(equalToConstant: 43),
+        ])
+    }
+    required init?(coder: NSCoder) { nil }
+
+    func show(_ clipboard: KeyboardClipboard, enabled: Bool) {
+        self.clipboard = clipboard
+        table.reloadData()
+        table.isHidden = clipboard.items.isEmpty
+        enable.isHidden = enabled
+        note.isHidden = !clipboard.items.isEmpty
+        note.text = enabled ? String(localized: "Copy something and it will appear here. Texts stay on this iPhone for a day, pinned ones until you remove them.")
+            : String(localized: "Tacet can remember the texts you copy. They stay on this iPhone for a day. iOS may ask you to allow pasting.")
+    }
+
+    func tableView(_ view: UITableView, numberOfRowsInSection section: Int) -> Int { clipboard.items.count }
+    func tableView(_ view: UITableView, cellForRowAt path: IndexPath) -> UITableViewCell {
+        let cell = view.dequeueReusableCell(withIdentifier: "item", for: path)
+        let item = clipboard.ordered[path.row]
+        var content = cell.defaultContentConfiguration()
+        content.text = item.text.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "\n", with: " ")
+        content.textProperties.font = .systemFont(ofSize: 15)
+        content.textProperties.numberOfLines = 2
+        content.directionalLayoutMargins = .init(top: 4, leading: 10, bottom: 4, trailing: 4)
+        cell.contentConfiguration = content
+        cell.backgroundColor = .clear
+        let pin = UIButton(type: .system)
+        pin.setImage(UIImage(systemName: item.pinned ? "pin.fill" : "pin"), for: .normal)
+        pin.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
+        pin.accessibilityLabel = String(localized: "Pin")
+        pin.addAction(UIAction { [weak self] _ in
+            self?.onTouch?()
+            self?.change { value in
+                guard let index = value.items.firstIndex(where: { $0.id == item.id }) else { return }
+                value.items[index].pinned.toggle()
+                value.items[index].date = Date()
+            }
+        }, for: .primaryActionTriggered)
+        cell.accessoryView = pin
+        return cell
+    }
+    func tableView(_ view: UITableView, didSelectRowAt path: IndexPath) {
+        view.deselectRow(at: path, animated: true)
+        onTouch?()
+        onPick?(clipboard.ordered[path.row].text)
+    }
+    func tableView(_ view: UITableView, trailingSwipeActionsConfigurationForRowAt path: IndexPath) -> UISwipeActionsConfiguration? {
+        let item = clipboard.ordered[path.row]
+        let delete = UIContextualAction(style: .destructive, title: nil) { [weak self] _, _, done in
+            self?.change { $0.items.removeAll { $0.id == item.id } }
+            done(true)
+        }
+        delete.image = UIImage(systemName: "trash")
+        return UISwipeActionsConfiguration(actions: [delete])
+    }
+
+    private func change(_ edit: (inout KeyboardClipboard) -> Void) {
+        edit(&clipboard)
+        show(clipboard, enabled: true)
+        onChange?(clipboard)
+    }
+}
+
+/// What a held key offers, above the key: slide to choose, lift to insert.
+/// Що пропонує утримана клавіша, над нею: проведіть, щоб обрати, відпустіть, щоб вставити.
+final class KeyboardHeldKeys: UIView {
+    private var labels: [UILabel] = []
+    private(set) var selected = 0
+    let options: [String]
+    private static let width: CGFloat = 38
+
+    init(options: [String], key: CGRect, inside bounds: CGRect, color: UIColor, accent: UIColor) {
+        self.options = options
+        let width = Self.width * CGFloat(options.count) + 8
+        let x = min(max(2, key.midX - Self.width / 2 - 4), bounds.width - width - 2)
+        super.init(frame: CGRect(x: x, y: max(0, key.minY - 48), width: width, height: 46))
+        backgroundColor = color
+        layer.cornerRadius = 12
+        isUserInteractionEnabled = false
+        tintColor = accent
+        for (index, option) in options.enumerated() {
+            let label = UILabel(frame: CGRect(x: 4 + CGFloat(index) * Self.width, y: 4, width: Self.width, height: 38))
+            label.text = option
+            label.font = .systemFont(ofSize: 23)
+            label.textAlignment = .center
+            label.layer.cornerRadius = 9
+            label.clipsToBounds = true
+            addSubview(label)
+            labels.append(label)
+        }
+        select(at: key.midX)
+    }
+    required init?(coder: NSCoder) { nil }
+
+    @discardableResult
+    func select(at x: CGFloat) -> Bool {
+        let index = min(max(0, Int((x - frame.minX - 4) / Self.width)), options.count - 1)
+        let changed = index != selected
+        selected = index
+        for (place, label) in labels.enumerated() {
+            label.backgroundColor = place == index ? tintColor : .clear
+            label.textColor = place == index ? .white : .label
+        }
+        return changed
+    }
+}

@@ -51,12 +51,59 @@ func footprint() -> Double {
 }
 
 @main struct Simulator {
+    /// Swipes every fully typed word over ideal key centres with finger noise and rounded corners, and counts
+    /// how often the engine puts the word first and among three. Cases: full words, `before` ends with the word.
+    /// Проводить свайпом кожне слово центрами клавіш із шумом пальця та зрізаними кутами й рахує, як часто
+    /// рушій ставить слово першим і серед трьох.
+    static func glide(_ cases: [SimCase], engine: KeyboardCompletionLexicon, count: Int) async throws {
+        struct Noise { var state: UInt64
+            mutating func unit() -> Double { state = state &* 6364136223846793005 &+ 1442695040888963407; return Double(state >> 11) / 9007199254740992 }
+            mutating func gauss() -> Double { (-2 * log(max(1e-12, unit()))).squareRoot() * cos(2 * .pi * unit()) } }
+        for sigma in [0.0, 0.2, 0.3] {
+            var noise = Noise(state: 7), first = 0, three = 0, total = 0, time = 0.0
+            var missed: [String] = []
+            for test in cases.prefix(count) {
+                guard let layout = KeyboardLayout(rawValue: test.lang),
+                      let word = KeyboardWord(before: test.before, after: "", selection: nil), word.text.count >= 2 else { continue }
+                if total == 0 { await engine.prepare(layout) }
+                var keys: [Character: KeyboardGlidePath.Point] = [:]
+                let rows = layout.letters, width = Double(rows[0].count)
+                for (y, row) in rows.enumerated() {
+                    let slots = Double(row.count + (y == 2 ? 2 : 0)), pitch = width / slots
+                    for (x, letter) in row.enumerated() { keys[letter] = .init(x: (Double(x) + 0.5 + (y == 2 ? 1 : 0)) * pitch, y: Double(y) + 0.5) }
+                }
+                let target = KeyboardWord.completionKey(word.text)
+                guard target.allSatisfy({ keys[$0] != nil }) else { continue }
+                var line: [KeyboardGlidePath.Point] = []
+                for letter in target { let k = keys[letter]!; line.append(.init(x: k.x + noise.gauss() * sigma, y: k.y + noise.gauss() * sigma * 0.7)) }
+                var path = KeyboardGlidePath.resampled(line, count: 60)
+                for _ in 0..<2 { for i in path.indices.dropFirst().dropLast() {
+                    path[i] = .init(x: (path[i - 1].x + path[i].x + path[i + 1].x) / 3, y: (path[i - 1].y + path[i].y + path[i + 1].y) / 3) } }
+                guard let gesture = KeyboardGlidePath(points: path, keys: keys) else { continue }
+                let clock = ContinuousClock.now
+                let result = await engine.words(along: gesture, after: word.previous, clause: word.clauseWords, layout: layout).map(KeyboardWord.completionKey)
+                let spent = clock.duration(to: .now).components
+                time += Double(spent.seconds) * 1000 + Double(spent.attoseconds) / 1e15
+                total += 1; first += result.first == target ? 1 : 0; three += result.prefix(3).contains(target) ? 1 : 0
+                if result.first != target, missed.count < 12 { missed.append("\(target)>\(result.prefix(3).joined(separator: "/"))") }
+            }
+            print("sigma \(sigma): \(total) words, first \(100 * first / max(1, total))%, in three \(100 * three / max(1, total))%, \((time / Double(max(1, total)) * 10).rounded() / 10) ms", sigma == 0.2 ? missed.joined(separator: " ") : "")
+        }
+    }
+
     static func main() async throws {
         let input = CommandLine.arguments[1]
         let lines = try String(contentsOfFile: input, encoding: .utf8).split(whereSeparator: \.isNewline)
         let decoder = JSONDecoder()
         let cases = try lines.map { try decoder.decode(SimCase.self, from: Data($0.utf8)) }
         let engine = KeyboardCompletionLexicon()
+        if let count = ProcessInfo.processInfo.environment["TACET_SIM_GLIDE"].flatMap(Int.init) {
+            try await glide(cases, engine: engine, count: count)
+            return
+        }
+        if let codes = ProcessInfo.processInfo.environment["TACET_SIM_COMPANIONS"] {
+            await engine.setCompanions(codes.split(separator: ",").compactMap { KeyboardLayout(rawValue: String($0)) })
+        }
         let encoder = JSONEncoder()
         var output = ""
         var prepared: KeyboardLayout?

@@ -9,8 +9,8 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     SUPPORTS_MACCATALYST: NO
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "1.0.8"
-    CURRENT_PROJECT_VERSION: "118"
+    MARKETING_VERSION: "1.0.9"
+    CURRENT_PROJECT_VERSION: "119"
 packages:
   Facebook:
     url: https://github.com/meta/facebook-ios-sdk.git
@@ -27,6 +27,16 @@ targetTemplates:
         excludes: [Info.plist, Info-NonASCII.plist, Completions, Lexicons]
       - path: Shared
       - path: ../Sources/Tacet/Cleanup/SelectionEditLimits.swift
+      - path: ../Sources/Tacet/Cleanup/SelectionEditor.swift
+      - path: ../Sources/Tacet/Cleanup/CleanupPipeline.swift
+      - path: ../Sources/Tacet/Cleanup/Translator.swift
+      - path: ../Sources/Tacet/ASR/CloudAvailability.swift
+      - path: ../Sources/Tacet/ASR/CloudRecognizer.swift
+      - path: ../Sources/Tacet/ASR/SpeechRecognizer.swift
+      - path: ../Sources/Tacet/ASR/AudioClip.swift
+      - path: ../Sources/Tacet/ASR/LanguagePolicy.swift
+      - path: ../Sources/Tacet/ASR/SharedSession.swift
+      - path: ../Sources/Tacet/Audio/WavRepair.swift
       - path: Keyboard/Completions/ATTRIBUTION.txt
         buildPhase: resources
     settings:

@@ -89,3 +89,12 @@
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Wenn Sie ein Wort mit einem Leerzeichen oder Satzzeichen beenden, ersetzt die Tastatur einen offensichtlichen Tippfehler selbst. Drücken Sie direkt danach die Löschtaste, um Ihr Wort zurückzuholen; Tacet merkt es sich dann.";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Das Korrigieren eines ganzen Textes gehört zu den bezahlten Tarifen. Öffnen Sie Tacet, um einen Tarif zu wählen.";
 "No mistakes found in the text." = "Im Text wurden keine Fehler gefunden.";
+"Dictate without opening Tacet" = "Diktieren, ohne Tacet zu öffnen";
+"The keyboard records by itself. If iOS does not give it the microphone, Tacet opens as before." = "Die Tastatur nimmt selbst auf. Wenn iOS ihr das Mikrofon nicht gibt, öffnet sich Tacet wie bisher.";
+"Swipe typing" = "Wischen zum Schreiben";
+"Symbols on held letters" = "Symbole beim Halten von Buchstaben";
+"Number row" = "Zahlenreihe";
+"Mix my languages" = "Meine Sprachen mischen";
+"Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "Schlägt Wörter Ihrer anderen Sprachen mit demselben Alphabet vor und hält sie nicht für Fehler.";
+"Clipboard history" = "Zwischenablage-Verlauf";
+"Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Kopierte Texte bleiben einen Tag auf diesem iPhone, angeheftete, bis Sie sie entfernen. Beim Ausschalten werden sie gelöscht.";

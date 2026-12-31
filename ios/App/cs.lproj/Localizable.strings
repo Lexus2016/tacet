@@ -89,3 +89,12 @@
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Když slovo ukončíte mezerou nebo interpunkčním znaménkem, klávesnice sama nahradí zjevný překlep. Hned poté stiskněte mazání a vrátí se vaše slovo; Tacet si ho zapamatuje.";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Oprava celého textu je součástí placených tarifů. Otevřete Tacet a vyberte si tarif.";
 "No mistakes found in the text." = "V textu nebyly nalezeny žádné chyby.";
+"Dictate without opening Tacet" = "Diktovat bez otevření Tacet";
+"The keyboard records by itself. If iOS does not give it the microphone, Tacet opens as before." = "Klávesnice nahrává sama. Pokud jí iOS nedá mikrofon, Tacet se otevře jako dřív.";
+"Swipe typing" = "Psaní tažením";
+"Symbols on held letters" = "Symboly při podržení písmen";
+"Number row" = "Řada číslic";
+"Mix my languages" = "Míchat mé jazyky";
+"Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "Navrhuje slova vašich dalších jazyků se stejnou abecedou a nepovažuje je za chyby.";
+"Clipboard history" = "Historie schránky";
+"Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Zkopírované texty zůstanou v tomto iPhonu jeden den, připnuté, dokud je neodstraníte. Vypnutím se smažou.";

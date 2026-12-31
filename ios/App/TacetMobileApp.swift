@@ -162,9 +162,13 @@ private struct SessionView: View {
             guard !Task.isCancelled else { return }
             hasAccess = accepted
             checkingAccess = false
+            MobileVoiceGrant.refresh(hasAccess: accepted)
             // A keyboard URL can arrive before the cold-launch access check completes.
             // Адреса з клавіатури може надійти до завершення перевірки входу при холодному запуску.
             if accepted, openedFromKeyboard { await session.enableConfigured() }
+        }
+        .onChange(of: [hasAccess, consentGiven, tour.isComplete]) {
+            if !checkingAccess { MobileVoiceGrant.refresh(hasAccess: hasAccess) }
         }
         .onChange(of: session.needsSignIn) { _, required in
             // The same cover returns to sign-in; the saved tour step is left intact.
@@ -182,6 +186,9 @@ private struct SessionView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { openedFromKeyboard = false }
+            // Also on the way out: a session or the tour may just have been given the microphone.
+            // Також на виході: сеанс чи знайомство щойно могли отримати мікрофон.
+            if phase != .inactive, !checkingAccess { MobileVoiceGrant.refresh(hasAccess: hasAccess) }
             if phase == .active, hasAccess {
                 Task { await MobilePurchases.shared.refreshEntitlements() }
                 Task { await promptForEmailIfFreeMinutesUsed() }

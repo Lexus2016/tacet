@@ -34,3 +34,16 @@
 "Erase all" = "Стерти все";
 "Copied characters: %lld" = "Скопійовано символів: %lld";
 "Allow Full Access in Settings to copy text." = "Щоб копіювати текст, дозвольте повний доступ у Налаштуваннях.";
+"Clipboard" = "Буфер обміну";
+"Emoji" = "Емодзі";
+"Clear" = "Очистити";
+"Pin" = "Закріпити";
+"Turn on clipboard history" = "Увімкнути історію буфера";
+"Copy something and it will appear here. Texts stay on this iPhone for a day, pinned ones until you remove them." = "Скопіюйте щось, і воно з'явиться тут. Тексти лишаються на цьому iPhone добу, закріплені — доки ви їх не приберете.";
+"Tacet can remember the texts you copy. They stay on this iPhone for a day. iOS may ask you to allow pasting." = "Tacet може запам'ятовувати скопійовані тексти. Вони лишаються на цьому iPhone добу. iOS може спитати дозволу на вставлення.";
+"No speech was recorded. Try a longer phrase." = "Мовлення не записано. Спробуйте довшу фразу.";
+"Open Tacet and sign in to dictate." = "Відкрийте Tacet і ввійдіть, щоб диктувати.";
+"Could not reach Tacet. Tap the microphone to send the recording again." = "Немає зв'язку з Tacet. Торкніться мікрофона, щоб надіслати запис ще раз.";
+"The voice command could not be applied. The selected text was kept." = "Голосову команду не вдалося виконати. Виділений текст збережено.";
+"Translation unavailable. The original dictation was inserted." = "Переклад недоступний. Вставлено оригінал.";
+"The text field changed. Dictate again." = "Текстове поле змінилося. Продиктуйте ще раз.";

@@ -25,7 +25,10 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
 
     func resourceURL(_ name: String, withExtension ext: String, bundle: Bundle = .main) -> URL? {
         if let direct = bundle.url(forResource: name, withExtension: ext) { return direct }
-        guard let plugins = bundle.builtInPlugInsURL,
+        // Inside a keyboard the other languages' packs lie in the neighbouring extensions of the same app.
+        // Усередині клавіатури словники інших мов лежать у сусідніх розширеннях того самого застосунку.
+        let neighbours = bundle.bundleURL.pathExtension == "appex" ? bundle.bundleURL.deletingLastPathComponent() : nil
+        guard let plugins = neighbours ?? bundle.builtInPlugInsURL,
               let keyboard = Bundle(url: plugins.appendingPathComponent(extensionName + ".appex")) else { return nil }
         return keyboard.url(forResource: name, withExtension: ext)
     }

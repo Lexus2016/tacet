@@ -133,6 +133,12 @@ actor KeyboardCompletionLexicon {
         let morphology: KeyboardMorphology?
     }
 
+    /// Dictionaries of the user's other languages in the same alphabet, for text that mixes them. Only the
+    /// word lists: they are memory-mapped, so they add no memory of their own.
+    /// Словники інших мов користувача тієї ж абетки — для тексту, що їх змішує. Лише списки слів: вони
+    /// відображені з файлу, тож власної пам'яті не займають.
+    private var companions: [KeyboardLexiconIndex] = []
+    private var companionLayouts: [KeyboardLayout] = []
     private var activeLayout: KeyboardLayout?
     private var active: Vocabulary?
     private var settings = KeyboardDictionarySettings()
@@ -155,6 +161,55 @@ actor KeyboardCompletionLexicon {
         learned = await KeyboardLearningStore.shared.load(layout, settings: settings, refresh: true)
         personalLayout = layout
         rebuildLocalIndex(layout)
+    }
+
+    func setCompanions(_ layouts: [KeyboardLayout]) {
+        guard layouts != companionLayouts else { return }
+        companionLayouts = layouts
+        companions = layouts.compactMap { KeyboardLexiconIndex.bundledURL(for: $0).flatMap { try? KeyboardLexiconIndex(url: $0) } }
+    }
+
+    /// Below this a companion's word is too rare to be trusted over a likely typo.
+    /// Нижче цієї частоти слово іншої мови надто рідкісне, щоб вірити йому, а не ймовірній одруківці.
+    static let companionFloor = 2_300
+    /// How much more a word must belong to one language to speak for it.
+    /// Наскільки більше слово має належати одній мові, щоб свідчити за неї.
+    static let languageLead = 700
+
+    private func companionFrequency(_ key: String) -> Int {
+        companions.compactMap { $0.candidate(for: key)?.frequency }.max() ?? 0
+    }
+
+    /// Positive when the last words of the clause are in another language of the user, negative when they are
+    /// in the keyboard's own. / Додатне, коли останні слова речення іншою мовою, від'ємне — коли своєю.
+    private func foreignLean(_ words: [String], own: KeyboardLexiconIndex?) -> Int {
+        words.suffix(4).reduce(0) { sum, word in
+            let foreign = companionFrequency(word), native = own?.candidate(for: word)?.frequency ?? 0
+            return sum + (foreign > native + Self.languageLead ? 1 : native > foreign + Self.languageLead ? -1 : 0)
+        }
+    }
+
+    /// Words for a swipe over the keys, most likely first: how well each explains the path, how common it is,
+    /// and whether it fits after the previous word.
+    /// Слова для свайпу клавішами, від найімовірнішого: як добре слово пояснює шлях, наскільки воно вживане
+    /// і чи пасує після попереднього слова.
+    func words(along path: KeyboardGlidePath, after previous: String?, clause: [String], layout: KeyboardLayout) -> [String] {
+        let vocabulary = vocabulary(for: layout)
+        if localLayout != layout { rebuildLocalIndex(layout) }
+        let constraint = vocabulary.morphology.flatMap { $0.constraint(after: previous) ?? $0.subjectConstraint(in: clause) }
+        var scores: [String: Int] = [:]
+        let lean = companions.isEmpty ? 0 : foreignLean(clause, own: vocabulary.index)
+        for (index, offset) in [(vocabulary.index, lean > 0 ? -800 : 0), (learnedIndex, 0), (localIndex, 0)]
+            + companions.map({ (Optional($0), lean > 0 ? 0 : -1_500) }) {
+            for (candidate, score) in index?.words(along: path) ?? [] {
+                let context = previous.flatMap { vocabulary.context.count(after: $0, of: candidate.word) } ?? 0
+                let value = score + offset + min(2_400, Int(log2(Double(max(0, context)) + 1) * 400))
+                    + (vocabulary.morphology?.boost(constraint, candidate: candidate.word) ?? 0)
+                let word = learnedDisplay[candidate.word] ?? localDisplay[candidate.word] ?? candidate.word
+                scores[word] = max(scores[word] ?? .min, value)
+            }
+        }
+        return scores.sorted { $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value }.prefix(4).map(\.key)
     }
 
     func setSupplementary(_ entries: [Supplement]) {
@@ -310,7 +365,13 @@ actor KeyboardCompletionLexicon {
         let protected = manual.contains { $0.key == prefix && KeyboardWord.completionKey($0.output) == prefix }
             || systemWords.contains(prefix)
             || (personal?.words[prefix]?.count ?? 0) >= 2
-        let known = protected || learnedIndex?.contains(prefix) == true || localIndex?.contains(prefix) == true
+        // A word of the user's other language is a word, not a typo, unless the keyboard's own language has a
+        // clear claim to the sentence and the word is rare.
+        // Слово іншої мови користувача — це слово, а не одруківка, хіба що речення явно своєю мовою, а слово рідкісне.
+        let lean = companions.isEmpty ? 0 : foreignLean(word.clauseWords, own: vocabulary.index)
+        let foreignFloor = lean > 0 ? 1_000 : lean < 0 ? Self.companionFloor + 700 : Self.companionFloor
+        let foreign = !companions.isEmpty && companionFrequency(prefix) >= foreignFloor
+        let known = protected || foreign || learnedIndex?.contains(prefix) == true || localIndex?.contains(prefix) == true
             || (vocabulary.index?.contains(prefix) ?? vocabulary.known.contains(prefix))
         // Grammar can only promote words it sees: with a constraint, look deeper than the 16 most frequent
         // (ми пої → поїдемо sits below поїзд, поїздки, поїхав…).
@@ -325,6 +386,12 @@ actor KeyboardCompletionLexicon {
         if vocabulary.index == nil {
             candidates = vocabulary.fallback.enumerated().filter { $0.element.unicodeScalars.starts(with: prefix.unicodeScalars) }
                 .prefix(16).map { .init(word: $0.element, frequency: 6_000 - $0.offset) }
+        }
+        for companion in companions {
+            candidates += companion.completions(for: prefix, limit: 8).compactMap { candidate in
+                guard vocabulary.index?.contains(candidate.word) != true else { return nil }
+                return .init(word: candidate.word, frequency: candidate.frequency + (lean > 0 ? 1_500 : -1_500))
+            }
         }
         candidates += (learnedIndex?.completions(for: prefix, limit: 16) ?? []).map {
             .init(word: learnedDisplay[$0.word] ?? $0.word, frequency: 5_000)
@@ -374,7 +441,7 @@ actor KeyboardCompletionLexicon {
         // rare forms fill a large pack. Words the user added, learned or the system supplies are never doubted.
         // Слово, яке знає лише вбудований словник, може бути одруківкою значно ймовірнішого (у мена → у мене):
         // великий словник повний рідкісних форм. Слова користувача, вивчені й системні сумніву не підлягають.
-        let doubtful = known && !protected && learnedIndex?.contains(prefix) != true && localIndex?.contains(prefix) != true
+        let doubtful = known && !protected && !foreign && learnedIndex?.contains(prefix) != true && localIndex?.contains(prefix) != true
         if word.endsInJoiner || (known && !doubtful) { corrected = [] }
         else if let index = vocabulary.index {
             let typed = Array(prefix)
@@ -391,7 +458,10 @@ actor KeyboardCompletionLexicon {
             if let first = typed.first {
                 for letter in vocabulary.typoModel.near(first) { firstLetters.formUnion(letter.unicodeScalars.map(\.value)) }
             }
-            let bundled = index.corrections(
+            let companionFixes = known || lean <= 0 ? [] : companions.flatMap {
+                $0.corrections(for: prefix, limit: 8, maximumNodes: Self.correctionSearchNodes, firstLetters: firstLetters)
+            }
+            let bundled = companionFixes + index.corrections(
                 for: prefix, limit: 32, maximumNodes: Self.correctionSearchNodes, tolerance: known ? 1 : nil,
                 firstLetters: firstLetters,
                 prefixTolerance: known || word.revising ? 0 : KeyboardWord.prefixTolerance(typedLength: typedLength))
@@ -765,7 +835,7 @@ actor KeyboardCompletionLexicon {
     func nextLetters(after prefix: String, layout: KeyboardLayout) -> [Character: Int] {
         let vocabulary = vocabulary(for: layout)
         var result: [Character: Int] = [:]
-        for index in [vocabulary.index, localIndex, learnedIndex].compactMap({ $0 }) {
+        for index in [vocabulary.index, localIndex, learnedIndex].compactMap({ $0 }) + companions {
             for (scalar, weight) in index.continuations(of: prefix) {
                 result[Character(scalar)] = max(result[Character(scalar)] ?? 0, weight)
             }

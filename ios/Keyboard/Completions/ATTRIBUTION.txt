@@ -91,3 +91,8 @@ Parakeet TDT 0.6b v3 by NVIDIA (CC BY 4.0) and SenseVoiceSmall by the FunASR tea
 https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
 https://huggingface.co/FunAudioLLM/SenseVoiceSmall
 https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+
+
+Emoji list: Unicode emoji-test.txt 17.0, © 2025 Unicode, Inc., https://www.unicode.org/terms_of_use.html
+
+Dictation inside the keyboard: ios-keyboard-dictation, © 2026 Stephan Cilliers, MIT License, https://github.com/stephancill/ios-keyboard-dictation

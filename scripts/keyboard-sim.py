@@ -317,7 +317,7 @@ def build(args):
             shutil.copy(path, resources / path.name)
     files = [source / 'ios/Shared' / name for name in (
         'KeyboardTyping.swift', 'KeyboardLayout.swift', 'KeyboardLexiconIndex.swift', 'KeyboardPersonalDictionary.swift',
-        'KeyboardSuggestionEngine.swift', 'KeyboardAgreement.swift', 'KeyboardMorphology.swift')]
+        'KeyboardSuggestionEngine.swift', 'KeyboardAgreement.swift', 'KeyboardMorphology.swift', 'KeyboardGlide.swift') if (source / 'ios/Shared' / name).exists()]
     files += sorted((source / 'ios/Shared').glob('KeyboardContext*.swift'))
     files.append(source / 'ios/Keyboard/KeyboardCompletionLexicon.swift')
     if 'typing: Bool = false' not in (source / 'ios/Shared/KeyboardTyping.swift').read_text():

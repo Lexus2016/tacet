@@ -458,3 +458,12 @@
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Коли ви завершуєте слово пробілом або розділовим знаком, клавіатура сама замінює очевидну одруківку. Натисніть стирання одразу після цього, щоб повернути своє слово; Tacet його запам’ятає.";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Виправлення всього тексту входить до платних тарифів. Відкрийте Tacet, щоб обрати тариф.";
 "No mistakes found in the text." = "Помилок у тексті не знайдено.";
+"Dictate without opening Tacet" = "Диктувати, не відкриваючи Tacet";
+"The keyboard records by itself. If iOS does not give it the microphone, Tacet opens as before." = "Клавіатура записує сама. Якщо iOS не дасть їй мікрофон, Tacet відкриється, як раніше.";
+"Swipe typing" = "Набір свайпом";
+"Symbols on held letters" = "Символи на утриманні літер";
+"Number row" = "Ряд цифр";
+"Mix my languages" = "Змішувати мої мови";
+"Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "Пропонує слова інших ваших мов тієї самої абетки й не вважає їх помилками.";
+"Clipboard history" = "Історія буфера обміну";
+"Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Скопійовані тексти лишаються на цьому iPhone добу, закріплені — доки ви їх не приберете. Вимкнення їх видаляє.";

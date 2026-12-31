@@ -89,3 +89,12 @@
 "When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "当您用空格或标点结束一个单词时，键盘会自行替换明显的拼写错误。随后立即按删除键即可恢复您输入的单词，Tacet 会记住它。";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "整段文本更正属于付费方案。请打开 Tacet 选择方案。";
 "No mistakes found in the text." = "文本中未发现错误。";
+"Dictate without opening Tacet" = "无需打开 Tacet 即可听写";
+"The keyboard records by itself. If iOS does not give it the microphone, Tacet opens as before." = "键盘会自行录音。如果 iOS 不向其提供麦克风，则像以前一样打开 Tacet。";
+"Swipe typing" = "滑动输入";
+"Symbols on held letters" = "长按字母输入符号";
+"Number row" = "数字行";
+"Mix my languages" = "混合我的语言";
+"Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "推荐您使用相同字母的其他语言的单词，不会将其视为错误。";
+"Clipboard history" = "剪贴板历史";
+"Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "复制的文本在此 iPhone 上保留一天，固定的文本保留到您移除为止。关闭后会将其删除。";

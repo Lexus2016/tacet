@@ -80,6 +80,36 @@ enum DictationBridge {
         try write(KeyboardLayout.ordered(layouts), account: "keyboard-layouts")
     }
 
+    static func keyboardOptions() throws -> KeyboardOptions { try read("keyboard-options") ?? KeyboardOptions() }
+    static func setKeyboardOptions(_ options: KeyboardOptions) throws { try write(options, account: "keyboard-options") }
+
+    /// What the keyboard needs to dictate by itself. The app writes it only while the user is signed in and
+    /// has agreed to cloud processing, renews it whenever it is open, and removes it otherwise.
+    /// Те, що потрібно клавіатурі для самостійного диктування. Застосунок записує це лише тоді, коли користувач
+    /// увійшов і погодився на хмарну обробку, поновлює щоразу, коли відкритий, і прибирає в інших випадках.
+    struct VoiceGrant: Codable, Equatable {
+        static let lifetime: TimeInterval = 14 * 24 * 3600
+        let token: String
+        let expires: Date
+        let translatesToLayout: Bool
+    }
+
+    static func voiceGrant() throws -> VoiceGrant? {
+        let grant: VoiceGrant? = try read("voice-grant")
+        return grant.flatMap { $0.expires > Date() ? $0 : nil }
+    }
+    static func setVoiceGrant(_ grant: VoiceGrant) throws { try write(grant, account: "voice-grant") }
+    /// With `token`, only the grant that was refused is removed, not a newer one.
+    /// Із `token` прибирається лише відхилений дозвіл, а не новіший.
+    static func clearVoiceGrant(token: String? = nil) {
+        if let token, (try? voiceGrant())??.token != token { return }
+        if let query = try? query("voice-grant") { SecItemDelete(query as CFDictionary) }
+    }
+
+    static func clipboard() throws -> KeyboardClipboard { (try read("keyboard-clipboard") ?? KeyboardClipboard()).pruned() }
+    static func setClipboard(_ value: KeyboardClipboard) throws { try write(value.pruned(), account: "keyboard-clipboard") }
+    static func clearClipboard() { if let query = try? query("keyboard-clipboard") { SecItemDelete(query as CFDictionary) } }
+
     static func keyboardDictionarySettings() throws -> KeyboardDictionarySettings {
         let value: KeyboardDictionarySettings? = try read("keyboard-dictionary-settings")
         return try (value ?? KeyboardDictionarySettings()).validated()

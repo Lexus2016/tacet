@@ -146,6 +146,37 @@ struct KeyboardLexiconIndex: Sendable {
         }
     }
 
+    /// Words whose letters the path passes in order, best explained first.
+    /// Слова, літери яких шлях проходить по порядку, від найкраще поясненого.
+    func words(along path: KeyboardGlidePath, limit: Int = 12, maximumNodes: Int = 60_000) -> [(Candidate, score: Int)] {
+        data.withUnsafeBytes { bytes in
+            let view = view(bytes)
+            var found: [(Candidate, score: Int)] = []
+            var visited = 0
+            func walk(_ node: UInt32, at index: Int, last: UInt32, depth: Int) {
+                guard visited < maximumNodes, depth <= 32 else { return }
+                visited += 1
+                if depth >= 2, path.endsNear(last), let candidate = view.term(view.field(node, 12)) {
+                    found.append((candidate, path.score(candidate)))
+                }
+                view.children(node) { child in
+                    let letter = view.field(child, 0)
+                    // Signs without a key of their own (apostrophe, hyphen) are not drawn.
+                    // Знаки без власної клавіші (апостроф, дефіс) не малюються.
+                    guard path.hasKey(letter) else {
+                        if letter == 0x27 || letter == 0x2D { walk(child, at: index, last: last, depth: depth) }
+                        return
+                    }
+                    if depth == 0, !path.startsNear(letter) { return }
+                    guard let next = path.next(letter, from: index) else { return }
+                    walk(child, at: next, last: letter, depth: depth + 1)
+                }
+            }
+            walk(0, at: 0, last: 0, depth: 0)
+            return Array(found.sorted { $0.score == $1.score ? $0.0.word < $1.0.word : $0.score > $1.score }.prefix(limit))
+        }
+    }
+
     func completions(for prefix: String, limit: Int = 8) -> [Candidate] {
         guard limit > 0 else { return [] }
         return data.withUnsafeBytes { bytes in

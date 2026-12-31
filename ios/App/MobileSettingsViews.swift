@@ -96,6 +96,21 @@ enum MobileSettingsPage: Hashable {
 
 private struct MobileKeyboardSettings: View {
     @AppStorage(MobilePreferences.translateToLayout) private var translatesToLayout = false
+    @State private var options = KeyboardOptions()
+    @State private var error: String?
+
+    private func option(_ path: WritableKeyPath<KeyboardOptions, Bool>) -> Binding<Bool> {
+        Binding(get: { options[keyPath: path] }, set: { value in
+            var next = options
+            next[keyPath: path] = value
+            do {
+                try DictationBridge.setKeyboardOptions(next)
+                if path == \.clipboardHistory, !value { DictationBridge.clearClipboard() }
+                options = next
+                error = nil
+            } catch { self.error = error.localizedDescription }
+        })
+    }
 
     var body: some View {
         Form {
@@ -106,6 +121,27 @@ private struct MobileKeyboardSettings: View {
             } footer: {
                 Text("Turn this on only when you want a translation. Leave it off to keep the language you speak.")
             }
+            Section {
+                Toggle("Dictate without opening Tacet", isOn: option(\.dictatesInPlace))
+            } footer: {
+                Text("The keyboard records by itself. If iOS does not give it the microphone, Tacet opens as before.")
+            }
+            Section {
+                Toggle("Swipe typing", isOn: option(\.glide))
+                Toggle("Symbols on held letters", isOn: option(\.symbols))
+                Toggle("Number row", isOn: option(\.numberRow))
+            }
+            Section {
+                Toggle("Mix my languages", isOn: option(\.mixesLanguages))
+            } footer: {
+                Text("Suggests words of your other languages with the same alphabet and does not take them for mistakes.")
+            }
+            Section {
+                Toggle("Clipboard history", isOn: option(\.clipboardHistory))
+            } footer: {
+                Text("Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them.")
+            }
+            if let error { Section { Text(error).foregroundStyle(.red) } }
             if let url = Bundle.main.url(forResource: "ATTRIBUTION", withExtension: "txt"),
                let credits = try? String(contentsOf: url, encoding: .utf8) {
                 Section {
@@ -121,5 +157,7 @@ private struct MobileKeyboardSettings: View {
             }
         }
         .navigationTitle("Keyboard")
+        .task { options = (try? DictationBridge.keyboardOptions()) ?? KeyboardOptions() }
+        .onChange(of: translatesToLayout) { MobileVoiceGrant.refresh(hasAccess: MobileGateway.isProvisioned) }
     }
 }

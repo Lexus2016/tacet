@@ -20,6 +20,8 @@
     <string>$(CURRENT_PROJECT_VERSION)</string>
     <key>TacetDictationAccessGroup</key>
     <string>$(AppIdentifierPrefix)ua.rawira.tacet.ios.dictation</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Tacet records only after you tap the microphone on its keyboard, to turn your speech into text.</string>
     <key>NSExtension</key>
     <dict>
         <key>NSExtensionPointIdentifier</key>
