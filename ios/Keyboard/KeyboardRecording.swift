@@ -97,13 +97,23 @@ final class KeyboardRecording {
         UserDefaults.standard.set(all.count > 50 ? [id.uuidString: 1] : all, forKey: Self.refusalsKey)
     }
 
+    private static func modified(_ url: URL) -> Date {
+        (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? Date()
+    }
+
+    /// Needs no sign-in, unlike recovering. / На відміну від відновлення, не потребує входу в обліковий запис.
+    static func purgeExpired() {
+        for url in (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? []
+        where Date().timeIntervalSince(modified(url)) >= keptFor { try? FileManager.default.removeItem(at: url) }
+    }
+
     /// Recordings left by an earlier keyboard. / Записи, що лишилися від попередньої клавіатури.
     static func leftovers(except active: Set<UUID>) -> [KeyboardRecording] {
         let files = (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
         var groups: [UUID: (layout: KeyboardLayout, parts: [(Int, URL)])] = [:]
         for url in files {
             let names = url.deletingPathExtension().lastPathComponent.split(separator: "_").map(String.init)
-            let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate) ?? Date()
+            let date = modified(url)
             guard names.count == 3, let id = UUID(uuidString: names[0]), let number = Int(names[1]),
                   let layout = KeyboardLayout(rawValue: names[2]), Date().timeIntervalSince(date) < keptFor else {
                 try? FileManager.default.removeItem(at: url)
@@ -115,7 +125,13 @@ final class KeyboardRecording {
         let refusals = UserDefaults.standard.dictionary(forKey: refusalsKey) as? [String: Int] ?? [:]
         return groups.filter { refusals[$0.key.uuidString] ?? 0 < maximumRefusals }.map { id, group in
             let parts = group.parts.sorted { $0.0 < $1.0 }.map(\.1)
-            for url in parts { WavRepair.repairIfNeeded(url: url) }
+            for url in parts {
+                // Repairing must not restart the week. / Лагодження не має починати тиждень спочатку.
+                let date = modified(url)
+                if WavRepair.repairIfNeeded(url: url) {
+                    try? FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+                }
+            }
             return KeyboardRecording(id: id, layout: group.layout, parts: parts)
         }
     }

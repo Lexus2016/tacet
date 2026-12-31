@@ -112,6 +112,12 @@ enum DictationBridge {
         if let query = try? query("voice-grant") { SecItemDelete(query as CFDictionary) }
     }
 
+    /// Really deletes what has expired: reading only hides it. / Справді видаляє прострочене: читання лише ховає його.
+    static func purgeExpired() {
+        if let all: KeyboardDictations = try? read("keyboard-dictations"), all != all.pruned() { try? setDictations(all) }
+        if let all: KeyboardClipboard = try? read("keyboard-clipboard"), all != all.pruned() { try? setClipboard(all) }
+    }
+
     static func dictations() throws -> KeyboardDictations { (try read("keyboard-dictations") ?? KeyboardDictations()).pruned() }
     static func setDictations(_ value: KeyboardDictations) throws { try write(value.pruned(), account: "keyboard-dictations") }
     static func addDictation(_ text: String) throws {

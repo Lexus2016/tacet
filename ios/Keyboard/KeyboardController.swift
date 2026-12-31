@@ -586,6 +586,8 @@ final class KeyboardController: UIInputViewController {
         // System edge gestures hold back touches near the screen edges; keys there must react at once.
         // Системні жести країв екрана притримують дотики біля країв; клавіші там мають реагувати одразу.
         view.window?.gestureRecognizers?.forEach { $0.delaysTouchesBegan = false }
+        KeyboardRecording.purgeExpired()
+        if hasFullAccess { DictationBridge.purgeExpired() }
         if hasFullAccess, let grant = (try? DictationBridge.voiceGrant()) ?? nil { voice.recover(grant) }
     }
 
@@ -2878,7 +2880,10 @@ final class KeyboardController: UIInputViewController {
             replaceWhole(whole, with: text, warning: warning)
             return
         }
-        if request.target != nil { try? DictationBridge.addDictation(request.target ?? "") }
+        // The version before the change, also when the wand took the text around the caret.
+        // Версія до зміни, також коли паличка взяла текст довкола курсора.
+        let original = request.target ?? (request.fixesText ? (request.field.before ?? "") + (request.field.after ?? "") : "")
+        try? DictationBridge.addDictation(original)
         if request.fixesText { applyFixedText(text, request: request) }
         else {
             if text.isEmpty { textDocumentProxy.deleteBackward() }
