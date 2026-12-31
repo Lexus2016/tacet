@@ -55,8 +55,18 @@ final class KeyboardFeatureTests: XCTestCase {
     }
 
     func testHeldSymbolsAndOlderSettings() throws {
-        XCTAssertEqual(KeyboardHeldSymbols.symbol(row: 0, index: 0, digits: true), "1")
-        XCTAssertNil(KeyboardHeldSymbols.symbol(row: 0, index: 0, digits: false))
+        func row(_ number: Int, _ layout: KeyboardLayout) -> String {
+            layout.letters[number].indices.enumerated().compactMap {
+                KeyboardHeldSymbols.symbol(row: number, index: $0.offset, layout: layout, digits: true)
+            }.joined()
+        }
+        // The owner's Mac layouts: Ukrainian, Russian – PC and U.S. / Розкладки Mac власника.
+        XCTAssertEqual(row(0, .ukrainian), "1234567890-=")
+        XCTAssertEqual(row(1, .ukrainian), "!\"№;%:?*()_")
+        XCTAssertEqual(row(1, .russian), "!\"№;%:?*()_")
+        XCTAssertEqual(row(1, .english), "!@#$%^&*(")
+        XCTAssertTrue(KeyboardHeldSymbols.options(for: "l", layout: .english, symbol: "(").contains(")"))
+        XCTAssertNil(KeyboardHeldSymbols.symbol(row: 0, index: 0, layout: .english, digits: false))
         XCTAssertTrue(KeyboardHeldSymbols.options(for: "е", layout: .ukrainian, symbol: "5").contains("ё"))
         let old = try JSONDecoder().decode(KeyboardOptions.self, from: Data(#"{"numberRow":true}"#.utf8))
         XCTAssertTrue(old.numberRow && old.glide && old.dictatesInPlace)

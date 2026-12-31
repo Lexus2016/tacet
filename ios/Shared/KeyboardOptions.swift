@@ -83,15 +83,44 @@ struct KeyboardClipboard: Codable, Equatable, Sendable {
 /// The symbol a letter key gives when held: digits on the top row, common signs below.
 /// Символ, який дає утримана літерна клавіша: цифри у верхньому ряду, вживані знаки нижче.
 enum KeyboardHeldSymbols {
-    private static let rows = ["1234567890[]", "@#₴%&*-+()=", "!\"':;/?,_~"]
+    /// The Mac's number keys: digits on the top row, below them what Shift gives with the same keys in the
+    /// macOS layout of that language (read from macOS 27 with UCKeyTranslate). French and Czech have digits
+    /// under Shift there, so they use the signs of the U.S. layout.
+    /// Цифрові клавіші Mac: цифри у верхньому ряду, під ними те, що ці самі клавіші дають із Shift у розкладці
+    /// macOS цієї мови. У французькій і чеській там під Shift цифри, тож вони мають знаки розкладки U.S.
+    private static let digits = "1234567890-="
+    private static func shifted(_ layout: KeyboardLayout) -> String {
+        switch layout {
+        case .ukrainian, .russian: "!\"№;%:?*()_+"
+        case .german: "!\"§$%&/()=?"
+        case .spanish: "!\"·$%&/()=?"
+        case .italian: "!\"£$%&/()=?"
+        case .portuguese: "!\"#$%&/()=?"
+        case .swedish: "!\"#€%&/()=?"
+        default: "!@#$%^&*()_+"
+        }
+    }
+    /// The bottom row: common signs the two rows above do not have.
+    /// Нижній ряд: вживані знаки, яких немає у двох верхніх.
+    private static func rest(_ layout: KeyboardLayout) -> String {
+        switch layout {
+        case .ukrainian, .russian: ",.'@#&/+₴~"
+        case .german, .spanish, .italian, .portuguese, .swedish: "-,.':@#"
+        default: "-,.?':/"
+        }
+    }
+    /// Close relatives of a sign, offered beside it. / Близькі до знака, пропонуються поруч із ним.
+    private static let relatives: [String: String] = [
+        "\"": "«»„", "-": "–—", "=": "+", "(": ")", "$": "€₴", "₴": "$€", "'": "’\"", ":": ";", "/": "\\", "#": "№",
+    ]
     private static let guests: [KeyboardLayout: [Character: String]] = [
         .ukrainian: ["и": "ы", "е": "ёэ", "ь": "ъ"],
         .russian: ["и": "і", "е": "є", "ы": "ї", "г": "ґ"],
     ]
 
-    static func symbol(row: Int, index: Int, digits: Bool) -> String? {
-        guard rows.indices.contains(row), row > 0 || digits else { return nil }
-        let symbols = Array(rows[row])
+    static func symbol(row: Int, index: Int, layout: KeyboardLayout, digits showsDigits: Bool) -> String? {
+        guard (0...2).contains(row), row > 0 || showsDigits else { return nil }
+        let symbols = Array(row == 0 ? digits : row == 1 ? shifted(layout) : rest(layout))
         return symbols.indices.contains(index) ? String(symbols[index]) : nil
     }
 
@@ -99,7 +128,8 @@ enum KeyboardHeldSymbols {
     static func options(for letter: Character, layout: KeyboardLayout, symbol: String?) -> [String] {
         let accents = layout.alternatives(for: letter).map(String.init)
         let extra = (guests[layout]?[letter] ?? "").map(String.init)
-        return accents + [symbol].compactMap { $0 } + extra
+        let near = symbol.flatMap { relatives[$0] }.map { $0.map(String.init) } ?? []
+        return accents + [symbol].compactMap { $0 } + extra + near
     }
 
     static func punctuation(for character: Character) -> [String] {

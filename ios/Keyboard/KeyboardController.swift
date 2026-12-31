@@ -1342,7 +1342,7 @@ final class KeyboardController: UIInputViewController {
                 if letters { letterButtons.append((button, letter)) }
                 if let character = letter.text.first, layout != .hindi || !letters {
                     let symbol = letters && options.symbols
-                        ? KeyboardHeldSymbols.symbol(row: index, index: place, digits: !showsNumberRow) : nil
+                        ? KeyboardHeldSymbols.symbol(row: index, index: place, layout: layout, digits: !showsNumberRow) : nil
                     let choices = letters ? KeyboardHeldSymbols.options(for: character, layout: layout, symbol: symbol)
                         : KeyboardHeldSymbols.punctuation(for: character)
                     addHeldOptions(choices, to: button)
