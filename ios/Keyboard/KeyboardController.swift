@@ -298,6 +298,9 @@ final class KeyboardController: UIInputViewController {
         /// The first choice fixes the word before the space; this is that word as typed.
         /// Перший варіант виправляє слово перед пробілом; це воно, як його набрано.
         var finishedWord: String?
+        /// Every choice takes the place of that word: the other readings of a swipe.
+        /// Кожен варіант стає на місце того слова: інші прочитання свайпу.
+        var replacesFinished = false
     }
 
     private struct CheckerResult: Equatable {
@@ -325,7 +328,7 @@ final class KeyboardController: UIInputViewController {
     /// it, and the next letter starts a new word.
     /// Слово, щойно написане свайпом: інші прочитання пропонує смуга, стирання прибирає його цілком, а
     /// наступна літера починає нове слово.
-    private struct Glided { let word: String; let options: [String] }
+    private struct Glided { let word: String; let options: [String]; let spaced: Bool }
     private var glided: Glided?
     private var glidePoints: [CGPoint] = []
     private var glideTask: Task<Void, Never>?
@@ -1081,8 +1084,12 @@ final class KeyboardController: UIInputViewController {
             letterWeights = weights.isEmpty ? nil : weights
         }
         if let suggestions, suggestions.context == context { return }
-        if let glided, context.word.text == glided.word {
-            displaySuggestions(Suggestions(context: context, choices: fitToStrip([glided.word] + glided.options, word: context.word)))
+        // The other readings of a swipe stay at hand, also past the space that follows the word.
+        // Інші прочитання свайпу лишаються під рукою, і після пробілу за словом.
+        if let glided, context.word.text == (glided.spaced ? "" : glided.word),
+           !glided.spaced || context.field.before?.hasSuffix(glided.word + " ") == true {
+            displaySuggestions(Suggestions(context: context, choices: fitToStrip([glided.word] + glided.options, word: context.word),
+                                           finishedWord: glided.spaced ? glided.word : nil, replacesFinished: glided.spaced))
             return
         }
         let match = await lexicon.match(for: context.word, layout: context.layout)
@@ -1251,10 +1258,15 @@ final class KeyboardController: UIInputViewController {
         composedLetter = nil
         wordErased = false
         glided = nil
-        if index == 0, let finished = suggestions.finishedWord {
+        if index == 0 || suggestions.replacesFinished, let finished = suggestions.finishedWord {
             // Replace the word before the space and keep the space after it.
             // Замінюємо слово перед пробілом і лишаємо пробіл після нього.
-            let choice = suggestions.choices[0]
+            let choice = suggestions.choices[index]
+            if choice == finished {
+                learnChoice(choice, context: suggestions.context)
+                displaySuggestions(nil)
+                return
+            }
             edit(.init(removed: finished + " ", inserted: choice + " ")) { proxy in
                 for _ in 0...finished.count { proxy.deleteBackward() }
                 proxy.insertText(choice + " ")
@@ -1635,7 +1647,8 @@ final class KeyboardController: UIInputViewController {
         var text = typed
         if let glided {
             self.glided = nil
-            if typed.first?.isLetter == true, textDocumentProxy.documentContextBeforeInput?.hasSuffix(glided.word) == true {
+            if !glided.spaced, typed.first?.isLetter == true,
+               textDocumentProxy.documentContextBeforeInput?.hasSuffix(glided.word) == true {
                 text = " " + typed
             }
         }
@@ -1842,17 +1855,7 @@ final class KeyboardController: UIInputViewController {
         let proxy = textDocumentProxy
         let before = proxy.documentContextBeforeInput ?? ""
         let hadSelection = proxy.selectedText?.isEmpty == false
-        if let glided {
-            self.glided = nil
-            if !hadSelection, before.hasSuffix(glided.word) {
-                composedText = nil
-                composedLetter = nil
-                erase(before: before, selected: nil, count: glided.word.count)
-                manualShift = false
-                refreshAutomaticCase()
-                return
-            }
-        }
+        glided = nil
         // Right after an automatic replacement, backspace brings back what was typed, and the word is
         // learned so that it is never replaced again.
         // Одразу після автоматичної заміни стирання повертає набране, а слово запам'ятовується, щоб
@@ -3100,8 +3103,15 @@ final class KeyboardController: UIInputViewController {
             composedText = nil
             composedLetter = nil
             wordErased = false
-            edit(.init(inserted: (previous ? " " : "") + shown[0])) { $0.insertText((previous ? " " : "") + shown[0]) }
-            glided = Glided(word: shown[0], options: Array(shown.dropFirst().prefix(2)))
+            // The word brings its space, so that the next one, swiped or typed, can follow at once
+            // (owner, 2026-12-31). Not before text that already has one, or before a mark.
+            // Слово приносить свій пробіл, щоб наступне можна було вести чи набирати одразу. Не перед
+            // текстом, у якого пробіл уже є, і не перед розділовим знаком.
+            let spaced = field.after?.first.map { $0.isLetter || $0.isNumber } != false
+            let inserted = (previous ? " " : "") + shown[0] + (spaced ? " " : "")
+            edit(.init(inserted: inserted)) { $0.insertText(inserted) }
+            if spaced { noteAutomaticSpace(inserted) }
+            glided = Glided(word: shown[0], options: Array(shown.dropFirst().prefix(2)), spaced: spaced)
             manualShift = false
             setUppercase(shouts)
         }
