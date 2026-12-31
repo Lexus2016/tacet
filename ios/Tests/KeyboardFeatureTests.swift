@@ -38,6 +38,24 @@ final class KeyboardFeatureTests: XCTestCase {
         await engine.release()
     }
 
+    /// Energy: a quiet keyboard looks around rarely, a waiting one often. / Енергія: у спокої зрідка, в очікуванні часто.
+    func testIdleKeyboardSlowsDown() {
+        func pace(_ seconds: Int, app: Bool = false, own: Bool = false) -> Duration {
+            KeyboardIdlePace.interval(sinceActivity: .seconds(seconds), awaitsApp: app, inPlace: own)
+        }
+        XCTAssertEqual([pace(0), pace(5), pace(30), pace(300)], [.milliseconds(200), .milliseconds(500), .seconds(1), .seconds(2)])
+        XCTAssertEqual(pace(300, app: true), .milliseconds(160))
+        XCTAssertEqual(pace(300, own: true), .milliseconds(500))
+    }
+
+    func testASignalReachesTheOtherSide() async {
+        let heard = expectation(description: "signal")
+        let signal = BridgeSignal(.command) { heard.fulfill() }
+        BridgeSignal.post(.command)
+        await fulfillment(of: [heard], timeout: 2)
+        withExtendedLifetime(signal) {}
+    }
+
     func testClipboardKeepsPinnedAndForgetsOldAndCodes() {
         let now = Date()
         var clipboard = KeyboardClipboard()

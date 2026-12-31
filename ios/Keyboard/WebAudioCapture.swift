@@ -139,7 +139,7 @@ final class WebAudioCapture: NSObject {
         // Defer the AudioContext until capture: creating one can take audio focus.
         context = new AudioContext({ latencyHint: 'interactive' });
         await context.resume();
-        processor = context.createScriptProcessor(1024, 1, 1);
+        processor = context.createScriptProcessor(4096, 1, 1);
         sink = context.createGain();
         sink.gain.value = 0;
         processor.connect(sink);

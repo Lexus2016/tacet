@@ -72,9 +72,15 @@ enum DictationBridge {
 
     static func command() throws -> Command? { try read("command") }
     static func status() throws -> Status? { try read("status") }
-    static func send(_ command: Command) throws { try write(command, account: "command") }
+    static func send(_ command: Command) throws {
+        try write(command, account: "command")
+        BridgeSignal.post(.command)
+    }
     static func publish(_ status: Status) throws { try write(status, account: "status") }
-    static func clearStatus() { if let query = try? query("status") { SecItemDelete(query as CFDictionary) } }
+    static func clearStatus() {
+        if let query = try? query("status") { SecItemDelete(query as CFDictionary) }
+        BridgeSignal.post(.status)
+    }
     static func keyboardLayouts() throws -> [KeyboardLayout]? { try read("keyboard-layouts") }
     static func setKeyboardLayouts(_ layouts: [KeyboardLayout]) throws {
         try write(KeyboardLayout.ordered(layouts), account: "keyboard-layouts")

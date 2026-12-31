@@ -171,6 +171,9 @@ private final class DictationWave: UIView {
             pulse.timeOffset = 0.05 * Double((index * 3) % 8)
             pulse.autoreverses = true
             pulse.repeatCount = .infinity
+            // Smooth enough for thin bars; without it a 120 Hz screen redraws them at full rate.
+            // Досить плавно для тонких смужок; інакше екран 120 Гц перемальовує їх на повній частоті.
+            pulse.preferredFrameRateRange = CAFrameRateRange(minimum: 15, maximum: 30, preferred: 24)
             pulse.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
             pulse.isRemovedOnCompletion = false
             bar.add(pulse, forKey: "pulse")
@@ -443,6 +446,15 @@ final class KeyboardController: UIInputViewController {
     /// When the idle keyboard next reads the dictation status from the shared keychain.
     /// Коли клавіатура в спокої наступного разу прочитає стан диктування зі спільного сховища.
     private var statusCheckAfter = ContinuousClock.now
+    private var statusSignal: BridgeSignal?
+    private var lastActivity = ContinuousClock.now
+    private var sleepsLong = false
+    /// Text before the caret and the selection at the last look: while they stay the same there is nothing to do.
+    /// Текст перед курсором і виділення під час останнього погляду: доки вони ті самі, робити нічого.
+    private var seenField: (before: String?, selection: String?)?
+    /// The haptic engine draws power while it runs; it stops after this pause and starts with the next touch.
+    /// Тактильний рушій споживає енергію, доки працює; після цієї паузи він зупиняється до наступного дотику.
+    private static let hapticRest: Duration = .seconds(20)
     private var proxyCheckAfter = ContinuousClock.now
     private var proxyCheckInterval = Duration.milliseconds(160)
     private var deleteRepeat: Task<Void, Never>?
@@ -520,13 +532,43 @@ final class KeyboardController: UIInputViewController {
         }
         feedback?.prepare()
         prepareTypingPulse()
+        lastActivity = .now
+        seenField = nil
+        statusCheckAfter = .now
+        statusSignal = BridgeSignal(.status) { [weak self] in
+            self?.statusCheckAfter = .now
+            self?.startPolling()
+        }
+        startPolling()
+    }
+
+    private func startPolling() {
+        guard visible else { return }
         pollTask?.cancel()
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
-                guard self != nil else { return }
                 await self?.poll()
-                do { try await Task.sleep(for: .milliseconds(160)) } catch { return }
+                guard let pause = self?.pollPause, !Task.isCancelled else { return }
+                do { try await Task.sleep(for: pause, tolerance: pause / 4) } catch { return }
             }
+        }
+    }
+
+    private var pollPause: Duration {
+        let pause = KeyboardIdlePace.interval(sinceActivity: .now - lastActivity,
+                                              awaitsApp: (pending != nil && pending?.inPlace != true) || Self.wakeRequest != nil,
+                                              inPlace: pending != nil)
+        sleepsLong = pause >= .milliseconds(500)
+        return pause
+    }
+
+    /// The user is here again: look around often for a while.
+    /// Користувач знову діє: якийсь час озираємося часто.
+    private func noteActivity() {
+        lastActivity = .now
+        if sleepsLong {
+            sleepsLong = false
+            startPolling()
         }
     }
 
@@ -550,6 +592,7 @@ final class KeyboardController: UIInputViewController {
         feedback = nil
         pollTask?.cancel()
         pollTask = nil
+        statusSignal = nil
         cancelPending()
         voice.discardUnsent()
         endHeldKey()
@@ -653,6 +696,7 @@ final class KeyboardController: UIInputViewController {
 
     override func textDidChange(_ textInput: UITextInput?) {
         super.textDidChange(textInput)
+        noteActivity()
         // Hosts can send using their own button and clear the field without a Return event.
         // Застосунок може надіслати власною кнопкою й очистити поле без події Enter.
         if page != .letters, !textDocumentProxy.hasText { returnToLetters() }
@@ -675,6 +719,7 @@ final class KeyboardController: UIInputViewController {
 
     override func selectionDidChange(_ textInput: UITextInput?) {
         super.selectionDidChange(textInput)
+        noteActivity()
         clearPinyinIfFieldChanged()
         refreshCaseAfterExternalChange()
         scheduleSuggestions()
@@ -1283,6 +1328,9 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func buildKeys() {
+        // The strip's buttons depend on the page: show them with it, not at the next idle look.
+        // Кнопки смуги залежать від сторінки: показуємо їх разом із нею, а не під час наступного погляду.
+        defer { updateSuggestionVisibility() }
         touchedKeys.removeAll()
         heldLetters.removeAll()
         committedEarly.removeAll()
@@ -1882,6 +1930,8 @@ final class KeyboardController: UIInputViewController {
     }
 
     @objc private func keyFeedback() {
+        noteActivity()
+        if typingEngine == nil { recoverTypingPulse() }
         if let typingPulse {
             do {
                 try typingPulse.start(atTime: CHHapticTimeImmediate)
@@ -2576,13 +2626,20 @@ final class KeyboardController: UIInputViewController {
         if canShowSuggestions, touchedKeys.isEmpty, .now - lastEdit >= .milliseconds(280),
            .now >= proxyCheckAfter {
             let started = ContinuousClock.now
-            let current = suggestionContext(in: textDocumentProxy)
+            let look = (before: textDocumentProxy.documentContextBeforeInput, selection: textDocumentProxy.selectedText)
             let cost = ContinuousClock.now - started
             proxyCheckInterval = cost > .milliseconds(12) ? min(proxyCheckInterval * 2, .milliseconds(1_280))
                 : .milliseconds(160)
             proxyCheckAfter = .now + proxyCheckInterval
-            if current != suggestions?.context { scheduleSuggestions() }
+            if let seenField, seenField == look {} else {
+                seenField = look
+                if look.before != suggestions?.context.field.before || look.selection != suggestions?.context.field.selection {
+                    noteActivity()
+                    scheduleSuggestions()
+                }
+            }
         }
+        if typingEngine != nil, touchedKeys.isEmpty, .now - lastActivity > Self.hapticRest { discardTypingEngine() }
         if pending == nil, Self.wakeRequest == nil,
            (!touchedKeys.isEmpty || trackpad != nil || deleteRepeat != nil || .now - lastEdit < .milliseconds(280)) {
             return
@@ -2599,8 +2656,14 @@ final class KeyboardController: UIInputViewController {
         // Без запиту диктування стан лише забарвлює мікрофон; читати спільне сховище шість разів на секунду
         // весь сеанс — марна робота. Дотик до мікрофона читає його заново.
         if pending == nil, Self.wakeRequest == nil {
-            guard .now >= statusCheckAfter else { return }
-            statusCheckAfter = .now + .seconds(1)
+            guard .now >= statusCheckAfter else {
+                // Messages expire by the clock. / Повідомлення зникають за годинником.
+                renderState()
+                return
+            }
+            // The app signals every change; this look only catches a lost signal or a session that died.
+            // Застосунок сповіщає про кожну зміну; цей погляд лише ловить загублений сигнал чи обірваний сеанс.
+            statusCheckAfter = .now + .seconds(5)
         }
         if let pending, pending.inPlace {
             if pending.field != Field(textDocumentProxy) {
@@ -2702,6 +2765,7 @@ final class KeyboardController: UIInputViewController {
     private func showError(_ message: String, seconds: TimeInterval = 6) {
         errorMessage = message
         errorUntil = Date().addingTimeInterval(seconds)
+        noteActivity()
         UIAccessibility.post(notification: .announcement, argument: message)
         renderState()
     }

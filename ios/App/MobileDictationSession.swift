@@ -45,6 +45,8 @@ final class MobileDictationSession: ObservableObject {
     private var inputFailures = 0
     private let saved = MobileSavedDictations.shared
     private var timer: Task<Void, Never>?
+    private var commandSignal: BridgeSignal?
+    private var publishedPhase: DictationBridge.Status.Phase?
     private var recognition: Task<Void, Never>?
 
     /// A deliberate duration change restarts an active countdown without arming an idle microphone.
@@ -75,13 +77,8 @@ final class MobileDictationSession: ObservableObject {
             deadline = Date().addingTimeInterval(TimeInterval(Self.duration))
             try publish()
             prewarmOnDeviceModelIfLikelyNeeded()
-            timer = Task { [weak self] in
-                while !Task.isCancelled {
-                    do { try await Task.sleep(for: .milliseconds(160)) } catch { return }
-                    guard let self else { return }
-                    await tick()
-                }
-            }
+            commandSignal = BridgeSignal(.command) { [weak self] in self?.startTicking() }
+            startTicking()
             return true
         } catch {
             end(message: error.localizedDescription)
@@ -90,7 +87,27 @@ final class MobileDictationSession: ObservableObject {
         }
     }
 
+    /// A command wakes the session at once; an idle one looks around once a second.
+    /// Команда будить сеанс одразу; у спокої він озирається раз на секунду.
+    private func startTicking() {
+        guard session != nil else { return }
+        timer?.cancel()
+        timer = Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self else { return }
+                await tick()
+                let idle = phase == .ready && inputFailures == 0
+                do {
+                    try await Task.sleep(for: idle ? .seconds(1) : .milliseconds(160),
+                                         tolerance: idle ? .milliseconds(300) : .milliseconds(20))
+                } catch { return }
+            }
+        }
+    }
+
     func end(message: String? = nil) {
+        commandSignal = nil
+        publishedPhase = nil
         timer?.cancel()
         timer = nil
         saveUnfinishedRecording()
@@ -184,7 +201,7 @@ final class MobileDictationSession: ObservableObject {
                 end(message: String(localized: "The session ended. Start a new session to dictate."))
                 return
             }
-            if now.timeIntervalSince(lastPublish) >= 0.8 { try publish() }
+            if now.timeIntervalSince(lastPublish) >= (phase == .ready ? 3 : 0.8) { try publish() }
         } catch {
             guard !Task.isCancelled, self.session == session else { return }
             // One failed Keychain call must not end the session. / Один збій Keychain не має завершувати сесію.
@@ -451,10 +468,14 @@ final class MobileDictationSession: ObservableObject {
     private func publish() throws {
         guard let session, let deadline else { return }
         let now = Date()
-        let heartbeat = now.addingTimeInterval(4)
+        let heartbeat = now.addingTimeInterval(phase == .ready ? 8 : 4)
         try DictationBridge.publish(.init(session: session, request: currentRequest, phase: phase,
                                            expires: phase == .ready ? min(deadline, heartbeat) : heartbeat,
                                            text: text, warning: warning, local: localNotice.isLocal ? true : nil))
         lastPublish = now
+        if publishedPhase != phase {
+            publishedPhase = phase
+            BridgeSignal.post(.status)
+        }
     }
 }
