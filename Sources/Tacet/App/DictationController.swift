@@ -746,7 +746,57 @@ final class DictationController: ObservableObject {
 
             let configuration = settings.cleanupConfiguration
 
-            let editingSelection = allowPaste && settings.selectionEditing && selection != .none
+            /// The selected text a plain dictation takes the place of. / Виділений текст, на місце якого стає диктування.
+            var replacedText: String?
+            if allowPaste, settings.selectionEditing {
+                switch selection {
+                case .text where local != nil:
+                    notes.append(LocalFallback.editsNeedCloud)
+                case .text(let selectedText, _) where SelectionEditLimits.isTooLong(selectedText):
+                    // Refused here, before anything is sent. / Відмовляємо тут, до будь-якого надсилання.
+                    notes.append(SelectionEditLimits.tooLongMessage)
+                case .text(let selectedText, _):
+                    do {
+                        if settings.hostedGatewayEnabled,
+                           let outcome = try await selectionEditor.edit(selection: selectedText,
+                                                                instruction: text,
+                                                                configuration: configuration) {
+                            guard !Task.isCancelled else { return }
+                            if outcome.isDictation {
+                                // Not a command: the dictation itself takes the place of the selection.
+                                // Не команда: саме диктування стає на місце виділеного.
+                                replacedText = selectedText
+                            } else {
+                                await applySelectionEdit(outcome.text.isEmpty ? "" : TextJoin.keepingEdges(of: selectedText, in: outcome.text),
+                                                     original: selectedText,
+                                                     instruction: text,
+                                                     selection: selection,
+                                                     focus: focus,
+                                                     transcript: output.transcript,
+                                                     clip: clip,
+                                                     latency: Date().timeIntervalSince(started),
+                                                     appName: appName,
+                                                     cleanupEngine: cleanupEngine,
+                                                     note: notes.isEmpty ? nil : notes.joined(separator: "; "))
+                                Onboarding.shared.delivered(.init(text: outcome.text, raw: selectedText,
+                                                                  language: output.transcript.language, edited: true, pasted: true))
+                                return
+                            }
+                        } else {
+                            notes.append(String(localized: "Selection edit failed. The instruction is in History."))
+                        }
+                    } catch {
+                        notes.append(error.localizedDescription)
+                    }
+                    guard !Task.isCancelled else { return }
+                case .unreadable:
+                    notes.append(String(localized: "Selection could not be read. Text saved in History."))
+                case .none:
+                    break
+                }
+            }
+
+            let editingSelection = allowPaste && settings.selectionEditing && selection != .none && replacedText == nil
             if local == nil, !editingSelection, settings.isCleanupConfigured,
                text.split(whereSeparator: \.isWhitespace).count >= 3 {
                 let cleaned = await cleanupPipeline.clean(text, sourceLanguage: sourceLanguage, configuration: configuration)
@@ -781,45 +831,21 @@ final class DictationController: ObservableObject {
 
             guard !Task.isCancelled else { return }
 
-            if allowPaste, settings.selectionEditing {
-                switch selection {
-                case .text where local != nil:
-                    notes.append(LocalFallback.editsNeedCloud)
-                case .text(let selectedText, _) where SelectionEditLimits.isTooLong(selectedText):
-                    // Refused here, before anything is sent. / Відмовляємо тут, до будь-якого надсилання.
-                    notes.append(SelectionEditLimits.tooLongMessage)
-                case .text(let selectedText, _):
-                    do {
-                        if settings.hostedGatewayEnabled,
-                           let outcome = try await selectionEditor.edit(selection: selectedText,
-                                                                instruction: text,
-                                                                configuration: configuration) {
-                            guard !Task.isCancelled else { return }
-                            await applySelectionEdit(outcome.text.isEmpty ? "" : TextJoin.keepingEdges(of: selectedText, in: outcome.text),
-                                                 original: selectedText,
-                                                 instruction: text,
-                                                 selection: selection,
-                                                 focus: focus,
-                                                 transcript: output.transcript,
-                                                 clip: clip,
-                                                 latency: Date().timeIntervalSince(started),
-                                                 appName: appName,
-                                                 cleanupEngine: cleanupEngine,
-                                                 note: notes.isEmpty ? nil : notes.joined(separator: "; "))
-                            Onboarding.shared.delivered(.init(text: outcome.text, raw: selectedText,
-                                                              language: output.transcript.language, edited: true, pasted: true))
-                            return
-                        }
-                        notes.append(String(localized: "Selection edit failed. The instruction is in History."))
-                    } catch {
-                        notes.append(error.localizedDescription)
-                    }
-                    guard !Task.isCancelled else { return }
-                case .unreadable:
-                    notes.append(String(localized: "Selection could not be read. Text saved in History."))
-                case .none:
-                    break
-                }
+            if let replacedText {
+                await applySelectionEdit(TextJoin.keepingEdges(of: replacedText, in: text),
+                                         original: replacedText,
+                                         instruction: output.transcript.text,
+                                         selection: selection,
+                                         focus: focus,
+                                         transcript: output.transcript,
+                                         clip: clip,
+                                         latency: Date().timeIntervalSince(started),
+                                         appName: appName,
+                                         cleanupEngine: cleanupEngine,
+                                         note: notes.isEmpty ? nil : notes.joined(separator: "; "))
+                Onboarding.shared.delivered(.init(text: text, raw: output.transcript.text, language: output.transcript.language,
+                                                  translated: translated, pasted: true))
+                return
             }
 
             let selectionAllowsPaste = !settings.selectionEditing || selection == .none
@@ -1242,7 +1268,7 @@ final class DictationController: ObservableObject {
             }
             guard let outcome = try await selectionEditor.edit(selection: original, instruction: TextFix.instruction,
                                                                configuration: settings.cleanupConfiguration),
-                  !outcome.text.isEmpty, TextFix.isPlausible(outcome.text, for: original) else {
+                  !outcome.isDictation, !outcome.text.isEmpty, TextFix.isPlausible(outcome.text, for: original) else {
                 await stop(alert: String(localized: "Could not fix the text. Try again."))
                 return
             }

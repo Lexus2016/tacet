@@ -3,6 +3,11 @@ import Foundation
 struct SelectionEditOutcome: Sendable {
     /// The text that replaces the selection. Empty means the selection is removed.
     let text: String
+    /// The words were not a command but new text for the selection's place: insert the dictation itself,
+    /// corrected as any other (owner, 2026-12-31). `text` then holds the words as spoken.
+    /// Слова були не командою, а новим текстом на місце виділеного: вставляємо саме диктування, виправлене
+    /// як будь-яке інше. У `text` тоді слова, як їх сказано.
+    var isDictation = false
 }
 
 enum SelectionEditError: LocalizedError, Equatable {
@@ -106,10 +111,23 @@ final class SelectionEditor {
             return reply == literal || unwrapped == literal ? SelectionEditOutcome(text: literal) : nil
         }
         guard let result = normalize(answer, stripWrappers: !expanded) else { return nil }
+        if commandWords(result.text) == "dictation" {
+            return SelectionEditOutcome(text: instruction, isDictation: true)
+        }
         if !result.text.isEmpty {
+            guard !isRefusal(result.text) || isRefusal(selection) else { return nil }
+            if commandWords(result.text) == commandWords(instruction), !commandVerbs.contains(where: commandWords(instruction).contains) {
+                return SelectionEditOutcome(text: instruction, isDictation: true)
+            }
             guard !isEchoOfCommand(result.text, instruction: instruction) else { return nil }
             let ratio = Double(result.text.count) / Double(max(1, selection.count))
-            guard ratio >= 0.15, ratio <= 4.0 else { return nil }
+            // A translation or a correction is about as long as the text; «summarise» may leave a few words,
+            // and a short text may grow into a letter.
+            // Переклад чи виправлення приблизно такі самі завдовжки; «перекажи стисло» може лишити кілька
+            // слів, а короткий текст — вирости до листа.
+            let spoken = instruction.lowercased()
+            let keepsLength = ["translat", "перекла", "перевед", "перевест", "fix", "correct", "виправ", "исправ"].contains(where: spoken.contains)
+            guard ratio >= (keepsLength ? 0.15 : 0), ratio <= 4.0 || result.text.count <= 1_500 else { return nil }
             return result
         }
 
@@ -156,6 +174,14 @@ final class SelectionEditor {
             if !commandWords(literal).isEmpty { return literal }
         }
         return nil
+    }
+
+    /// The model declining to answer must never land in the user's text.
+    /// Відмова моделі ніколи не має потрапити в текст користувача.
+    static func isRefusal(_ text: String) -> Bool {
+        let start = text.lowercased().replacingOccurrences(of: "’", with: "'").prefix(60)
+        return ["i'm sorry, but i can", "i am sorry, but i can", "sorry, but i can", "i can't help with", "i cannot help with"]
+            .contains(where: start.hasPrefix)
     }
 
     /// True when the spoken words were a command and the model simply repeated
@@ -240,10 +266,17 @@ final class SelectionEditor {
     You edit a piece of text that the user selected, according to what the user said.
 
     The user's spoken words are either:
-    - an instruction about the selected text (translate, fix spelling, shorten, rewrite, change tone, remove, ...), or
-    - the text that should replace the selection.
+    - an instruction to you about the selected text (translate, fix spelling, shorten, rewrite, change tone, remove, ...), or
+    - ordinary dictation: new text the user wants instead of the selection.
 
-    Decide which one it is and produce the final text that should replace the selection.
+    Decide which one it is. For ordinary dictation return exactly DICTATION and nothing else. For an instruction
+    produce the final text that should replace the selection.
+
+    It is an instruction only when it tells YOU what to do with THIS selected text. A message meant for another
+    person is ordinary dictation, even when it contains a request, a question or words such as fix, translate,
+    delete, shorten: "Please fix the invoice and send it to me" or "We need to translate the contract by Monday"
+    is DICTATION. A short bare command such as "translate into English", "fix the mistakes", "make it shorter",
+    "delete it" is an instruction.
 
     Rules:
     - Return ONLY the replacement text. No quotes, no explanations, no preamble.

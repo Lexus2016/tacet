@@ -185,6 +185,7 @@ final class KeyboardVoice {
                     .edit(selection: text, instruction: WholeTextFix.instruction(for: layout), configuration: Self.textConfiguration)
                 guard let self, turn == generation else { return }
                 processing = nil
+                if edited?.isDictation == true { throw RecognitionError.failed(String(localized: "No mistakes found in the text.")) }
                 guard let edited, edited.text != text.trimmingCharacters(in: .whitespacesAndNewlines) else {
                     onEvent?(.failed(String(localized: "No mistakes found in the text.")))
                     return
@@ -324,10 +325,12 @@ final class KeyboardVoice {
         if let selection = job.selection {
             let edited = try await SelectionEditor(session: SharedSession.cloud)
                 .edit(selection: selection, instruction: transcript.text, configuration: configuration)
-            guard let edited, edited.text != selection.trimmingCharacters(in: .whitespacesAndNewlines) else {
+            guard let edited, edited.isDictation || edited.text != selection.trimmingCharacters(in: .whitespacesAndNewlines) else {
                 throw RecognitionError.failed(String(localized: "The voice command could not be applied. The selected text was kept."))
             }
-            return (edited.text, nil)
+            // Not a command: the dictation itself, corrected below, takes the place of the selection.
+            // Не команда: на місце виділеного стає саме диктування, виправлене нижче.
+            if !edited.isDictation { return (edited.text, nil) }
         }
         let source = TextLanguage.source(in: transcript.text, reported: transcript.language)
         if let target, source != target {

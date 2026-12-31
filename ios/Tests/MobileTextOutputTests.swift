@@ -100,7 +100,7 @@ final class MobileTextOutputTests: XCTestCase {
         let result = try await MobileTextOutput(session: session, configuration: primary).editSelection(
             russian, instruction: command
         )
-        XCTAssertEqual(result, ukrainian)
+        XCTAssertEqual(result.text, ukrainian)
         XCTAssertEqual(TranslationFixture.requests, 1)
     }
 

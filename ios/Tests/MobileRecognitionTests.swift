@@ -244,7 +244,7 @@ final class MobileRecognitionTests: XCTestCase {
         XCTAssertFalse(translation.translationFailed)
         XCTAssertTrue(translation.text.localizedCaseInsensitiveContains("dictation"))
         let edit = try await output.editSelection("This is a devce test.", instruction: "Correct the spelling mistake.")
-        XCTAssertTrue(edit.localizedCaseInsensitiveContains("device test"))
+        XCTAssertTrue(edit.text.localizedCaseInsensitiveContains("device test"))
         try "audio, cleanup, translation, selection edit".write(to: marker, atomically: true, encoding: .utf8)
     }
 

@@ -509,7 +509,7 @@ private struct CleanupTestRow: View {
             if result.engine == "none" {
                 message = String(localized: "Text processing failed. Check the Tacet connection.")
             } else {
-                message = "\(result.engine): \(result.text)"
+                message = result.text
             }
             busy = false
         }

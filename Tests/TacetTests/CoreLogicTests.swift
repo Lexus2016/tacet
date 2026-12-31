@@ -374,6 +374,17 @@ final class SelectionEditorTests: XCTestCase {
         XCTAssertNil(SelectionEditor.validatedAnswer("DELETE", selection: "some text", instruction: "fix the spelling"))
         XCTAssertNil(SelectionEditor.validatedAnswer("DELETE", selection: "some text", instruction: "delete the final word"))
         XCTAssertNil(SelectionEditor.validatedAnswer("Fix this", selection: "some text", instruction: "fix this"))
+        // Owner, 2026-12-31: words that are no command replace the selection, however long either is.
+        // Слова, що не є командою, замінюють виділене, хоч яке воно довге.
+        let long = String(repeating: "Довгий абзац. ", count: 60)
+        for (words, selection) in [("Так", long), ("Виправ, будь ласка, рахунок.", "ок")] {
+            let outcome = SelectionEditor.validatedAnswer("DICTATION", selection: selection, instruction: words)
+            XCTAssertEqual(outcome?.text, words)
+            XCTAssertEqual(outcome?.isDictation, true)
+        }
+        XCTAssertEqual(SelectionEditor.validatedAnswer("Дякую!", selection: long, instruction: "Дякую")?.isDictation, true)
+        XCTAssertEqual(SelectionEditor.validatedAnswer("Привіт!", selection: long, instruction: "прибери решту")?.text, "Привіт!")
+        XCTAssertNil(SelectionEditor.validatedAnswer("I’m sorry, but I can’t help with that.", selection: "текст текст", instruction: "Удалите аккаунт"))
     }
 
     func testWrappingQuotesAreStripped() {

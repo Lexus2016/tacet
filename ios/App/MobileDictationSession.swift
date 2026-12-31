@@ -231,7 +231,9 @@ final class MobileDictationSession: ObservableObject {
                     paidUntil = Date().addingTimeInterval(600)
                 }
                 try Task.checkCancellation()
-                let fixed = try await MobileTextOutput().editSelection(text, instruction: WholeTextFix.instruction(for: layout))
+                let edited = try await MobileTextOutput().editSelection(text, instruction: WholeTextFix.instruction(for: layout))
+                guard !edited.isDictation else { throw MobileDictationError.selectionEditFailed }
+                let fixed = edited.text
                 if fixed == text.trimmingCharacters(in: .whitespacesAndNewlines) {
                     complete(request: request, phase: .error, text: String(localized: "No mistakes found in the text."))
                 } else {
@@ -360,21 +362,26 @@ final class MobileDictationSession: ObservableObject {
                     return
                 }
                 let output = MobileTextOutput()
+                var replaces = false
                 if let selection {
-                    let replacement = try await output.editSelection(
-                        selection, instruction: transcript.text
-                    )
-                    // The keyboard replaces the selection with whatever comes back. An answer equal to the
-                    // selection would silently drop the selection and change nothing (owner, 2026-12-30), so it
-                    // is reported instead and the selection stays.
-                    // Клавіатура замінює виділення тим, що повернулося. Відповідь, однакова з виділенням, мовчки
-                    // зняла б виділення й нічого не змінила, тож про це повідомляємо, а виділення лишається.
-                    if replacement == selection.trimmingCharacters(in: .whitespacesAndNewlines) {
-                        throw MobileDictationError.selectionEditFailed
+                    let edited = try await output.editSelection(selection, instruction: transcript.text)
+                    // Not a command: the dictation itself, corrected below, takes the place of the selection.
+                    // Не команда: на місце виділеного стає саме диктування, виправлене нижче.
+                    replaces = edited.isDictation
+                    if !replaces {
+                        let replacement = edited.text
+                        // The keyboard replaces the selection with whatever comes back. An answer equal to the
+                        // selection would silently drop the selection and change nothing (owner, 2026-12-30), so
+                        // it is reported instead and the selection stays.
+                        // Клавіатура замінює виділення тим, що повернулося. Відповідь, однакова з виділенням, мовчки
+                        // зняла б виділення й нічого не змінила, тож про це повідомляємо, а виділення лишається.
+                        if replacement == selection.trimmingCharacters(in: .whitespacesAndNewlines) {
+                            throw MobileDictationError.selectionEditFailed
+                        }
+                        complete(request: request, phase: .result, text: replacement, warning: note, shown: shown,
+                                 delivery: .init(text: replacement, raw: transcript.text, language: transcript.language, edited: true))
+                        return
                     }
-                    complete(request: request, phase: .result, text: replacement, warning: note, shown: shown,
-                             delivery: .init(text: replacement, raw: transcript.text, language: transcript.language, edited: true))
-                    return
                 }
                 let result = await output.prepare(transcript, target: target)
                 if Task.isCancelled {
