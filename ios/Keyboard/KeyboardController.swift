@@ -727,7 +727,7 @@ final class KeyboardController: UIInputViewController {
         if page != .letters, !textDocumentProxy.hasText { returnToLetters() }
         // A field emptied by someone else was sent: its text must not come back into the next message.
         // Поле, яке спорожнив хтось інший, надіслано: його текст не має повертатися в наступне повідомлення.
-        if readCheck == nil, fieldTask == nil, history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
+        if fieldTask == nil, history.canUndo || history.canRedo, !history.mayHaveEmptiedField, .now - lastEdit > .milliseconds(250),
            !textDocumentProxy.hasText {
             history.clear()
             updateSuggestionVisibility()
@@ -2471,10 +2471,9 @@ final class KeyboardController: UIInputViewController {
         copied.flatMap { $0.shown == field.selection ? $0.text : nil }
     }
 
-    // MARK: Replacement check (temporary, remove before the App Store)
-    // Перевірка заміни (тимчасова, прибрати перед App Store): стирає весь текст поля й вставляє його ж назад.
+    // MARK: Reading the whole field
+    // Читання всього тексту поля.
 
-    private var readCheck: Task<Void, Never>?
     /// Reading or replacing the whole text of the field: other actions wait, and the caret moves by our hand.
     /// Читання чи заміна всього тексту поля: інші дії чекають, а курсор рухаємо самі.
     private var fieldTask: Task<Void, Never>?
@@ -2482,49 +2481,6 @@ final class KeyboardController: UIInputViewController {
     /// Найповільніша відповідь поля за цей запуск, мс. Від неї залежать паузи очікування.
     private var fieldLag = 0
     private var patience: Int { max(300, fieldLag * 4) }
-
-    /// Reads the whole field twice, saves it to the dictation history, erases it, puts the very same text back
-    /// and reads it again. Nothing is erased unless both readings agree and the text is saved.
-    /// Двічі читає все поле, зберігає в історію диктувань, стирає, вставляє той самий текст і читає знову.
-    /// Нічого не стирається, доки обидва читання не збіглися й текст не збережено.
-    private func checkReplacing() {
-        guard pending == nil, trackpad == nil, readCheck == nil, fieldTask == nil, textDocumentProxy.isSecureTextEntry != true else { return }
-        showError("Перевіряю заміну… не торкайтесь клавіатури", seconds: 180)
-        keys.isUserInteractionEnabled = false
-        fieldLag = 0
-        let document = textDocumentProxy.documentID
-        readCheck = Task { [weak self] in
-            let started = ContinuousClock.now
-            let (stage, first, after) = await self?.roundTrip(document) ?? ("gone", nil, nil)
-            guard let self else { return }
-            readCheck = nil
-            keys.isUserInteractionEnabled = true
-            let spent = started.duration(to: .now).components
-            let seconds = Double(spent.seconds) + Double(spent.attoseconds) / 1e18
-            let lines = first.map { $0.filter(\.isNewline).count } ?? -1
-            let report = String(format: "stage %@ first %d after %d lines %d lag_ms %d seconds %.1f",
-                                stage, first?.count ?? -1, after?.count ?? -1, lines, fieldLag, seconds)
-            if let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first {
-                try? (report + "\n").write(to: cache.appendingPathComponent("read-check.txt"), atomically: true, encoding: .utf8)
-            }
-            showError(stage == "ok" ? "Заміна точна: \(first?.count ?? 0) зн., переносів \(lines), \(Int(seconds.rounded())) с."
-                      : "ЗБІЙ \(stage) \(first?.count ?? -1)/\(after?.count ?? -1). Нічого не надсилайте; оригінал (якщо прочитано) в історії диктувань.",
-                      seconds: 60)
-        }
-    }
-
-    private func roundTrip(_ document: UUID?) async -> (String, String?, String?) {
-        await calibrate(document)
-        guard let first = await readWhole(document), !first.isEmpty else { return ("read", nil, nil) }
-        let second = await readWhole(document)
-        guard second == first else { return ("read-twice", first, second) }
-        guard (try? DictationBridge.addDictation(first)) != nil else { return ("save", first, nil) }
-        guard await erase(first, document) else { return ("erase", first, nil) }
-        textDocumentProxy.insertText(first)
-        guard await shows(first, document) else { return ("insert", first, nil) }
-        let back = await readWhole(document)
-        return (back == first ? "ok" : "compare", first, back)
-    }
 
     // MARK: Command about the whole field
     // Команда щодо всього тексту поля.
@@ -2779,10 +2735,6 @@ final class KeyboardController: UIInputViewController {
         let hasText = proxy.isSecureTextEntry != true && (proxy.hasText || proxy.documentContextBeforeInput?.isEmpty == false
             || proxy.documentContextAfterInput?.isEmpty == false)
         let tiles: [KeyboardActionsPanel.Tile] = [
-            .init(id: "tacet-replace-check", symbol: "arrow.triangle.2.circlepath", title: "Перевірка заміни", isEnabled: hasText) { [weak self] in
-                self?.returnToLetters()
-                self?.checkReplacing()
-            },
             .init(id: "tacet-fix-text", symbol: "wand.and.stars", title: String(localized: "Fix the text"), isEnabled: hasText) { [weak self] in
                 self?.returnToLetters()
                 self?.fixTapped()
@@ -2797,7 +2749,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     private func stepThroughHistory(back: Bool) {
-        guard pending == nil, trackpad == nil, fieldTask == nil, readCheck == nil else { return }
+        guard pending == nil, trackpad == nil, fieldTask == nil else { return }
         commitPinyin()
         let proxy = textDocumentProxy
         if proxy.documentID != historyDocument {
@@ -2846,7 +2798,7 @@ final class KeyboardController: UIInputViewController {
     }
 
     @objc private func dictationTapped() {
-        guard trackpad == nil, fieldTask == nil, readCheck == nil else { return }
+        guard trackpad == nil, fieldTask == nil else { return }
         commitPinyin()
         latestTouch = nil
         clearPreview()
@@ -2943,7 +2895,7 @@ final class KeyboardController: UIInputViewController {
     /// Sends the text of the field (or the selection) to the app to be corrected as a whole.
     /// Надсилає текст поля (або виділення) застосунку, щоб виправити його цілком.
     private func fixTapped() {
-        guard trackpad == nil, pending == nil, fieldTask == nil, readCheck == nil else { return }
+        guard trackpad == nil, pending == nil, fieldTask == nil else { return }
         commitPinyin()
         guard hasFullAccess else {
             showError(String(localized: "Allow Full Access in Settings for dictation."))
@@ -3045,7 +2997,7 @@ final class KeyboardController: UIInputViewController {
 
     private func poll() async {
         // While the whole field is walked the caret is ours and nothing else may act. / Під час проходу поля ніщо інше не діє.
-        guard visible, fieldTask == nil, readCheck == nil else { return }
+        guard visible, fieldTask == nil else { return }
         // Not every host reports a caret move (a tap on a word) to the keyboard, so also notice here
         // that the word at the caret is no longer the one the strip shows.
         // Не кожен застосунок повідомляє клавіатурі про рух курсора (дотик до слова), тож і тут
