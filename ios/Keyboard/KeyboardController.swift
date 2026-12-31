@@ -374,6 +374,13 @@ final class KeyboardController: UIInputViewController {
     /// The word the user brought back after an automatic fix; the next space must not fix it again.
     /// Слово, яке користувач повернув після автозаміни; наступний пробіл не має замінити його знову.
     private var rejectedFix: String?
+    /// The end of the text when its last space was added by the keyboard, not typed: a mark goes back over
+    /// it, and a space typed out of habit does not double it.
+    /// Кінець тексту, коли останній пробіл додала клавіатура: знак стає перед ним, а пробіл, натиснутий за
+    /// звичкою, його не подвоює.
+    private var automaticSpace: String?
+    /// A comma after a digit: 1,5 or «у 2025, коли». The next letter tells. / Кома після цифри: наступна літера покаже.
+    private var commaAfterDigit = false
     private let localBadge = UIView()
     private var stripCenter: CGFloat? = PortraitMetrics.stripCenter
     private let statusLabel = UILabel()
@@ -1244,12 +1251,16 @@ final class KeyboardController: UIInputViewController {
                 for _ in 0...finished.count { proxy.deleteBackward() }
                 proxy.insertText(choice + " ")
             }
+            noteAutomaticSpace(choice + " ")
             learnChoice(choice, context: suggestions.context)
             displaySuggestions(nil)
             return
         }
         if index == 0, !word.text.isEmpty, suggestions.choices[0] == word.text {
-            if word.addsSpace { edit(.init(inserted: " ", kind: .typing)) { $0.insertText(" ") } }
+            if word.addsSpace {
+                edit(.init(inserted: " ", kind: .typing)) { $0.insertText(" ") }
+                noteAutomaticSpace(word.text + " ")
+            }
             learnChoice(word.text, context: suggestions.context)
             displaySuggestions(nil)
             return
@@ -1258,6 +1269,7 @@ final class KeyboardController: UIInputViewController {
         if word.canComplete, choice.hasPrefix(word.text) {
             let suffix = String(word.replacement(choice).dropFirst(word.text.count))
             edit(.init(inserted: suffix)) { $0.insertText(suffix) }
+            noteAutomaticSpace(suffix)
             learnChoice(choice, context: suggestions.context)
             displaySuggestions(nil)
             return
@@ -1283,6 +1295,7 @@ final class KeyboardController: UIInputViewController {
         if inserted {
             let removed = word.selected ? suggestions.context.field.selection ?? word.text : word.text
             remember(.init(removed: removed, inserted: replacement))
+            noteAutomaticSpace(replacement)
             learnChoice(choice, context: suggestions.context)
         }
         displaySuggestions(nil)
@@ -1614,8 +1627,21 @@ final class KeyboardController: UIInputViewController {
                 text = " " + typed
             }
         }
+        if commaAfterDigit, text == typed, typed.first?.isLetter == true { text = " " + typed }
+        if KeyboardSpacing.handles(text) {
+            if insertMark(text) { return }
+        }
+        let numberBefore = text == "," && spacesItself && textDocumentProxy.documentContextBeforeInput?.last?.isNumber == true
+        defer { if numberBefore { commaAfterDigit = true } }
+        // An apostrophe on the 123 page stands inside a word: п'ять, it's. / Апостроф на сторінці 123 — усередині слова.
+        if text == "'" || text == "’", page != .letters, !layout.usesPinyin,
+           textDocumentProxy.documentContextBeforeInput?.last?.isLetter == true {
+            edit(.init(inserted: text, kind: .typing)) { $0.insertText(text) }
+            returnToLetters()
+            return
+        }
         if !appendPinyin(text) {
-            if Self.correctingMarks.contains(text), sureFix != nil {
+            if Self.correctingMarks.contains(text) {
                 let proxy = textDocumentProxy
                 if let fix = automaticFix(before: proxy.documentContextBeforeInput ?? "", in: proxy) {
                     composedText = nil
@@ -1642,6 +1668,70 @@ final class KeyboardController: UIInputViewController {
         setUppercase(capitalization == .allCharacters)
     }
 
+    /// Only fields for ordinary text. / Лише поля для звичайного тексту.
+    private var spacesItself: Bool {
+        let proxy = textDocumentProxy
+        guard options.smartSpacing, !layout.usesPinyin, proxy.isSecureTextEntry != true, proxy.autocorrectionType != .no else { return false }
+        switch proxy.keyboardType {
+        case .URL, .emailAddress, .numberPad, .phonePad, .decimalPad, .asciiCapableNumberPad: return false
+        default: return true
+        }
+    }
+
+    private func noteAutomaticSpace(_ end: String) {
+        automaticSpace = end.last == " " && options.smartSpacing ? String(end.suffix(16)) : nil
+    }
+
+    private func hasAutomaticSpace(_ before: String) -> Bool {
+        automaticSpace.map { before.hasSuffix($0) } == true && textDocumentProxy.selectedText?.isEmpty != false
+    }
+
+    /// A punctuation mark with its spaces; false when there is nothing to do about them.
+    /// Розділовий знак разом із пробілами; false, коли з ними нічого робити не треба.
+    private func insertMark(_ text: String) -> Bool {
+        let proxy = textDocumentProxy
+        guard spacesItself, proxy.selectedText?.isEmpty != false else { return false }
+        let typedBefore = proxy.documentContextBeforeInput ?? ""
+        let fix = Self.correctingMarks.contains(text) ? automaticFix(before: typedBefore, in: proxy) : nil
+        let before = fix.map { String(typedBefore.dropLast($0.typed.count)) + $0.fix } ?? typedBefore
+        let plan = KeyboardSpacing.plan(for: text, before: before, after: proxy.documentContextAfterInput ?? "",
+                                        automatic: hasAutomaticSpace(typedBefore), spacedMarks: layout == .french)
+        guard plan.erase > 0 || plan.addsSpace else { return false }
+        if fix == nil { learnCorrectedWord(before: before) }
+        wordErased = false
+        composedText = nil
+        composedLetter = nil
+        let removed = (fix?.typed ?? "") + String(repeating: " ", count: plan.erase)
+        let inserted = (fix?.fix ?? "") + plan.insert
+        edit(.init(removed: removed, inserted: inserted, kind: removed.isEmpty ? .typing : .single)) { proxy in
+            for _ in removed { proxy.deleteBackward() }
+            proxy.insertText(inserted)
+        }
+        rejectedFix = nil
+        if let fix { undoableFix = (fix.typed, inserted, fix.previous) }
+        let now = String(before.dropLast(plan.erase)) + plan.insert
+        if plan.addsSpace { noteAutomaticSpace(now) }
+        // After a comma come letters; ? ! . : may be followed by one more mark.
+        // Після коми йдуть літери; після ? ! . : може бути ще один знак.
+        if page != .letters {
+            if text == ",", plan.addsSpace { returnToLetters() }
+        } else {
+            manualShift = false
+            setUppercase(capitalization.startsUppercase(after: now))
+        }
+        return true
+    }
+
+    /// A word corrected by hand and finished here is learned if no dictionary has it.
+    /// Слово, виправлене власноруч і завершене тут, вивчається, якщо його немає в жодному словнику.
+    private func learnCorrectedWord(before: String) {
+        guard wordErased, composedLetter != nil || composedText.map({ before.hasSuffix($0) }) == true,
+              textDocumentProxy.isSecureTextEntry != true,
+              let typed = KeyboardWord(before: before, after: "", selection: nil), !typed.text.isEmpty else { return }
+        let activeLayout = layout
+        Task { [lexicon] in await lexicon.learnTyped(typed.text, after: typed.previous, layout: activeLayout) }
+    }
+
     private func insertBoundary(_ text: String) {
         glided = nil
         if commitPinyin(choice: pinyinCandidates.first,
@@ -1654,6 +1744,18 @@ final class KeyboardController: UIInputViewController {
         let typedBefore = proxy.documentContextBeforeInput ?? ""
         let literalSpaces = proxy.keyboardType == .URL || proxy.keyboardType == .emailAddress
             || proxy.isSecureTextEntry == true
+        let spaceIsOurs = hasAutomaticSpace(typedBefore) && spacesItself
+        if text == " ", spaceIsOurs {
+            automaticSpace = nil
+            // The space is already there; a second quick one still makes a full stop after a word.
+            // Пробіл уже стоїть; другий швидкий після слова й далі ставить крапку.
+            _ = spaceShortcut.replacesSpace(before: String(typedBefore.dropLast()), after: proxy.documentContextAfterInput,
+                                            selection: proxy.selectedText, document: proxy.documentID,
+                                            now: ProcessInfo.processInfo.systemUptime)
+            returnToLetters()
+            return
+        }
+        let trims = text == "\n" && spaceIsOurs
         let fix = text == " " && !literalSpaces ? automaticFix(before: typedBefore, in: proxy) : nil
         // Everything below sees the text as it will be once the word is replaced.
         // Усе нижче бачить текст таким, яким він стане після заміни слова.
@@ -1662,26 +1764,19 @@ final class KeyboardController: UIInputViewController {
             before: before, after: proxy.documentContextAfterInput,
             selection: proxy.selectedText, document: proxy.documentID, now: ProcessInfo.processInfo.systemUptime)
         let inserted = replace ? ". " : text
-        // A word corrected by hand and finished here is learned if no dictionary has it.
-        // Слово, виправлене власноруч і завершене тут, вивчається, якщо його немає в жодному словнику.
-        if fix == nil, wordErased, composedLetter != nil || composedText.map({ before.hasSuffix($0) }) == true,
-           proxy.isSecureTextEntry != true, !literalSpaces,
-           let typed = KeyboardWord(before: before, after: "", selection: nil), !typed.text.isEmpty {
-            let activeLayout = layout
-            Task { [lexicon] in await lexicon.learnTyped(typed.text, after: typed.previous, layout: activeLayout) }
-        }
+        if fix == nil, !literalSpaces { learnCorrectedWord(before: before) }
         wordErased = false
         composedText = nil
         composedLetter = nil
-        let step = KeyboardHistory.Step(removed: (fix?.typed ?? "") + (replace ? " " : ""),
+        let step = KeyboardHistory.Step(removed: (fix?.typed ?? "") + (replace || trims ? " " : ""),
                                         inserted: (fix?.fix ?? "") + inserted,
-                                        kind: fix == nil && !replace ? .typing : .single)
+                                        kind: fix == nil && !replace && !trims ? .typing : .single)
         edit(step, keepingSpaceShortcut: text == " " && !literalSpaces) { proxy in
             if let fix {
                 for _ in fix.typed { proxy.deleteBackward() }
                 proxy.insertText(fix.fix)
             }
-            if replace { proxy.deleteBackward() }
+            if replace || trims { proxy.deleteBackward() }
             proxy.insertText(inserted)
         }
         rejectedFix = nil
@@ -2160,11 +2255,15 @@ final class KeyboardController: UIInputViewController {
     /// Певне виправлення слова, яким закінчується текст перед курсором, якщо поле не змінилося відтоді,
     /// як виправлення пораховано, і нічого не виділено.
     private func automaticFix(before: String, in proxy: UITextDocumentProxy) -> (typed: String, fix: String, previous: String?)? {
-        guard correctsAutomatically, let sure = sureFix, sure.typed != rejectedFix, sure.before == before, before.hasSuffix(sure.typed),
-              proxy.selectedText?.isEmpty != false, proxy.isSecureTextEntry != true,
+        guard correctsAutomatically, proxy.selectedText?.isEmpty != false, proxy.isSecureTextEntry != true,
               proxy.autocorrectionType != .no else { return nil }
-        let previous = KeyboardWord.precedingWord(in: String(before.dropLast(sure.typed.count)))
-        return (sure.typed, sure.fix, previous)
+        if let sure = sureFix, sure.typed != rejectedFix, sure.before == before, before.hasSuffix(sure.typed) {
+            return (sure.typed, sure.fix, KeyboardWord.precedingWord(in: String(before.dropLast(sure.typed.count))))
+        }
+        let word = String(before.reversed().prefix(while: \.isLetter).reversed())
+        guard word != rejectedFix, composedLetter != nil || composedText != nil,
+              let fix = KeyboardSpacing.withoutDoubleCapital(word) else { return nil }
+        return (word, fix, KeyboardWord.precedingWord(in: String(before.dropLast(word.count))))
     }
 
     /// Every change of the text goes through here with what it removes and inserts, so it can be undone.
@@ -2176,6 +2275,8 @@ final class KeyboardController: UIInputViewController {
         let selection = syncHistory()
         sureFix = nil
         undoableFix = nil
+        automaticSpace = nil
+        commaAfterDigit = false
         Self.wakeRequest = nil
         if !keepingSpaceShortcut { spaceShortcut.reset() }
         cancelPending()
@@ -2902,6 +3003,8 @@ final class KeyboardController: UIInputViewController {
         try? DictationBridge.addDictation(original)
         if request.fixesText { applyFixedText(text, request: request) }
         else {
+            let text = request.target == nil && !layout.usesPinyin
+                ? KeyboardSpacing.joined(text, before: request.field.before ?? "", after: request.field.after ?? "") : text
             if text.isEmpty { textDocumentProxy.deleteBackward() }
             else { textDocumentProxy.insertText(text) }
             remember(.init(removed: request.field.selection ?? "", inserted: text,
@@ -3286,6 +3389,7 @@ final class KeyboardController: UIInputViewController {
                 }
             },
         ]
+        if !layout.usesPinyin { rows.append(row("space", String(localized: "Space after punctuation"), \.smartSpacing)) }
         if layout != .hindi {
             if !layout.usesPinyin { rows.append(row("scribble", String(localized: "Swipe typing"), \.glide)) }
             rows.append(row("character.textbox", String(localized: "Symbols on held letters"), \.symbols))

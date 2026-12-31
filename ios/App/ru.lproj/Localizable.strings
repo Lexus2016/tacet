@@ -107,3 +107,5 @@
 "Hold a letter for a digit or a sign." = "Удерживайте букву, чтобы получить цифру или знак.";
 "Digits above the letters." = "Цифры над буквами.";
 "Settings" = "Настройки";
+"Space after punctuation" = "Пробел после знаков препинания";
+"Adds the space after , . ? ! : ; by itself and does not double it." = "Сам ставит пробел после , . ? ! : ; и не удваивает его.";

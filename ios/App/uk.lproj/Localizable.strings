@@ -475,3 +475,5 @@
 "Slide your finger over the letters." = "Ведіть пальцем по літерах.";
 "Hold a letter for a digit or a sign." = "Утримуйте літеру, щоб отримати цифру чи знак.";
 "Digits above the letters." = "Цифри над літерами.";
+"Space after punctuation" = "Пробіл після розділових знаків";
+"Adds the space after , . ? ! : ; by itself and does not double it." = "Сам ставить пробіл після , . ? ! : ; і не подвоює його.";

@@ -9,6 +9,7 @@ struct KeyboardOptions: Codable, Equatable, Sendable {
     var mixesLanguages = false
     var clipboardHistory = false
     var dictatesInPlace = true
+    var smartSpacing = true
 
     init() {}
 
@@ -20,6 +21,7 @@ struct KeyboardOptions: Codable, Equatable, Sendable {
         mixesLanguages = try values.decodeIfPresent(Bool.self, forKey: .mixesLanguages) ?? mixesLanguages
         clipboardHistory = try values.decodeIfPresent(Bool.self, forKey: .clipboardHistory) ?? clipboardHistory
         dictatesInPlace = try values.decodeIfPresent(Bool.self, forKey: .dictatesInPlace) ?? dictatesInPlace
+        smartSpacing = try values.decodeIfPresent(Bool.self, forKey: .smartSpacing) ?? smartSpacing
     }
 
     /// The user's other languages written in the same alphabet, at most two.

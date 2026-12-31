@@ -107,3 +107,5 @@
 "Hold a letter for a digit or a sign." = "Mantenha uma letra para obter um algarismo ou um sinal.";
 "Digits above the letters." = "Algarismos por cima das letras.";
 "Settings" = "Definições";
+"Space after punctuation" = "Espaço após a pontuação";
+"Adds the space after , . ? ! : ; by itself and does not double it." = "Adiciona sozinho o espaço após , . ? ! : ; e não o duplica.";

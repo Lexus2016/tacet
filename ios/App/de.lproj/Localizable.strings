@@ -107,3 +107,5 @@
 "Hold a letter for a digit or a sign." = "Buchstaben halten für eine Ziffer oder ein Zeichen.";
 "Digits above the letters." = "Ziffern über den Buchstaben.";
 "Settings" = "Einstellungen";
+"Space after punctuation" = "Leerzeichen nach Satzzeichen";
+"Adds the space after , . ? ! : ; by itself and does not double it." = "Setzt das Leerzeichen nach , . ? ! : ; selbst und verdoppelt es nicht.";

@@ -107,3 +107,5 @@
 "Hold a letter for a digit or a sign." = "Mantén una letra para obtener un número o un signo.";
 "Digits above the letters." = "Números encima de las letras.";
 "Settings" = "Ajustes";
+"Space after punctuation" = "Espacio tras la puntuación";
+"Adds the space after , . ? ! : ; by itself and does not double it." = "Añade solo el espacio después de , . ? ! : ; y no lo duplica.";

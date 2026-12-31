@@ -107,3 +107,5 @@
 "Hold a letter for a digit or a sign." = "अंक या चिह्न के लिए अक्षर दबाए रखें।";
 "Digits above the letters." = "अक्षरों के ऊपर अंक।";
 "Settings" = "सेटिंग्स";
+"Space after punctuation" = "विराम चिह्न के बाद स्पेस";
+"Adds the space after , . ? ! : ; by itself and does not double it." = ", . ? ! : ; के बाद स्पेस अपने आप जोड़ता है और उसे दोहराता नहीं।";

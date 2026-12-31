@@ -159,6 +159,7 @@ private struct MobileKeyboardSettings: View {
             Section("Typing") {
                 toggle("Correct words automatically", "Replaces an obvious typo when you finish a word. Delete right after brings your word back.", "checkmark.circle", correction)
                     .accessibilityIdentifier("dictionary-autocorrect")
+                toggle("Space after punctuation", "Adds the space after , . ? ! : ; by itself and does not double it.", "space", option(\.smartSpacing))
                 toggle("Swipe typing", "Slide your finger over the letters.", "scribble", option(\.glide))
                 toggle("Symbols on held letters", "Hold a letter for a digit or a sign.", "character.textbox", option(\.symbols))
                 toggle("Number row", "Digits above the letters.", "textformat.123", option(\.numberRow))
