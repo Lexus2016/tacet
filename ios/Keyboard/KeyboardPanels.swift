@@ -245,19 +245,25 @@ final class KeyboardHeldKeys: UIView {
     private var labels: [UILabel] = []
     private(set) var selected = 0
     let options: [String]
-    private static let width: CGFloat = 38
+    private let width: CGFloat
+    /// Near the right edge the choices run leftwards, so the first one is always over the key.
+    /// Біля правого краю варіанти йдуть ліворуч, тож перший завжди над клавішею.
+    private let leftwards: Bool
 
     init(options: [String], key: CGRect, inside bounds: CGRect, color: UIColor, accent: UIColor) {
         self.options = options
-        let width = Self.width * CGFloat(options.count) + 8
-        let x = min(max(2, key.midX - Self.width / 2 - 4), bounds.width - width - 2)
-        super.init(frame: CGRect(x: x, y: max(0, key.minY - 48), width: width, height: 46))
+        width = min(38, (bounds.width - 12) / CGFloat(options.count))
+        let total = width * CGFloat(options.count) + 8
+        leftwards = key.midX - width / 2 - 4 + total > bounds.width - 2
+        let x = leftwards ? key.midX + width / 2 + 4 - total : key.midX - width / 2 - 4
+        super.init(frame: CGRect(x: min(max(2, x), bounds.width - total - 2), y: max(0, key.minY - 48), width: total, height: 46))
         backgroundColor = color
         layer.cornerRadius = 12
         isUserInteractionEnabled = false
         tintColor = accent
         for (index, option) in options.enumerated() {
-            let label = UILabel(frame: CGRect(x: 4 + CGFloat(index) * Self.width, y: 4, width: Self.width, height: 38))
+            let place = leftwards ? options.count - 1 - index : index
+            let label = UILabel(frame: CGRect(x: 4 + CGFloat(place) * width, y: 4, width: width, height: 38))
             label.text = option
             label.font = .systemFont(ofSize: 23)
             label.textAlignment = .center
@@ -272,7 +278,8 @@ final class KeyboardHeldKeys: UIView {
 
     @discardableResult
     func select(at x: CGFloat) -> Bool {
-        let index = min(max(0, Int((x - frame.minX - 4) / Self.width)), options.count - 1)
+        let place = min(max(0, Int((x - frame.minX - 4) / width)), options.count - 1)
+        let index = leftwards ? options.count - 1 - place : place
         let changed = index != selected
         selected = index
         for (place, label) in labels.enumerated() {

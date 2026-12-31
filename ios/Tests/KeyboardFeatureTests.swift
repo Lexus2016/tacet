@@ -55,19 +55,29 @@ final class KeyboardFeatureTests: XCTestCase {
     }
 
     func testHeldSymbolsAndOlderSettings() throws {
-        func row(_ number: Int, _ layout: KeyboardLayout) -> String {
-            layout.letters[number].indices.enumerated().compactMap {
-                KeyboardHeldSymbols.symbol(row: number, index: $0.offset, layout: layout, digits: true)
-            }.joined()
+        func held(_ letter: Character, _ layout: KeyboardLayout) -> String {
+            for (row, letters) in layout.letters.enumerated() {
+                if let place = Array(letters).firstIndex(of: letter) {
+                    return KeyboardHeldSymbols.options(for: letter, layout: layout, symbols:
+                        KeyboardHeldSymbols.symbols(row: row, index: place, layout: layout, digits: true)).joined()
+                }
+            }
+            return ""
         }
-        // The owner's Mac layouts: Ukrainian, Russian – PC and U.S. / Розкладки Mac власника.
-        XCTAssertEqual(row(0, .ukrainian), "1234567890-=")
-        XCTAssertEqual(row(1, .ukrainian), "!\"№;%:?*()_")
-        XCTAssertEqual(row(1, .russian), "!\"№;%:?*()_")
-        XCTAssertEqual(row(1, .english), "!@#$%^&*(")
-        XCTAssertTrue(KeyboardHeldSymbols.options(for: "l", layout: .english, symbol: "(").contains(")"))
-        XCTAssertNil(KeyboardHeldSymbols.symbol(row: 0, index: 0, layout: .english, digits: false))
-        XCTAssertTrue(KeyboardHeldSymbols.options(for: "е", layout: .ukrainian, symbol: "5").contains("ё"))
+        // The signs of the Mac key in the same place. / Знаки клавіші Mac на тому самому місці.
+        for (letter, signs) in ["й": "1!~`", "ц": "2\"@", "у": "3№#", "к": "4;$₴", "е": "5%ёэ", "н": "6:^", "г": "7?&", "ш": "8*", "щ": "9(",
+                                "з": "0)", "х": "-_[{", "ї": "=+]}\\|", "ж": ";:", "є": "'\"’«»", "б": ",.<", "ю": ".,>", "ґ": "/?",
+                                "ф": "", "і": "", "в": "", "а": ""] as [Character: String] {
+            XCTAssertEqual(held(letter, .ukrainian), signs, String(letter))
+        }
+        XCTAssertEqual(held("э", .russian), "'\"’«»")
+        XCTAssertEqual(held("ю", .russian), ".,>")
+        XCTAssertEqual(held("w", .english), "2@")
+        XCTAssertEqual(held("p", .english), "0)-_[{=+]}\\|")
+        XCTAssertEqual(held("l", .english), ";:'\"’«»")
+        XCTAssertEqual(held("m", .english), ",.<>/?")
+        XCTAssertEqual(held("a", .english), "")
+        XCTAssertTrue(KeyboardHeldSymbols.symbols(row: 0, index: 0, layout: .english, digits: false).isEmpty)
         let old = try JSONDecoder().decode(KeyboardOptions.self, from: Data(#"{"numberRow":true}"#.utf8))
         XCTAssertTrue(old.numberRow && old.glide && old.dictatesInPlace)
         XCTAssertFalse(old.clipboardHistory || old.mixesLanguages)

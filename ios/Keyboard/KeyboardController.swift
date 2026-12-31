@@ -9,24 +9,26 @@ import UIKit
 /// iPhone 15 Pro показав ~10 мс головного потоку на кожне натискання для цієї системної роботи.
 private final class TypingKey: UIButton {
     private let face = UIView()
-    /// The symbol the key gives when held. / Символ, який клавіша дає при утриманні.
-    var hint: String? {
+    /// Signs the key gives when held: the plain one top right, the Shift one top left.
+    /// Знаки, які клавіша дає при утриманні: звичайний праворуч угорі, знак із Shift ліворуч.
+    var hints: (plain: String?, shifted: String?) = (nil, nil) {
         didSet {
-            guard hint != oldValue else { return }
-            if hintLabel == nil {
-                let label = UILabel()
-                label.font = .systemFont(ofSize: 9.5, weight: .medium)
-                label.textColor = .secondaryLabel
-                label.isUserInteractionEnabled = false
-                label.isAccessibilityElement = false
-                addSubview(label)
-                hintLabel = label
+            for (index, text) in [hints.plain, hints.shifted].enumerated() {
+                if hintLabels.count <= index {
+                    let label = UILabel()
+                    label.font = .systemFont(ofSize: 9.5, weight: .medium)
+                    label.textColor = .secondaryLabel
+                    label.isUserInteractionEnabled = false
+                    label.isAccessibilityElement = false
+                    addSubview(label)
+                    hintLabels.append(label)
+                }
+                hintLabels[index].text = text
             }
-            hintLabel?.text = hint
             setNeedsLayout()
         }
     }
-    private var hintLabel: UILabel?
+    private var hintLabels: [UILabel] = []
     var faceInset: CGFloat {
         didSet { if faceInset != oldValue { setNeedsLayout() } }
     }
@@ -50,9 +52,9 @@ private final class TypingKey: UIButton {
     override func layoutSubviews() {
         super.layoutSubviews()
         face.frame = bounds.insetBy(dx: 0, dy: faceInset)
-        if let hintLabel {
-            let size = hintLabel.intrinsicContentSize
-            hintLabel.frame = CGRect(x: bounds.maxX - size.width - 3, y: faceInset + 1.5, width: size.width, height: size.height)
+        for (index, label) in hintLabels.enumerated() {
+            let size = label.intrinsicContentSize
+            label.frame = CGRect(x: index == 0 ? bounds.maxX - size.width - 3 : 3, y: faceInset + 1.5, width: size.width, height: size.height)
         }
         sendSubviewToBack(face)
     }
@@ -1297,7 +1299,9 @@ final class KeyboardController: UIInputViewController {
             row.spacing = 6
             for digit in "1234567890" {
                 let button = key(String(digit), showsPreview: true) { [weak self] in self?.insertLetter(String(digit)) }
-                addHeldOptions(KeyboardHeldSymbols.punctuation(for: digit), to: button)
+                let signs = KeyboardHeldSymbols.shifted(digit, layout: layout)
+                addHeldOptions(signs + KeyboardHeldSymbols.punctuation(for: digit), to: button)
+                if let sign = signs.first { (button as? TypingKey)?.hints = (nil, sign) }
                 row.addArrangedSubview(button)
             }
             keys.addArrangedSubview(row)
@@ -1341,14 +1345,13 @@ final class KeyboardController: UIInputViewController {
                 }
                 if letters { letterButtons.append((button, letter)) }
                 if let character = letter.text.first, layout != .hindi || !letters {
-                    let symbol = letters && options.symbols
-                        ? KeyboardHeldSymbols.symbol(row: index, index: place, layout: layout, digits: !showsNumberRow) : nil
-                    let choices = letters ? KeyboardHeldSymbols.options(for: character, layout: layout, symbol: symbol)
-                        : KeyboardHeldSymbols.punctuation(for: character)
-                    addHeldOptions(choices, to: button)
-                    // The corner shows only what lifting the finger at once would give.
-                    // У куті — лише те, що дасть утримання без руху пальця.
-                    if let symbol, choices.first == symbol { (button as? TypingKey)?.hint = symbol }
+                    let symbols = letters && options.symbols
+                        ? KeyboardHeldSymbols.symbols(row: index, index: place, layout: layout, digits: !showsNumberRow) : []
+                    addHeldOptions(letters ? KeyboardHeldSymbols.options(for: character, layout: layout, symbols: symbols)
+                        : KeyboardHeldSymbols.shifted(character, layout: layout) + KeyboardHeldSymbols.punctuation(for: character), to: button)
+                    // As on a Mac key: the plain sign in one corner, its Shift sign in the other.
+                    // Як на клавіші Mac: звичайний знак в одному куті, знак із Shift — в іншому.
+                    if let first = symbols.first { (button as? TypingKey)?.hints = (first, symbols.dropFirst().first) }
                 }
                 if firstLetter == nil { firstLetter = button }
                 row.addArrangedSubview(button)

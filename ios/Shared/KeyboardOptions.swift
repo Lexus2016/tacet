@@ -80,56 +80,69 @@ struct KeyboardClipboard: Codable, Equatable, Sendable {
     var ordered: [Item] { items.filter(\.pinned) + items.filter { !$0.pinned } }
 }
 
-/// The symbol a letter key gives when held: digits on the top row, common signs below.
-/// Символ, який дає утримана літерна клавіша: цифри у верхньому ряду, вживані знаки нижче.
+/// What a held key gives: the signs of the Mac key in the same place (owner, 2026-12-31). The digit above a
+/// letter comes with its Shift sign; keys the phone does not have go to the letter in their place or, when
+/// the row is shorter, to its last letter. Letters whose Mac key carries no sign give none.
+/// Що дає утримана клавіша: знаки клавіші Mac на тому самому місці. Цифра над літерою — разом зі знаком її
+/// Shift; клавіші, яких немає на телефоні, дістаються літері на їхньому місці або, якщо ряд коротший, його
+/// останній літері. Літери, на чиїй клавіші Mac знаків немає, їх і не дають.
 enum KeyboardHeldSymbols {
-    /// The Mac's number keys: digits on the top row, below them what Shift gives with the same keys in the
-    /// macOS layout of that language (read from macOS 27 with UCKeyTranslate). French and Czech have digits
-    /// under Shift there, so they use the signs of the U.S. layout.
-    /// Цифрові клавіші Mac: цифри у верхньому ряду, під ними те, що ці самі клавіші дають із Shift у розкладці
-    /// macOS цієї мови. У французькій і чеській там під Shift цифри, тож вони мають знаки розкладки U.S.
-    private static let digits = "1234567890-="
-    private static func shifted(_ layout: KeyboardLayout) -> String {
-        switch layout {
-        case .ukrainian, .russian: "!\"№;%:?*()_+"
-        case .german: "!\"§$%&/()=?"
-        case .spanish: "!\"·$%&/()=?"
-        case .italian: "!\"£$%&/()=?"
-        case .portuguese: "!\"#$%&/()=?"
-        case .swedish: "!\"#€%&/()=?"
-        default: "!@#$%^&*()_+"
-        }
-    }
-    /// The bottom row: common signs the two rows above do not have.
-    /// Нижній ряд: вживані знаки, яких немає у двох верхніх.
-    private static func rest(_ layout: KeyboardLayout) -> String {
-        switch layout {
-        case .ukrainian, .russian: ",.'@#&/+₴~"
-        case .german, .spanish, .italian, .portuguese, .swedish: "-,.':@#"
-        default: "-,.?':/"
-        }
-    }
-    /// Close relatives of a sign, offered beside it. / Близькі до знака, пропонуються поруч із ним.
-    private static let relatives: [String: String] = [
-        "\"": "«»„", "-": "–—", "=": "+", "(": ")", "$": "€₴", "₴": "$€", "'": "’\"", ":": ";", "/": "\\", "#": "№",
+    private static let digits = "1234567890"
+    /// Right of the letters: the number row's last two keys with the brackets below them; the keys beside L;
+    /// the keys beside M. / Праворуч від літер: дві останні клавіші цифрового ряду з дужками під ними;
+    /// клавіші біля L; клавіші біля M.
+    private static let beside: [(first: Int, keys: [String])] = [
+        (10, ["-_[{", "=+]}\\|"]), (9, [";:", "'\"’«»"]), (7, [",.<", ".,>", "/?"]),
     ]
     private static let guests: [KeyboardLayout: [Character: String]] = [
         .ukrainian: ["и": "ы", "е": "ёэ", "ь": "ъ"],
         .russian: ["и": "і", "е": "є", "ы": "ї", "г": "ґ"],
     ]
 
-    static func symbol(row: Int, index: Int, layout: KeyboardLayout, digits showsDigits: Bool) -> String? {
-        guard (0...2).contains(row), row > 0 || showsDigits else { return nil }
-        let symbols = Array(row == 0 ? digits : row == 1 ? shifted(layout) : rest(layout))
-        return symbols.indices.contains(index) ? String(symbols[index]) : nil
+    /// Shift with a digit in the macOS layout of the language (read with UCKeyTranslate), then the sign printed
+    /// on the key where it differs. French and Czech have digits under Shift, so they use the printed signs.
+    /// Shift із цифрою в розкладці macOS цієї мови, далі знак, надрукований на клавіші, якщо він інший.
+    /// У французькій і чеській під Shift цифри, тож вони мають надруковані знаки.
+    static func shifted(_ digit: Character, layout: KeyboardLayout) -> [String] {
+        guard let place = digits.firstIndex(of: digit) else { return [] }
+        let printed = "!@#$%^&*()"
+        let own = switch layout {
+        case .ukrainian, .russian: "!\"№;%:?*()"
+        case .german: "!\"§$%&/()="
+        case .spanish: "!\"·$%&/()="
+        case .italian: "!\"£$%&/()="
+        case .portuguese: "!\"#$%&/()="
+        case .swedish: "!\"#€%&/()="
+        default: printed
+        }
+        let offset = digits.distance(from: digits.startIndex, to: place)
+        var result = [String(Array(own)[offset])]
+        let other = String(Array(printed)[offset])
+        if !result.contains(other) { result.append(other) }
+        if digit == "4", layout.isCyrillic { result.append("₴") }
+        return result
     }
 
-    /// Letters first where the language has accents of its own, the symbol first elsewhere.
-    static func options(for letter: Character, layout: KeyboardLayout, symbol: String?) -> [String] {
-        let accents = layout.alternatives(for: letter).map(String.init)
-        let extra = (guests[layout]?[letter] ?? "").map(String.init)
-        let near = symbol.flatMap { relatives[$0] }.map { $0.map(String.init) } ?? []
-        return accents + [symbol].compactMap { $0 } + extra + near
+    static func symbols(row: Int, index: Int, layout: KeyboardLayout, digits showsDigits: Bool) -> [String] {
+        guard beside.indices.contains(row), layout.letters.indices.contains(row) else { return [] }
+        let count = layout.letters[row].count
+        var result: [String] = []
+        if row == 0, showsDigits, index < digits.count {
+            let digit = Array(digits)[index]
+            result = [String(digit)] + shifted(digit, layout: layout)
+            if index == 0 { result += ["~", "`"] }
+        }
+        let (first, keys) = beside[row]
+        for (place, signs) in keys.enumerated() where min(first + place, count - 1) == index {
+            for sign in signs.map(String.init) where !result.contains(sign) { result.append(sign) }
+        }
+        return result
+    }
+
+    /// Accents first where the language has them, then the signs, then letters of the neighbour language.
+    /// Спершу літери з діакритикою, далі знаки, далі літери сусідньої мови.
+    static func options(for letter: Character, layout: KeyboardLayout, symbols: [String]) -> [String] {
+        layout.alternatives(for: letter).map(String.init) + symbols + (guests[layout]?[letter] ?? "").map(String.init)
     }
 
     static func punctuation(for character: Character) -> [String] {
