@@ -26,20 +26,6 @@ struct KeyboardDictionaryView: View {
             }
             .disabled(!loaded)
             Section {
-                Toggle("Correct words automatically", isOn: Binding(
-                    get: { settings.correctsAutomatically },
-                    set: { enabled in
-                        var next = settings
-                        next.automaticCorrection = enabled
-                        save(next)
-                    }
-                ))
-                .accessibilityIdentifier("dictionary-autocorrect")
-            } footer: {
-                Text("When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it.")
-            }
-            .disabled(!loaded)
-            Section {
                 ForEach(settings.entries) { entry in
                     Button {
                         editing = entry

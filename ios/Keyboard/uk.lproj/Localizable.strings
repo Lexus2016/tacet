@@ -47,3 +47,11 @@
 "The voice command could not be applied. The selected text was kept." = "Голосову команду не вдалося виконати. Виділений текст збережено.";
 "Translation unavailable. The original dictation was inserted." = "Переклад недоступний. Вставлено оригінал.";
 "The text field changed. Dictate again." = "Текстове поле змінилося. Продиктуйте ще раз.";
+"Correct words automatically" = "Виправляти слова автоматично";
+"Swipe typing" = "Набір свайпом";
+"Symbols on held letters" = "Символи на утриманні літер";
+"Number row" = "Ряд цифр";
+"Mix my languages" = "Змішувати мої мови";
+"Clipboard history" = "Історія буфера обміну";
+"Dictate without opening Tacet" = "Диктувати, не відкриваючи Tacet";
+"Settings" = "Налаштування";

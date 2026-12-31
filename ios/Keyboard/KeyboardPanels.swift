@@ -282,3 +282,74 @@ final class KeyboardHeldKeys: UIView {
         return changed
     }
 }
+
+/// The keyboard's switches. / Перемикачі клавіатури.
+final class KeyboardSettingsPanel: UIView, UITableViewDataSource {
+    struct Row {
+        let id: String
+        let symbol: String
+        let title: String
+        var isOn: Bool
+        /// Returns whether the change was saved. / Повертає, чи зміну збережено.
+        let change: (Bool) -> Bool
+    }
+
+    var onTouch: (() -> Void)?
+    private var rows: [Row]
+    private let table = UITableView(frame: .zero, style: .plain)
+
+    init(bar: UIStackView, rows: [Row]) {
+        self.rows = rows
+        super.init(frame: .zero)
+        table.backgroundColor = .clear
+        table.dataSource = self
+        table.rowHeight = 46
+        table.allowsSelection = false
+        table.register(UITableViewCell.self, forCellReuseIdentifier: "setting")
+        for view in [table, bar] as [UIView] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(view)
+        }
+        NSLayoutConstraint.activate([
+            table.topAnchor.constraint(equalTo: topAnchor), table.leadingAnchor.constraint(equalTo: leadingAnchor),
+            table.trailingAnchor.constraint(equalTo: trailingAnchor), table.bottomAnchor.constraint(equalTo: bar.topAnchor, constant: -4),
+            bar.leadingAnchor.constraint(equalTo: leadingAnchor), bar.trailingAnchor.constraint(equalTo: trailingAnchor),
+            bar.bottomAnchor.constraint(equalTo: bottomAnchor), bar.heightAnchor.constraint(equalToConstant: 43),
+        ])
+    }
+    required init?(coder: NSCoder) { nil }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        // More rows wait below. / Нижче є ще рядки.
+        if window != nil { DispatchQueue.main.async { [table] in table.flashScrollIndicators() } }
+    }
+
+    func tableView(_ view: UITableView, numberOfRowsInSection section: Int) -> Int { rows.count }
+    func tableView(_ view: UITableView, cellForRowAt path: IndexPath) -> UITableViewCell {
+        let cell = view.dequeueReusableCell(withIdentifier: "setting", for: path)
+        let row = rows[path.row]
+        var content = cell.defaultContentConfiguration()
+        content.text = row.title
+        content.textProperties.font = .systemFont(ofSize: 16)
+        content.textProperties.numberOfLines = 1
+        content.textProperties.adjustsFontSizeToFitWidth = true
+        content.textProperties.minimumScaleFactor = 0.75
+        content.image = UIImage(systemName: row.symbol)
+        content.imageProperties.reservedLayoutSize = CGSize(width: 26, height: 26)
+        content.directionalLayoutMargins = .init(top: 4, leading: 8, bottom: 4, trailing: 8)
+        cell.contentConfiguration = content
+        cell.backgroundColor = .clear
+        let toggle = UISwitch()
+        toggle.isOn = row.isOn
+        toggle.accessibilityLabel = row.title
+        toggle.accessibilityIdentifier = "tacet-setting-\(row.id)"
+        toggle.addAction(UIAction { [weak self, weak toggle] _ in
+            guard let self, let toggle else { return }
+            onTouch?()
+            if rows[path.row].change(toggle.isOn) { rows[path.row].isOn = toggle.isOn } else { toggle.setOn(rows[path.row].isOn, animated: true) }
+        }, for: .valueChanged)
+        cell.accessoryView = toggle
+        return cell
+    }
+}

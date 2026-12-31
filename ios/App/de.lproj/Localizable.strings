@@ -86,7 +86,6 @@
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR konnte keine unterstützte Sprache bestimmen. Wählen Sie unter „Tarif und Nutzung“ die Diktiersprache.";
 "Source code and licenses" = "Quellcode und Lizenzen";
 "Correct words automatically" = "Wörter automatisch korrigieren";
-"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Wenn Sie ein Wort mit einem Leerzeichen oder Satzzeichen beenden, ersetzt die Tastatur einen offensichtlichen Tippfehler selbst. Drücken Sie direkt danach die Löschtaste, um Ihr Wort zurückzuholen; Tacet merkt es sich dann.";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Das Korrigieren eines ganzen Textes gehört zu den bezahlten Tarifen. Öffnen Sie Tacet, um einen Tarif zu wählen.";
 "No mistakes found in the text." = "Im Text wurden keine Fehler gefunden.";
 "Dictate without opening Tacet" = "Diktieren, ohne Tacet zu öffnen";
@@ -98,3 +97,13 @@
 "Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "Schlägt Wörter Ihrer anderen Sprachen mit demselben Alphabet vor und hält sie nicht für Fehler.";
 "Clipboard history" = "Zwischenablage-Verlauf";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Kopierte Texte bleiben einen Tag auf diesem iPhone, angeheftete, bis Sie sie entfernen. Beim Ausschalten werden sie gelöscht.";
+"Try the keyboard here" = "Tastatur hier ausprobieren";
+"The same switches are on the keyboard: tap 123, then the gear." = "Dieselben Schalter gibt es auf der Tastatur: 123 und dann das Zahnrad antippen.";
+"Typing" = "Tippen";
+"Voice" = "Sprache";
+"Clipboard" = "Zwischenablage";
+"Replaces an obvious typo when you finish a word. Delete right after brings your word back." = "Ersetzt einen offensichtlichen Tippfehler, wenn Sie ein Wort beenden. Löschen direkt danach bringt Ihr Wort zurück.";
+"Slide your finger over the letters." = "Mit dem Finger über die Buchstaben gleiten.";
+"Hold a letter for a digit or a sign." = "Buchstaben halten für eine Ziffer oder ein Zeichen.";
+"Digits above the letters." = "Ziffern über den Buchstaben.";
+"Settings" = "Einstellungen";

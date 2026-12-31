@@ -86,7 +86,6 @@
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR не удалось определить поддерживаемый язык. Выберите язык диктовки в разделе «Тариф и использование».";
 "Source code and licenses" = "Исходный код и лицензии";
 "Correct words automatically" = "Исправлять слова автоматически";
-"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Когда вы завершаете слово пробелом или знаком препинания, клавиатура сама заменяет очевидную опечатку. Нажмите удаление сразу после этого, чтобы вернуть своё слово; Tacet его запомнит.";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Исправление всего текста входит в платные тарифы. Откройте Tacet, чтобы выбрать тариф.";
 "No mistakes found in the text." = "Ошибок в тексте не найдено.";
 "Dictate without opening Tacet" = "Диктовать, не открывая Tacet";
@@ -98,3 +97,13 @@
 "Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "Предлагает слова других ваших языков с тем же алфавитом и не считает их ошибками.";
 "Clipboard history" = "История буфера обмена";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Скопированные тексты остаются на этом iPhone сутки, закреплённые — пока вы их не удалите. Выключение удаляет их.";
+"Try the keyboard here" = "Попробуйте клавиатуру здесь";
+"The same switches are on the keyboard: tap 123, then the gear." = "Те же переключатели есть в клавиатуре: нажмите 123, затем шестерёнку.";
+"Typing" = "Набор";
+"Voice" = "Голос";
+"Clipboard" = "Буфер обмена";
+"Replaces an obvious typo when you finish a word. Delete right after brings your word back." = "Заменяет очевидную опечатку, когда вы завершаете слово. Удаление сразу после этого возвращает ваше слово.";
+"Slide your finger over the letters." = "Ведите пальцем по буквам.";
+"Hold a letter for a digit or a sign." = "Удерживайте букву, чтобы получить цифру или знак.";
+"Digits above the letters." = "Цифры над буквами.";
+"Settings" = "Настройки";

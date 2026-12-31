@@ -97,51 +97,84 @@ enum MobileSettingsPage: Hashable {
 private struct MobileKeyboardSettings: View {
     @AppStorage(MobilePreferences.translateToLayout) private var translatesToLayout = false
     @State private var options = KeyboardOptions()
+    @State private var corrects = true
     @State private var error: String?
+    @State private var sample = ""
+    @FocusState private var trying: Bool
+
+    /// Writes over the latest saved values: the keyboard has the same switches. The practice field lets go of
+    /// the keyboard, and the next tap on it shows the change.
+    /// Пише поверх останніх збережених значень: у клавіатурі є ті самі перемикачі. Поле для проби відпускає
+    /// клавіатуру, і наступний дотик до нього показує зміну.
+    private func save(_ change: () throws -> Void) {
+        do { try change(); error = nil } catch { self.error = error.localizedDescription }
+        load()
+        trying = false
+    }
+
+    private func load() {
+        options = (try? DictationBridge.keyboardOptions()) ?? options
+        corrects = (try? DictationBridge.keyboardDictionarySettings())?.correctsAutomatically ?? corrects
+    }
 
     private func option(_ path: WritableKeyPath<KeyboardOptions, Bool>) -> Binding<Bool> {
         Binding(get: { options[keyPath: path] }, set: { value in
-            var next = options
-            next[keyPath: path] = value
-            do {
+            save {
+                var next = try DictationBridge.keyboardOptions()
+                next[keyPath: path] = value
                 try DictationBridge.setKeyboardOptions(next)
                 if path == \.clipboardHistory, !value { DictationBridge.clearClipboard() }
-                options = next
-                error = nil
-            } catch { self.error = error.localizedDescription }
+            }
         })
+    }
+
+    private var correction: Binding<Bool> {
+        Binding(get: { corrects }, set: { value in
+            save {
+                var next = try DictationBridge.keyboardDictionarySettings()
+                next.automaticCorrection = value
+                try DictationBridge.setKeyboardDictionarySettings(next)
+            }
+        })
+    }
+
+    private func toggle(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, _ symbol: String, _ value: Binding<Bool>) -> some View {
+        Toggle(isOn: value) {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                    Text(detail).font(.footnote).foregroundStyle(.secondary)
+                }
+            } icon: { Image(systemName: symbol) }
+        }
     }
 
     var body: some View {
         Form {
             Section {
-                NavigationLink("Set up keyboard", value: MobileSettingsPage.keyboardLanguages)
-                NavigationLink("Your words and shortcuts", value: MobileSettingsPage.dictionary)
-                Toggle("Translate to the keyboard language", isOn: $translatesToLayout)
-            } footer: {
-                Text("Turn this on only when you want a translation. Leave it off to keep the language you speak.")
-            }
-            Section {
-                Toggle("Dictate without opening Tacet", isOn: option(\.dictatesInPlace))
-            } footer: {
-                Text("The keyboard records by itself. If iOS does not give it the microphone, Tacet opens as before.")
-            }
-            Section {
-                Toggle("Swipe typing", isOn: option(\.glide))
-                Toggle("Symbols on held letters", isOn: option(\.symbols))
-                Toggle("Number row", isOn: option(\.numberRow))
-            }
-            Section {
-                Toggle("Mix my languages", isOn: option(\.mixesLanguages))
-            } footer: {
-                Text("Suggests words of your other languages with the same alphabet and does not take them for mistakes.")
-            }
-            Section {
-                Toggle("Clipboard history", isOn: option(\.clipboardHistory))
-            } footer: {
-                Text("Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them.")
-            }
+                TextField("Try the keyboard here", text: $sample, axis: .vertical)
+                    .lineLimit(2...4).focused($trying).accessibilityIdentifier("keyboard-sample")
+            } footer: { Text("The same switches are on the keyboard: tap 123, then the gear.") }
             if let error { Section { Text(error).foregroundStyle(.red) } }
+            Section("Typing") {
+                toggle("Correct words automatically", "Replaces an obvious typo when you finish a word. Delete right after brings your word back.", "checkmark.circle", correction)
+                    .accessibilityIdentifier("dictionary-autocorrect")
+                toggle("Swipe typing", "Slide your finger over the letters.", "scribble", option(\.glide))
+                toggle("Symbols on held letters", "Hold a letter for a digit or a sign.", "character.textbox", option(\.symbols))
+                toggle("Number row", "Digits above the letters.", "textformat.123", option(\.numberRow))
+                toggle("Mix my languages", "Suggests words of your other languages with the same alphabet and does not take them for mistakes.", "globe", option(\.mixesLanguages))
+            }
+            Section("Voice") {
+                toggle("Dictate without opening Tacet", "The keyboard records by itself. If iOS does not give it the microphone, Tacet opens as before.", "mic", option(\.dictatesInPlace))
+                toggle("Translate to the keyboard language", "Turn this on only when you want a translation. Leave it off to keep the language you speak.", "character.bubble", $translatesToLayout)
+            }
+            Section("Clipboard") {
+                toggle("Clipboard history", "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them.", "list.clipboard", option(\.clipboardHistory))
+            }
+            Section {
+                NavigationLink(value: MobileSettingsPage.dictionary) { Label("Your words and shortcuts", systemImage: "character.book.closed") }
+                NavigationLink(value: MobileSettingsPage.keyboardLanguages) { Label("Set up keyboard", systemImage: "gearshape") }
+            }
             if let url = Bundle.main.url(forResource: "ATTRIBUTION", withExtension: "txt"),
                let credits = try? String(contentsOf: url, encoding: .utf8) {
                 Section {
@@ -157,7 +190,15 @@ private struct MobileKeyboardSettings: View {
             }
         }
         .navigationTitle("Keyboard")
-        .task { options = (try? DictationBridge.keyboardOptions()) ?? KeyboardOptions() }
+        .scrollDismissesKeyboard(.interactively)
+        // While the page is open the keyboard in the practice field may change the same switches.
+        // Доки сторінка відкрита, клавіатура в полі для проби може змінити ті самі перемикачі.
+        .task {
+            while !Task.isCancelled {
+                load()
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
         .onChange(of: translatesToLayout) { MobileVoiceGrant.refresh(hasAccess: MobileGateway.isProvisioned) }
     }
 }

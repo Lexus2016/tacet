@@ -308,7 +308,7 @@ final class KeyboardController: UIInputViewController {
     private var spaceShortcut = KeyboardSpaceShortcut()
     private static var wakeRequest: WakeRequest?
 
-    private enum KeyPage { case letters, numbers, extended, emoji, clipboard }
+    private enum KeyPage { case letters, numbers, extended, emoji, clipboard, settings }
 
     /// A word just written by a swipe: its other readings are offered in the strip, a backspace removes all of
     /// it, and the next letter starts a new word.
@@ -824,6 +824,7 @@ final class KeyboardController: UIInputViewController {
             ("list.clipboard", String(localized: "Clipboard"), "tacet-clipboard", { [weak self] in self?.showClipboard() }),
             ("doc.on.doc", String(localized: "Copy all"), "tacet-copy-all", { [weak self] in self?.copyAll() }),
             ("trash", String(localized: "Erase all"), "tacet-erase-all", { [weak self] in self?.eraseAll() }),
+            ("gearshape", String(localized: "Settings"), "tacet-settings", { [weak self] in self?.showSettings() }),
         ] as [(String, String, String, () -> Void)] where identifier != "tacet-erase-all" || layout != .hindi {
             // Icons only, drawn like undo and redo: words broke in the middle in this width (owner, 2026-12-30).
             // Лише значки, такі самі як «назад» і «вперед»: слова в цій ширині рвалися посередині.
@@ -1284,7 +1285,7 @@ final class KeyboardController: UIInputViewController {
         while let row = keys.arrangedSubviews.first { row.removeFromSuperview() }
         let rows: [[KeyboardLayout.Key]]
         switch page {
-        case .emoji, .clipboard: return
+        case .emoji, .clipboard, .settings: return
         case .letters: rows = layout.keys
         case .numbers: rows = ["1234567890", "-/:;()₴&@“", ".,?!'"].map { $0.map { .init(String($0)) } }
         case .extended: rows = ["[]{}#%^*+=", "_\\|~<>€£¥•", "…!?“”"].map { $0.map { .init(String($0)) } }
@@ -2989,6 +2990,66 @@ final class KeyboardController: UIInputViewController {
         show(panel, as: .clipboard)
         refreshClipboardPanel()
         rememberCopiedText()
+    }
+
+    /// The keyboard's switches at hand, without leaving the text; each works at once.
+    /// Перемикачі клавіатури під рукою, не виходячи з тексту; кожен діє одразу.
+    private func showSettings() {
+        func row(_ symbol: String, _ title: String, _ path: WritableKeyPath<KeyboardOptions, Bool>) -> KeyboardSettingsPanel.Row {
+            .init(id: symbol, symbol: symbol, title: title, isOn: options[keyPath: path]) { [weak self] value in
+                self?.setOption(path, value) ?? false
+            }
+        }
+        var rows: [KeyboardSettingsPanel.Row] = [
+            .init(id: "autocorrect", symbol: "checkmark.circle", title: String(localized: "Correct words automatically"),
+                  isOn: correctsAutomatically) { [weak self] value in
+                do {
+                    var settings = try DictationBridge.keyboardDictionarySettings()
+                    settings.automaticCorrection = value
+                    try DictationBridge.setKeyboardDictionarySettings(settings)
+                    self?.correctsAutomatically = value
+                    return true
+                } catch {
+                    self?.showError(error.localizedDescription)
+                    return false
+                }
+            },
+        ]
+        if layout != .hindi {
+            if !layout.usesPinyin { rows.append(row("scribble", String(localized: "Swipe typing"), \.glide)) }
+            rows.append(row("character.textbox", String(localized: "Symbols on held letters"), \.symbols))
+            rows.append(row("textformat.123", String(localized: "Number row"), \.numberRow))
+        }
+        if !KeyboardOptions.companions(of: layout, among: KeyboardLayout.allCases).isEmpty {
+            rows.append(row("globe", String(localized: "Mix my languages"), \.mixesLanguages))
+        }
+        rows.append(row("list.clipboard", String(localized: "Clipboard history"), \.clipboardHistory))
+        rows.append(row("mic", String(localized: "Dictate without opening Tacet"), \.dictatesInPlace))
+        let panel = KeyboardSettingsPanel(bar: panelBar(trailing: [UIView()]), rows: rows)
+        panel.onTouch = { [weak self] in self?.keyFeedback() }
+        show(panel, as: .settings)
+    }
+
+    /// Changes one switch over the latest saved ones: the app may have changed another meanwhile.
+    /// Змінює один перемикач поверх останніх збережених: інший міг тим часом змінити застосунок.
+    private func setOption(_ path: WritableKeyPath<KeyboardOptions, Bool>, _ value: Bool) -> Bool {
+        do {
+            var next = try DictationBridge.keyboardOptions()
+            next[keyPath: path] = value
+            try DictationBridge.setKeyboardOptions(next)
+            options = next
+        } catch {
+            showError(error.localizedDescription)
+            return false
+        }
+        if path == \.clipboardHistory {
+            if value { UserDefaults.standard.set(UIPasteboard.general.changeCount, forKey: Self.clipboardCountKey) }
+            else { DictationBridge.clearClipboard() }
+        }
+        if path == \.mixesLanguages { prepareVocabulary() }
+        if path == \.dictatesInPlace { Self.inPlaceRetryAfter = .distantPast }
+        view.setNeedsLayout()
+        return true
     }
 
     private func refreshClipboardPanel() {

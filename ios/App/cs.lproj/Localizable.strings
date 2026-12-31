@@ -86,7 +86,6 @@
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR nerozpoznal podporovaný jazyk. Vyberte jazyk diktování v části Tarif a využití.";
 "Source code and licenses" = "Zdrojový kód a licence";
 "Correct words automatically" = "Opravovat slova automaticky";
-"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Když slovo ukončíte mezerou nebo interpunkčním znaménkem, klávesnice sama nahradí zjevný překlep. Hned poté stiskněte mazání a vrátí se vaše slovo; Tacet si ho zapamatuje.";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "Oprava celého textu je součástí placených tarifů. Otevřete Tacet a vyberte si tarif.";
 "No mistakes found in the text." = "V textu nebyly nalezeny žádné chyby.";
 "Dictate without opening Tacet" = "Diktovat bez otevření Tacet";
@@ -98,3 +97,13 @@
 "Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "Navrhuje slova vašich dalších jazyků se stejnou abecedou a nepovažuje je za chyby.";
 "Clipboard history" = "Historie schránky";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Zkopírované texty zůstanou v tomto iPhonu jeden den, připnuté, dokud je neodstraníte. Vypnutím se smažou.";
+"Try the keyboard here" = "Vyzkoušejte klávesnici zde";
+"The same switches are on the keyboard: tap 123, then the gear." = "Stejné přepínače jsou na klávesnici: klepněte na 123 a pak na ozubené kolo.";
+"Typing" = "Psaní";
+"Voice" = "Hlas";
+"Clipboard" = "Schránka";
+"Replaces an obvious typo when you finish a word. Delete right after brings your word back." = "Nahradí zjevný překlep, když dokončíte slovo. Smazání hned poté vrátí vaše slovo.";
+"Slide your finger over the letters." = "Táhněte prstem po písmenech.";
+"Hold a letter for a digit or a sign." = "Podržte písmeno a získáte číslici nebo znak.";
+"Digits above the letters." = "Číslice nad písmeny.";
+"Settings" = "Nastavení";

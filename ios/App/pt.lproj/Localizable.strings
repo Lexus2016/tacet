@@ -86,7 +86,6 @@
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "O TinyASR não conseguiu identificar um idioma suportado. Escolha o idioma do ditado em «Plano e utilização».";
 "Source code and licenses" = "Código-fonte e licenças";
 "Correct words automatically" = "Corrigir palavras automaticamente";
-"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "Quando termina uma palavra com um espaço ou um sinal de pontuação, o teclado substitui sozinho uma gralha evidente. Prima apagar logo a seguir para recuperar a sua palavra; o Tacet passa a lembrá-la.";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "A correção de um texto inteiro faz parte dos planos pagos. Abra o Tacet para escolher um plano.";
 "No mistakes found in the text." = "Não foram encontrados erros no texto.";
 "Dictate without opening Tacet" = "Ditar sem abrir o Tacet";
@@ -98,3 +97,13 @@
 "Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "Sugere palavras dos seus outros idiomas com o mesmo alfabeto e não as considera erros.";
 "Clipboard history" = "Histórico da área de transferência";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "Os textos copiados ficam neste iPhone durante um dia; os fixados, até os remover. Ao desativar, são apagados.";
+"Try the keyboard here" = "Experimente o teclado aqui";
+"The same switches are on the keyboard: tap 123, then the gear." = "Os mesmos botões estão no teclado: toque em 123 e depois na roda dentada.";
+"Typing" = "Escrita";
+"Voice" = "Voz";
+"Clipboard" = "Área de transferência";
+"Replaces an obvious typo when you finish a word. Delete right after brings your word back." = "Substitui uma gralha evidente quando termina a palavra. Apagar logo a seguir recupera a sua palavra.";
+"Slide your finger over the letters." = "Deslize o dedo pelas letras.";
+"Hold a letter for a digit or a sign." = "Mantenha uma letra para obter um algarismo ou um sinal.";
+"Digits above the letters." = "Algarismos por cima das letras.";
+"Settings" = "Definições";

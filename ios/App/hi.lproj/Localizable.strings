@@ -86,7 +86,6 @@
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR किसी समर्थित भाषा की पहचान नहीं कर सका। योजना और उपयोग में डिक्टेशन की भाषा चुनें।";
 "Source code and licenses" = "स्रोत कोड और लाइसेंस";
 "Correct words automatically" = "शब्द अपने आप ठीक करें";
-"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "जब आप स्पेस या विराम चिह्न से शब्द पूरा करते हैं, तो कीबोर्ड साफ़ दिखने वाली टाइपिंग की गलती खुद बदल देता है। अपना शब्द वापस पाने के लिए तुरंत डिलीट दबाएँ; Tacet उसे याद रखेगा।";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "पूरे टेक्स्ट को ठीक करना सशुल्क प्लान का हिस्सा है। प्लान चुनने के लिए Tacet खोलें।";
 "No mistakes found in the text." = "टेक्स्ट में कोई गलती नहीं मिली।";
 "Dictate without opening Tacet" = "Tacet खोले बिना बोलकर लिखें";
@@ -98,3 +97,13 @@
 "Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "उसी लिपि वाली आपकी अन्य भाषाओं के शब्द सुझाता है और उन्हें गलती नहीं मानता।";
 "Clipboard history" = "क्लिपबोर्ड इतिहास";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "कॉपी किए गए टेक्स्ट एक दिन तक इसी iPhone पर रहते हैं, पिन किए हुए तब तक जब तक आप उन्हें न हटाएँ। बंद करने पर वे मिट जाते हैं।";
+"Try the keyboard here" = "कीबोर्ड यहाँ आज़माएँ";
+"The same switches are on the keyboard: tap 123, then the gear." = "यही स्विच कीबोर्ड पर भी हैं: 123 दबाएँ, फिर गियर।";
+"Typing" = "टाइपिंग";
+"Voice" = "आवाज़";
+"Clipboard" = "क्लिपबोर्ड";
+"Replaces an obvious typo when you finish a word. Delete right after brings your word back." = "शब्द पूरा होने पर साफ़ दिखने वाली गलती बदल देता है। तुरंत बाद डिलीट दबाने से आपका शब्द लौट आता है।";
+"Slide your finger over the letters." = "अक्षरों पर उँगली फिराएँ।";
+"Hold a letter for a digit or a sign." = "अंक या चिह्न के लिए अक्षर दबाए रखें।";
+"Digits above the letters." = "अक्षरों के ऊपर अंक।";
+"Settings" = "सेटिंग्स";

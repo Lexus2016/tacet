@@ -86,7 +86,6 @@
 "TinyASR could not determine a supported language. Choose the dictation language in Plan and usage." = "TinyASR 无法识别受支持的语言。请在「套餐和用量」中选择听写语言。";
 "Source code and licenses" = "源代码和许可证";
 "Correct words automatically" = "自动更正单词";
-"When you finish a word with a space or a punctuation mark, the keyboard replaces an obvious typo by itself. Press delete right after to get your word back; Tacet then remembers it." = "当您用空格或标点结束一个单词时，键盘会自行替换明显的拼写错误。随后立即按删除键即可恢复您输入的单词，Tacet 会记住它。";
 "Fixing a whole text is part of paid plans. Open Tacet to choose a plan." = "整段文本更正属于付费方案。请打开 Tacet 选择方案。";
 "No mistakes found in the text." = "文本中未发现错误。";
 "Dictate without opening Tacet" = "无需打开 Tacet 即可听写";
@@ -98,3 +97,13 @@
 "Suggests words of your other languages with the same alphabet and does not take them for mistakes." = "推荐您使用相同字母的其他语言的单词，不会将其视为错误。";
 "Clipboard history" = "剪贴板历史";
 "Copied texts stay on this iPhone for a day, pinned ones until you remove them. Turning this off deletes them." = "复制的文本在此 iPhone 上保留一天，固定的文本保留到您移除为止。关闭后会将其删除。";
+"Try the keyboard here" = "在此试用键盘";
+"The same switches are on the keyboard: tap 123, then the gear." = "键盘上也有相同的开关：轻点 123，再轻点齿轮。";
+"Typing" = "输入";
+"Voice" = "语音";
+"Clipboard" = "剪贴板";
+"Replaces an obvious typo when you finish a word. Delete right after brings your word back." = "完成单词时替换明显的拼写错误。随后立即删除即可恢复您的单词。";
+"Slide your finger over the letters." = "在字母上滑动手指。";
+"Hold a letter for a digit or a sign." = "长按字母可输入数字或符号。";
+"Digits above the letters." = "字母上方显示数字。";
+"Settings" = "设置";
