@@ -27,9 +27,11 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / '.build/keyboard-sim'
 HERE = ROOT / 'scripts/keyboard-sim'
 LANGS = ('uk', 'ru')
-ROWS = {'uk': ['йцукенгшщзхї', 'фівапролджє', 'ячсмитьбюґ'], 'ru': ['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё']}
+ROWS = {'uk': ['йцукенгшщзх', 'фівапролджє', 'ячсмитьбю'], 'ru': ['йцукенгшщзх', 'фывапролджэ', 'ячсмитьбю']}
+# Letters held on another key since build 133. / Літери, які від збірки 133 на утриманні іншої клавіші.
+HELD = {'uk': {'ї': 'і', 'ґ': 'г'}, 'ru': {'ё': 'е', 'ъ': 'ь'}}
 TATOEBA = {'uk': 'ukr', 'ru': 'rus'}
-ALPHABET = {lang: set(''.join(rows)) for lang, rows in ROWS.items()}
+ALPHABET = {lang: set(''.join(rows)) | set(HELD[lang]) for lang, rows in ROWS.items()}
 JOINERS = "'’ʼ-"
 PREPOSITIONS = {
     'uk': set('без біля в від для до з за замість зі із між на над о перед по при про проти під після серед у через щодо'.split()),
@@ -61,6 +63,8 @@ def neighbors(lang):
     for r, letters in enumerate(rows):
         for c, ch in enumerate(letters):
             points[ch] = (c + (width - len(letters)) / 2, r)
+    for held, base in HELD[lang].items():
+        points[held] = points[base]
     return {ch: sorted(o for o, q in points.items() if o != ch and (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 <= 1.7)
             for ch, p in points.items()}
 

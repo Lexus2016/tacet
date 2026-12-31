@@ -377,7 +377,7 @@ final class KeyboardTypingTests: XCTestCase {
         let model = KeyboardTypoModel(layout: .ukrainian)
         // A neighbouring key and a doubled letter cost less than an unrelated letter.
         // Сусідня клавіша й подвоєна літера коштують менше за чужу літеру.
-        XCTAssertLessThan(model.cost(typed: Array("привут"), candidate: Array("привіт")),
+        XCTAssertLessThan(model.cost(typed: Array("привцт"), candidate: Array("привіт")),
                           model.cost(typed: Array("привжт"), candidate: Array("привіт")))
         XCTAssertLessThan(model.cost(typed: Array("приввіт"), candidate: Array("привіт")), 1)
         XCTAssertLessThan(model.cost(typed: Array("прогарм"), candidate: Array("програмування"), prefix: true), 1)

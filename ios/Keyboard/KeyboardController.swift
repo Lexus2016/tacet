@@ -1387,7 +1387,11 @@ final class KeyboardController: UIInputViewController {
                     }
                     // As on a Mac key: the plain sign in one corner, its Shift sign in the other.
                     // Як на клавіші Mac: звичайний знак в одному куті, знак із Shift — в іншому.
-                    if let first = symbols.first { (button as? TypingKey)?.hints = (first, symbols.dropFirst().first) }
+                    if letters, let held = layout.paired[character] {
+                        // The right corner always shows what a plain hold gives.
+                        // У правому куті завжди те, що дає просте утримання.
+                        (button as? TypingKey)?.hints = (String(held), symbols.first)
+                    } else if let first = symbols.first { (button as? TypingKey)?.hints = (first, symbols.dropFirst().first) }
                 }
                 if firstLetter == nil { firstLetter = button }
                 row.addArrangedSubview(button)

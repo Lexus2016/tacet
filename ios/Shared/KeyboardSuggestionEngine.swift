@@ -42,6 +42,9 @@ actor KeyboardCompletionLexicon {
             let rank: Int
         }
         var confident: Confident?
+        /// `confident` only adds the holds the user skipped (моі → мої): nothing else it could be.
+        /// `confident` лише додає пропущені утримання (моі → мої): іншим словом це бути не може.
+        var addsHeldLetters = false
         /// The fix the keyboard may put in place of the typed word by itself when the word is finished
         /// (owner, 2026-12-30: correct automatically at 99% confidence). On unseen sentences with simulated
         /// slips these limits were right in 99.2–99.6% of the replacements (test half) and replaced about a
@@ -51,7 +54,7 @@ actor KeyboardCompletionLexicon {
         /// На незнайомих реченнях із модельованими одруківками ці межі дали 99,2–99,6% правильних замін і
         /// замінили близько п'ятої частини слів з однією помилкою; з 7 059 правильно набраних слів змінено 1.
         func autocorrection(for word: KeyboardWord) -> String? {
-            guard let confident, !known, word.canComplete, !word.revising, word.text.count >= 4,
+            guard let confident, !known, word.canComplete, !word.revising, word.text.count >= (addsHeldLetters ? 2 : 4),
                   confident.margin >= Self.confidentMargin, confident.cost <= Self.confidentCost,
                   confident.rank >= Self.confidentRank else { return nil }
             return confident.word
@@ -72,7 +75,10 @@ actor KeyboardCompletionLexicon {
             // При редагуванні лишаємо одне місце явному фразовому збігу, а друге — виправленню.
             let contextual = contextualCompletion.map { [$0] } ?? []
             let typing: [String]
-            if splitCompetes, let split = self.split, let first = completions.first {
+            if addsHeldLetters, let competingCorrection {
+                // «моі» is «мої» before it is the beginning of anything longer. / «моі» — це насамперед «мої».
+                typing = [competingCorrection] + completions + fixes
+            } else if splitCompetes, let split = self.split, let first = completions.first {
                 typing = [first, split] + completions + fixes
             } else if let competingCorrection, let first = completions.first {
                 typing = [first, competingCorrection] + completions + fixes
@@ -586,6 +592,13 @@ actor KeyboardCompletionLexicon {
             // Одна одруківка ймовірніша за пропущений пробіл між словами, що випадково існують.
             splitPosition = fix.place + 1
         }
+        let unheld = known || !explicit.isEmpty ? nil : vocabulary.index.flatMap { unheldWord(prefix, layout: layout, index: $0) }
+        if let unheld {
+            let fixed = word.matchingCase(unheld.word)
+            orderedFixes = [fixed] + orderedFixes.filter { KeyboardWord.completionKey($0) != unheld.word }
+            competingCorrection = fixed
+            splitPosition = max(1, splitPosition)
+        }
         let revising = word.revising
         var forms: [String] = []
         var formsFirst = false
@@ -608,8 +621,29 @@ actor KeyboardCompletionLexicon {
                      indexed: vocabulary.index != nil,
                      // Not a name in the middle of a sentence, not two words, not a shortcut of the user's.
                      // Не ім'я посеред речення, не два слова, не власне скорочення користувача.
-                     confident: usableSplit == nil && explicit.isEmpty && word.text.allSatisfy(\.isLetter)
-                        && !(word.text.first?.isUppercase == true && word.previous != nil) ? confidentFix : nil)
+                     confident: unheld.map { .init(word: word.matchingCase($0.word), margin: 9_999, cost: 0.15,
+                                                   rank: max(Match.confidentRank, $0.frequency)) } ?? (usableSplit == nil && explicit.isEmpty && word.text.allSatisfy(\.isLetter)
+                        && !(word.text.first?.isUppercase == true && word.previous != nil) ? confidentFix : nil),
+                     addsHeldLetters: unheld != nil)
+    }
+
+    /// The most frequent word that differs from the typed letters only by skipped holds: і for ї, г for ґ.
+    /// Найчастіше слово, що відрізняється від набраного лише пропущеними утриманнями: і замість ї, г замість ґ.
+    private func unheldWord(_ typed: String, layout: KeyboardLayout, index: KeyboardLexiconIndex) -> KeyboardLexiconIndex.Candidate? {
+        let paired = layout.paired
+        guard !paired.isEmpty, typed.count >= 2 else { return nil }
+        let places = typed.indices.filter { paired[typed[$0]] != nil }
+        guard !places.isEmpty, places.count <= 6 else { return nil }
+        var best: KeyboardLexiconIndex.Candidate?
+        for mask in 1..<(1 << places.count) {
+            var letters = Array(typed)
+            for (bit, place) in places.enumerated() where mask & (1 << bit) != 0 {
+                letters[typed.distance(from: typed.startIndex, to: place)] = paired[typed[place]]!
+            }
+            guard let found = index.candidate(for: String(letters)) else { continue }
+            if best.map({ found.frequency > $0.frequency }) ?? true { best = found }
+        }
+        return best
     }
 
     /// How much a one-edit fix of an unknown word may trail the leading completion and still take the
@@ -840,6 +874,10 @@ actor KeyboardCompletionLexicon {
                 result[Character(scalar)] = max(result[Character(scalar)] ?? 0, weight)
             }
         }
+        // The key of a held letter leads to its words too. / Клавіша з утриманою літерою веде й до її слів.
+        for (letter, held) in layout.paired {
+            if let weight = result[held] { result[letter] = max(result[letter] ?? 0, weight) }
+        }
         return result
     }
 
@@ -854,6 +892,9 @@ actor KeyboardCompletionLexicon {
         let key = KeyboardWord.completionKey(text)
         guard !(vocabulary.index?.contains(key) ?? vocabulary.known.contains(key)),
               localIndex?.contains(key) != true, !systemWords.contains(key) else { return }
+        // «моі» is a skipped hold, not a new word: once learned, it would never be put right again.
+        // «моі» — пропущене утримання, а не нове слово: вивчене, воно більше ніколи б не виправлялося.
+        if let index = vocabulary.index, unheldWord(key, layout: layout, index: index) != nil { return }
         if personalLayout != layout {
             learned = await KeyboardLearningStore.shared.load(layout, settings: settings)
             personalLayout = layout

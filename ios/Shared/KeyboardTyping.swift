@@ -577,9 +577,10 @@ enum KeyboardTouchModel {
 /// Невелика поправка за розкладкою, а не виміряна модель дотику чи правило автоматичної заміни.
 struct KeyboardTypoModel: Sendable {
     private let neighbors: [Character: Set<Character>]
+    private let paired: [Character: Character]
 
     init(layout: KeyboardLayout) {
-        guard layout != .hindi, !layout.usesPinyin else { neighbors = [:]; return }
+        guard layout != .hindi, !layout.usesPinyin else { neighbors = [:]; paired = [:]; return }
         let rows = layout.letters.map(Array.init)
         let width = rows.map(\.count).max() ?? 0
         var points: [Character: (x: Double, y: Double)] = [:]
@@ -589,6 +590,8 @@ struct KeyboardTypoModel: Sendable {
                 points[letter] = (Double(column) + offset, Double(row))
             }
         }
+        for (letter, held) in layout.paired { points[held] = points[letter] }
+        paired = layout.paired
         neighbors = points.mapValues { point in
             Set(points.compactMap { letter, other in
                 let dx = point.x - other.x, dy = point.y - other.y
@@ -639,8 +642,11 @@ struct KeyboardTypoModel: Sendable {
                 let a = typed[i - 1], b = candidate[j - 1]
                 var replace = 0.0
                 if a != b {
-                    replace = Self.alike[a]?.contains(b) == true ? 0.4 : isNear(a, b) ? 0.7 : 1.0
-                    if i == 1 && j == 1 { replace += 0.4 }
+                    // Written without the hold: «моі» is «мої», hardly a mistake at all.
+                    // Написано без утримання: «моі» — це «мої», майже не помилка.
+                    let unheld = paired[a] == b
+                    replace = unheld ? 0.15 : Self.alike[a]?.contains(b) == true ? 0.4 : isNear(a, b) ? 0.7 : 1.0
+                    if i == 1, j == 1, !unheld { replace += 0.4 }
                 }
                 var best = min(rows[i - 1][j - 1] + replace, rows[i - 1][j] + extra(i), rows[i][j - 1] + missing(j))
                 if i > 1, j > 1, a == candidate[j - 2], typed[i - 2] == b, a != b {

@@ -83,13 +83,24 @@ final class KeyboardFeatureTests: XCTestCase {
             return ""
         }
         // The signs of the Mac key in the same place. / Знаки клавіші Mac на тому самому місці.
-        for (letter, signs) in ["й": "1!~`", "ц": "2\"@", "у": "3№#", "к": "4;$₴", "е": "5%ёэ", "н": "6:^", "г": "7?&", "ш": "8*", "щ": "9(",
-                                "з": "0)-+", "х": "-_[{", "ї": "=+]}\\|", "ж": ";:", "є": "'\"’«»", "б": ",.<", "ю": ".,>", "ґ": "/?.,",
-                                "ф": "", "і": "", "в": "", "а": ""] as [Character: String] {
+        for (letter, signs) in ["й": "1!~`", "ц": "2\"@", "у": "3№#", "к": "4;$₴", "е": "5%ёэ", "н": "6:^", "г": "ґ7?&", "ш": "8*", "щ": "9(",
+                                "з": "0)-+", "х": "-_[{=+]}\\|", "ж": ";:", "є": "'\"’«»", "б": ",.<", "ю": ".,>/?", "і": "ї", "ь": "ъ",
+                                "ф": "", "в": "", "а": ""] as [Character: String] {
             XCTAssertEqual(held(letter, .ukrainian), signs, String(letter))
         }
         XCTAssertEqual(held("э", .russian), "'\"’«»")
-        XCTAssertEqual(held("ю", .russian), ".,>")
+        XCTAssertEqual(held("ю", .russian), ".,>/?")
+        // Letters without a key of their own come first on their pair. / Літери без власної клавіші — перші на своїй парі.
+        XCTAssertEqual(held("е", .russian), "ё5%є")
+        XCTAssertEqual(held("ь", .russian), "ъ")
+        for layout in [KeyboardLayout.ukrainian, .russian] {
+            for (letter, hidden) in layout.paired {
+                XCTAssertTrue(layout.letters.joined().contains(letter))
+                XCTAssertFalse(layout.letters.joined().contains(hidden))
+                // Also with the signs switched off. / Також із вимкненими знаками.
+                XCTAssertEqual(KeyboardHeldSymbols.options(for: letter, layout: layout, symbols: []).first, String(hidden))
+            }
+        }
         XCTAssertEqual(held("w", .english), "2@")
         XCTAssertEqual(held("p", .english), "0)-+_[{=]}\\|")
         XCTAssertEqual(held("l", .english), ";:'\"’«»")

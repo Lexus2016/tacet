@@ -104,11 +104,11 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var letters: [String] {
         switch self {
-        case .ukrainian: return ["йцукенгшщзхї", "фівапролджє", "ячсмитьбюґ"]
+        case .ukrainian: return ["йцукенгшщзх", "фівапролджє", "ячсмитьбю"]
         case .german: return ["qwertzuiopü", "asdfghjklöä", "yxcvbnm"]
         case .spanish: return ["qwertyuiop", "asdfghjklñ", "zxcvbnm"]
         case .french: return ["azertyuiop", "qsdfghjklm", "wxcvbn"]
-        case .russian: return ["йцукенгшщзхъ", "фывапролджэ", "ячсмитьбюё"]
+        case .russian: return ["йцукенгшщзх", "фывапролджэ", "ячсмитьбю"]
         case .czech: return ["qwertzuiop", "asdfghjkl", "yxcvbnm"]
         case .swedish: return ["qwertyuiopå", "asdfghjklöä", "zxcvbnm"]
         case .english, .italian, .polish, .portuguese, .chinesePinyin, .dutch:
@@ -160,6 +160,16 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var isCyrillic: Bool { self == .ukrainian || self == .russian }
 
+    /// Letters without a key of their own: held on the letter they grow from (owner, 2026-12-31).
+    /// Літери без власної клавіші: утримання літери, від якої вони походять.
+    var paired: [Character: Character] {
+        switch self {
+        case .ukrainian: ["г": "ґ", "і": "ї"]
+        case .russian: ["е": "ё", "ь": "ъ"]
+        default: [:]
+        }
+    }
+
     func alternatives(for letter: Character) -> String {
         let accented: [Character: String]
         switch self {
@@ -174,7 +184,8 @@ enum KeyboardLayout: String, Codable, CaseIterable, Identifiable, Sendable {
         case .czech:
             accented = ["a": "á", "c": "č", "d": "ď", "e": "ěé", "i": "í", "n": "ň",
                         "o": "ó", "r": "ř", "s": "š", "t": "ť", "u": "ůú", "y": "ý", "z": "ž"]
-        case .english, .ukrainian, .russian, .chinesePinyin, .hindi: return ""
+        case .ukrainian, .russian: return paired[letter].map(String.init) ?? ""
+        case .english, .chinesePinyin, .hindi: return ""
         }
         return accented[letter] ?? ""
     }

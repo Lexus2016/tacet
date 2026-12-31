@@ -125,6 +125,31 @@ final class KeyboardMorphologyTests: XCTestCase {
         await engine.release()
     }
 
+    // Owner, 2026-12-31: ї, ґ, ё and ъ are held on і, г, е and ь. A skipped hold is put right by itself.
+    // Власник: ї, ґ, ё та ъ — на утриманні і, г, е та ь. Пропущене утримання виправляється саме.
+    func testSkippedHoldsAreCorrected() async throws {
+        let engine = KeyboardCompletionLexicon()
+        for (layout, typed, expected) in [(KeyboardLayout.ukrainian, "моі", "мої"), (.ukrainian, "Украіна", "Україна"),
+                                          (.ukrainian, "приіхали", "приїхали"), (.russian, "обьяснить", "объяснить")] {
+            await engine.prepare(layout)
+            let word = try XCTUnwrap(KeyboardWord(before: "а " + typed, after: "", selection: nil))
+            let match = await engine.match(for: word, layout: layout)
+            XCTAssertEqual(match.autocorrection(for: word), expected)
+            XCTAssertEqual(match.choices(for: word).dropFirst().first, expected, "\(match.choices(for: word))")
+        }
+        await engine.prepare(.ukrainian)
+        await engine.learnTyped("моі", after: nil, layout: .ukrainian)
+        let again = try XCTUnwrap(KeyboardWord(before: "а моі", after: "", selection: nil))
+        let still = await engine.match(for: again, layout: .ukrainian)
+        XCTAssertEqual(still.autocorrection(for: again), "мої")
+        for known in ["іду", "гора", "країна", "двері"] {
+            let word = try XCTUnwrap(KeyboardWord(before: "а " + known, after: "", selection: nil))
+            let match = await engine.match(for: word, layout: .ukrainian)
+            XCTAssertNil(match.autocorrection(for: word), known)
+        }
+        await engine.release()
+    }
+
     // Owner, 2026-12-30: a selected run of words typed without spaces must be offered as separate words,
     // also when there are three of them or one has a slip.
     // Власник: виділений текст без пробілів має пропонуватися окремими словами, також коли слів три
